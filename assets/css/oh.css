@@ -1,0 +1,65 @@
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:#12262B;background:#F5F6F3;line-height:1.7;font-size:16px;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif}
+a{text-decoration:none;color:inherit}.serif{font-family:"Times New Roman","Noto Serif SC","Songti SC","STSong","SimSun",Georgia,serif}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#0D1D21 0%,#16323A 70%,#1D3A41 100%);color:#fff}
+.ring{position:absolute;border-radius:50%;pointer-events:none}
+.glow{right:-140px;bottom:-300px;width:760px;height:760px;background:radial-gradient(circle,rgba(227,181,101,.62) 0%,rgba(227,181,101,.22) 36%,rgba(227,181,101,0) 68%)}
+.r1{right:-60px;bottom:-240px;width:600px;height:600px;border:1px solid rgba(227,181,101,.4)}
+.r2{right:40px;bottom:-170px;width:420px;height:420px;border:1px solid rgba(227,181,101,.3)}
+.r3{right:130px;bottom:-110px;width:240px;height:240px;border:1px solid rgba(227,181,101,.22)}
+.hero .wrap{position:relative}
+header.top{padding:24px 0;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+.logo{display:flex;flex-direction:column;gap:2px}.logo b{font-size:24px;letter-spacing:3px}.logo span{font-size:11px;letter-spacing:5px;color:#E3B565}
+nav.menu{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px;align-items:center}
+nav.menu a{color:#D6DEDC;padding:8px 0}nav.menu a:hover{color:#E3B565}
+nav.menu a.lang{border:1px solid rgba(227,181,101,.6);color:#E3B565;padding:4px 12px;border-radius:4px;font-size:14px}
+.heroin{padding:72px 0 56px;display:flex;flex-direction:column;gap:28px}
+.eyebrow{font-size:14px;letter-spacing:4px;color:#E3B565}
+h1{margin:0;font-weight:900;font-size:80px;line-height:1.15;max-width:760px}
+.sub{margin:0;font-size:20px;max-width:620px;color:#D6DEDC}
+.btns{display:flex;flex-wrap:wrap;gap:16px;margin-top:8px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:14px 36px;border-radius:4px;font-weight:700}
+.btn.p{background:#E3B565;color:#12262B}.btn.s{border:1px solid #E3B565;color:#E3B565;font-weight:500}.btn:hover{opacity:.88}
+.stats{display:flex;flex-wrap:wrap;gap:0 40px;padding-bottom:56px}
+.stat{flex:1 1 260px;border-top:1px solid rgba(255,255,255,.3);padding:20px 0}
+.stat .n{font-weight:700;font-size:44px;color:#E3B565;line-height:1.2}.stat .d{font-size:15px;color:#D6DEDC}
+.rule{height:3px;background:linear-gradient(90deg,rgba(227,181,101,0),#E3B565,rgba(227,181,101,0))}
+section{padding:96px 0}
+.col{display:flex;flex-direction:column}
+h2{margin:0;font-weight:700;font-size:40px;line-height:1.3}
+.lead{margin:0;font-size:18px;color:#52625F;max-width:680px}
+.rows{border-bottom:1px solid #C9CFCA}
+.row{display:flex;flex-wrap:wrap;gap:16px 48px;padding:32px 0;border-top:1px solid #C9CFCA;align-items:baseline}
+.row .l{flex:1 1 440px;display:flex;gap:24px;align-items:baseline}.row .r{flex:1 1 440px;display:flex;flex-direction:column;gap:4px;font-size:17px}
+.num{font-weight:700;font-size:20px;color:#B8872F}.pt{font-weight:700;font-size:26px;line-height:1.4}
+.tag{font-size:13px;letter-spacing:2px;color:#7A5514}
+.white{background:#fff;border-top:1px solid #D9DDD8;border-bottom:1px solid #D9DDD8}
+.grid4{display:flex;flex-wrap:wrap;gap:40px 32px}
+.card4{flex:1 1 230px;display:flex;flex-direction:column;gap:12px;border-top:3px solid #12262B;padding-top:20px}
+.card4 .big{font-weight:900;font-size:44px;line-height:1;color:#B8872F}.card4 .t{font-weight:700;font-size:22px}.card4 .x{color:#52625F}
+.tools{background:#12262B;color:#fff;border-radius:8px;padding:40px;display:flex;flex-direction:column;gap:28px}
+.tools .h{font-weight:700;font-size:26px}.tl{display:flex;flex-wrap:wrap;gap:28px}
+.tl>div{flex:1 1 280px;border-top:2px solid #E3B565;padding-top:16px;display:flex;flex-direction:column;gap:8px}
+.tl b{font-size:18px;color:#E3B565}.tl span{color:#D6DEDC}
+.dark{background:#12262B;color:#fff}.dark .wrap{display:flex;flex-wrap:wrap;gap:56px;align-items:center}
+.cl{flex:1 1 440px;display:flex;flex-direction:column;gap:24px}
+.cl h2{line-height:1.35}.cl p{margin:0;color:#D6DEDC}
+.big2{font-weight:900;font-size:64px;line-height:1.1;color:#E3B565}
+.did{display:flex;gap:16px;border-top:1px solid rgba(255,255,255,.2);padding-top:16px}
+.did b{flex:0 0 64px;color:#E3B565}.did div{color:#D6DEDC}
+.chart{flex:1 1 440px;background:#1D3A41;border-radius:8px;padding:32px;display:flex;flex-direction:column;gap:16px}
+.bars{display:flex;gap:24px}.bc{flex:1;display:flex;flex-direction:column;align-items:center}
+.half{height:200px;width:100%;display:flex;flex-direction:column;align-items:center}
+.axis{width:100%;height:2px;background:#E3B565}
+.bar{width:100px}.val{font-weight:700;font-size:26px}
+.lab{display:flex;gap:24px;border-top:1px solid rgba(255,255,255,.2);padding-top:12px}.lab div{flex:1;text-align:center;font-size:14px;color:#D6DEDC}
+.closing{flex:1 1 100%;margin:0;color:#D6DEDC;max-width:720px}
+.people{display:flex;flex-wrap:wrap;gap:24px}
+.person{flex:1 1 480px;background:#fff;border:1px solid #D9DDD8;border-radius:8px;padding:32px;display:flex;flex-direction:column;gap:14px;align-content:flex-start}
+.person .nm{font-weight:700;font-size:26px}.person ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.contact{background:#1D3A41;color:#fff}.contact .wrap{display:flex;flex-direction:column;gap:20px;max-width:760px}
+.contact p{margin:0;color:#D6DEDC;font-size:18px}.ct{display:flex;flex-direction:column;gap:10px;margin-top:8px}.ct span{color:#E3B565;display:inline-block;min-width:96px}
+.ct a{text-decoration:underline}
+footer{background:#0C1A1E;color:#A9B7B4;font-size:13px}footer .wrap{padding:24px;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+@media(max-width:420px){.case-t{font-size:24px}}
+@media(max-width:700px){h1{font-size:48px}h2{font-size:30px}.pt{font-size:22px}.big2{font-size:44px}.stat .n{font-size:36px}section{padding:64px 0}.tools{padding:24px}.heroin{padding:40px 0}.bar{width:72px}.person{padding:24px}}
