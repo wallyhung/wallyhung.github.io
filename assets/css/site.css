@@ -1,0 +1,117 @@
+/* 官网内容页组件：精简首屏、三栏内容、视频卡、播放器、开通弹窗 */
+
+/* ---------- 首屏（精简版） ---------- */
+.oh-hero{background:linear-gradient(180deg,#0D1D21 0%,#16323A 100%);color:#fff;position:relative;overflow:hidden;padding:0}
+.oh-hero-in{padding-top:42px;padding-bottom:38px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.oh-kicker{font-size:12px;letter-spacing:.18em;color:var(--gold);margin:0}
+.oh-hero h1{font-size:clamp(30px,3.5vw,46px);line-height:1.25;margin:0;letter-spacing:-.02em}
+.oh-sub{font-size:clamp(15px,1.5vw,18px);color:#C8D2D0;margin:0;letter-spacing:.02em}
+.oh-hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
+.oh-hero-cta .primary-action,.oh-hero-cta .outline-action{border-color:var(--gold);color:var(--gold)}
+.oh-hero-cta .primary-action{background:var(--gold);color:var(--ink)}
+
+/* ---------- 通用内容区 ---------- */
+.oh-page{padding:34px 0 64px;min-height:50vh}
+.oh-page h1{font-size:clamp(26px,3vw,38px);margin:0 0 10px;line-height:1.3}
+.oh-lead{color:var(--muted);font-size:16px;margin:0 0 22px;max-width:760px;line-height:1.75}
+.oh-section{padding:34px 0}
+.oh-section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.oh-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.oh-sec-head h2{font-size:clamp(20px,2.2vw,26px);margin:0}
+.oh-sec-head a{color:var(--gold-dark);font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+.oh-sec-head a:hover{text-decoration:underline}
+
+/* 三栏 */
+.oh-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.oh-panel{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 18px 14px;min-width:0}
+.oh-panel-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.oh-panel-h h3{font-size:17px;margin:0}
+.oh-panel-h a{font-size:13px;color:var(--gold-dark);text-decoration:none;font-weight:700;white-space:nowrap}
+.oh-panel-h a:hover{text-decoration:underline}
+.oh-li{display:block;padding:9px 0;border-bottom:1px dashed #E7EAE4;text-decoration:none;color:inherit}
+.oh-li:last-child{border-bottom:0;padding-bottom:0}
+.oh-li b{display:block;font-size:15px;line-height:1.45;font-weight:700;margin-bottom:3px}
+.oh-li span{font-size:13px;color:var(--muted);display:block;line-height:1.55}
+.oh-li:hover b{color:var(--gold-dark)}
+.oh-tag{display:inline-block;font-size:11px;font-weight:700;color:var(--gold-dark);background:#F6F1E4;border:1px solid #E8DDBF;border-radius:3px;padding:1px 5px;margin-right:6px;vertical-align:1px}
+
+/* ---------- 服务入口（紧凑） ---------- */
+.oh-svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.oh-svc a{display:block;background:#fff;border:1px solid var(--line);border-left:3px solid #B8872F;border-radius:6px;padding:16px 18px;text-decoration:none;color:inherit;min-width:0}
+.oh-svc a:hover{background:#FCFAF5}
+.oh-svc h3{font-size:16px;margin:0 0 5px}
+.oh-svc p{margin:0;font-size:14px;color:var(--muted);line-height:1.55}
+
+/* ---------- 视频卡 ---------- */
+.oh-video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-bottom:10px}
+.oh-video-card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.oh-cover{position:relative;display:block;aspect-ratio:16/9;background:#0D1D21;text-decoration:none;overflow:hidden}
+.oh-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.oh-cover .oh-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:rgba(13,29,33,.72);border:2px solid rgba(255,255,255,.85);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;padding-left:3px;box-sizing:border-box}
+.oh-cover:hover .oh-play{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.oh-badge{position:absolute;left:10px;top:10px;background:var(--gold);color:var(--ink);font-size:11px;font-weight:700;border-radius:3px;padding:3px 7px;letter-spacing:.02em}
+.oh-video-meta{padding:15px 16px 17px}
+.oh-video-meta h2,.oh-video-meta h3{font-size:18px;margin:0 0 5px;line-height:1.4}
+.oh-video-meta .oh-dur{font-size:13px;color:var(--gold-dark);font-weight:700;margin:0 0 8px}
+.oh-video-meta p{margin:0;font-size:14px;color:var(--muted);line-height:1.6}
+
+/* ---------- 播放器 ---------- */
+.oh-player{position:relative;background:#0D1D21;border-radius:10px;overflow:hidden;max-width:920px}
+.oh-player video{width:100%;display:block;background:#000;aspect-ratio:16/9}
+.oh-lock{position:relative;display:block}
+.oh-lock img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;opacity:.92}
+.oh-lock .oh-lockmask{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,16,19,.15),rgba(6,16,19,.55));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px;text-align:center}
+.oh-play-big{border:2px solid rgba(255,255,255,.9);background:rgba(13,29,33,.6);color:#fff;width:76px;height:76px;border-radius:50%;font-size:26px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.15s;padding-left:4px}
+.oh-play-big:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.oh-lockmask p{margin:0;color:#fff;font-size:14px;letter-spacing:.02em}
+.oh-memberbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin:14px 0 0}
+.oh-memberbar b{color:var(--ink)}
+.oh-memberbar a{color:var(--gold-dark);font-size:13px}
+.oh-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px;max-width:920px}
+.oh-fact{background:#fff;border:1px solid var(--line);border-radius:6px;padding:15px 17px}
+.oh-fact span{display:block;font-size:12px;color:var(--gold-dark);font-weight:700;letter-spacing:.04em;margin-bottom:6px}
+.oh-fact p{margin:0;font-size:14px;line-height:1.7;color:var(--ink)}
+.oh-note{font-size:13px;color:var(--muted);margin-top:16px;line-height:1.7}
+
+/* ---------- 开通弹窗 ---------- */
+.oh-modal{position:fixed;inset:0;background:rgba(6,16,19,.62);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}
+.oh-modal[hidden]{display:none}
+.oh-modal-card{background:#fff;border-radius:12px;max-width:340px;width:100%;padding:26px 22px 22px;text-align:center;position:relative;box-shadow:0 18px 48px rgba(0,0,0,.28)}
+.oh-modal-card h3{font-size:18px;margin:0 0 14px;line-height:1.5;font-weight:700;color:var(--ink)}
+.oh-modal-card .oh-qr{width:220px;height:220px;max-width:100%;display:block;margin:0 auto 12px;border-radius:6px}
+.oh-modal-card .oh-tip{font-size:14px;color:var(--muted);margin:0;line-height:1.6}
+.oh-modal-x{position:absolute;right:8px;top:6px;border:0;background:none;font-size:26px;line-height:1;color:#9AA5A2;cursor:pointer;padding:6px 8px}
+.oh-modal-x:hover{color:var(--ink)}
+
+/* ---------- 会员专区 ---------- */
+.oh-camp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.oh-camp-card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px;min-width:0}
+.oh-camp-card .oh-state{display:inline-block;font-size:11px;font-weight:700;border-radius:3px;padding:2px 7px;margin-bottom:9px;background:#F1F3F1;color:#52625F;border:1px solid #DDE2DD}
+.oh-camp-card .oh-state.on{background:#F6F1E4;color:var(--gold-dark);border-color:#E8DDBF}
+.oh-camp-card h3{font-size:17px;margin:0 0 7px}
+.oh-camp-card p{margin:0;font-size:14px;color:var(--muted);line-height:1.65}
+.oh-open{background:#fff;border:1px solid var(--line);border-radius:10px;padding:26px;max-width:620px;margin:30px 0 0}
+.oh-open h2{font-size:20px;margin:0 0 10px}
+.oh-open .oh-qr{width:200px;height:200px;display:block;margin:6px 0 12px}
+.oh-open p{font-size:14px;color:var(--muted);line-height:1.7;margin:0 0 8px}
+
+/* ---------- 移动端 ---------- */
+@media(max-width:900px){
+  .oh-grid3,.oh-svc,.oh-camp{grid-template-columns:1fr}
+  .oh-video-grid{grid-template-columns:1fr}
+  .oh-facts{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+  .oh-hero-in{padding-top:24px;padding-bottom:22px;gap:9px}
+  .oh-hero h1{font-size:28px}
+  .oh-sub{font-size:14px}
+  .oh-hero-cta .primary-action,.oh-hero-cta .outline-action{min-height:40px;font-size:13px;padding:8px 14px}
+  .oh-page{padding:24px 0 44px}
+  .oh-section{padding:26px 0}
+  .oh-panel{padding:15px 15px 12px}
+  .oh-modal-card .oh-qr{width:200px;height:200px}
+  .oh-play-big{width:64px;height:64px;font-size:22px}
+}
+
+/* hidden 属性必须真的隐藏（上面有 display 声明） */
+.oh-player video[hidden],.oh-lock[hidden],.oh-memberbar[hidden],.oh-modal[hidden]{display:none!important}
