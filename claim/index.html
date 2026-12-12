@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>免费领取说明｜新视野酒店服务</title><meta name="description" content="免费课程与资料的领取方式：加微信 Oriental_Horizon，备注所需内容，人工发送。无需注册登录。">
+<link rel="stylesheet" href="/assets/css/oh.css"><link rel="stylesheet" href="/assets/css/public.css">
+</head><body>
+<header class="public-header"><div class="wrap public-nav"><a class="public-logo" href="/" aria-label="首页"><b class="serif">新视野</b><span>ORIENTAL HORIZON</span></a><nav class="public-links" aria-label="主导航"><a href="/training/">免费资源</a><a href="/consult/">咨询服务</a><a href="/about/">关于</a><a href="/contact/">联系</a></nav><div class="nav-actions"><a class="lang-switch" href="/en/" lang="en">English（英文）</a><a class="text-link" href="/member/">登录</a><a class="primary-action" href="/member/">免费加入</a></div></div></header>
+
+<main id="main" class="resource-page"><div class="wrap resource-wrap">
+<h1 class="serif">免费领取说明</h1>
+<p class="resource-intro" id="claimIntro">免费资源无需注册、无需登录。想拿到课程观看方式或技能资料，加微信告诉我们你要哪一份，我们人工发给你。</p>
+<div class="resource-items" style="margin-top:6px">
+<div class="resource-item"><div class="resource-item-content">
+<span class="resource-kind">第 1 步 · 加微信</span>
+<h3>微信号 <span id="wxId" style="font-family:Consolas,Menlo,monospace">Oriental_Horizon</span></h3>
+<p>微信搜索这个号添加，或扫页面底部的二维码。</p>
+<p style="margin-top:10px"><button type="button" id="copyWx" style="border:1px solid #7A5514;background:transparent;color:#7A5514;border-radius:4px;padding:9px 16px;font-size:14px;font-weight:700;cursor:pointer">复制微信号</button></p></div></div>
+<div class="resource-item"><div class="resource-item-content">
+<span class="resource-kind">第 2 步 · 发备注</span>
+<h3>告诉我你要什么</h3>
+<p>通过好友后发一句备注就行，可以直接复制下面这句。</p>
+<textarea id="memo" readonly rows="2" style="width:100%;margin-top:10px;border:1px solid #D9DDD8;border-radius:6px;padding:10px;font:14px/1.6 Consolas,Menlo,"Microsoft YaHei",monospace;background:#FCFBF7;color:#12262B;resize:vertical">领取：AI技能安装（第 2 课）</textarea>
+<p style="margin-top:10px"><button type="button" id="copyMemo" style="border:0;background:#7A5514;color:#fff;border-radius:4px;padding:11px 18px;font-size:14px;font-weight:700;cursor:pointer">复制备注</button></p></div></div>
+<div class="resource-item"><div class="resource-item-content">
+<span class="resource-kind">第 3 步 · 收</span>
+<h3>人工发送</h3>
+<p>看到消息后会把观看方式或资料发给你，不用注册，不用填手机号。</p></div></div>
+</div>
+<p class="resource-intro" style="margin-top:22px">想先看有哪些内容？<a href="/training/" style="color:var(--gold-dark);font-weight:600">去免费资源页</a>。</p>
+</div></main>
+<script>
+(function(){
+  var p = new URLSearchParams(location.search);
+  var name = (p.get('name')||'').trim();
+  var item = (p.get('item')||'').trim();
+  if (name) {
+    document.getElementById('memo').value = '领取：' + name + (item.indexOf('skill')===0 ? '（AI技能资料）' : '');
+    document.title = '领取 ' + name + '｜新视野酒店服务';
+    document.getElementById('claimIntro').textContent = '你要领取的是「' + name + '」。加微信，按下面三步走，我们人工发给你。';
+  }
+  function cp(text, btn, done){
+    function fb(){ var ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.left='-9999px'; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta); }
+    var ok = function(){ var o=btn.textContent; btn.textContent = done; btn.disabled = true; setTimeout(function(){ btn.textContent=o; btn.disabled=false; }, 1400); };
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(ok, function(){ fb(); ok(); }); }
+    else { fb(); ok(); }
+  }
+  document.getElementById('copyWx').addEventListener('click', function(){ cp('Oriental_Horizon', this, '已复制'); });
+  document.getElementById('copyMemo').addEventListener('click', function(){ cp(document.getElementById('memo').value, this, '已复制'); });
+})();
+</script><footer class="public-footer"><div class="wrap footer-inner"><div class="footer-main"><div class="footer-join"><b class="serif">北京新视野酒店服务有限责任公司</b><a class="outline-action footer-action" href="/member/">免费加入</a></div><div class="footer-contacts"><div><span>微信</span>Oriental_Horizon</div><div><span>WhatsApp（通讯软件）</span>+65 8679 6635</div><div><span>邮箱</span><a href="mailto:ludanzhang54@gmail.com">ludanzhang54@gmail.com</a></div><div><span>LinkedIn（领英）</span><a href="https://www.linkedin.com/in/ludan-zhang54/" target="_blank" rel="noopener">linkedin.com/in/ludan-zhang54</a></div></div></div><div class="footer-legal"><span>© 2026 北京新视野酒店服务有限责任公司 版权所有</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">京ICP备2024055738号</a></div></div></footer>
+</body></html>
