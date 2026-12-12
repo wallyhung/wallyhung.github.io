@@ -251,7 +251,9 @@ a.oh-panel.oh-entry p{margin:0 0 10px;font-size:14px;line-height:1.7;color:var(-
 .oh-shots-lead{margin:0 0 16px;font-size:15px;color:var(--muted)}
 .oh-shots{display:flex;flex-direction:column;gap:20px}
 .oh-shot{margin:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 12px 14px}
+.oh-shot .oh-zoom{display:block;cursor:zoom-in}
 .oh-shot img{display:block;width:100%;height:auto;border:1px solid #E7EAE4;border-radius:4px;background:#fff}
+.oh-zoom-tip{display:block;margin-top:5px;font-size:12px;font-style:normal;color:#98A5A0}
 .oh-shot figcaption{margin-top:10px}
 .oh-shot figcaption b{display:block;font-size:15px;line-height:1.5;margin-bottom:3px}
 .oh-shot figcaption span{display:block;font-size:13px;line-height:1.7;color:var(--muted)}
