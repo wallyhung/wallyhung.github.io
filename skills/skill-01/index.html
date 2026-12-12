@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>竞对价格调查｜AI技能｜新视野酒店服务</title><meta name="description" content="把竞争对手在渠道上的价格整理成一张价格板：你在什么位置、比上次变了多少。">
+<link rel="stylesheet" href="/assets/css/oh.css"><link rel="stylesheet" href="/assets/css/public.css"><link rel="stylesheet" href="/assets/css/site.css">
+</head><body>
+<header class="public-header"><div class="wrap public-nav"><a class="public-logo" href="/" aria-label="新视野首页"><b class="serif">新视野</b><span>ORIENTAL HORIZON</span></a><nav class="public-links" aria-label="主导航"><a href="/">首页</a><a href="/news/">AI快讯</a><a href="/skills/" aria-current="page">AI技能</a><a href="/training/">AI培训</a><a href="/member/">会员专区</a><a href="/consult/">咨询服务</a><a href="/about/">关于</a><a href="/contact/">联系</a></nav><div class="nav-actions"><a class="lang-switch" href="/en/" lang="en">English（英文）</a><a class="primary-action" href="#join" data-join>免费加入</a></div></div></header>
+
+<main id="main" class="oh-page"><div class="wrap">
+<p class="oh-back"><a href="/skills/">← 返回 AI技能</a></p>
+<h1 class="serif">竞对价格调查</h1>
+<p class="oh-lead">把竞争对手在渠道上的价格整理成一张价格板：你在什么位置、比上次变了多少。</p>
+<div class="oh-facts oh-skill-facts"><div class="oh-fact"><span>能解决什么酒店经营问题</span><ul class="oh-ul"><li>调价前不知道自己在渠道上到底什么位置，只能凭感觉。</li><li>对手这周变了多少、什么时候变的，说不清。</li><li>靠人工截图记价格，记几天就断，历史没法回看。</li></ul></div><div class="oh-fact"><span>你需要提供什么</span><ul class="oh-ul"><li>要对比的酒店名单：本店加竞争对手；同名酒店要注明城市。</li><li>一个渠道（内置携程采集器，也可以给你自己整理的 CSV）。</li><li>每次相同的查询条件：1 间房、1 晚、1 位成人，一种货币。</li><li>本店入住率表格（可选，有了才能和价格放在一起看）。</li></ul></div><div class="oh-fact"><span>能生成什么结果</span><ul class="oh-ul"><li>一张价格板：每家酒店当天的最低价、当天中位数、你的价格与中位数的差距（按入住日算）。</li><li>排名、趋势图、日历、每日明细表；每家酒店被排名的天数和有效价格数。</li><li>可导出 PDF。板上只有数据，不写自动生成的结论。</li></ul></div><div class="oh-fact"><span>示例与使用</span><p>技能包内附示例项目（脱敏数据），装好后可以先用它跑一遍，看价格板长什么样，再换成你酒店的名单。真实酒店的数据不在网页上公开。</p></div></div>
+<p class="oh-skill-rule">价格取每家酒店最低可订价；同一天才可比，售罄与无报价分开记，不用旧价格补。</p>
+<div class="oh-dl-bar">
+<button class="oh-dl" type="button" data-download="skill-01">下载技能</button>
+<span class="oh-dl-note" id="dlNote" hidden></span>
+</div>
+<p class="oh-note">下载后按 AI培训 里的《AI 技能安装》装到你的电脑上，装完就能跑。</p>
+</div></main>
+<script>
+(function(){
+  var GW='https://alternative-reptile-d5bvc935ec21-1551440739.ap-shanghai.app.tcloudbase.com/wxauth', ID='skill-01';
+  document.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-download]'):null;
+    if(!b) return;
+    var note=document.getElementById('dlNote');
+    function tip(msg){ if(note){ note.hidden=false; note.textContent=msg; } }
+    var tok=null; try{ tok=localStorage.getItem('oh_member_token'); }catch(x){}
+    if(!tok){ if(window.OHJoin) OHJoin.open(); tip('开通会员后即可下载这个技能包。'); return; }
+    var old=b.textContent; b.disabled=true; b.textContent='正在确认…';
+    fetch(GW+'/verify?t='+encodeURIComponent(tok),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+      var hit=null; if(j&&j.ok){ (j.skills||[]).forEach(function(s){ if(s.id===ID) hit=s; }); }
+      if(hit){ b.textContent='开始下载'; window.location.href=hit.download; setTimeout(function(){ b.textContent=old; b.disabled=false; },2000); return; }
+      b.textContent=old; b.disabled=false;
+      if(j&&j.ok){ tip('这个技能包需要更高等级的会员，可以在微信里问我们。'); }
+      else { try{ localStorage.removeItem('oh_member_token'); }catch(x){} if(window.OHJoin) OHJoin.open(); tip('开通会员后即可下载这个技能包。'); }
+    }).catch(function(){ b.textContent=old; b.disabled=false; if(window.OHJoin) OHJoin.open(); tip('开通会员后即可下载这个技能包。'); });
+  });
+})();
+</script><footer class="public-footer"><div class="wrap footer-inner"><div class="footer-main"><div class="footer-join"><b class="serif">北京新视野酒店服务有限责任公司</b><a class="outline-action footer-action" href="#join" data-join>免费加入</a></div><div class="footer-contacts"><div><span>微信</span>Oriental_Horizon</div><div><span>WhatsApp（通讯软件）</span>+65 8679 6635</div><div><span>邮箱</span><a href="mailto:ludanzhang54@gmail.com">ludanzhang54@gmail.com</a></div><div><span>LinkedIn（领英）</span><a href="https://www.linkedin.com/in/ludan-zhang54/" target="_blank" rel="noopener">linkedin.com/in/ludan-zhang54</a></div></div></div><div class="footer-legal"><span>© 2026 北京新视野酒店服务有限责任公司 版权所有</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">京ICP备2024055738号</a></div></div></footer>
+<div class="oh-modal" id="joinModal" hidden>
+<div class="oh-modal-card oh-join-card" role="dialog" aria-modal="true" aria-labelledby="joinTitle">
+<button class="oh-modal-x" type="button" data-close aria-label="关闭">×</button>
+<h3 id="joinTitle">免费会员权益</h3>
+<ul class="oh-join-list"><li>精选 AI 快讯</li><li>部分酒店 AI 技能</li><li>部分培训课程</li></ul>
+<img class="oh-qr" src="/assets/img/qr-wechat.png" alt="新视野酒店服务 微信二维码">
+<p class="oh-tip">扫码添加微信，免费开通会员</p>
+</div>
+</div>
+<script>
+(function(){
+  var m=document.getElementById('joinModal');
+  function open(){ if(!m) return; m.hidden=false; document.body.style.overflow='hidden'; }
+  function close(){ if(!m) return; m.hidden=true; document.body.style.overflow=''; }
+  window.OHJoin={open:open,close:close};
+  document.addEventListener('click',function(e){
+    var j=e.target.closest?e.target.closest('[data-join]'):null;
+    if(j){ e.preventDefault(); open(); return; }
+    if(!m||m.hidden) return;
+    var x=e.target.closest?e.target.closest('[data-close]'):null;
+    if(x||e.target===m) close();
+  });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&m&&!m.hidden) close(); });
+})();
+</script>
+
+</body></html>

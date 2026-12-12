@@ -186,3 +186,42 @@
   .oh-modal-card.oh-join-card{padding:18px 16px 16px}
   .oh-join-card .oh-qr{width:190px;height:190px}
 }
+
+/* ---------- 第四轮：首页 AI 入口 ---------- */
+a.oh-panel.oh-entry{display:block;text-decoration:none;color:var(--ink);transition:border-color .15s,background .15s}
+a.oh-panel.oh-entry:hover{border-color:#B8872F;background:#FEFCF7}
+a.oh-panel.oh-entry h3{margin:0 0 6px;font-size:19px}
+a.oh-panel.oh-entry p{margin:0 0 10px;font-size:14px;line-height:1.7;color:var(--muted)}
+.oh-entry-go{font-size:14px;font-weight:700;color:var(--gold-dark)}
+
+/* ---------- 第四轮：AI快讯 ---------- */
+.oh-news-list{display:grid;gap:14px}
+.oh-news-h{display:flex;align-items:baseline;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.oh-news-h h2{font-size:19px;line-height:1.45;margin:0;flex:1;min-width:200px}
+.oh-news-date{font-size:13px;color:var(--muted);white-space:nowrap}
+.oh-news-desc{margin:10px 0 12px;font-size:15px;line-height:1.8;color:var(--ink)}
+.oh-news-rel{border-left:3px solid var(--gold);padding:2px 0 2px 12px;margin-bottom:12px}
+.oh-news-rel span{display:block;font-size:12px;font-weight:700;color:var(--gold-dark);margin-bottom:2px}
+.oh-news-rel p{margin:0;font-size:14px;line-height:1.75;color:#33413E}
+.oh-news-src{margin:0;font-size:13px;color:var(--muted)}
+.oh-news-src a{color:var(--gold-dark);font-weight:700}
+
+/* ---------- 第四轮：技能目录与详情 ---------- */
+.oh-skill-t{margin:0;font-size:19px;line-height:1.45}
+.oh-skill-t a{color:var(--ink);text-decoration:none}
+.oh-skill-t a:hover{color:var(--gold-dark);text-decoration:underline}
+.oh-skill-more{margin:10px 0 0}
+.oh-skill-more a{font-size:14px;font-weight:700;color:var(--gold-dark)}
+.oh-skill-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.oh-ul{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.oh-ul li{font-size:14px;line-height:1.7;color:#33413E}
+.oh-skill-rule{margin:14px 0 0;font-size:13px;color:var(--muted);line-height:1.7}
+.oh-dl-bar{margin:20px 0 0;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.oh-back{margin:0 0 12px}
+.oh-back a{color:var(--gold-dark);font-weight:700;font-size:14px}
+
+@media(max-width:700px){
+  .oh-skill-facts{grid-template-columns:1fr}
+  .oh-news-h h2{font-size:17px}
+  .oh-news-desc{font-size:14px}
+}
