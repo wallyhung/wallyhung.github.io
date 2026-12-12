@@ -115,3 +115,74 @@
 
 /* hidden 属性必须真的隐藏（上面有 display 声明） */
 .oh-player video[hidden],.oh-lock[hidden],.oh-memberbar[hidden],.oh-modal[hidden]{display:none!important}
+
+/* ---------- 第三轮：课程列表 ---------- */
+.oh-course-list{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.oh-course{display:flex;align-items:center;gap:16px;padding:16px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.oh-course:last-child{border-bottom:0}
+.oh-course-thumb{flex:none;width:168px;aspect-ratio:16/9;border-radius:5px;overflow:hidden;background:#0D1D21;display:block}
+.oh-course-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.oh-course-t{flex:1;min-width:200px;display:block}
+.oh-course-t h2{margin:2px 0 4px}
+.oh-course-desc{margin:0;font-size:14px;color:var(--muted);line-height:1.6}
+.oh-course-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.oh-course-k{font-size:12px;color:var(--gold-dark);font-weight:700}
+.oh-course h2{font-size:18px;margin:0;line-height:1.45}
+.oh-course h2 a{color:var(--ink);text-decoration:none}
+.oh-course h2 a:hover{color:var(--gold-dark);text-decoration:underline}
+.oh-course-d{font-size:13px;color:var(--muted);white-space:nowrap}
+.oh-course-go{font-size:14px;font-weight:700;color:var(--gold-dark);text-decoration:none;white-space:nowrap}
+.oh-course-go:hover{text-decoration:underline}
+
+/* ---------- 第三轮：技能列表与下载 ---------- */
+.oh-skills{display:grid;grid-template-columns:1fr;gap:14px}
+.oh-skill{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 20px}
+.oh-skill-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.oh-skill-name{background:none;border:0;padding:0;font-size:18px;font-weight:700;color:var(--ink);cursor:pointer;font-family:inherit;text-align:left;line-height:1.45}
+.oh-skill-name:hover{color:var(--gold-dark)}
+.oh-skill-name::after{content:"›";display:inline-block;margin-left:8px;color:var(--gold-dark);transition:transform .15s}
+.oh-skill-name[aria-expanded=true]::after{transform:rotate(90deg)}
+.oh-skill-desc{margin:8px 0 0;font-size:15px;line-height:1.7;color:var(--ink)}
+.oh-skill-detail{margin-top:12px;border-top:1px dashed #E7EAE4;padding-top:12px}
+.oh-skill-detail p{margin:0 0 8px;font-size:14px;line-height:1.7;color:var(--muted)}
+.oh-skill-detail p:last-child{margin-bottom:0}
+.oh-k{display:inline-block;font-size:12px;font-weight:700;color:var(--gold-dark);margin-right:8px}
+.oh-skill-foot{margin-top:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.oh-dl{border:1px solid var(--gold-dark);background:transparent;color:var(--gold-dark);border-radius:4px;padding:8px 16px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+.oh-dl:hover{background:rgba(227,181,101,.16)}
+.oh-dl[disabled]{opacity:.6;cursor:progress}
+.oh-dl-note{font-size:13px;color:var(--muted)}
+
+/* ---------- 第三轮：会员专区 ---------- */
+.oh-member{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
+.oh-member .oh-camp{grid-template-columns:repeat(2,minmax(0,1fr))}
+.oh-join-card-aside{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px;text-align:center}
+.oh-join-card-aside h2{font-size:18px;margin:0 0 10px}
+.oh-join-card-aside .oh-qr{width:210px;height:210px;display:block;margin:0 auto 10px}
+.oh-join-card-aside p{margin:0;font-size:14px;color:var(--muted)}
+
+/* ---------- 第三轮：免费加入弹窗 ---------- */
+.oh-modal-card.oh-join-card{max-width:330px;padding:20px 18px 18px}
+.oh-join-card h3{font-size:17px;margin:0 0 10px}
+.oh-join-list{list-style:none;margin:0 0 12px;padding:0;text-align:left;display:inline-block}
+.oh-join-list li{font-size:14px;color:var(--ink);line-height:1.9;padding-left:14px;position:relative}
+.oh-join-list li::before{content:"";position:absolute;left:0;top:.78em;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.oh-join-card .oh-qr{width:200px;height:200px;margin:0 auto 8px}
+
+@media(max-width:900px){
+  .oh-member{grid-template-columns:1fr}
+  .oh-join-card-aside{order:-1}
+}
+@media(max-width:700px){
+  .oh-course{padding:14px 16px;gap:12px}
+  .oh-course-thumb{width:112px}
+  .oh-course-t{min-width:0;flex:1 1 140px}
+  .oh-course h2{font-size:17px}
+  .oh-course-meta{width:100%;gap:10px}
+  .oh-course-go{font-size:13px}
+  .oh-skill{padding:15px 16px}
+  .oh-skill-name{font-size:17px}
+  .oh-join-card-aside .oh-qr{width:190px;height:190px}
+  .oh-modal-card.oh-join-card{padding:18px 16px 16px}
+  .oh-join-card .oh-qr{width:190px;height:190px}
+}
