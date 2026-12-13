@@ -380,3 +380,21 @@ h1,h2,h3,h4,b,strong{font-family:inherit}
   html[lang=en] .public-links a{font-size:12px;min-height:30px}
   html[lang=en] :root{--header-height:150px}
 }
+
+/* ================= 第六轮b：配图、团队照片、卡片入口 ================= */
+/* 行业快讯主题配图 */
+.oh-ncard .ncover-img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:16/9;background:#14343A}
+.oh-article .wrap > .ncover-img{border-radius:10px;display:block;width:100%;max-width:100%;height:auto;object-fit:cover;aspect-ratio:16/9;margin:8px 0 0}
+/* 首页业务卡片下一步入口 */
+.ohx-card{display:flex;flex-direction:column}
+.ohx-go{margin-top:auto;align-self:flex-start;font-size:14px;font-weight:700;color:var(--gold-dark);text-decoration:none;border-bottom:1px solid rgba(184,135,47,.4);padding-bottom:2px}
+.ohx-go:hover{color:#8A631C;border-bottom-color:#8A631C}
+/* 创始团队照片卡片 */
+.oh-person-photo{display:flex;gap:20px;align-items:flex-start}
+.oh-person-img{width:150px;height:200px;object-fit:cover;object-position:50% 18%;border-radius:8px;flex-shrink:0;border:1px solid var(--line)}
+.oh-person-info{flex:1;min-width:0}
+@media(max-width:700px){
+  .oh-person-photo{flex-direction:column;align-items:center}
+  .oh-person-img{width:180px;height:240px}
+  .oh-person-info{width:100%}
+}
