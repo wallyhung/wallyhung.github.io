@@ -3,27 +3,35 @@
 <title>酒店点评分析｜AI技能｜新视野酒店服务</title><meta name="description" content="把多个平台的点评合并成一份报告：结论和优先动作在前，差评逐条列出。">
 <link rel="stylesheet" href="/assets/css/oh.css"><link rel="stylesheet" href="/assets/css/public.css"><link rel="stylesheet" href="/assets/css/site.css">
 </head><body>
-<header class="public-header"><div class="wrap public-nav"><a class="public-logo" href="/" aria-label="新视野首页"><b class="serif">新视野</b><span>ORIENTAL HORIZON</span></a><nav class="public-links" aria-label="主导航"><a href="/">首页</a><a href="/news/">AI快讯</a><a href="/skills/" aria-current="page">AI技能</a><a href="/training/">AI培训</a><a href="/member/">会员专区</a><a href="/consult/">咨询服务</a><a href="/about/">关于</a><a href="/contact/">联系</a></nav><div class="nav-actions"><a class="lang-switch" href="/en/" lang="en">English（英文）</a><a class="primary-action" href="#join" data-join>免费加入</a></div></div></header>
+<header class="public-header"><div class="wrap public-nav"><a class="public-logo" href="/" aria-label="新视野首页"><b>新视野</b><span>ORIENTAL HORIZON</span></a><nav class="public-links" aria-label="主导航"><a href="/">首页</a><a href="/skills/" aria-current="page">AI技能</a><a href="/training/">AI培训</a><a href="/consult/">咨询服务</a><a href="/member/">会员专区</a><a href="/news/">行业快讯</a><a href="/about/">关于我们</a></nav><div class="nav-actions"><a class="lang-switch" href="/en/" lang="en">English（英文）</a><a class="primary-action" href="#join" data-join>免费加入</a></div></div></header>
 
 <main id="main" class="oh-page"><div class="wrap">
 <p class="oh-back"><a href="/skills/">← 返回 AI技能</a></p>
-<h1 class="serif">酒店点评分析</h1>
-<p class="oh-lead">把多个平台的点评合并成一份报告：结论和优先动作在前，差评逐条列出。</p>
-
-<h2 class="serif oh-shots-h">成果展示</h2>
-<p class="oh-shots-lead">下面是这个技能跑完后的实际输出。</p>
-<div class="oh-shots"><figure class="oh-shot"><a class="oh-zoom" href="/assets/img/skills/h04-report.jpg" target="_blank" rel="noopener" aria-label="查看大图：报告首页：一句话结论 + 四个关键数字"><img src="/assets/img/skills/h04-report.jpg" alt="报告首页：一句话结论 + 四个关键数字" loading="lazy"></a><figcaption><b>报告首页：一句话结论 + 四个关键数字</b><span>第一页就是结论：客人总体满意，噪音和维修把分数拉低最多；下面四个数字是合并评分、点评数、有抱怨的条数、6 分以下的条数。</span><i class="oh-zoom-tip">点图片看大图</i></figcaption></figure><figure class="oh-shot"><a class="oh-zoom" href="/assets/img/skills/h04-chart.jpg" target="_blank" rel="noopener" aria-label="查看大图：平台评分与分项"><img src="/assets/img/skills/h04-chart.jpg" alt="平台评分与分项" loading="lazy"></a><figcaption><b>平台评分与分项</b><span>两个平台的评分按点评数加权合并成 9.1，并列出干净、服务、设施、性价比等分项；哪个平台没有这一项就标缺失，不补数。</span><i class="oh-zoom-tip">点图片看大图</i></figcaption></figure><figure class="oh-shot"><a class="oh-zoom" href="/assets/img/skills/h04-actions.jpg" target="_blank" rel="noopener" aria-label="查看大图：经营改善建议"><img src="/assets/img/skills/h04-actions.jpg" alt="经营改善建议" loading="lazy"></a><figcaption><b>经营改善建议</b><span>两条先做的事，每条注明依据多少条点评：先按房号登记噪音和维修问题，再把早餐和加收写在每个平台的房型页上。</span><i class="oh-zoom-tip">点图片看大图</i></figcaption></figure></div>
-<p class="oh-sample"><a href="/skills/skill-02/sample/report.html" target="_blank" rel="noopener">查看完整示例报告 →</a>
-<span>示例项目为 160 条点评、2 个平台的样例数据，酒店名与点评内容均为虚构，用于演示报告结构。</span></p>
-
-<h2 class="serif oh-shots-h">这个技能怎么用</h2>
-<div class="oh-facts oh-skill-facts"><div class="oh-fact"><span>能解决什么酒店经营问题</span><ul class="oh-ul"><li>点评散在携程、美团、飞猪、Booking、Agoda、Expedia，口径和分值都不一样。</li><li>评分只有一个总分，说不清客人到底夸什么、抱怨什么。</li><li>差评要一条条翻，月会汇报只能讲“评分 4.6”。</li></ul></div><div class="oh-fact"><span>你需要提供什么</span><ul class="oh-ul"><li>酒店名称和城市。</li><li>各平台的酒店链接；没有链接就提供名称，由技能自己找。</li><li>美团、飞猪需要你本人登录（技能不碰密码和验证码）。</li><li>一台能跑 Python 和浏览器的电脑。</li></ul></div><div class="oh-fact"><span>能生成什么结果</span><ul class="oh-ul"><li>一份网页报告，可存为 PDF：结论和优先动作在最前，然后是合并评分、客人夸什么和抱怨什么。</li><li>客群构成、外语点评、低分点评逐条、反复出现的问题和近期变化，每项配图。</li><li>另出一份 Excel，只放数字和明细。</li></ul></div><div class="oh-fact"><span>示例与使用</span><p>技能包内附示例项目，可先跑通一遍看报告结构；真实酒店的点评原文与内部数据不在网页上公开。</p></div></div>
-<p class="oh-skill-rule">多平台评分按各平台公开的点评数加权合并；差评只作证据引用，不参与比例和图表。</p>
-<div class="oh-dl-bar">
-<button class="oh-dl" type="button" data-download="skill-02">下载技能</button>
+<h1>酒店点评分析</h1>
+<ul class="oh-skill-kw"><li>多平台点评</li><li>口碑分析</li><li>问题定位</li><li>整改建议</li></ul>
+<div class="oh-dl-bar oh-dl-bar-top">
+<button class="oh-dl oh-dl-primary" type="button" data-download="skill-02">下载技能</button>
+<a class="oh-dl oh-dl-secondary" href="/skills/skill-02/sample/report.html" target="_blank" rel="noopener">查看示例报告</a>
 <span class="oh-dl-note" id="dlNote" hidden></span>
 </div>
-<p class="oh-note">下载后按 AI培训 里的《AI 技能安装》装到你的电脑上，装完就能跑。</p>
+
+<h2 class="oh-shots-h">中文成果展示</h2>
+<p class="oh-shots-lead">以下为技能包内附示例的真实输出，翻译成中文展示，数字未改动。</p>
+<div class="oh-shots"><figure class="oh-shot"><a class="oh-zoom" href="/assets/img/skills/cn-h04-report.jpg" target="_blank" rel="noopener" aria-label="查看大图：中文报告首页"><img src="/assets/img/skills/cn-h04-report.jpg" alt="中文报告首页" loading="lazy"></a><figcaption><b>中文报告首页</b><span>一句话结论加四个关键数字。</span><i class="oh-zoom-tip">点击图片可放大查看</i></figcaption></figure><figure class="oh-shot"><a class="oh-zoom" href="/assets/img/skills/cn-h04-chart.jpg" target="_blank" rel="noopener" aria-label="查看大图：中文平台评分与分项"><img src="/assets/img/skills/cn-h04-chart.jpg" alt="中文平台评分与分项" loading="lazy"></a><figcaption><b>中文平台评分与分项</b><span>多平台评分加权合并与分项。</span><i class="oh-zoom-tip">点击图片可放大查看</i></figcaption></figure><figure class="oh-shot"><a class="oh-zoom" href="/assets/img/skills/cn-h04-actions.jpg" target="_blank" rel="noopener" aria-label="查看大图：中文经营改善建议"><img src="/assets/img/skills/cn-h04-actions.jpg" alt="中文经营改善建议" loading="lazy"></a><figcaption><b>中文经营改善建议</b><span>按依据点评数排序的优先动作。</span><i class="oh-zoom-tip">点击图片可放大查看</i></figcaption></figure></div>
+<p class="oh-sample"><a href="/skills/skill-02/sample/report.html" target="_blank" rel="noopener">查看中文示例报告 →</a>
+<span>160 条点评、2 个平台的虚构样例，仅演示报告结构。</span></p>
+
+<h2 class="oh-shots-h">适用场景</h2>
+<div class="oh-scene"><ul class="oh-ul"><li>点评散在携程、美团、飞猪、Booking、Agoda、Expedia，口径和分值都不一样。</li><li>评分只有一个总分，说不清客人到底夸什么、抱怨什么。</li><li>差评要一条条翻，月会汇报只能讲“评分 4.6”。</li></ul></div>
+
+<h2 class="oh-shots-h">所需资料及使用说明</h2>
+<div class="oh-scene">
+<p class="oh-scene-lead">需要你提供：</p>
+<ul class="oh-ul"><li>酒店名称和城市。</li><li>各平台的酒店链接；没有链接就提供名称，由技能自己找。</li><li>美团、飞猪需要你本人登录（技能不碰密码和验证码）。</li><li>一台能跑 Python 和浏览器的电脑。</li></ul>
+<p class="oh-scene-lead">会生成：</p>
+<ul class="oh-ul"><li>一份网页报告，可存为 PDF：结论和优先动作在最前，然后是合并评分、客人夸什么和抱怨什么。</li><li>客群构成、外语点评、低分点评逐条、反复出现的问题和近期变化，每项配图。</li><li>另出一份 Excel，只放数字和明细。</li></ul>
+<p class="oh-note">使用说明：技能包内附示例项目，可先跑通一遍看报告结构；真实酒店的点评原文与内部数据不在网页上公开。 多平台评分按各平台公开的点评数加权合并；差评只作证据引用，不参与比例和图表。 下载后按 AI培训 里的《AI 技能安装》装到你的电脑上即可运行。</p>
+</div>
 </div></main>
 <script>
 (function(){
@@ -45,12 +53,12 @@
     }).catch(function(){ b.textContent=old; b.disabled=false; if(window.OHJoin) OHJoin.open(); tip('开通会员后即可下载这个技能包。'); });
   });
 })();
-</script><footer class="public-footer"><div class="wrap footer-inner"><div class="footer-main"><div class="footer-join"><b class="serif">北京新视野酒店服务有限责任公司</b><a class="outline-action footer-action" href="#join" data-join>免费加入</a></div><div class="footer-contacts"><div><span>微信</span>Oriental_Horizon</div><div><span>WhatsApp（通讯软件）</span>+65 8679 6635</div><div><span>邮箱</span><a href="mailto:ludanzhang54@gmail.com">ludanzhang54@gmail.com</a></div><div><span>LinkedIn（领英）</span><a href="https://www.linkedin.com/in/ludan-zhang54/" target="_blank" rel="noopener">linkedin.com/in/ludan-zhang54</a></div></div></div><div class="footer-legal"><span>© 2026 北京新视野酒店服务有限责任公司 版权所有</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">京ICP备2024055738号</a></div></div></footer>
+</script><footer class="public-footer"><div class="wrap footer-inner"><div class="footer-main"><div class="footer-join"><b>北京新视野酒店服务有限责任公司</b><a class="outline-action footer-action" href="#join" data-join>免费加入</a></div><div class="footer-contacts"><div><span>微信</span>Oriental_Horizon</div><div><span>WhatsApp（通讯软件）</span>+65 8679 6635</div><div><span>邮箱</span><a href="mailto:ludanzhang54@gmail.com">ludanzhang54@gmail.com</a></div><div><span>LinkedIn（领英）</span><a href="https://www.linkedin.com/in/ludan-zhang54/" target="_blank" rel="noopener">linkedin.com/in/ludan-zhang54</a></div></div></div><div class="footer-legal"><span>© 2026 北京新视野酒店服务有限责任公司 版权所有</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">京ICP备2024055738号</a></div></div></footer>
 <div class="oh-modal" id="joinModal" hidden>
 <div class="oh-modal-card oh-join-card" role="dialog" aria-modal="true" aria-labelledby="joinTitle">
 <button class="oh-modal-x" type="button" data-close aria-label="关闭">×</button>
 <h3 id="joinTitle">免费会员权益</h3>
-<ul class="oh-join-list"><li>精选 AI 快讯</li><li>部分酒店 AI 技能</li><li>部分培训课程</li></ul>
+<ul class="oh-join-list"><li>精选行业快讯</li><li>酒店 AI 技能</li><li>AI 实操课程</li></ul>
 <img class="oh-qr" src="/assets/img/qr-wechat.png" alt="新视野酒店服务 微信二维码">
 <p class="oh-tip">扫码添加微信，免费开通会员</p>
 </div>
