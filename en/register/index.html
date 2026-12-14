@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Join Free | Oriental Horizon</title><meta name="description" content="Create a username and password to open a free membership and sign in automatically. No phone number or email code required.">
+<link rel="stylesheet" href="/assets/css/oh.css"><link rel="stylesheet" href="/assets/css/public.css"><link rel="stylesheet" href="/assets/css/site.css">
+</head><body>
+<header class="public-header"><div class="wrap public-nav"><a class="public-logo" href="/" aria-label="Oriental Horizon home"><b>新视野</b><span>ORIENTAL HORIZON</span></a><nav class="public-links" aria-label="Main navigation"><a href="/">Home</a><a href="/skills/">AI Skills</a><a href="/training/">AI Training</a><a href="/consult/">Consulting</a><a href="/member/">Member Area</a><a href="/news/">Industry News</a><a href="/about/">About Us</a></nav><div class="nav-actions"><a class="lang-switch" href="/" lang="zh">中文（Chinese）</a><a id="authLogin" class="text-link" href="/login/">Log in</a><a id="authAccount" class="text-link" href="https://alternative-reptile-d5bvc935ec21-1551440739.ap-shanghai.app.tcloudbase.com/wxauth/account" hidden>My Account</a><a class="primary-action" href="#join" data-join>Join Free</a></div></div></header>
+
+<main id="main" class="oh-page"><div class="wrap">
+<div class="auth-wrap"><div class="auth-card">
+<h1>Join Free</h1>
+<p class="lead">Set a username and password to open a free membership and sign in automatically. No phone number, email, or code required.</p>
+<form id="regForm">
+  <div class="auth-row"><label>Username (3–24 letters, digits, or underscore)</label><input name="username" maxlength="24" autocomplete="username" required></div>
+  <div class="auth-row"><label>Nickname (optional, display only)</label><input name="nickname" maxlength="24" autocomplete="nickname"></div>
+  <div class="auth-row"><label>Password (8–32 chars, at least 3 of uppercase, lowercase, digit, symbol)</label><input name="password" type="password" maxlength="32" autocomplete="new-password" required></div>
+  <div class="auth-row"><label>Confirm password</label><input name="password2" type="password" maxlength="32" autocomplete="new-password" required></div>
+  <p class="auth-err" id="regErr" hidden></p>
+  <button class="primary-action" type="submit" style="width:100%">Create and enter</button>
+  <p class="auth-tip">By registering you agree to the <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>. Member content is for personal study only.</p>
+</form>
+<p class="auth-alt">Already have an account? <a href="/login/">Log in</a></p>
+</div></div>
+</main><style>
+.auth-wrap{max-width:430px;margin:48px auto}
+.auth-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:28px}
+.auth-card h1{font-size:22px;margin:0 0 6px}
+.auth-card .lead{color:var(--muted);font-size:14px;margin:0 0 18px}
+.auth-row{margin:12px 0}
+.auth-row label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+.auth-row input{width:100%;border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:15px}
+.auth-err{color:#A32626;font-size:14px;margin:10px 0;min-height:20px}
+.auth-alt{margin-top:14px;font-size:14px;color:var(--muted)}
+.auth-alt a{color:var(--gold-dark)}
+.auth-tip{font-size:12px;color:var(--muted);margin-top:12px}
+</style><script>
+(function(){
+  var GW='https://alternative-reptile-d5bvc935ec21-1551440739.ap-shanghai.app.tcloudbase.com/wxauth', L='en';
+  var form=document.getElementById('regForm'), err=document.getElementById('regErr');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var body={username:form.username.value.trim(),nickname:form.nickname.value.trim(),password:form.password.value,password2:form.password2.value};
+    fetch(GW+'/register',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){return r.json().then(function(j){return {status:r.status,j:j};});})
+      .then(function(res){
+        if(res.status===200){ location.href=GW+'/home'; return; }
+        var zh={USERNAME_INVALID:'用户名需为 3–24 位字母/数字/下划线',PASSWORD_WEAK:'密码强度不足：需 8–32 位，含大小写字母、数字、特殊字符中至少 3 类',PASSWORD_MISMATCH:'两次输入的密码不一致',USERNAME_TAKEN:'该用户名已被使用',RATE_LIMIT:'尝试次数过多，请稍后再试'};
+        var en={USERNAME_INVALID:'Username must be 3–24 letters, digits, or underscore',PASSWORD_WEAK:'Password too weak: 8–32 chars with at least 3 of upper, lower, digit, symbol',PASSWORD_MISMATCH:'Passwords do not match',USERNAME_TAKEN:'This username is taken',RATE_LIMIT:'Too many attempts, please try again later'};
+        var map=(L==='en')?en:zh;
+        err.hidden=false; err.textContent=map[res.j.error]||(L==='en'?'Registration failed, please try again.':'注册失败，请稍后再试');
+      }).catch(function(){ err.hidden=false; err.textContent=(L==='en'?'Network error, please try again.':'网络异常，请稍后再试'); });
+  });
+})();
+</script><footer class="public-footer"><div class="wrap footer-inner"><div class="footer-main"><div class="footer-join"><b>Beijing Oriental Horizon Hotel Service Co., Ltd.</b><a class="outline-action footer-action" href="#join" data-join>Join Free</a></div><div class="footer-contacts"><div><span>WeChat</span>Oriental_Horizon</div><div><span>WhatsApp</span>+65 8679 6635</div><div><span>Email</span><a href="mailto:ludanzhang54@gmail.com">ludanzhang54@gmail.com</a></div><div><span>LinkedIn</span><a href="https://www.linkedin.com/in/ludan-zhang54/" target="_blank" rel="noopener">linkedin.com/in/ludan-zhang54</a></div></div></div><div class="footer-legal"><span>© 2026 Beijing Oriental Horizon Hotel Service Co., Ltd. All rights reserved</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">京ICP备2024055738号</a></div></div></footer>
+<script src="/assets/js/oh-auth.js"></script>
+</body></html>
+<div class="oh-modal" id="joinModal" hidden>
+<div class="oh-modal-card oh-join-card" role="dialog" aria-modal="true" aria-labelledby="joinTitle">
+<button class="oh-modal-x" type="button" data-close aria-label="Close">×</button>
+<h3 id="joinTitle">Free Member Benefits</h3>
+<ul class="oh-join-list"><li>Curated industry news</li><li>Hotel AI skills</li><li>AI hands-on courses</li></ul>
+<img class="oh-qr" src="/assets/img/qr-wechat.png" alt="Oriental Horizon WeChat QR code">
+<p class="oh-tip">Scan to add us on WeChat and activate your free membership</p>
+</div>
+</div>
+<script>
+(function(){
+  var m=document.getElementById('joinModal');
+  function open(){ if(!m) return; m.hidden=false; document.body.style.overflow='hidden'; }
+  function close(){ if(!m) return; m.hidden=true; document.body.style.overflow=''; }
+  window.OHJoin={open:open,close:close};
+  document.addEventListener('click',function(e){
+    var j=e.target.closest?e.target.closest('[data-join]'):null;
+    if(j){ e.preventDefault(); open(); return; }
+    if(!m||m.hidden) return;
+    var x=e.target.closest?e.target.closest('[data-close]'):null;
+    if(x||e.target===m) close();
+  });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&m&&!m.hidden) close(); });
+})();
+</script>
