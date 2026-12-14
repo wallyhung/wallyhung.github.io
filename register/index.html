@@ -1,15 +1,23 @@
 <!DOCTYPE html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>免费注册｜新视野酒店服务</title><meta name="description" content="设置用户名和密码即可开通免费会员，自动登录，不需要手机号、邮箱或验证码。">
+<title>会员注册｜新视野酒店服务</title><meta name="description" content="需凭管理员发放的专属邀请链接注册；凭邀请链接设置用户名和密码即可开通免费会员并自动登录，不需要手机号、邮箱或验证码。">
 <link rel="stylesheet" href="/assets/css/oh.css"><link rel="stylesheet" href="/assets/css/public.css"><link rel="stylesheet" href="/assets/css/site.css">
-</head><body>
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"></head><body>
 <header class="public-header"><div class="wrap public-nav"><a class="public-logo" href="/" aria-label="新视野首页"><b>新视野</b><span>ORIENTAL HORIZON</span></a><nav class="public-links" aria-label="主导航"><a href="/">首页</a><a href="/skills/">AI技能</a><a href="/training/">AI培训</a><a href="/consult/">咨询服务</a><a href="/member/">会员专区</a><a href="/news/">行业快讯</a><a href="/about/">关于我们</a></nav><div class="nav-actions"><a class="lang-switch" href="/en/" lang="en">English（英文）</a><a id="authLogin" class="text-link" href="/login/">登录</a><a id="authAccount" class="text-link" href="https://alternative-reptile-d5bvc935ec21-1551440739.ap-shanghai.app.tcloudbase.com/wxauth/account" hidden>我的账户</a><a class="primary-action" href="#join" data-join>免费加入</a></div></div></header>
 
 <main id="main" class="oh-page"><div class="wrap">
-<div class="auth-wrap"><div class="auth-card">
+<div class="auth-wrap">
+<div class="auth-card" id="regGate" hidden>
+<h1>会员注册</h1>
+<p class="lead" id="gateMsg"></p>
+<img class="oh-qr" src="/assets/img/qr-wechat.png" alt="新视野酒店服务 微信二维码">
+<p class="auth-alt">已有账号？<a href="/login/">直接登录</a></p>
+</div>
+<div class="auth-card" id="regCard" hidden>
 <h1>注册免费会员</h1>
-<p class="lead">设置用户名和密码即可开通，自动成为免费会员。不需要手机号、邮箱或验证码。</p>
+<p class="lead">凭专属邀请链接设置用户名和密码即可开通，自动成为免费会员。不需要手机号、邮箱或验证码。</p>
 <form id="regForm">
+  <input type="hidden" name="invite" id="inviteField">
   <div class="auth-row"><label>用户名（3–24 位字母/数字/下划线）</label><input name="username" maxlength="24" autocomplete="username" required></div>
   <div class="auth-row"><label>昵称（可选，展示用）</label><input name="nickname" maxlength="24" autocomplete="nickname"></div>
   <div class="auth-row"><label>酒店或公司名称（选填）</label><input name="company" maxlength="50" autocomplete="organization"></div>
@@ -21,7 +29,8 @@
   <p class="auth-tip">注册即表示同意 <a href="/terms/">用户协议</a> 与 <a href="/privacy/">隐私政策</a>；会员内容仅供本人学习使用。</p>
 </form>
 <p class="auth-alt">已有账号？<a href="/login/">直接登录</a></p>
-</div></div>
+</div>
+</div>
 </main><style>
 .auth-wrap{max-width:430px;margin:48px auto}
 .auth-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:28px}
@@ -37,16 +46,34 @@
 </style><script>
 (function(){
   var GW='https://alternative-reptile-d5bvc935ec21-1551440739.ap-shanghai.app.tcloudbase.com/wxauth', L='zh';
+  var params=new URLSearchParams(location.search);
+  var invite=params.get('invite')||'';
+  // 读取凭证后立即从地址栏抹除查询串，避免凭证留在历史记录/Referer/截图中。
+  if (window.history && history.replaceState) { try{ history.replaceState(null, '', location.pathname); }catch(e){} }
+  var card=document.getElementById('regCard'), gate=document.getElementById('regGate'), gateMsg=document.getElementById('gateMsg');
   var form=document.getElementById('regForm'), err=document.getElementById('regErr');
+  var msgs={
+    zh:{invalid:'开通会员需要专属邀请链接。请扫码添加微信 Oriental_Horizon，获取你的专属邀请链接后再注册。',used:'这个邀请链接已经使用过，请联系微信 Oriental_Horizon 获取新的邀请链接。',expired:'这个邀请链接已过期，请联系微信 Oriental_Horizon 获取新的邀请链接。',revoked:'这个邀请链接已失效，请联系微信 Oriental_Horizon 获取新的邀请链接。',retry:'网络繁忙，请稍后刷新页面重试；如仍有问题请联系微信 Oriental_Horizon。'},
+    en:{invalid:'Membership requires a personal invitation link. Scan the WeChat QR code to add Oriental_Horizon and get your invitation link.',used:'This invitation link has already been used. Please contact WeChat Oriental_Horizon for a new one.',expired:'This invitation link has expired. Please contact WeChat Oriental_Horizon for a new one.',revoked:'This invitation link is no longer valid. Please contact WeChat Oriental_Horizon for a new one.',retry:'Network busy. Please refresh and try again later, or contact WeChat Oriental_Horizon.'}
+  }[L];
+  function showGate(state){ gate.hidden=false; card.hidden=true; gateMsg.textContent=msgs[state]||msgs.invalid; }
+  function showCard(){ card.hidden=false; gate.hidden=true; document.getElementById('inviteField').value=invite; }
+  if(!invite){ showGate('invalid'); }
+  else{
+    fetch(GW+'/register/validate?invite='+encodeURIComponent(invite),{credentials:'include',cache:'no-store'})
+      .then(function(r){ if(r.status===429){ throw {retry:true}; } return r.json().then(function(j){return {s:r.status,j:j};}); })
+      .then(function(res){ if(res.j&&res.j.state==='valid'){showCard();}else{showGate((res.j&&res.j.state)||'invalid');} })
+      .catch(function(){showGate('retry');});
+  }
   form.addEventListener('submit',function(e){
     e.preventDefault();
-    var body={username:form.username.value.trim(),nickname:form.nickname.value.trim(),company:form.company.value.trim(),position:form.position.value.trim(),password:form.password.value,password2:form.password2.value};
+    var body={username:form.username.value.trim(),nickname:form.nickname.value.trim(),company:form.company.value.trim(),position:form.position.value.trim(),password:form.password.value,password2:form.password2.value,invite:invite};
     fetch(GW+'/register',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
       .then(function(r){return r.json().then(function(j){return {status:r.status,j:j};});})
       .then(function(res){
         if(res.status===200){ location.href=GW+'/home'; return; }
-        var zh={USERNAME_INVALID:'用户名需为 3–24 位字母/数字/下划线',PASSWORD_WEAK:'密码强度不足：需 8–32 位，含大小写字母、数字、特殊字符中至少 3 类',PASSWORD_MISMATCH:'两次输入的密码不一致',USERNAME_TAKEN:'该用户名已被使用',RATE_LIMIT:'尝试次数过多，请稍后再试'};
-        var en={USERNAME_INVALID:'Username must be 3–24 letters, digits, or underscore',PASSWORD_WEAK:'Password too weak: 8–32 chars with at least 3 of upper, lower, digit, symbol',PASSWORD_MISMATCH:'Passwords do not match',USERNAME_TAKEN:'This username is taken',RATE_LIMIT:'Too many attempts, please try again later'};
+        var zh={USERNAME_INVALID:'用户名需为 3–24 位字母/数字/下划线',PASSWORD_WEAK:'密码强度不足：需 8–32 位，含大小写字母、数字、特殊字符中至少 3 类',PASSWORD_MISMATCH:'两次输入的密码不一致',USERNAME_TAKEN:'该用户名已被使用',RATE_LIMIT:'尝试次数过多，请稍后再试',INVITE_REQUIRED:'请联系微信 Oriental_Horizon 获取专属邀请链接',INVITE_INVALID:'邀请链接无效，请联系微信 Oriental_Horizon',INVITE_USED:'这个邀请链接已经使用过，请联系微信获取新链接',INVITE_EXPIRED:'这个邀请链接已过期，请联系微信获取新链接',INVITE_REVOKED:'这个邀请链接已失效，请联系微信获取新链接',REGISTER_SAVE_RETRY:'注册暂未完成，请稍后刷新重试，不要重复提交'};
+        var en={USERNAME_INVALID:'Username must be 3–24 letters, digits, or underscore',PASSWORD_WEAK:'Password too weak: 8–32 chars with at least 3 of upper, lower, digit, symbol',PASSWORD_MISMATCH:'Passwords do not match',USERNAME_TAKEN:'This username is taken',RATE_LIMIT:'Too many attempts, please try again later',INVITE_REQUIRED:'Please contact WeChat Oriental_Horizon for an invitation link',INVITE_INVALID:'Invalid invitation link. Please contact WeChat Oriental_Horizon',INVITE_USED:'This invitation link has already been used',INVITE_EXPIRED:'This invitation link has expired',INVITE_REVOKED:'This invitation link is no longer valid',REGISTER_SAVE_RETRY:'Registration did not finish. Please refresh and try again; do not resubmit repeatedly.'};
         var map=(L==='en')?en:zh;
         err.hidden=false; err.textContent=map[res.j.error]||(L==='en'?'Registration failed, please try again.':'注册失败，请稍后再试');
       }).catch(function(){ err.hidden=false; err.textContent=(L==='en'?'Network error, please try again.':'网络异常，请稍后再试'); });
