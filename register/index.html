@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>会员注册｜新视野酒店服务</title><meta name="description" content="需凭管理员发放的专属邀请链接注册；凭邀请链接设置用户名和密码即可开通免费会员并自动登录，不需要手机号、邮箱或验证码。">
+<title>会员注册｜新视野酒店服务</title><meta name="description" content="需凭管理员发放的专属邀请链接注册；凭邀请链接填写资料并设置用户名和密码即可开通免费会员并自动登录，不需要手机号、邮箱或验证码。">
 <link rel="stylesheet" href="/assets/css/oh.css"><link rel="stylesheet" href="/assets/css/public.css"><link rel="stylesheet" href="/assets/css/site.css">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"></head><body>
-<header class="public-header"><div class="wrap public-nav"><a class="public-logo" href="/" aria-label="新视野首页"><b>新视野</b><span>ORIENTAL HORIZON</span></a><nav class="public-links" aria-label="主导航"><a href="/">首页</a><a href="/skills/">AI技能</a><a href="/training/">AI培训</a><a href="/consult/">咨询服务</a><a href="/member/">会员专区</a><a href="/news/">行业快讯</a><a href="/about/">关于我们</a></nav><div class="nav-actions"><a class="lang-switch" href="/en/" lang="en">English（英文）</a><a id="authLogin" class="text-link" href="/login/">登录</a><a id="authAccount" class="text-link" href="https://alternative-reptile-d5bvc935ec21-1551440739.ap-shanghai.app.tcloudbase.com/wxauth/account" hidden>我的账户</a><a class="primary-action" href="#join" data-join>免费加入</a></div></div></header>
+<header class="auth-header"><div class="wrap auth-header-inner"><a class="public-logo" href="/" aria-label="新视野首页"><b>新视野</b><span>ORIENTAL HORIZON</span></a><a class="auth-lang" href="/en/" lang="en">English（英文）</a></div></header>
 
 <main id="main" class="oh-page"><div class="wrap">
 <div class="auth-wrap">
@@ -15,27 +15,37 @@
 </div>
 <div class="auth-card" id="regCard" hidden>
 <h1>注册免费会员</h1>
-<p class="lead">凭专属邀请链接设置用户名和密码即可开通，自动成为免费会员。不需要手机号、邮箱或验证码。</p>
-<form id="regForm">
+<p class="lead">凭专属邀请链接填写资料并设置用户名、密码，自动成为免费会员。不需要手机号、邮箱或验证码。</p>
+<form id="regForm" novalidate>
   <input type="hidden" name="invite" id="inviteField">
-  <div class="auth-row"><label>用户名（3–24 位字母/数字/下划线）</label><input name="username" maxlength="24" autocomplete="username" required></div>
-  <div class="auth-row"><label>昵称（可选，展示用）</label><input name="nickname" maxlength="24" autocomplete="nickname"></div>
-  <div class="auth-row"><label>酒店或公司名称（选填）</label><input name="company" maxlength="50" autocomplete="organization"></div>
-  <div class="auth-row"><label>岗位（选填）</label><input name="position" maxlength="30" autocomplete="organization-title"></div>
-  <div class="auth-row"><label>密码（8–32 位，含大小写字母、数字、特殊字符中至少 3 类）</label><input name="password" type="password" maxlength="32" autocomplete="new-password" required></div>
-  <div class="auth-row"><label>确认密码</label><input name="password2" type="password" maxlength="32" autocomplete="new-password" required></div>
+  <div class="auth-row"><label for="fCompany">酒店或公司名称（必填）</label><input id="fCompany" name="company" maxlength="50" autocomplete="organization" required placeholder="如：XX 酒店 / XX 公司；非酒店从业者请填写实际单位"></div>
+  <div class="auth-row"><label for="fPosition">岗位（必填）</label><input id="fPosition" name="position" maxlength="30" autocomplete="organization-title" required placeholder="如：总经理 / 收益经理 / 创始人；请填写实际岗位"></div>
+  <div class="auth-row"><label for="fUsername">用户名（必填，3–24 位字母/数字/下划线）</label><input id="fUsername" name="username" maxlength="24" autocomplete="username" required></div>
+  <div class="auth-row"><label for="fPassword">密码（必填，8–32 位，含大小写字母、数字、特殊字符中至少 3 类）</label><input id="fPassword" name="password" type="password" maxlength="32" autocomplete="new-password" required></div>
+  <div class="auth-row"><label for="fPassword2">确认密码（必填）</label><input id="fPassword2" name="password2" type="password" maxlength="32" autocomplete="new-password" required></div>
   <p class="auth-err" id="regErr" hidden></p>
   <button class="primary-action" type="submit" style="width:100%">注册并进入</button>
   <p class="auth-tip">注册即表示同意 <a href="/terms/">用户协议</a> 与 <a href="/privacy/">隐私政策</a>；会员内容仅供本人学习使用。</p>
 </form>
 <p class="auth-alt">已有账号？<a href="/login/">直接登录</a></p>
 </div>
+<div class="auth-card auth-success" id="regOk" hidden>
+<h1>注册成功</h1>
+<p class="lead">恭喜您成为新视野免费会员！</p>
+<p class="lead">您现在可以观看已开放的会员课程及下载会员专属 AI 技能。</p>
+<a class="primary-action" id="okHome" href="/" style="display:inline-flex;width:100%;margin-top:8px">进入官方网站</a>
+</div>
 </div>
 </main><style>
-.auth-wrap{max-width:430px;margin:48px auto}
+.auth-header{background:var(--nav);color:#fff;border-bottom:1px solid #3B4B4C}
+.auth-header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:10px 16px}
+.auth-header .public-logo b{font-size:20px}
+.auth-lang{color:#D6DEDC;font-size:13px;white-space:nowrap}
+.auth-main{padding:36px 16px 44px;min-height:55vh}
+.auth-wrap{max-width:430px;margin:0 auto}
 .auth-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:28px}
 .auth-card h1{font-size:22px;margin:0 0 6px}
-.auth-card .lead{color:var(--muted);font-size:14px;margin:0 0 18px}
+.auth-card .lead{color:var(--muted);font-size:14px;margin:0 0 14px}
 .auth-row{margin:12px 0}
 .auth-row label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
 .auth-row input{width:100%;border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:15px}
@@ -43,6 +53,13 @@
 .auth-alt{margin-top:14px;font-size:14px;color:var(--muted)}
 .auth-alt a{color:var(--gold-dark)}
 .auth-tip{font-size:12px;color:var(--muted);margin-top:12px}
+.auth-card img{max-width:100%;height:auto}
+.auth-success{text-align:center}
+.auth-success .lead{margin:0 0 10px}
+.auth-footer{border-top:1px solid var(--line);padding:18px 16px}
+.auth-footer .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:12px;color:var(--muted);max-width:430px;margin:0 auto}
+.auth-footer a{color:var(--gold-dark)}
+@media(max-width:375px){.auth-card{padding:22px}.auth-main{padding:28px 14px 36px}}
 </style><script>
 (function(){
   var GW='https://alternative-reptile-d5bvc935ec21-1551440739.ap-shanghai.app.tcloudbase.com/wxauth', L='zh';
@@ -67,43 +84,42 @@
   }
   form.addEventListener('submit',function(e){
     e.preventDefault();
-    var body={username:form.username.value.trim(),nickname:form.nickname.value.trim(),company:form.company.value.trim(),position:form.position.value.trim(),password:form.password.value,password2:form.password2.value,invite:invite};
+    var company=form.company.value.trim();
+    var position=form.position.value.trim();
+    var username=form.username.value.trim();
+    var password=form.password.value;
+    var password2=form.password2.value;
+    if(!company||!position||!username){
+      err.hidden=false;
+      err.textContent=(L==='en'?'Please fill in your company, position and username.':'请填写酒店或公司名称、岗位和用户名');
+      return;
+    }
+    if(!password||!password2){
+      err.hidden=false;
+      err.textContent=(L==='en'?'Please enter and confirm your password.':'请填写密码并确认密码');
+      return;
+    }
+    if(password!==password2){
+      err.hidden=false;
+      err.textContent=(L==='en'?'Passwords do not match.':'两次输入的密码不一致');
+      return;
+    }
+    var body={username:username,company:company,position:position,password:password,password2:password2,invite:invite};
     fetch(GW+'/register',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
       .then(function(r){return r.json().then(function(j){return {status:r.status,j:j};});})
       .then(function(res){
-        if(res.status===200){ location.href=GW+'/home'; return; }
-        var zh={USERNAME_INVALID:'用户名需为 3–24 位字母/数字/下划线',PASSWORD_WEAK:'密码强度不足：需 8–32 位，含大小写字母、数字、特殊字符中至少 3 类',PASSWORD_MISMATCH:'两次输入的密码不一致',USERNAME_TAKEN:'该用户名已被使用',RATE_LIMIT:'尝试次数过多，请稍后再试',INVITE_REQUIRED:'请联系微信 Oriental_Horizon 获取专属邀请链接',INVITE_INVALID:'邀请链接无效，请联系微信 Oriental_Horizon',INVITE_USED:'这个邀请链接已经使用过，请联系微信获取新链接',INVITE_EXPIRED:'这个邀请链接已过期，请联系微信获取新链接',INVITE_REVOKED:'这个邀请链接已失效，请联系微信获取新链接',REGISTER_SAVE_RETRY:'注册暂未完成，请稍后刷新重试，不要重复提交'};
-        var en={USERNAME_INVALID:'Username must be 3–24 letters, digits, or underscore',PASSWORD_WEAK:'Password too weak: 8–32 chars with at least 3 of upper, lower, digit, symbol',PASSWORD_MISMATCH:'Passwords do not match',USERNAME_TAKEN:'This username is taken',RATE_LIMIT:'Too many attempts, please try again later',INVITE_REQUIRED:'Please contact WeChat Oriental_Horizon for an invitation link',INVITE_INVALID:'Invalid invitation link. Please contact WeChat Oriental_Horizon',INVITE_USED:'This invitation link has already been used',INVITE_EXPIRED:'This invitation link has expired',INVITE_REVOKED:'This invitation link is no longer valid',REGISTER_SAVE_RETRY:'Registration did not finish. Please refresh and try again; do not resubmit repeatedly.'};
+        if(res.status===200){
+          card.hidden=true; gate.hidden=true;
+          document.getElementById('regOk').hidden=false;
+          return;
+        }
+        var zh={COMPANY_REQUIRED:'请填写酒店或公司名称',POSITION_REQUIRED:'请填写岗位',USERNAME_INVALID:'用户名需为 3–24 位字母/数字/下划线',PASSWORD_WEAK:'密码强度不足：需 8–32 位，含大小写字母、数字、特殊字符中至少 3 类',PASSWORD_MISMATCH:'两次输入的密码不一致',USERNAME_TAKEN:'该用户名已被使用',RATE_LIMIT:'尝试次数过多，请稍后再试',INVITE_REQUIRED:'请联系微信 Oriental_Horizon 获取专属邀请链接',INVITE_INVALID:'邀请链接无效，请联系微信 Oriental_Horizon',INVITE_USED:'这个邀请链接已经使用过，请联系微信获取新链接',INVITE_EXPIRED:'这个邀请链接已过期，请联系微信获取新链接',INVITE_REVOKED:'这个邀请链接已失效，请联系微信获取新链接',REGISTER_SAVE_RETRY:'注册暂未完成，请稍后刷新重试，不要重复提交'};
+        var en={COMPANY_REQUIRED:'Please enter your hotel or company',POSITION_REQUIRED:'Please enter your position',USERNAME_INVALID:'Username must be 3–24 letters, digits, or underscore',PASSWORD_WEAK:'Password too weak: 8–32 chars with at least 3 of upper, lower, digit, symbol',PASSWORD_MISMATCH:'Passwords do not match',USERNAME_TAKEN:'This username is taken',RATE_LIMIT:'Too many attempts, please try again later',INVITE_REQUIRED:'Please contact WeChat Oriental_Horizon for an invitation link',INVITE_INVALID:'Invalid invitation link. Please contact WeChat Oriental_Horizon',INVITE_USED:'This invitation link has already been used',INVITE_EXPIRED:'This invitation link has expired',INVITE_REVOKED:'This invitation link is no longer valid',REGISTER_SAVE_RETRY:'Registration did not finish. Please refresh and try again; do not resubmit repeatedly.'};
         var map=(L==='en')?en:zh;
         err.hidden=false; err.textContent=map[res.j.error]||(L==='en'?'Registration failed, please try again.':'注册失败，请稍后再试');
       }).catch(function(){ err.hidden=false; err.textContent=(L==='en'?'Network error, please try again.':'网络异常，请稍后再试'); });
   });
 })();
-</script><footer class="public-footer"><div class="wrap footer-inner"><div class="footer-main"><div class="footer-join"><b>北京新视野酒店服务有限责任公司</b><a class="outline-action footer-action" href="#join" data-join>免费加入</a></div><div class="footer-contacts"><div><span>微信</span>Oriental_Horizon</div><div><span>WhatsApp（通讯软件）</span>+65 8679 6635</div><div><span>邮箱</span><a href="mailto:ludanzhang54@gmail.com">ludanzhang54@gmail.com</a></div><div><span>LinkedIn（领英）</span><a href="https://www.linkedin.com/in/ludan-zhang54/" target="_blank" rel="noopener">linkedin.com/in/ludan-zhang54</a></div></div></div><div class="footer-legal"><span>© 2026 北京新视野酒店服务有限责任公司 版权所有</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">京ICP备2024055738号</a></div></div></footer>
+</script><footer class="auth-footer"><div class="wrap"><a href="/terms/">用户协议</a><a href="/privacy/">隐私政策</a><span>© 2026 北京新视野酒店服务有限责任公司 版权所有</span></div></footer>
 <script src="/assets/js/oh-auth.js"></script>
 </body></html>
-<div class="oh-modal" id="joinModal" hidden>
-<div class="oh-modal-card oh-join-card" role="dialog" aria-modal="true" aria-labelledby="joinTitle">
-<button class="oh-modal-x" type="button" data-close aria-label="关闭">×</button>
-<h3 id="joinTitle">免费会员权益</h3>
-<ul class="oh-join-list"><li>精选行业快讯</li><li>酒店 AI 技能</li><li>AI 实操课程</li></ul>
-<img class="oh-qr" src="/assets/img/qr-wechat.png" alt="新视野酒店服务 微信二维码">
-<p class="oh-tip">扫码添加微信，免费开通会员</p>
-</div>
-</div>
-<script>
-(function(){
-  var m=document.getElementById('joinModal');
-  function open(){ if(!m) return; m.hidden=false; document.body.style.overflow='hidden'; }
-  function close(){ if(!m) return; m.hidden=true; document.body.style.overflow=''; }
-  window.OHJoin={open:open,close:close};
-  document.addEventListener('click',function(e){
-    var j=e.target.closest?e.target.closest('[data-join]'):null;
-    if(j){ e.preventDefault(); open(); return; }
-    if(!m||m.hidden) return;
-    var x=e.target.closest?e.target.closest('[data-close]'):null;
-    if(x||e.target===m) close();
-  });
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&m&&!m.hidden) close(); });
-})();
-</script>
