@@ -12,6 +12,8 @@
 <form id="regForm">
   <div class="auth-row"><label>用户名（3–24 位字母/数字/下划线）</label><input name="username" maxlength="24" autocomplete="username" required></div>
   <div class="auth-row"><label>昵称（可选，展示用）</label><input name="nickname" maxlength="24" autocomplete="nickname"></div>
+  <div class="auth-row"><label>酒店或公司名称（选填）</label><input name="company" maxlength="50" autocomplete="organization"></div>
+  <div class="auth-row"><label>岗位（选填）</label><input name="position" maxlength="30" autocomplete="organization-title"></div>
   <div class="auth-row"><label>密码（8–32 位，含大小写字母、数字、特殊字符中至少 3 类）</label><input name="password" type="password" maxlength="32" autocomplete="new-password" required></div>
   <div class="auth-row"><label>确认密码</label><input name="password2" type="password" maxlength="32" autocomplete="new-password" required></div>
   <p class="auth-err" id="regErr" hidden></p>
@@ -38,7 +40,7 @@
   var form=document.getElementById('regForm'), err=document.getElementById('regErr');
   form.addEventListener('submit',function(e){
     e.preventDefault();
-    var body={username:form.username.value.trim(),nickname:form.nickname.value.trim(),password:form.password.value,password2:form.password2.value};
+    var body={username:form.username.value.trim(),nickname:form.nickname.value.trim(),company:form.company.value.trim(),position:form.position.value.trim(),password:form.password.value,password2:form.password2.value};
     fetch(GW+'/register',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
       .then(function(r){return r.json().then(function(j){return {status:r.status,j:j};});})
       .then(function(res){

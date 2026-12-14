@@ -3,7 +3,7 @@
 <title>Join Free | Oriental Horizon</title><meta name="description" content="Create a username and password to open a free membership and sign in automatically. No phone number or email code required.">
 <link rel="stylesheet" href="/assets/css/oh.css"><link rel="stylesheet" href="/assets/css/public.css"><link rel="stylesheet" href="/assets/css/site.css">
 </head><body>
-<header class="public-header"><div class="wrap public-nav"><a class="public-logo" href="/" aria-label="Oriental Horizon home"><b>新视野</b><span>ORIENTAL HORIZON</span></a><nav class="public-links" aria-label="Main navigation"><a href="/">Home</a><a href="/skills/">AI Skills</a><a href="/training/">AI Training</a><a href="/consult/">Consulting</a><a href="/member/">Member Area</a><a href="/news/">Industry News</a><a href="/about/">About Us</a></nav><div class="nav-actions"><a class="lang-switch" href="/" lang="zh">中文（Chinese）</a><a id="authLogin" class="text-link" href="/login/">Log in</a><a id="authAccount" class="text-link" href="https://alternative-reptile-d5bvc935ec21-1551440739.ap-shanghai.app.tcloudbase.com/wxauth/account" hidden>My Account</a><a class="primary-action" href="#join" data-join>Join Free</a></div></div></header>
+<header class="public-header"><div class="wrap public-nav"><a class="public-logo" href="/" aria-label="Oriental Horizon home"><b>新视野</b><span>ORIENTAL HORIZON</span></a><nav class="public-links" aria-label="Main navigation"><a href="/">Home</a><a href="/skills/">AI Skills</a><a href="/training/">AI Training</a><a href="/consult/">Consulting</a><a href="/member/">Member Area</a><a href="/news/">Industry News</a><a href="/about/">About Us</a></nav><div class="nav-actions"><a class="lang-switch" href="/" lang="zh">中文（Chinese）</a><a id="authLogin" class="text-link" href="/en/login/">Log in</a><a id="authAccount" class="text-link" href="https://alternative-reptile-d5bvc935ec21-1551440739.ap-shanghai.app.tcloudbase.com/wxauth/account" hidden>My Account</a><a class="primary-action" href="#join" data-join>Join Free</a></div></div></header>
 
 <main id="main" class="oh-page"><div class="wrap">
 <div class="auth-wrap"><div class="auth-card">
@@ -12,13 +12,15 @@
 <form id="regForm">
   <div class="auth-row"><label>Username (3–24 letters, digits, or underscore)</label><input name="username" maxlength="24" autocomplete="username" required></div>
   <div class="auth-row"><label>Nickname (optional, display only)</label><input name="nickname" maxlength="24" autocomplete="nickname"></div>
+  <div class="auth-row"><label>Hotel or company (optional)</label><input name="company" maxlength="50" autocomplete="organization"></div>
+  <div class="auth-row"><label>Position (optional)</label><input name="position" maxlength="30" autocomplete="organization-title"></div>
   <div class="auth-row"><label>Password (8–32 chars, at least 3 of uppercase, lowercase, digit, symbol)</label><input name="password" type="password" maxlength="32" autocomplete="new-password" required></div>
   <div class="auth-row"><label>Confirm password</label><input name="password2" type="password" maxlength="32" autocomplete="new-password" required></div>
   <p class="auth-err" id="regErr" hidden></p>
   <button class="primary-action" type="submit" style="width:100%">Create and enter</button>
   <p class="auth-tip">By registering you agree to the <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>. Member content is for personal study only.</p>
 </form>
-<p class="auth-alt">Already have an account? <a href="/login/">Log in</a></p>
+<p class="auth-alt">Already have an account? <a href="/en/login/">Log in</a></p>
 </div></div>
 </main><style>
 .auth-wrap{max-width:430px;margin:48px auto}
@@ -38,7 +40,7 @@
   var form=document.getElementById('regForm'), err=document.getElementById('regErr');
   form.addEventListener('submit',function(e){
     e.preventDefault();
-    var body={username:form.username.value.trim(),nickname:form.nickname.value.trim(),password:form.password.value,password2:form.password2.value};
+    var body={username:form.username.value.trim(),nickname:form.nickname.value.trim(),company:form.company.value.trim(),position:form.position.value.trim(),password:form.password.value,password2:form.password2.value};
     fetch(GW+'/register',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
       .then(function(r){return r.json().then(function(j){return {status:r.status,j:j};});})
       .then(function(res){
