@@ -12,3 +12,30 @@
 
 /* 手机端导航折叠到汉堡面板内，链接纵向排列，不做横向挤压。 */
 @media(max-width:700px){.nav-panel{gap:0}.public-links a:last-child{border-bottom:none}}
+
+/* 手机端顶部直接可见的紧凑栏目入口（不展开汉堡菜单即可进入各栏目） */
+.quick-nav{display:none}
+.nav-actions-mobile{display:none}
+@media(max-width:700px){
+  .quick-nav{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}
+  .quick-nav a{font-size:13px;color:#D6DEDC;background:rgba(255,255,255,.06);border:1px solid #3B4B4C;border-radius:16px;padding:6px 12px;white-space:nowrap;min-height:32px;display:inline-flex;align-items:center}
+  .quick-nav a:hover{color:var(--gold);border-color:var(--gold-dark)}
+  .nav-panel .nav-actions{display:none}
+  .nav-actions-mobile{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:0 16px 12px}
+  .nav-actions-mobile .text-link{font-size:13px;min-height:36px;white-space:nowrap}
+  .nav-actions-mobile .primary-action{font-size:13px;padding:8px 12px;min-height:38px}
+}
+.ohx-note{color:var(--muted);font-size:13px;line-height:1.6;margin:14px 0 0}
+/* 320 等窄屏：压缩导航间距与字号，七个栏目与账户入口全部保留可见，不横滑、不隐藏、不吸顶 */
+@media(max-width:360px){
+  .public-nav{padding:8px 14px;gap:8px}
+  .public-logo{max-width:58%}
+  .public-logo b{font-size:16px}
+  .public-logo span{font-size:7.5px;letter-spacing:.1em}
+  .nav-burger{width:38px;height:34px;padding:6px}
+  .quick-nav{gap:6px;padding:0 14px 8px}
+  .quick-nav a{font-size:12px;padding:5px 10px;min-height:28px;border-radius:14px}
+  .nav-actions-mobile{gap:8px;padding:0 14px 8px}
+  .nav-actions-mobile .text-link{font-size:12px;min-height:32px}
+  .nav-actions-mobile .primary-action{font-size:12px;padding:7px 10px;min-height:34px}
+}

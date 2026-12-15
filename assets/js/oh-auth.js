@@ -24,17 +24,18 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
   }
 
-  var login = document.getElementById('authLogin');
-  var acc = document.getElementById('authAccount');
+  var logins = document.querySelectorAll('.auth-login');
+  var accs = document.querySelectorAll('.auth-account');
   fetch(GW + '/api/me', { credentials: 'include', cache: 'no-store' })
     .then(function (r) { return r.json(); })
     .then(function (j) {
       if (j && j.ok) {
-        if (login) login.hidden = true;
-        if (acc) {
-          acc.hidden = false;
-          acc.textContent = j.nickname || j.username || '我的账户';
-        }
+        logins.forEach(function (l) { l.hidden = true; });
+        var label = j.nickname || j.username || '我的账户';
+        accs.forEach(function (a) {
+          a.hidden = false;
+          a.textContent = label;
+        });
       }
     })
     .catch(function () {});

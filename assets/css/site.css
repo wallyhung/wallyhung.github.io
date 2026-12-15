@@ -378,7 +378,6 @@ h1,h2,h3,h4,b,strong{font-family:inherit}
 @media(max-width:700px){
   html[lang=en] .public-links{flex-wrap:wrap;justify-content:flex-start;gap:2px 12px}
   html[lang=en] .public-links a{font-size:12px;min-height:30px}
-  html[lang=en] :root{--header-height:150px}
 }
 
 /* ================= 第六轮b：配图、团队照片、卡片入口 ================= */
@@ -397,4 +396,65 @@ h1,h2,h3,h4,b,strong{font-family:inherit}
   .oh-person-photo{flex-direction:column;align-items:center}
   .oh-person-img{width:180px;height:240px}
   .oh-person-info{width:100%}
+}
+
+/* 首页合作入口 */
+.oh-cta{background:#fff;border:1px solid var(--line);border-left:3px solid #B8872F;border-radius:10px;padding:28px 26px;max-width:760px}
+.oh-cta h2{font-size:clamp(20px,2.4vw,26px);margin:0 0 8px}
+.oh-cta p{margin:0 0 18px;color:var(--muted);font-size:15px;line-height:1.7}
+.oh-cta-btns{display:flex;flex-wrap:wrap;gap:12px}
+.oh-cap-list{margin-top:14px;max-width:680px}
+
+/* 经营洞察栏目 */
+.oh-pod{display:flex;gap:22px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;margin-bottom:26px}
+.oh-pod-cover{width:150px;height:150px;border-radius:10px;object-fit:cover;flex-shrink:0}
+.oh-pod-info{flex:1;min-width:0}
+.oh-pod-name{font-size:19px;font-weight:700;margin:0 0 8px;color:var(--ink)}
+.oh-pod-platforms{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0 10px}
+.oh-pod-tip{font-size:13px;color:var(--muted);margin:0}
+.oh-pod-note{font-size:13px;color:var(--muted);margin:0 0 14px}
+.oh-case-note{font-size:14px;color:var(--muted);margin:0 0 12px}
+.oh-pod-list{display:grid;gap:14px}
+.oh-pod-card{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.oh-pod-card-bd{flex:1;min-width:0}
+.oh-pod-card h3{font-size:17px;margin:0 0 4px}
+.oh-pod-card h3 a{color:var(--ink);text-decoration:none}
+.oh-pod-card h3 a:hover{color:var(--gold-dark);text-decoration:underline}
+.oh-pod-dur{font-size:13px;color:var(--gold-dark);font-weight:700;margin:0 0 6px}
+.oh-pod-sum{font-size:14px;line-height:1.65;color:var(--muted);margin:0}
+.oh-pod-go{flex-shrink:0;font-size:14px;font-weight:700;color:var(--gold-dark);text-decoration:none;white-space:nowrap}
+@media(max-width:700px){
+  .oh-pod{flex-direction:column;align-items:center;text-align:center;padding:20px}
+  .oh-pod-platforms,.oh-cta-btns{justify-content:center}
+  .oh-pod-card{flex-direction:column;gap:10px}
+}
+
+/* 首页九类 AI 经营产品 */
+.oh-prod-group{margin-top:22px}
+.oh-prod-group-name{font-size:16px;margin:0 0 12px;color:var(--ink)}
+.oh-prod-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.oh-prod-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.oh-prod-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.oh-prod-card h3{font-size:17px;line-height:1.45;margin:0}
+.oh-prod-card p{margin:0;font-size:14px;line-height:1.7;color:#3A4A47;flex:1}
+.oh-prod-tag{flex-shrink:0;font-size:12px;font-weight:700;border-radius:14px;padding:3px 10px;white-space:nowrap}
+.oh-prod-open{color:#2E5E3A;background:#EAF3EC;border:1px solid #CBE3D1}
+.oh-prod-soon{color:var(--muted);background:#F2F4F1;border:1px solid #DDE2DC}
+.oh-prod-rd{color:var(--gold-dark);background:#F6F1E4;border:1px solid #E8DDBF}
+.oh-prod-go{align-self:flex-start;font-size:14px;font-weight:700;color:var(--gold-dark);text-decoration:none;border-bottom:1px solid rgba(184,135,47,.4);padding-bottom:2px}
+.oh-prod-go:hover{color:#8A631C;border-bottom-color:#8A631C}
+
+/* 首页经营洞察 / 行业快讯入口 */
+.oh-entry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.oh-entry-card{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--line);border-left:3px solid #B8872F;border-radius:10px;padding:22px 22px 18px;text-decoration:none;color:inherit;min-width:0}
+.oh-entry-card h3{font-size:19px;margin:0}
+.oh-entry-card p{margin:0;font-size:14px;line-height:1.7;color:var(--muted);flex:1}
+.oh-entry-go{font-size:14px;font-weight:700;color:var(--gold-dark)}
+
+@media(max-width:900px){
+  .oh-prod-grid{grid-template-columns:1fr 1fr}
+  .oh-entry-grid{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+  .oh-prod-grid{grid-template-columns:1fr}
 }
