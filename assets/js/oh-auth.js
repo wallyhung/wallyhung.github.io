@@ -40,3 +40,36 @@
     })
     .catch(function () {});
 })();
+
+// 微信号一键复制：复制已核实的微信号，按钮给出「已复制」反馈；剪贴板不可用时退回临时输入框手动复制。
+(function () {
+  var WX = 'Oriental_Horizon';
+  function fallback() {
+    var i = document.createElement('input');
+    i.value = WX;
+    i.style.position = 'fixed';
+    i.style.opacity = '0';
+    document.body.appendChild(i);
+    i.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(i);
+  }
+  function copy(btn) {
+    var old = btn.textContent;
+    var copied = (document.documentElement.lang === 'en') ? 'Copied' : '已复制';
+    var done = function () {
+      btn.textContent = copied;
+      setTimeout(function () { btn.textContent = old; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(WX).then(done).catch(function () { fallback(); done(); });
+    } else {
+      fallback();
+      done();
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-copy-wx]') : null;
+    if (b) { e.preventDefault(); copy(b); }
+  });
+})();

@@ -458,3 +458,51 @@ h1,h2,h3,h4,b,strong{font-family:inherit}
 @media(max-width:700px){
   .oh-prod-grid{grid-template-columns:1fr}
 }
+
+/* 产品经营问题问句 */
+.oh-prod-q{font-weight:700;color:var(--ink);font-size:14.5px}
+
+/* AI 经营报告服务 / 课程体系卡片 */
+.oh-report-svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.oh-report-card,.oh-track-card{background:#fff;border:1px solid var(--line);border-top:3px solid #B8872F;border-radius:10px;padding:20px 20px 16px;min-width:0}
+.oh-report-card h3,.oh-track-card h3{font-size:16px;margin:0 0 6px;color:var(--ink)}
+.oh-report-card p,.oh-track-card p{margin:0;font-size:14px;line-height:1.7;color:var(--muted)}
+.oh-track-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0 0 24px}
+
+/* 报告服务框 */
+.oh-report-box{margin:26px 0 0;padding:20px 22px;background:#F5F6F3;border:1px solid var(--line);border-radius:12px}
+.oh-report-box p{margin:0 0 12px;font-size:15px;color:var(--ink)}
+.oh-report-box .oh-dl-bar{margin-top:4px}
+
+/* 微信联系区块 */
+.oh-wx-id{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 6px}
+.oh-wx-id span{font-size:15px;color:var(--ink)}
+.oh-wx-copy{border:1px solid var(--gold-dark);background:#fff;color:var(--gold-dark);border-radius:4px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.oh-wx-copy:hover{background:rgba(227,181,101,.16)}
+.footer-wx-copy{margin-left:6px;padding:4px 10px;font-size:12px}
+.oh-wx-hint{font-size:13px;color:var(--muted);line-height:1.7;margin:8px 0 0}
+.oh-wx-alt{font-size:14px;color:var(--muted);margin:10px 0 0}
+.oh-wx-alt a{color:var(--gold-dark);font-weight:700}
+.oh-wx-note{font-size:13px;color:var(--muted);line-height:1.7;margin:10px 0 0}
+
+/* 合作流程 */
+.oh-process{list-style:none;counter-reset:step;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:0;margin:0 0 28px}
+.oh-process li{counter-increment:step;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px}
+.oh-process li::before{content:counter(step);width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--ink);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+.oh-process b{font-size:15px;color:var(--ink)}
+.oh-process span{font-size:13px;color:var(--muted);line-height:1.6}
+
+@media(max-width:900px){
+  .oh-report-svc,.oh-track-grid{grid-template-columns:1fr 1fr}
+  .oh-process{grid-template-columns:1fr 1fr}
+}
+@media(max-width:700px){
+  .oh-report-svc,.oh-track-grid,.oh-process{grid-template-columns:1fr}
+}
+
+/* 免费价格调查：首页卡片与详情页顶部的醒目入口 */
+.oh-prod-card .oh-prod-go+.oh-prod-free{margin-left:2px}
+.oh-prod-free{border:1px solid var(--gold);background:var(--gold);color:var(--ink);border-radius:8px;padding:7px 13px;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer}
+.oh-prod-free:hover{background:#F0C77D}
+.oh-dl-free{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.oh-dl-free:hover{background:#F0C77D}
