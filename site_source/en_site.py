@@ -310,32 +310,50 @@ _HEADLINE_GROUPS = [
 
 
 def _headline_list():
-    """Auto-collected headlines (content/en_ai_news.json, refreshed daily by a GitHub Action), grouped by topic from the title.
-    Headline, outlet and link only; first matching topic wins."""
+    """Auto-collected headlines (content/en_ai_news.json: a 90-day archive refreshed daily by a GitHub Action).
+    Newest day first. On each day, sales / distribution / revenue items are shown; other hotel-AI items only fill a day that has none.
+    Each item carries a topic tag taken from keywords in its headline. Headline, outlet and link only."""
     import json, re, html as _h
     fp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'content', 'en_ai_news.json')
     try:
         data = json.load(open(fp, encoding='utf-8'))
     except Exception:
         return ''
-    groups = [(name, re.compile(rx, re.I), []) for name, rx in _HEADLINE_GROUPS] + [('Other hotel AI news', None, [])]
+    topics = [(name, re.compile(rx, re.I)) for name, rx in _HEADLINE_GROUPS]
+
+    def topic(title):
+        for name, rx in topics:
+            if rx.search(title):
+                return name
+        return 'Hotel AI'
+    days = {}
     for r in data.get('items', []):
-        for name, rx, bucket in groups:
-            if rx is None or rx.search(r['title']):
-                bucket.append(r); break
-    out = ''
-    for name, rx, bucket in groups:
-        if not bucket:
-            continue
-        rows = ''.join(
-            '<li style="padding:8px 0;border-bottom:1px solid #D9DDD8"><b style="color:#7A5514;display:inline-block;min-width:96px">%s</b>'
+        days.setdefault(r['date'], []).append(r)
+    shown = []
+    for d in sorted(days, reverse=True):
+        rows = days[d]
+        keep = [r for r in rows if r.get('tier') == 1] or rows
+        shown.append((d, keep))
+
+    def day_block(d, rows):
+        lis = ''.join(
+            '<li style="padding:7px 0;border-bottom:1px solid #E6E9E4"><span style="display:inline-block;font-size:12px;color:#7A5514;background:#F5EFE2;border-radius:10px;padding:1px 8px;margin-right:8px">%s</span>'
             '<a href="%s" target="_blank" rel="noopener nofollow">%s</a> <span style="color:#52625F">&middot; %s</span></li>'
-            % (_day(r['date']), _h.escape(r['url'], quote=True), _h.escape(r['title']), _h.escape(r['source'])) for r in bucket)
-        out += '<h3 style="margin:22px 0 4px;font-size:1.05rem">%s</h3><ul style="list-style:none;padding:0;margin:0;max-width:900px">%s</ul>' % (name, rows)
-    if not out:
+            % (topic(r['title']), _h.escape(r['url'], quote=True), _h.escape(r['title']), _h.escape(r['source'])) for r in rows)
+        return '<h3 style="margin:20px 0 2px;font-size:1rem;color:#12262B">%s</h3><ul style="list-style:none;padding:0;margin:0;max-width:900px">%s</ul>' % (_day(d), lis)
+    head, tail, n = '', '', 0
+    for d, rows in shown:
+        blk = day_block(d, rows)
+        if n < 30:
+            head += blk
+        else:
+            tail += blk
+        n += len(rows)
+    if not head:
         return ''
-    return (out + '<p class="ohx-note" style="margin-top:14px">Headlines from other publishers, collected automatically each day and shown with a link to the original. '
-            'We do not copy their text and have not checked their claims. Topics are assigned by keywords in the headline. Updated %s.</p>'
+    more = ('<details style="margin-top:14px"><summary style="cursor:pointer;color:#7A5514;font-weight:600">Earlier headlines</summary>%s</details>' % tail) if tail else ''
+    return (head + more + '<p class="ohx-note" style="margin-top:14px">Headlines from other publishers, collected automatically each day and shown with a link to the original. '
+            'We do not copy their text and have not checked their claims. Topic tags come from keywords in the headline. Updated %s.</p>'
             % _day(data.get('updated', '2026-01-01')))
 
 
@@ -369,7 +387,7 @@ def _news(ctx):
     body = '<main id="main">' + _hero(
         'News and insights for hotel business',
         'What is changing in hotel demand, distribution and technology, and what it means for the hotel business.', ctas=False) \
-        + (_section('Hotel AI: sales, distribution and revenue', _headline_list()) if _headline_list() else '') \
+        + (_section('Hotel AI: sales, distribution and revenue, day by day', _headline_list()) if _headline_list() else '') \
         + _section('Company announcements we read in full', _ai_news_cards(), alt=True) \
         + _section('Market data', _news_cards(ctx)) \
         + _section('Podcast: The Hotel Business', '<p class="oh-lead">The Hotel Business breaks down why hotels make money and why they '

@@ -10,15 +10,15 @@ from pathlib import Path
 
 OUT = Path(__file__).resolve().parents[1] / 'content' / 'en_ai_news.json'
 UA = 'Mozilla/5.0 (compatible; OrientalHorizonHeadlines/1.0; +https://orientalhorizon.com.cn/en/)'
-MAX_AGE_DAYS = 30
-MAX_ITEMS = 12
+MAX_AGE_DAYS = 90      # how long an item stays in the archive
+MAX_ITEMS = 400
 
 GN = 'https://news.google.com/rss/search?hl=en-US&gl=US&ceid=US:en&q='
 QUERIES = [
-    'hotel AI (revenue management OR pricing OR "rate strategy") when:30d',
-    'hotel AI (distribution OR booking OR "direct booking" OR OTA OR "channel manager") when:30d',
-    'hotel AI (marketing OR sales OR "AI search" OR visibility OR loyalty) when:30d',
-    'hotel AI when:30d',
+    'hotel AI (revenue management OR pricing OR "rate strategy") when:60d',
+    'hotel AI (distribution OR booking OR "direct booking" OR OTA OR "channel manager") when:60d',
+    'hotel AI (marketing OR sales OR "AI search" OR visibility OR loyalty) when:60d',
+    'hotel AI when:60d',
 ]
 DIRECT_FEEDS = [('Hospitality Net', 'https://www.hospitalitynet.org/rss/news.xml')]
 
@@ -74,22 +74,29 @@ def main():
             print('feed failed:', name, e, file=sys.stderr)
     if not ok:
         print('no feed could be fetched; keeping the old file', file=sys.stderr); return 1
-    seen, tier1, tier2 = set(), [], []
-    for x in sorted(pool, key=lambda x: x['date'], reverse=True):
-        t = x['title']
-        key = re.sub(r'[^a-z0-9]+', ' ', t.lower()).strip()[:70]
-        t = x['title'] = t.strip(' |')
-        if key in seen or (now - x['date']).days > MAX_AGE_DAYS or JUNK.search(t) or JUNK_SOURCES.search(x['source']):
+    # new items from this run
+    fresh = []
+    for x in pool:
+        t_ = x['title'].strip(' |')
+        if not (HOTEL.search(t_) and AI.search(t_)) or JUNK.search(t_) or JUNK_SOURCES.search(x['source']):
             continue
-        if not (HOTEL.search(t) and AI.search(t)):
+        fresh.append({'title': re.sub(r'\s+', ' ', t_), 'source': x['source'], 'url': x['url'], 'date': x['date'].strftime('%Y-%m-%d'),
+                      'tier': 1 if SALES.search(t_) else 2})
+    # archive: keep what we showed before, add the new items, drop the old ones
+    try:
+        old = json.loads(OUT.read_text(encoding='utf-8')).get('items', [])
+    except Exception:
+        old = []
+    cutoff = (now - dt.timedelta(days=MAX_AGE_DAYS)).strftime('%Y-%m-%d')
+    seen, rows = set(), []
+    for x in sorted(fresh + old, key=lambda x: x['date'], reverse=True):
+        key = re.sub(r'[^a-z0-9]+', ' ', x['title'].lower()).strip()[:70]
+        if key in seen or x['date'] < cutoff or JUNK.search(x['title']) or JUNK_SOURCES.search(x['source']):
             continue
-        seen.add(key)
-        (tier1 if SALES.search(t) else tier2).append(dict(x, tier=1 if SALES.search(t) else 2))
-    items = tier1[:MAX_ITEMS]
-    items += tier2[:max(0, MAX_ITEMS - len(items))]   # other hotel AI items only when sales items are few
-    rows = [{'title': x['title'], 'source': x['source'], 'url': x['url'], 'date': x['date'].strftime('%Y-%m-%d'), 'tier': x['tier']} for x in items]
+        seen.add(key); rows.append(x)
+    rows = rows[:MAX_ITEMS]
     OUT.write_text(json.dumps({'updated': now.strftime('%Y-%m-%d'), 'items': rows}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
-    print('wrote %d items (%d market/sales/distribution, %d other)' % (len(rows), sum(r['tier'] == 1 for r in rows), sum(r['tier'] == 2 for r in rows)))
+    print('wrote %d items in the archive (%d market/sales/distribution, %d other)' % (len(rows), sum(r['tier'] == 1 for r in rows), sum(r['tier'] == 2 for r in rows)))
     return 0
 
 
