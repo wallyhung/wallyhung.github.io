@@ -26,7 +26,8 @@
 
   var logins = document.querySelectorAll('.auth-login');
   var accs = document.querySelectorAll('.auth-account');
-  fetch(GW + '/api/me', { credentials: 'include', cache: 'no-store' })
+  // English pages have no login state, so they make no request to the member service.
+  if (document.documentElement.lang !== 'en') fetch(GW + '/api/me', { credentials: 'include', cache: 'no-store' })
     .then(function (r) { return r.json(); })
     .then(function (j) {
       if (j && j.ok) {

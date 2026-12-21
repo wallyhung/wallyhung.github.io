@@ -49,7 +49,7 @@ def _hero(h1, lead, ctas=True):
     cta = ''
     if ctas:
         cta = ('<div class="oh-hero-cta"><a class="primary-action" href="/en/about/#contact">Talk to us</a>'
-               '<a class="outline-action" href="/en/consulting/">See how we work</a></div>')
+               '<a class="outline-action" href="/en/consulting/#how">See how we work</a></div>')
     return ('<section class="oh-hero"><div class="wrap"><div class="oh-hero-in">'
             '<h1>%s</h1><p class="oh-hero-sub">%s</p>%s</div></div></section>' % (h1, lead, cta))
 
@@ -64,9 +64,9 @@ def _cards(items):
     return ''.join(out)
 
 
-def _section(h2, inner, alt=False):
-    return ('<section class="oh-section%s"><div class="wrap"><div class="oh-sec-head"><h2>%s</h2></div>%s</div></section>'
-            % (' alt' if alt else '', h2, inner))
+def _section(h2, inner, alt=False, sid=''):
+    return ('<section class="oh-section%s"%s><div class="wrap"><div class="oh-sec-head"><h2>%s</h2></div>%s</div></section>'
+            % (' alt' if alt else '', (' id="%s"' % sid) if sid else '', h2, inner))
 
 
 def _talk_strip(ctx):
@@ -102,7 +102,7 @@ def _consulting(ctx):
             ('2', 'Agree the scope', ['Which channels and data to look at, and what to focus on']),
             ('3', 'Agree the plan', ['What we deliver, in what form, and the follow-up']),
             ('4', 'Deliver', ['Reports, diagnostics or hands-on support, as agreed']),
-        ]) + '<p class="ohx-note">Scope and fees are agreed after a first conversation.</p>', alt=True) \
+        ]) + '<p class="ohx-note">Scope and fees are agreed after a first conversation.</p>', alt=True, sid='how') \
         + _section('A past case from our founder', (
             '<div class="ohx-biz">'
             '<article class="ohx-card"><span class="ohx-n">Case</span><h3>A four-star hotel in a third-tier Chinese city: from loss to profit in one year</h3>'
@@ -132,7 +132,7 @@ def _skills(ctx):
          ['Platforms: Ctrip/Trip.com, Meituan, Fliggy, Booking.com, Agoda; Expedia scores only', 'Report, Excel and charts are in English; review text stays in its original language']),
         ('OTA channel diagnostic', 'hotel-ota-channel-diagnosis', '89 KB',
          'With the hotel&#39;s consent, an AI assistant reads the hotel&#39;s own booking-platform back offices and turns the numbers into one cross-channel workbook and a one-to-two-page diagnosis.',
-         ['Use it only if the owner or general manager agrees to an AI reading the back offices', 'Your staff log in; the AI never receives or stores your passwords']),
+         ['Use it only if the owner or general manager agrees to an AI reading the back offices', 'Your own staff log in themselves; you never give your passwords to the assistant']),
     ]
     cards = ''.join(
         '<article class="ohx-card"><h3>%s</h3><p>%s</p><ul style="margin:10px 0 0;padding-left:18px;line-height:1.6;font-size:15px">%s</ul>'
@@ -151,6 +151,7 @@ def _skills(ctx):
         'Free, open-source skills for hotel teams. Each takes data you already have and turns it into a short report you can act on.', ctas=False) \
         + _section('Free to download', '<div class="ohx-biz">%s</div>' % cards
                    + '<p class="ohx-note">Open source under the MIT licence. These skills were first built for the Chinese market and the Chinese-language channels, so check each README for what it covers. '
+                     'They run inside an AI assistant that can run skills and Python, they need your own data or accounts, and some use platforms whose rules you must follow. '
                      'Want one set up for your hotel, or a different skill? Talk to us.</p>') \
         + _section('How to use them', how, alt=True) \
         + _talk_strip(ctx) + '</main>'
@@ -251,7 +252,7 @@ def english_news(records):
                 continue
         except (KeyError, ValueError, ZeroDivisionError):
             continue
-        out.append((r['published_at'], title, summ, _IMPACT, src, r.get('rights_url') or r.get('source_url')))
+        out.append((r['published_at'], title, summ, _IMPACT, src, r.get('rights_url') or r.get('source_url'), r.get('source_url') or ''))
     return sorted(out, key=lambda x: x[0], reverse=True)
 
 
@@ -274,8 +275,10 @@ def _news_cards(ctx):
         return '<p class="oh-lead">Our English news section is being prepared. New items will appear here as soon as they pass our source checks.</p>'
     cards = ''.join(
         '<article class="ohx-card"><span class="ohx-n">%s</span><h3>%s</h3><p>%s</p><p>%s</p>'
-        '<p class="ohx-note" style="margin-top:8px">Source and terms: <a href="%s" target="_blank" rel="noopener">%s</a></p></article>'
-        % (_day(d), ti, su, im, url, src) for d, ti, su, im, src, url in items)
+        '<p class="ohx-note" style="margin-top:8px">Source: %s. %s<a href="%s" target="_blank" rel="noopener">Licence and terms</a></p></article>'
+        % (_day(d), ti, su, im, src,
+           ('<a href="%s" target="_blank" rel="noopener">Source data</a> &middot; ' % surl) if surl and surl != url else '', url)
+        for d, ti, su, im, src, url, surl in items)
     return ('<div class="ohx-biz">%s</div><p class="ohx-note">We publish only items from sources whose terms allow it, '
             'and we say where every number comes from. More sources are being added.</p>' % cards)
 
@@ -371,7 +374,7 @@ _REG_FALLBACK = '''
 <main id="main" class="oh-page"><div class="wrap"><div class="auth-wrap">
 <div class="auth-card">
 <h1>Get our newsletter</h1>
-<p class="lead">Hotel business news, insights and new AI skills, by email. The sign-up form opens very soon. Until then, email us your first name and we will add you.</p>
+<p class="lead">Hotel business news, insights and new AI skills, by email. To subscribe, email us your first name and we will add you to the list.</p>
 <a class="primary-action" href="mailto:%(email)s?subject=Subscribe%%20to%%20the%%20newsletter" style="display:inline-flex;width:100%%;margin-top:8px">Email us to subscribe</a>
 <p class="auth-tip">We use your name and email only to send the newsletter, and you can unsubscribe at any time. See our <a href="/en/privacy/">Privacy Policy</a>.</p>
 <p class="auth-alt"><a href="/en/">Back to the website</a></p>
@@ -438,23 +441,21 @@ _PRIVACY_BODY = '''
 <style>.pp h1{font-size:1.7rem;margin:0 0 6px}.pp h2{font-size:1.1rem;margin:22px 0 4px}.pp p{margin:0 0 8px;font-size:15px}</style>
 <main id="main" class="oh-page"><div class="wrap pp" style="max-width:760px;margin:32px auto;padding:0 18px;line-height:1.7">
 <h1>Privacy Policy</h1>
-<p><small>Last updated: December 2026. English summary for visitors of the English site.</small></p>
+<p><small>Last updated: December 2026. This is an English summary for visitors of the English site. It covers what we do today, and we will update it when that changes.</small></p>
 <h2>Who we are</h2>
 <p>Beijing Oriental Horizon Hotel Service Co., Ltd. (&ldquo;Oriental Horizon&rdquo;), Beijing, China. Contact: <a href="mailto:%(email)s">%(email)s</a>.</p>
 <h2>What we collect</h2>
-<p>If you subscribe to our newsletter, we collect your first name and your email address, and the time you subscribed. That is all. We do not ask for a password, a phone number or payment details. If you email us, we keep that correspondence.</p>
+<p>Today you can subscribe to our newsletter by emailing us. We then have what you send us: your email address and your first name. If you write to us about anything else, we keep that correspondence. The English pages of this site do not ask for passwords, phone numbers or payment details.</p>
 <h2>What we use it for</h2>
 <p>We use your first name and email address only to send you our newsletter (hotel business news, insights and new AI skills and lessons) and to answer you if you write to us. We do not sell your details and we do not share them with other companies for their own marketing.</p>
-<h2>Where it is stored</h2>
-<p>Subscriber details are stored in a database hosted in mainland China (Tencent CloudBase, Shanghai region). By subscribing you understand that your details are processed there. We will use a separate email-sending service when the newsletter starts; we will name it here before we do.</p>
-<h2>How long we keep it</h2>
-<p>We keep your details until you unsubscribe or ask us to delete them. After you unsubscribe we stop emailing you; we may keep a minimal record that you unsubscribed so that we do not email you again.</p>
+<h2>Where it is kept</h2>
+<p>Emails to us arrive in our own mailbox, which is provided by Google (Gmail), and we keep the newsletter list ourselves. We have not yet chosen a service for sending the newsletter. When we do, we will name it here before we use it. If we later add an online sign-up form, we will say here where that data is stored.</p>
 <h2>Unsubscribe and your choices</h2>
-<p>Every newsletter will contain an unsubscribe link, and one click is enough. You can also email <a href="mailto:%(email)s">%(email)s</a> to ask us to access, correct or delete your details, and we will respond within 30 days.</p>
+<p>To unsubscribe, or to ask us to show, correct or delete your details, email <a href="mailto:%(email)s?subject=Unsubscribe">%(email)s</a> and we will act on it. Once the newsletter starts, each issue will carry an unsubscribe link.</p>
 <h2>Cookies and tracking</h2>
-<p>Subscribing does not set a cookie or create an account. This site does not use advertising or analytics trackers.</p>
+<p>The English pages of this site do not set cookies of their own and do not use advertising or analytics trackers.</p>
 <h2>Changes</h2>
-<p>If we change this policy we will update the date above. The full Chinese-language policy at <a href="/privacy/">/privacy/</a> covers the Chinese member site.</p>
+<p>If we change this policy we will update the date above. The Chinese-language policy at <a href="/privacy/">/privacy/</a> covers the Chinese member site.</p>
 </div></main>'''
 
 _UNSUB_BODY = '''
@@ -464,6 +465,16 @@ _UNSUB_BODY = '''
 <p class="lead" id="uLead">Stop receiving the Oriental Horizon newsletter.</p>
 <p class="auth-err" id="uErr" hidden></p>
 <button class="primary-action" id="uBtn" type="button" style="width:100%" hidden>Unsubscribe</button>
+<p class="auth-alt"><a href="/en/">Back to the website</a></p>
+</div>
+</div></div></main>'''
+
+_UNSUB_FALLBACK = '''
+<main id="main" class="oh-page"><div class="wrap"><div class="auth-wrap">
+<div class="auth-card">
+<h1>Unsubscribe</h1>
+<p class="lead">To stop receiving the Oriental Horizon newsletter, or to have your details deleted, email us and we will remove you.</p>
+<a class="primary-action" href="mailto:%(email)s?subject=Unsubscribe" style="display:inline-flex;width:100%%;margin-top:8px">Email us to unsubscribe</a>
 <p class="auth-alt"><a href="/en/">Back to the website</a></p>
 </div>
 </div></div></main>'''
@@ -496,9 +507,10 @@ def _member_pages(ctx):
        extra_head=ctx['register_head'], lang='en')
     ap('en/privacy/index.html', 'Privacy Policy | Oriental Horizon',
        'How Oriental Horizon handles the first name and email you give us when you subscribe.',
-       _PRIVACY_BODY % {'email': ctx['email']}, lang='en')
+       _PRIVACY_BODY % {'email': ctx['email']}, extra_head='<link rel="canonical" href="%s/en/privacy/">' % ctx['site_base'], lang='en')
     ap('en/unsubscribe/index.html', 'Unsubscribe | Oriental Horizon', 'Unsubscribe from the Oriental Horizon newsletter.',
-       _UNSUB_BODY + css + _UNSUB_JS % {'gw': repr(ctx['gw'])}, extra_head=ctx['register_head'], lang='en')
+       (_UNSUB_BODY + css + _UNSUB_JS % {'gw': repr(ctx['gw'])}) if SUBSCRIBE_LIVE else (_UNSUB_FALLBACK % {'email': ctx['email']} + css),
+       extra_head=ctx['register_head'], lang='en')
     ap('en/login/index.html', 'Oriental Horizon', 'Oriental Horizon',
        '<main id="main" class="oh-page"><div class="wrap"><p class="oh-lead">Free content on this site needs no login. <a href="/en/">Back to the website</a></p></div></main>'
        '<script>location.replace("/en/")</script>', extra_head=ctx['register_head'], lang='en')
@@ -513,3 +525,9 @@ def build(page, ctx):
         page(en_path.strip('/') + '/index.html', title, desc, body, cur=cur,
              extra_head=_head(site_base, en_path, title, desc), lang='en', alt_href=zh or '/')
     _member_pages(ctx)
+    base = ctx.get('out_dir')
+    for en_path in ['/en/'] + list(_PAGES) + ['/en/register/', '/en/privacy/', '/en/unsubscribe/']:
+        fp = os.path.join(base, en_path.strip('/'), 'index.html')
+        s = open(fp, encoding='utf-8').read()
+        if 'href="/claim/"' in s:
+            open(fp, 'w', encoding='utf-8', newline='\n').write(s.replace('href="/claim/"', 'href="/en/register/"'))

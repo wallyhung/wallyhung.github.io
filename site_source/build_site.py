@@ -138,8 +138,8 @@ def i18n(lang):
             join_title='Get our newsletter',
             benefits='<li>Hotel business news and insights</li><li>New AI skills and lessons as they are released</li>',
             qr_alt='Oriental Horizon WeChat QR code',
-            join_tip='Leave your first name and email. No password, no account to log in to.',
-            join_note='News, the podcast and lesson 1 are open to everyone, with or without subscribing. Unsubscribe any time.',
+            join_tip='Email us your first name and we will add you to the newsletter. No account, no password.',
+            join_note='News, the podcast and lesson 1 are open to everyone, with or without subscribing. Unsubscribe any time by email.',
             wx_label='WeChat: ', wx_copy='Copy ID',
             wx_login_label='Already have an account? ', wx_login_href='/en/login/', wx_login_text='Log in',
             terms='Terms (Chinese)', privacy='Privacy Policy', privacy_href='/en/privacy/',
@@ -1287,7 +1287,7 @@ frag_page('consult', '咨询服务｜新视野酒店服务',
 contact_redirect()
 import en_site
 en_site.build(page, dict(auth_page=auth_page, auth_css=AUTH_CSS, login_js=LOGIN_JS, gw=GW, register_head=REGISTER_HEAD,
-                         site_base=SITE_BASE, frag_dir=FRAG, email=EMAIL, whatsapp=WHATSAPP,
+                         site_base=SITE_BASE, out_dir=OUT, frag_dir=FRAG, email=EMAIL, whatsapp=WHATSAPP,
                          whatsapp_link=WHATSAPP_LINK, linkedin=LINKEDIN, wechat_id=WECHAT_ID, records=RECORDS))
 
 print('done')
