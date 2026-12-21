@@ -1,5 +1,8 @@
 """Trip.com public SEC 6-K exhibit: accommodation reservation segment only."""
-import json,re,urllib.request,urllib.error,urllib.robotparser,hashlib,time
+import json,re,urllib.request,urllib.error,urllib.robotparser,hashlib,time,sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from themes import news_theme, strip_theme_fields
 from datetime import datetime,timezone,timedelta
 from decimal import Decimal
 from html.parser import HTMLParser
@@ -43,7 +46,9 @@ def candidate(u,f):
  if not m:raise ValueError('Unknown period')
  period=m[1]+'年第'+m[2]+'季度';amount=str((Decimal(f['revenue_billion_cny'])*10).normalize())
  amount=format(Decimal(amount),'f');rate=Decimal(f['yoy_pct']);direction='增长' if rate>=0 else '下降'
- return dict(id='tripcom-accommodation-'+f['period'],kind='news',title='携程集团'+period+'住宿预订收入同比'+direction+str(abs(rate))+'%',summary='携程集团向美国证券交易委员会提交的未经审计季度财报显示，'+period+'住宿预订业务收入约'+amount+'亿元人民币，同比'+direction+str(abs(rate))+'%。这是集团披露的住宿预订业务收入，并非酒店通过该平台获得的客房收入，也不等于国内市场单独数据。',impact='酒店可以结合自身OTA间夜、佣金及净收入，观察平台住宿业务的规模变化；不能据此推断单家酒店需要增加渠道投入或房价上涨。',source_name='携程集团 / SEC EDGAR 6-K',source_url=u,category='OTA与酒店分销',published_at=f['released']+'T23:59:59+08:00',original_date_type='issuer_release_date',status='sample',public_approved=False,source_verified=True,source_id='tripcom_accommodation',rights_url=POLICY,facts=f)
+ r=dict(id='tripcom-accommodation-'+f['period'],kind='news',title='携程集团'+period+'住宿预订收入同比'+direction+str(abs(rate))+'%',summary='携程集团向美国证券交易委员会提交的未经审计季度财报显示，'+period+'住宿预订业务收入约'+amount+'亿元人民币，同比'+direction+str(abs(rate))+'%。这是集团披露的住宿预订业务收入，并非酒店通过该平台获得的客房收入，也不等于国内市场单独数据。',impact='酒店可以结合自身OTA间夜、佣金及净收入，观察平台住宿业务的规模变化；不能据此推断单家酒店需要增加渠道投入或房价上涨。',source_name='携程集团 / SEC EDGAR 6-K',source_url=u,category='OTA与酒店分销',published_at=f['released']+'T23:59:59+08:00',original_date_type='issuer_release_date',status='sample',public_approved=False,source_verified=True,source_id='tripcom_accommodation',rights_url=POLICY,facts=f)
+ r['theme']=news_theme(r)
+ return r
 class NR(urllib.request.HTTPRedirectHandler):
  def redirect_request(self,*a,**kw):return None
 def get(u,limit=4000000):
@@ -94,7 +99,7 @@ def merge(existing,r):
  c={**r,'status':'published','public_approved':True,'approval_basis':'automatic_source_and_fact_tripcom_v1'}
  for x in existing:
   if x['id']==c['id'] or x['source_url']==c['source_url']:
-   if x==c:return list(existing),'unchanged'
+   if strip_theme_fields(x)==strip_theme_fields(c):return list(existing),'unchanged'
    raise ValueError('Conflict: refuse overwrite existing item')
  return list(existing)+[c],'added'
 if __name__=='__main__':

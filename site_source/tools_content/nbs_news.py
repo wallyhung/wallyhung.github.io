@@ -1,7 +1,10 @@
 """NBS monthly accommodation/catering output and catering sales; fail closed.
 Public factual figures only; source attribution, no original article reproduction."""
-import re,urllib.request,urllib.error,urllib.robotparser,html,json,hashlib
+import re,urllib.request,urllib.error,urllib.robotparser,html,json,hashlib,sys
+from pathlib import Path
 from html.parser import HTMLParser
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from themes import news_theme, strip_theme_fields
 from datetime import datetime,timezone,timedelta,date
 from urllib.parse import urljoin,urlsplit
 from decimal import Decimal
@@ -64,7 +67,9 @@ def candidate(url,f):
  period=f['period']; month=period[:4]+'年'+str(int(period[5:]))+'月'
  title=month+'全国住宿和餐饮业生产指数同比'+('增长' if Decimal(f['accommodation_catering_index_yoy'])>=0 else '下降')+str(abs(Decimal(f['accommodation_catering_index_yoy'])))+'%'
  summary='引自国家统计局网站（www.stats.gov.cn）：'+month+'全国住宿和餐饮业生产指数同比变化'+f['accommodation_catering_index_yoy']+'%；全国餐饮收入'+f['catering_revenue_100m_cny']+'亿元，同比变化'+f['catering_revenue_yoy']+'%。两项指标口径不同，均不等于酒店客房营业收入。'
- return dict(id='cn-nbs-service-'+period,kind='news',title=title,summary=summary,impact='可用作住宿餐饮整体经营环境参照。酒店应结合所在城市、客房订单与餐饮收入分别分析，不能把全国行业指数直接当成酒店房价或入住率增长。',source_name='国家统计局',source_url=url,category='中国内地酒店经营环境',published_at=f['filed']+'T23:59:59+08:00',original_date_type='official_release_date',status='sample',public_approved=False,source_verified=True,source_id='cn_nbs_service',rights_url=POLICY,facts=f)
+ r=dict(id='cn-nbs-service-'+period,kind='news',title=title,summary=summary,impact='可用作住宿餐饮整体经营环境参照。酒店应结合所在城市、客房订单与餐饮收入分别分析，不能把全国行业指数直接当成酒店房价或入住率增长。',source_name='国家统计局',source_url=url,category='中国内地酒店经营环境',published_at=f['filed']+'T23:59:59+08:00',original_date_type='official_release_date',status='sample',public_approved=False,source_verified=True,source_id='cn_nbs_service',rights_url=POLICY,facts=f)
+ r['theme']=news_theme(r)
+ return r
 class NR(urllib.request.HTTPRedirectHandler):
  def redirect_request(self,*a,**kw):return None
 def get(url,lim=4000000):
@@ -94,7 +99,7 @@ def merge(existing,r):
  c={**r,'status':'published','public_approved':True,'approval_basis':'automatic_source_and_fact_nbs_v1'}
  for x in existing:
   if x['id']==c['id'] or x['source_url']==c['source_url']:
-   if x==c:return list(existing),'unchanged'
+   if strip_theme_fields(x)==strip_theme_fields(c):return list(existing),'unchanged'
    raise ValueError('Conflict: refuse overwrite existing or revised item')
  return list(existing)+[c],'added'
 if __name__=='__main__':

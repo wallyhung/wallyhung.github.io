@@ -1,6 +1,7 @@
 """One content store; no network/model calls and no production publishing."""
 import json, re, html, hashlib, unicodedata
 from datetime import datetime, timezone
+from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
 
 def canonical_url(url):
@@ -74,47 +75,184 @@ def merge_candidates(existing,incoming,now=None,max_age_days=30):
     return result,rejected
 
 def news_tuples(records):
-    return [(r['id'],r['published_at'][:10],r['title'],r['summary'],r['impact'],r['source_url'],r['source_name'],r['category']) for r in records if r['kind']=='news']
+    """News tuples carry the fixed theme as the last field ('' = 全部 only)."""
+    from themes import news_theme
+    return [(r['id'],r['published_at'][:10],r['title'],r['summary'],r['impact'],r['source_url'],r['source_name'],r['category'],news_theme(r) or '') for r in records if r['kind']=='news']
 
 INSIGHT_STYLE='<style>.oh-insight-article .wrap{max-width:860px}.oh-insight-article h1{font-size:36px;line-height:1.35}.oh-insight-article h2{font-size:24px;line-height:1.45;margin:32px 0 12px}.oh-insight-article p{line-height:1.85}.oh-insight-cover{display:block;width:100%;max-width:360px;height:auto;margin:18px 0;border-radius:10px}.oh-pod-list .oh-pod-sum{color:#5b6b6a;font-size:14px}@media(max-width:600px){.oh-insight-article h1{font-size:28px}.oh-insight-article h2{font-size:22px}}</style>'
 
-_EPISODES=[
-    ('6b200a2b8b841ef58e64e892','酒店明晚空房就该降价？','14 分钟','明晚还有不少空房，今天降不降价？本期聊临期需求判断、降价能否带来新生意，以及怎样设计早订优惠。'),
-    ('6b1b7f1a1cf81347ed8cab1f','从黄仁勋被质疑看酒店业的困局','6 分钟','从 AI 行业的速度与风险争论切入，看酒店寒冬里的价格战、成本压力与转让困局。'),
-    ('6b196da51cf81347ed8a530e','花钱让AI推荐酒店值吗？','14 分钟','每月花 2 万元做 AI 搜索优化，订单有多少是新增的？聊聊 AI 推荐为什么不等于新增生意。'),
-    ('6b16cdab8b841ef58e59b36c','AI还能诊断OTA生意？','3 分钟','用 AI 逐个平台检查 OTA 后台数据，看转化差距、价格、点评分与曝光线索，整理成诊断报告。'),
-    ('6b142b3a1cf81347ed8359f1','一句话就能安装AI技能？','4 分钟','拿到 AI 技能压缩包怎么装、怎么用？从零演示安装、首次调用酒店比价并设置定时任务。'),
-    ('6b0ec4ec1cf81347ed7ccaa9','怎么防闲鱼上的低价早餐？','17 分钟','从冒名早餐券到内部免费权益失控，聊聊如何堵住早餐核验、客诉补偿与权益管理漏洞。'),
-]
+# 主题分类按钮、精选区块、每次 10 条与「加载更多」。样式内联在页面头部，
+# 不改动公共 CSS 资源，避免影响会员系统、AI 技能与课程页面。
+THEME_STYLE='''<style>
+.oh-cats{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.oh-cat{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:14px;font-weight:700;line-height:1.4;color:#33413E;background:#fff;border:1px solid #DCE3DF;border-radius:18px;padding:6px 12px;cursor:pointer}
+.oh-cat:hover{border-color:#B8872F;color:#8A631C}
+.oh-cat.is-on{color:#fff;background:#14343A;border-color:#14343A}
+.oh-cat-n{font-size:12px;font-weight:700;color:#8A631C;background:#F6F1E4;border-radius:9px;padding:1px 6px;min-width:18px;text-align:center}
+.oh-cat.is-on .oh-cat-n{color:#14343A;background:#F0DCAE}
+.oh-hide{display:none!important}
+.oh-more-wrap{display:flex;justify-content:center;margin:22px 0 6px}
+.oh-more{font:inherit;font-size:15px;font-weight:700;color:#8A631C;background:#fff;border:1px solid #B8872F;border-radius:22px;padding:9px 26px;cursor:pointer}
+.oh-more:hover{background:#FBF7EE}
+.oh-empty{text-align:center;color:#5B6B6A;font-size:15px;padding:28px 0;margin:0}
+.oh-feat{margin:4px 0 10px}
+.oh-feat-tag{display:inline-block;font-size:12px;font-weight:700;color:#8A631C;background:#FBF7EE;border:1px solid #E8DDBF;border-radius:3px;padding:1px 7px;margin-right:6px}
+.oh-pod-meta{font-size:13px;color:#5B6B6A;margin:0 0 4px}
+@media(max-width:700px){.oh-cats{gap:6px;margin:12px 0 14px}.oh-cat{font-size:13px;padding:5px 10px}}
+</style>'''
+
+
+def filter_js(list_id, cats_id, more_id, empty_id, head_id, head_text, feats=False,
+             page_size=10, exclude_featured=False):
+    """Client-side theme filter + paging; no navigation away from the page.
+
+    ``exclude_featured`` keeps curated picks out of the plain list when their own
+    theme is active: 3 picks + remaining list = theme total, no duplicate and no
+    loss across "加载更多".  The theme is also mirrored into ``#theme=`` and
+    sessionStorage so a visit to a detail page can restore the filter.
+    """
+    js = '''<script>
+(function(){
+  var PAGE=__PAGE__, EXCLUDE=__EXCLUDE__, UNIT='__UNIT__', HEAD='__HEAD__';
+  var list=document.getElementById('__LIST__');
+  if(!list) return;
+  var cards=[].slice.call(list.children);
+  var feats=[].slice.call(document.querySelectorAll('.oh-feat'));
+  var btns=[].slice.call(document.querySelectorAll('#__CATS__ .oh-cat'));
+  var more=document.getElementById('__MORE__');
+  var empty=document.getElementById('__EMPTY__');
+  var head=document.getElementById('__HEADID__');
+  function valid(t){return t==='all'||btns.some(function(b){return b.getAttribute('data-theme')===t;});}
+  function restore(){
+    var m=/^#theme=(.*)$/.exec(location.hash||'');
+    if(m){var t=decodeURIComponent(m[1]);if(valid(t))return t;}
+    if(/^https?:\\/\\/[^/]+\\/(podcast|news)\\/[a-z0-9-]+\\//.test(document.referrer||'')){
+      try{var s=sessionStorage.getItem('ohTheme');if(s&&valid(s))return s;}catch(e){}
+    }
+    return 'all';
+  }
+  var active=restore(),shown=PAGE;
+  function render(){
+    var n=0,total=0,listed=0,skipFeat=EXCLUDE&&active!=='all';
+    cards.forEach(function(c){
+      var match=(active==='all'||c.getAttribute('data-theme')===active);
+      var skip=skipFeat&&c.getAttribute('data-feat-of')===active;
+      if(match)total++;
+      if(match&&!skip)listed++;
+      if(match&&!skip){
+        if(n<shown){c.classList.remove('oh-hide');n++;}else{c.classList.add('oh-hide');}
+      }else{c.classList.add('oh-hide');}
+    });
+    feats.forEach(function(f){f.classList.toggle('oh-hide',f.getAttribute('data-feat')!==active);});
+    if(listed>shown){more.classList.remove('oh-hide');more.textContent='加载更多（还有 '+(listed-shown)+' '+UNIT+'）';}
+    else{more.classList.add('oh-hide');}
+    empty.classList.toggle('oh-hide',total>0);
+    head.textContent=(active==='all'?HEAD:'「'+active+'」'+HEAD)+'（'+total+' '+UNIT+(skipFeat?'，含上方精选 3 期':'')+'）';
+  }
+  function setActive(t,initial){
+    active=t;shown=PAGE;
+    btns.forEach(function(x){var on=x.getAttribute('data-theme')===t;x.classList.toggle('is-on',on);x.setAttribute('aria-pressed',on?'true':'false');});
+    try{sessionStorage.setItem('ohTheme',t);}catch(e){}
+    if(!initial&&location.hash!=='#theme='+encodeURIComponent(t))location.hash='theme='+encodeURIComponent(t);
+    render();
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){setActive(b.getAttribute('data-theme'),false);});});
+  more.addEventListener('click',function(){shown+=PAGE;render();});
+  setActive(active,true);
+})();
+</script>'''
+    return (js.replace('__PAGE__', str(int(page_size)))
+              .replace('__EXCLUDE__', 'true' if exclude_featured else 'false')
+              .replace('__UNIT__', '期' if feats else '条')
+              .replace('__HEAD__', head_text)
+              .replace('__LIST__', list_id).replace('__CATS__', cats_id)
+              .replace('__MORE__', more_id).replace('__EMPTY__', empty_id)
+              .replace('__HEADID__', head_id))
+
+
+def theme_nav(records, kind, themes, art, nav_id):
+    """Title-adjacent theme buttons with 全部 and per-theme counts."""
+    from themes import theme_counts
+    total, counts = theme_counts(records, kind, themes)
+    out = ['<nav class="oh-cats" id="%s" aria-label="主题分类">' % nav_id]
+    out.append('<button type="button" class="oh-cat is-on" data-theme="all" aria-pressed="true">全部<span class="oh-cat-n">%d</span></button>' % total)
+    for t in themes:
+        out.append('<button type="button" class="oh-cat" data-theme="%s" aria-pressed="false">%s<span class="oh-cat-n">%d</span></button>' % (art(t), art(t), counts[t]))
+    out.append('</nav>')
+    return ''.join(out), total
+
+
+# On a detail page, send the "back to list" link back to the theme the reader
+# came from (the list page stores it in sessionStorage).  Pure client state.
+RESTORE_THEME_JS='''<script>
+(function(){try{var t=sessionStorage.getItem('ohTheme');
+var a=document.querySelector('a[data-back]')||document.querySelector('.oh-back a');
+if(a&&t&&t!=='all')a.href=a.getAttribute('href')+'#theme='+encodeURIComponent(t);}catch(e){}})();
+</script>'''
+
+FEATURED_FILE=Path(__file__).resolve().parent/'content'/'featured_insights.json'
+
+
+def load_featured():
+    """Editorial picks: exactly 3 distinct episodes for each insight theme."""
+    from themes import INSIGHT_THEMES
+    data=json.loads(FEATURED_FILE.read_text(encoding='utf-8'))
+    if set(data)!=set(INSIGHT_THEMES): raise ValueError('Featured themes mismatch')
+    for theme,ids in data.items():
+        if len(ids)!=3 or len(set(ids))!=3: raise ValueError('Featured must be 3 distinct episodes: '+theme)
+    return data
+
+
+def _pod_card(r,art,featured=False,feat_of=''):
+    theme=r.get('theme') or ''
+    meta=(art(theme)+' · ' if theme else '')+art(r['published_at'][:10])
+    tag='<span class="oh-feat-tag">精选</span>' if featured else ''
+    # Mark plain-list cards that are already shown as curated picks in their theme.
+    mark=(' data-feat-of="'+art(feat_of)+'"') if feat_of else ''
+    return ('<article class="oh-pod-card" data-theme="'+art(theme)+'"'+mark+'><div class="oh-pod-card-bd">'
+            '<p class="oh-pod-meta">'+tag+meta+'</p>'
+            '<h3><a href="/podcast/'+r['id']+'/">'+art(r['title'])+'</a></h3>'
+            '<p class="oh-pod-sum">'+art(r['summary'])+'</p></div>'
+            '<a class="oh-pod-go" href="/podcast/'+r['id']+'/">查看详情 →</a></article>')
+
 
 def render_insights(records,page,art,show,apple):
-    """Generate a detail page per approved insight and append a full-list section
-    to the existing 经营洞察 index. With no insights, output is byte-identical to baseline.
+    """Generate a detail page per approved insight and the 经营洞察 index:
+    theme buttons with counts under the title, all episodes newest first,
+    curated picks only inside their own theme, 10 episodes per page.
     """
-    rows=sorted((r for r in records if r['kind']=='insight'),key=lambda r:r['published_at'],reverse=True)
+    from themes import INSIGHT_THEMES
+    indexed=[(i,r) for i,r in enumerate(records) if r['kind']=='insight']
+    indexed.sort(key=lambda x:(x[1]['published_at'],x[0]),reverse=True)
+    rows=[r for _,r in indexed]
     for r in rows:
         sections=''.join('<h2>'+art(h)+'</h2><p>'+art(t)+'</p>' for h,t in r.get('sections',[]))
         cover=r.get('cover','')
         cover_html=('<img class="oh-insight-cover" src="'+html.escape(cover,quote=True)+'" alt="'+art(r['title'])+'节目封面" loading="lazy">' if cover.startswith('https://') else '')
-        body='<main class="oh-page oh-insight-article"><div class="wrap"><p><a href="/podcast/">← 返回经营洞察</a></p><p>'+art(r['category'])+' · '+art(r['published_at'][:10])+'</p><h1>'+art(r['title'])+'</h1>'+cover_html+'<p class="oh-lead">'+art(r['summary'])+'</p>'+sections+'<h2>收听原节目</h2><p>本文依据已发布节目介绍整理，保留节目观点；完整讨论请收听原节目。</p><p><a href="'+html.escape(r['source_url'],quote=True)+'" target="_blank" rel="noopener noreferrer">收听或观看本期 →</a></p><p><a href="'+apple+'" target="_blank" rel="noopener noreferrer">Apple Podcasts 中国区 →</a></p></div></main>'
+        meta=(art(r['theme'])+' · ' if r.get('theme') else '')+art(r['published_at'][:10])
+        body='<main class="oh-page oh-insight-article"><div class="wrap"><p><a href="/podcast/" data-back>← 返回经营洞察</a></p><p>'+meta+'</p><h1>'+art(r['title'])+'</h1>'+cover_html+'<p class="oh-lead">'+art(r['summary'])+'</p>'+sections+'<h2>收听原节目</h2><p>本文依据已发布节目介绍整理，保留节目观点；完整讨论请收听原节目。</p><p><a href="'+html.escape(r['source_url'],quote=True)+'" target="_blank" rel="noopener noreferrer">收听或观看本期 →</a></p><p><a href="'+apple+'" target="_blank" rel="noopener noreferrer">Apple Podcasts 中国区 →</a></p></div></main>'+RESTORE_THEME_JS
         page('podcast/'+r['id']+'/index.html',r['title']+'｜经营洞察｜新视野酒店服务',r['summary'],body,cur='insight',extra_head=INSIGHT_STYLE)
     if not rows: return
-    cards0=''
-    for slug,title,dur,intro in _EPISODES:
-        ep='https://www.xiaoyuzhoufm.com/episode/'+slug
-        cards0+='''
-<article class="oh-pod-card">
-<div class="oh-pod-card-bd">
-<h3><a href="%s" target="_blank" rel="noopener">%s</a></h3>
-<p class="oh-pod-dur">%s</p>
-<p class="oh-pod-sum">%s</p>
-</div>
-<a class="oh-pod-go" href="%s" target="_blank" rel="noopener">收听 →</a>
-</article>''' % (ep,art(title),dur,art(intro),ep)
-    cards=''.join('<article class="oh-pod-card"><div class="oh-pod-card-bd"><p>'+art(r['category'])+' · '+art(r['published_at'][:10])+'</p><h3><a href="/podcast/'+r['id']+'/">'+art(r['title'])+'</a></h3><p class="oh-pod-sum">'+art(r['summary'])+'</p></div><a class="oh-pod-go" href="/podcast/'+r['id']+'/">查看详情 →</a></article>' for r in rows)
+    cats,total=theme_nav(records,'insight',INSIGHT_THEMES,art,'podCats')
+    featured=load_featured()
+    by_id={r['id']:r for r in rows}
+    feat_of={i:t for t,ids in featured.items() for i in ids}
+    feats=''
+    for t in INSIGHT_THEMES:
+        for i in featured[t]:
+            if i not in by_id or by_id[i].get('theme')!=t: raise ValueError('Featured episode not in theme: '+i)
+        cards=''.join(_pod_card(by_id[i],art,True) for i in featured[t])
+        feats+='<section class="oh-feat oh-hide" data-feat="%s"><h2 class="oh-shots-h">%s · 精选（3 期）</h2><div class="oh-pod-list">%s</div></section>' % (art(t),art(t),cards)
+    cards=''.join(_pod_card(r,art,feat_of=feat_of.get(r['id'],'')) for r in rows)
     body='''
 <main id="main" class="oh-page"><div class="wrap">
 <h1>经营洞察</h1>
+%s
+%s
+<h2 class="oh-shots-h" id="podListHead">全部节目（%d 期）</h2>
+<div class="oh-pod-list" id="podList">%s</div>
+<p class="oh-empty oh-hide" id="podEmpty">该主题暂无节目，先看看「全部」。</p>
+<div class="oh-more-wrap"><button type="button" class="oh-more oh-hide" id="podMore">加载更多</button></div>
 <div class="oh-pod">
 <img class="oh-pod-cover" src="/assets/img/podcast-cover.jpg" alt="《张小姐看酒店生意》节目封面">
 <div class="oh-pod-info">
@@ -127,12 +265,8 @@ def render_insights(records,page,art,show,apple):
 <p class="oh-pod-tip">在微信内打开时，请选择“在浏览器中打开”后再跳转收听。</p>
 </div>
 </div>
-<h2 class="oh-shots-h">精选内容</h2>
-<div class="oh-pod-list">%s</div>
-<h2 class="oh-shots-h">全部节目（%d 期）</h2>
-<div class="oh-pod-list">%s</div>
-<p class="oh-sample"><a href="%s" target="_blank" rel="noopener">查看全部节目 →</a></p>
-</div></main>''' % (show,apple,cards0,len(rows),cards,show)
+</div></main>
+%s''' % (cats,feats,total,cards,show,apple,filter_js('podList','podCats','podMore','podEmpty','podListHead','全部节目',feats=True,exclude_featured=True))
     page('podcast/index.html','经营洞察｜《张小姐看酒店生意》｜新视野酒店服务',
-         '酒店经营知识、专业观点与经营案例分享：《张小姐看酒店生意》围绕定价、渠道、销售、成本与 AI 应用，精选节目跳转小宇宙与 Apple Podcasts 收听。',
-         body,cur='insight',extra_head=INSIGHT_STYLE)
+         '酒店经营知识、专业观点与经营案例分享：《张小姐看酒店生意》围绕定价、渠道、销售、成本与 AI 应用，结合真实场景讲清楚酒店生意怎么做。',
+         body,cur='insight',extra_head=INSIGHT_STYLE+THEME_STYLE)

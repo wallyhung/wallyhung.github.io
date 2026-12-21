@@ -4,7 +4,8 @@
 import os, html
 from pathlib import Path
 import json
-from content_support import load_records, news_tuples, render_insights
+from content_support import load_records, news_tuples, render_insights, theme_nav, THEME_STYLE, filter_js, RESTORE_THEME_JS
+from themes import NEWS_THEMES
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.environ.get('OH_BUILD_OUT', ROOT)  # 第六轮起：生成结果直接写回源目录，避免 gh-deploy 副本与源目录不一致
@@ -517,14 +518,15 @@ CAT_COLORS = {'酒店 AI': 'a', '营销获客': 'b', '酒店分销': 'c', '智�
 
 def news_page():
     items = ''
-    for i, d, t, desc, rel, u, s, cat in sorted(NEWS, key=lambda x: x[1], reverse=True):
+    for i, d, t, desc, rel, u, s, cat, theme in sorted(NEWS, key=lambda x: x[1], reverse=True):
         # 摘要取人工提炼的完整短句，不再从原文截断
         intro = NEWS_SUMMARY.get(i, desc.split('。')[0] + '。')
         src = s.split('（')[0].strip()
         import re as _re
         src = _re.sub(r'\s*20\d\d-\d\d-\d\d', '', src)  # 日期已在卡片单独显示，来源里不再重复
+        label = theme or cat
         items += '''
-<a class="oh-ncard" href="/news/%s/">
+<a class="oh-ncard" data-theme="%s" href="/news/%s/">
 <div class="oh-ncard-img">%s</div>
 <div class="oh-ncard-body">
 <span class="oh-ncard-cat">%s</span>
@@ -532,15 +534,22 @@ def news_page():
 <p class="oh-ncard-sum">%s</p>
 <p class="oh-ncard-meta">%s · %s</p>
 </div>
-</a>''' % (i, news_visual(cat), art(cat), art(t), art(intro), d, art(src))
+</a>''' % (art(theme), i, news_visual(cat), art(label), art(t), art(intro), d, art(src))
+    cats, total = theme_nav(RECORDS, 'news', NEWS_THEMES, art, 'newsCats')
     body = '''
 <main id="main" class="oh-page"><div class="wrap">
 <h1>行业快讯</h1>
-<p class="oh-lead">只收与酒店经营有关的 AI 动态：获客、分销、定价、点评与经营效率。每条核对原文，附来源与链接。</p>
-<div class="oh-news-grid">''' + items + '''</div>
-</div></main>'''
+%s
+<p class="oh-lead">按主题查看酒店经营相关的市场数据、品牌供给、定价、渠道、营销、AI 技术与经营效率动态；每条核对原文，附来源与链接。</p>
+<h2 class="oh-shots-h" id="newsListHead">全部快讯（%d 条）</h2>
+<div class="oh-news-grid" id="newsList">%s</div>
+<p class="oh-empty oh-hide" id="newsEmpty">该主题暂无快讯，先看看「全部」。</p>
+<div class="oh-more-wrap"><button type="button" class="oh-more oh-hide" id="newsMore">加载更多</button></div>
+</div></main>
+%s''' % (cats, total, items, filter_js('newsList', 'newsCats', 'newsMore', 'newsEmpty', 'newsListHead', '全部快讯'))
     page('news/index.html', '行业快讯｜新视野酒店服务',
-         '与酒店经营有关的 AI（人工智能）行业资讯：获客、分销、定价、点评与经营效率。', body, cur='news')
+         '酒店经营相关行业快讯：市场数据、品牌供给、定价收益、渠道分销、营销、AI 技术与经营效率。',
+         body, cur='news', extra_head=THEME_STYLE)
 
 
 # 卡片摘要：每条重新提炼成一句完整短句（不截断原文，不堆砌）
@@ -562,11 +571,12 @@ def news_visual(cat):
 
 def news_detail_pages():
     import re as _re
-    for i, d, t, desc, rel, u, s, cat in NEWS:
+    for i, d, t, desc, rel, u, s, cat, theme in NEWS:
         src = _re.sub(r'\s*20\d\d-\d\d-\d\d', '', s.split('（')[0].strip())
+        label = theme or cat
         body = '''
 <main id="main" class="oh-page oh-article"><div class="wrap">
-<p class="oh-back"><a href="/news/">← 返回行业快讯</a></p>
+<p class="oh-back"><a href="/news/" data-back>← 返回行业快讯</a></p>
 <div class="oh-article-head">
 <span class="oh-ncard-cat">%s</span>
 <h1>%s</h1>
@@ -576,7 +586,8 @@ def news_detail_pages():
 <section class="oh-article-sec"><h2>内容摘要</h2><p>%s</p></section>
 <section class="oh-article-sec oh-article-impact"><h2>对酒店经营的影响</h2><p>%s</p></section>
 <section class="oh-article-sec"><h2>原文来源</h2><p>%s　<a href="%s" target="_blank" rel="noopener">阅读原文 →</a></p></section>
-</div></main>''' % (art(cat), art(t), d, art(src), news_visual(cat), art(desc), art(rel), art(src), u)
+</div></main>''' % (art(label), art(t), d, art(src), news_visual(cat), art(desc), art(rel), art(src), u)
+        body += RESTORE_THEME_JS
         page('news/%s/index.html' % i, t + '｜行业快讯｜新视野酒店服务',
              desc[:110], body, cur='news')
 
@@ -1184,60 +1195,8 @@ def contact_redirect():
 XYZ_SHOW = 'https://www.xiaoyuzhoufm.com/podcast/6a0849ff905fc3f5eea83d08'
 APPLE_CN = 'https://podcasts.apple.com/cn/podcast/id6819124585'
 
-# 精选 6 期真实节目（小宇宙单集链接，新到旧）；标题、简介均来自已发布节目
-PODCAST_EPISODES = [
-    ('6b200a2b8b841ef58e64e892', '酒店明晚空房就该降价？', '14 分钟',
-     '明晚还有不少空房，今天降不降价？本期聊临期需求判断、降价能否带来新生意，以及怎样设计早订优惠。'),
-    ('6b1b7f1a1cf81347ed8cab1f', '从黄仁勋被质疑看酒店业的困局', '6 分钟',
-     '从 AI 行业的速度与风险争论切入，看酒店寒冬里的价格战、成本压力与转让困局。'),
-    ('6b196da51cf81347ed8a530e', '花钱让AI推荐酒店值吗？', '14 分钟',
-     '每月花 2 万元做 AI 搜索优化，订单有多少是新增的？聊聊 AI 推荐为什么不等于新增生意。'),
-    ('6b16cdab8b841ef58e59b36c', 'AI还能诊断OTA生意？', '3 分钟',
-     '用 AI 逐个平台检查 OTA 后台数据，看转化差距、价格、点评分与曝光线索，整理成诊断报告。'),
-    ('6b142b3a1cf81347ed8359f1', '一句话就能安装AI技能？', '4 分钟',
-     '拿到 AI 技能压缩包怎么装、怎么用？从零演示安装、首次调用酒店比价并设置定时任务。'),
-    ('6b0ec4ec1cf81347ed7ccaa9', '怎么防闲鱼上的低价早餐？', '17 分钟',
-     '从冒名早餐券到内部免费权益失控，聊聊如何堵住早餐核验、客诉补偿与权益管理漏洞。'),
-]
-
-
 def podcast_page():
-    cards = ''
-    for slug, title, dur, intro in PODCAST_EPISODES:
-        ep = 'https://www.xiaoyuzhoufm.com/episode/' + slug
-        cards += '''
-<article class="oh-pod-card">
-<div class="oh-pod-card-bd">
-<h3><a href="%s" target="_blank" rel="noopener">%s</a></h3>
-<p class="oh-pod-dur">%s</p>
-<p class="oh-pod-sum">%s</p>
-</div>
-<a class="oh-pod-go" href="%s" target="_blank" rel="noopener">收听 →</a>
-</article>''' % (ep, art(title), dur, art(intro), ep)
-    body = '''
-<main id="main" class="oh-page"><div class="wrap">
-<h1>经营洞察</h1>
-<div class="oh-pod">
-<img class="oh-pod-cover" src="/assets/img/podcast-cover.jpg" alt="《张小姐看酒店生意》节目封面">
-<div class="oh-pod-info">
-<p class="oh-pod-name">《张小姐看酒店生意》</p>
-<p class="oh-lead">这里分享公司原创的酒店经营知识、专业观点与经营案例，围绕定价、渠道、销售、成本与 AI 应用，结合真实场景讲清楚酒店生意怎么做。收听将跳转外部平台，无需登录会员。</p>
-<div class="oh-pod-platforms">
-<a class="oh-dl oh-dl-primary" href="%s" target="_blank" rel="noopener">小宇宙收听</a>
-<a class="oh-dl oh-dl-secondary" href="%s" target="_blank" rel="noopener">Apple Podcasts 收听</a>
-</div>
-<p class="oh-pod-tip">在微信内打开时，请选择“在浏览器中打开”后再跳转收听。</p>
-</div>
-</div>
-<h2 class="oh-shots-h">精选内容</h2>
-<div class="oh-pod-list">%s</div>
-<p class="oh-sample"><a href="%s" target="_blank" rel="noopener">查看全部节目 →</a></p>
-</div></main>''' % (XYZ_SHOW, APPLE_CN, cards, XYZ_SHOW)
-    page('podcast/index.html', '经营洞察｜《张小姐看酒店生意》｜新视野酒店服务',
-         '酒店经营知识、专业观点与经营案例分享：《张小姐看酒店生意》围绕定价、渠道、销售、成本与 AI 应用，精选节目跳转小宇宙与 Apple Podcasts 收听。',
-         body, cur='insight')
-
-
+    """经营洞察 index and detail pages are generated by render_insights()."""
     render_insights(RECORDS, page, art, XYZ_SHOW, APPLE_CN)
 
 

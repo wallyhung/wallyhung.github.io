@@ -13,7 +13,8 @@
     "public_approved": true,
     "source_verified": false,
     "provenance": "legacy website; preserved, not re-endorsed",
-    "card_summary": "AI 助手推荐酒店时看四件事：信息是否结构化、设施能否核实、评价是否一致、能不能直接预订。"
+    "card_summary": "AI 助手推荐酒店时看四件事：信息是否结构化、设施能否核实、评价是否一致、能不能直接预订。",
+    "theme": "AI与酒店技术"
   },
   {
     "id": "news-02",
@@ -29,7 +30,8 @@
     "public_approved": true,
     "source_verified": false,
     "provenance": "legacy website; preserved, not re-endorsed",
-    "card_summary": "约一半美国旅客用 AI 规划行程，但在 AI 平台里付款的意愿最低，下单仍回到 OTA 或酒店官网。"
+    "card_summary": "约一半美国旅客用 AI 规划行程，但在 AI 平台里付款的意愿最低，下单仍回到 OTA 或酒店官网。",
+    "theme": "AI与酒店技术"
   },
   {
     "id": "news-03",
@@ -45,7 +47,8 @@
     "public_approved": true,
     "source_verified": false,
     "provenance": "legacy website; preserved, not re-endorsed",
-    "card_summary": "TUI 集团 CEO 认为 AI 对分销的冲击最大，元搜索和 OTA 压力最明显，应对靠自有产品与差异化内容。"
+    "card_summary": "TUI 集团 CEO 认为 AI 对分销的冲击最大，元搜索和 OTA 压力最明显，应对靠自有产品与差异化内容。",
+    "theme": "OTA与渠道分销"
   },
   {
     "id": "news-04",
@@ -61,7 +64,8 @@
     "public_approved": true,
     "source_verified": false,
     "provenance": "legacy website; preserved, not re-endorsed",
-    "card_summary": "Booking 约三分之二的流量已经直接进来，正用自有 AI 助手与会员体系把直订客人留住。"
+    "card_summary": "Booking 约三分之二的流量已经直接进来，正用自有 AI 助手与会员体系把直订客人留住。",
+    "theme": "OTA与渠道分销"
   },
   {
     "id": "news-05",
@@ -77,7 +81,8 @@
     "public_approved": true,
     "source_verified": false,
     "provenance": "legacy website; preserved, not re-endorsed",
-    "card_summary": "一家酒店屋顶餐厅把 POS、支付和刷卡接成一套流程，三个月内日均支付笔数上涨约 39%。"
+    "card_summary": "一家酒店屋顶餐厅把 POS、支付和刷卡接成一套流程，三个月内日均支付笔数上涨约 39%。",
+    "theme": "成本与经营效率"
   },
   {
     "id": "news-06",
@@ -93,7 +98,8 @@
     "public_approved": true,
     "source_verified": false,
     "provenance": "legacy website; preserved, not re-endorsed",
-    "card_summary": "两位学者提出，下一轮优势在于判断哪些服务必须留给人工，而不是把更多流程自动化。"
+    "card_summary": "两位学者提出，下一轮优势在于判断哪些服务必须留给人工，而不是把更多流程自动化。",
+    "theme": "成本与经营效率"
   },
   {
     "id": "news-07",
@@ -109,7 +115,8 @@
     "public_approved": true,
     "source_verified": false,
     "provenance": "legacy website; preserved, not re-endorsed",
-    "card_summary": "16 家独立酒店里有 7 家收了客人联系方式，却没做过任何单独跟进，最便宜的获客机会被放着。"
+    "card_summary": "16 家独立酒店里有 7 家收了客人联系方式，却没做过任何单独跟进，最便宜的获客机会被放着。",
+    "theme": "销售与营销"
   },
   {
     "id": "episode-6b200a2b8b841ef58e64e892",
@@ -232,7 +239,8 @@
       "updated_original": "2026-11-30T23:00:00+01:00"
     },
     "approval_basis": "automatic_source_and_fact_gate_v1",
-    "first_published_at": "2026-11-30T23:00:00+01:00"
+    "first_published_at": "2026-11-30T23:00:00+01:00",
+    "theme": "市场需求与经营数据"
   },
   {
     "id": "hk-hotel-2026-10",
@@ -259,7 +267,8 @@
       "updated": "2026-12-17T08:53:08+00:00"
     },
     "approval_basis": "automatic_source_and_fact_gate_v2",
-    "first_published_at": "2026-12-17T08:53:08+00:00"
+    "first_published_at": "2026-12-17T08:53:08+00:00",
+    "theme": "市场需求与经营数据"
   },
   {
     "id": "sg-hotel-2026-10",
@@ -292,7 +301,8 @@
       ]
     },
     "approval_basis": "automatic_source_and_fact_gate_v2",
-    "first_published_at": "2026-12-11T00:00:00+08:00"
+    "first_published_at": "2026-12-11T00:00:00+08:00",
+    "theme": "市场需求与经营数据"
   },
   {
     "id": "xmly-1041153865",
@@ -315,7 +325,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "定价与收益管理"
   },
   {
     "id": "xmly-1040256070",
@@ -338,7 +349,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "市场趋势与行业观察"
   },
   {
     "id": "xmly-1039767290",
@@ -361,7 +373,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "AI与酒店技术实操"
   },
   {
     "id": "xmly-1039179445",
@@ -384,7 +397,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "OTA与渠道分销"
   },
   {
     "id": "xmly-1038611688",
@@ -407,7 +421,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "AI与酒店技术实操"
   },
   {
     "id": "xmly-1037157944",
@@ -430,7 +445,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "运营管理与利润"
   },
   {
     "id": "xmly-1036082156",
@@ -453,7 +469,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "市场趋势与行业观察"
   },
   {
     "id": "xmly-1035268183",
@@ -476,7 +493,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "AI与酒店技术实操"
   },
   {
     "id": "xmly-1034988445",
@@ -499,7 +517,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme_unclassified": true
   },
   {
     "id": "xmly-1034701797",
@@ -522,7 +541,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "运营管理与利润"
   },
   {
     "id": "xmly-1033376242",
@@ -545,7 +565,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "投资、品牌与资产管理"
   },
   {
     "id": "xmly-1032911127",
@@ -568,7 +589,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "投资、品牌与资产管理"
   },
   {
     "id": "xmly-1032160439",
@@ -591,7 +613,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "AI与酒店技术实操"
   },
   {
     "id": "xmly-1031467260",
@@ -614,7 +637,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "投资、品牌与资产管理"
   },
   {
     "id": "xmly-1030763969",
@@ -637,7 +661,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "酒店产品与客群"
   },
   {
     "id": "xmly-1030238208",
@@ -660,7 +685,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "酒店产品与客群"
   },
   {
     "id": "xmly-1029641825",
@@ -683,7 +709,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "运营管理与利润"
   },
   {
     "id": "xmly-1028991333",
@@ -706,7 +733,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "酒店产品与客群"
   },
   {
     "id": "xmly-1028300436",
@@ -729,7 +757,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "投资、品牌与资产管理"
   },
   {
     "id": "xmly-1027824964",
@@ -752,7 +781,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "市场趋势与行业观察"
   },
   {
     "id": "xmly-1027210246",
@@ -775,7 +805,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "酒店产品与客群"
   },
   {
     "id": "xmly-1026376588",
@@ -798,7 +829,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "定价与收益管理"
   },
   {
     "id": "xmly-1025206701",
@@ -821,7 +853,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "酒店产品与客群"
   },
   {
     "id": "xmly-1024261640",
@@ -844,7 +877,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "酒店产品与客群"
   },
   {
     "id": "xmly-1023317579",
@@ -867,7 +901,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "市场趋势与行业观察"
   },
   {
     "id": "xmly-1021974671",
@@ -890,7 +925,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "OTA与渠道分销"
   },
   {
     "id": "xmly-1021174851",
@@ -913,7 +949,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "运营管理与利润"
   },
   {
     "id": "xmly-1020430629",
@@ -936,7 +973,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "销售与营销"
   },
   {
     "id": "xmly-1019299306",
@@ -959,7 +997,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "酒店产品与客群"
   },
   {
     "id": "xmly-1018088472",
@@ -982,7 +1021,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "酒店产品与客群"
   },
   {
     "id": "xmly-1017204678",
@@ -1005,7 +1045,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "投资、品牌与资产管理"
   },
   {
     "id": "xmly-1014867244",
@@ -1028,7 +1069,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "运营管理与利润"
   },
   {
     "id": "xmly-1013698206",
@@ -1051,7 +1093,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "投资、品牌与资产管理"
   },
   {
     "id": "xmly-1012069613",
@@ -1074,7 +1117,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "销售与营销"
   },
   {
     "id": "xmly-1011142414",
@@ -1097,7 +1141,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "酒店产品与客群"
   },
   {
     "id": "xmly-1009800039",
@@ -1120,7 +1165,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "销售与营销"
   },
   {
     "id": "xmly-1009008673",
@@ -1143,7 +1189,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "OTA与渠道分销"
   },
   {
     "id": "xmly-1008242454",
@@ -1166,7 +1213,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "OTA与渠道分销"
   },
   {
     "id": "xmly-1007652402",
@@ -1189,7 +1237,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "酒店产品与客群"
   },
   {
     "id": "xmly-1007041221",
@@ -1212,7 +1261,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "定价与收益管理"
   },
   {
     "id": "xmly-1006512256",
@@ -1235,7 +1285,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "AI与酒店技术实操"
   },
   {
     "id": "xmly-1006022927",
@@ -1258,7 +1309,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "运营管理与利润"
   },
   {
     "id": "xmly-1005664981",
@@ -1281,7 +1333,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "酒店产品与客群"
   },
   {
     "id": "xmly-1005332048",
@@ -1304,7 +1357,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "运营管理与利润"
   },
   {
     "id": "xmly-1004991821",
@@ -1327,7 +1381,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "投资、品牌与资产管理"
   },
   {
     "id": "xmly-1004990959",
@@ -1350,7 +1405,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "OTA与渠道分销"
   },
   {
     "id": "xmly-1004156555",
@@ -1373,7 +1429,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "市场趋势与行业观察"
   },
   {
     "id": "xmly-1003965391",
@@ -1396,7 +1453,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "OTA与渠道分销"
   },
   {
     "id": "xmly-1003836865",
@@ -1419,7 +1477,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "销售与营销"
   },
   {
     "id": "xmly-1003469554",
@@ -1442,7 +1501,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "酒店产品与客群"
   },
   {
     "id": "xmly-1003124493",
@@ -1465,7 +1525,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "投资、品牌与资产管理"
   },
   {
     "id": "xmly-1002749481",
@@ -1488,7 +1549,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "市场趋势与行业观察"
   },
   {
     "id": "xmly-1002433867",
@@ -1511,7 +1573,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "投资、品牌与资产管理"
   },
   {
     "id": "xmly-1002262329",
@@ -1534,7 +1597,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "运营管理与利润"
   },
   {
     "id": "xmly-1002036839",
@@ -1557,7 +1621,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "运营管理与利润"
   },
   {
     "id": "xmly-1001695391",
@@ -1580,7 +1645,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "定价与收益管理"
   },
   {
     "id": "xmly-1001320556",
@@ -1603,7 +1669,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "运营管理与利润"
   },
   {
     "id": "xmly-1000868246",
@@ -1626,7 +1693,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "投资、品牌与资产管理"
   },
   {
     "id": "xmly-1000291531",
@@ -1649,7 +1717,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "酒店产品与客群"
   },
   {
     "id": "xmly-999859790",
@@ -1672,7 +1741,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "投资、品牌与资产管理"
   },
   {
     "id": "xmly-999480075",
@@ -1695,7 +1765,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "酒店产品与客群"
   },
   {
     "id": "xmly-999298535",
@@ -1718,7 +1789,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "AI与酒店技术实操"
   },
   {
     "id": "xmly-999088399",
@@ -1741,7 +1813,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "运营管理与利润"
   },
   {
     "id": "xmly-998902663",
@@ -1764,7 +1837,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "酒店产品与客群"
   },
   {
     "id": "xmly-998779418",
@@ -1787,7 +1861,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "市场趋势与行业观察"
   },
   {
     "id": "xmly-998592971",
@@ -1810,7 +1885,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "投资、品牌与资产管理"
   },
   {
     "id": "xmly-998402253",
@@ -1833,7 +1909,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "市场趋势与行业观察"
   },
   {
     "id": "xmly-998235554",
@@ -1851,7 +1928,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "酒店产品与客群"
   },
   {
     "id": "xmly-998007129",
@@ -1874,7 +1952,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "投资、品牌与资产管理"
   },
   {
     "id": "xmly-995377660",
@@ -1897,7 +1976,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "投资、品牌与资产管理"
   },
   {
     "id": "xmly-993450046",
@@ -1920,7 +2000,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "销售与营销"
   },
   {
     "id": "xmly-993272197",
@@ -1943,7 +2024,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "投资、品牌与资产管理"
   },
   {
     "id": "xmly-993088932",
@@ -1966,7 +2048,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "运营管理与利润"
   },
   {
     "id": "xmly-992786663",
@@ -1989,7 +2072,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "销售与营销"
   },
   {
     "id": "xmly-992413954",
@@ -2012,7 +2096,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "定价与收益管理"
   },
   {
     "id": "xmly-992059820",
@@ -2035,7 +2120,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "市场趋势与行业观察"
   },
   {
     "id": "xmly-991709243",
@@ -2058,7 +2144,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "酒店产品与客群"
   },
   {
     "id": "xmly-991572588",
@@ -2081,7 +2168,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "运营管理与利润"
   },
   {
     "id": "xmly-991271759",
@@ -2104,7 +2192,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "销售与营销"
   },
   {
     "id": "xmly-990930543",
@@ -2127,7 +2216,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "运营管理与利润"
   },
   {
     "id": "xmly-990594113",
@@ -2150,7 +2240,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "投资、品牌与资产管理"
   },
   {
     "id": "xmly-990139633",
@@ -2173,7 +2264,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "投资、品牌与资产管理"
   },
   {
     "id": "xmly-985268428",
@@ -2196,7 +2288,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "市场趋势与行业观察"
   },
   {
     "id": "xmly-981657057",
@@ -2219,7 +2312,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "AI与酒店技术实操"
   },
   {
     "id": "xmly-981374036",
@@ -2237,7 +2331,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "市场趋势与行业观察"
   },
   {
     "id": "xmly-980907213",
@@ -2255,7 +2350,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "酒店产品与客群"
   },
   {
     "id": "xmly-980415073",
@@ -2273,7 +2369,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "运营管理与利润"
   },
   {
     "id": "xmly-980021375",
@@ -2291,7 +2388,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "市场趋势与行业观察"
   },
   {
     "id": "xmly-979661232",
@@ -2309,7 +2407,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "AI与酒店技术实操"
   },
   {
     "id": "xmly-979128505",
@@ -2327,7 +2426,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "销售与营销"
   },
   {
     "id": "xmly-978806028",
@@ -2345,7 +2445,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "投资、品牌与资产管理"
   },
   {
     "id": "xmly-978370814",
@@ -2363,7 +2464,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "市场趋势与行业观察"
   },
   {
     "id": "xmly-977926006",
@@ -2381,7 +2483,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "定价与收益管理"
   },
   {
     "id": "xmly-977436786",
@@ -2399,7 +2502,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "定价与收益管理"
   },
   {
     "id": "xmly-977332372",
@@ -2417,7 +2521,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "运营管理与利润"
   },
   {
     "id": "xmly-1042844994",
@@ -2440,7 +2545,8 @@
     "status": "published",
     "public_approved": true,
     "source_verified": true,
-    "approval_basis": "owner_public_feed_v2"
+    "approval_basis": "owner_public_feed_v2",
+    "theme": "AI与酒店技术实操"
   },
   {
     "id": "cn-nbs-service-2026-11",
@@ -2465,7 +2571,8 @@
       "catering_revenue_100m_cny": "6105",
       "catering_revenue_yoy": "0.8"
     },
-    "approval_basis": "automatic_source_and_fact_nbs_v1"
+    "approval_basis": "automatic_source_and_fact_nbs_v1",
+    "theme": "市场需求与经营数据"
   },
   {
     "id": "tripcom-accommodation-2026-q3",
@@ -2490,7 +2597,8 @@
       "revenue_billion_cny": "8.5",
       "yoy_pct": "6"
     },
-    "approval_basis": "automatic_source_and_fact_tripcom_v1"
+    "approval_basis": "automatic_source_and_fact_tripcom_v1",
+    "theme": "OTA与渠道分销"
   },
   {
     "id": "prnasia-561154",
@@ -2514,7 +2622,8 @@
       "category": "品牌与供给",
       "short_fact": "希尔顿集团（Nasdaq: HLT）今日宣布，大理那山那海酒店，希尔顿格芮精选于苍山山腰、洱海之滨开门迎客"
     },
-    "approval_basis": "automatic_prnasia_corporate_release_v1"
+    "approval_basis": "automatic_prnasia_corporate_release_v1",
+    "theme": "酒店品牌与供给"
   },
   {
     "id": "prnasia-561036",
@@ -2538,7 +2647,8 @@
       "category": "品牌与供给",
       "short_fact": "希尔顿集团（Nasdaq: HLT）今日宣布，其在大中华区市场的奢华及生活方式酒店布局持续取得重要进展"
     },
-    "approval_basis": "automatic_prnasia_corporate_release_v1"
+    "approval_basis": "automatic_prnasia_corporate_release_v1",
+    "theme": "酒店品牌与供给"
   },
   {
     "id": "prnasia-560966",
@@ -2562,7 +2672,8 @@
       "category": "品牌与供给",
       "short_fact": "万豪旅享家旗下超30个卓越酒店品牌之一的万丽酒店今日宣布，成都天府新区万丽酒店闪耀启幕"
     },
-    "approval_basis": "automatic_prnasia_corporate_release_v1"
+    "approval_basis": "automatic_prnasia_corporate_release_v1",
+    "theme": "酒店品牌与供给"
   },
   {
     "id": "prnasia-560899",
@@ -2586,7 +2697,8 @@
       "category": "品牌与供给",
       "short_fact": "全球领先的酒店集团Accor展望新的一年非凡旅行体验，公布了其2027年最受期待的开业酒店"
     },
-    "approval_basis": "automatic_prnasia_corporate_release_v1"
+    "approval_basis": "automatic_prnasia_corporate_release_v1",
+    "theme": "酒店品牌与供给"
   },
   {
     "id": "prnasia-560669",
@@ -2610,6 +2722,39 @@
       "category": "品牌与供给",
       "short_fact": "万豪旅享家旗下超30个品牌之一的AC欧轩酒店今日宣布，三亚AC欧轩酒店正式启幕"
     },
-    "approval_basis": "automatic_prnasia_corporate_release_v1"
+    "approval_basis": "automatic_prnasia_corporate_release_v1",
+    "theme": "酒店品牌与供给"
+  },
+  {
+    "id": "eurostat-hotel-price-2026-11",
+    "kind": "news",
+    "title": "2026年11月欧盟酒店住宿服务价格同比上涨3.2%",
+    "summary": "据欧盟统计局，2026年11月欧盟27国酒店、汽车旅馆及类似住宿服务的调和消费者价格指数（HICP）同比上涨3.2%，2026年10月为同比上涨6.9%。该指数衡量住宿服务价格水平的变化，不是平均房价或酒店收入。数据更新日期：2026-12-17。本站据原数据计算整理，欧盟统计局不对此整理负责。",
+    "impact": "经营观察：酒店可将住宿服务价格指数作为观察欧洲住宿价格环境的一个外部指标，结合自身客源结构、竞对价格与预订进度验证；不直接推导单店房价、入住率或中国酒店市场价格。",
+    "source_name": "Eurostat（欧盟统计局）",
+    "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=EN&freq=M&unit=RCH_A&coicop18=CP11201&geo=EU27_2020&time=2026-11&time=2026-10",
+    "category": "市场需求与经营数据",
+    "theme": "市场需求与经营数据",
+    "published_at": "2026-12-17T11:00:00+01:00",
+    "original_date_type": "dataset_updated",
+    "status": "published",
+    "public_approved": true,
+    "source_verified": true,
+    "source_id": "eurostat_prc_hicp_minr",
+    "rights_url": "https://ec.europa.eu/eurostat/help/copyright-notice",
+    "facts": {
+      "period": "2026-11",
+      "prior": "2026-10",
+      "rate": "3.2",
+      "prior_rate": "6.9",
+      "flags": [
+        "",
+        ""
+      ],
+      "updated": "2026-12-17T10:00:00+00:00",
+      "updated_original": "2026-12-17T11:00:00+01:00"
+    },
+    "license": "Eurostat EU-owned statistical data; source acknowledged; adapted in Chinese",
+    "approval_basis": "automatic_source_and_fact_eurostat_price_v1"
   }
 ]
