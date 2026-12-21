@@ -9,6 +9,8 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from content_support import validate, fingerprint, title_key
 from autonomous_news import read_source, extract, draft, prepare_release
 from regional_news import live as regional_live, merge as regional_merge
+from nbs_news import live as nbs_live, merge as nbs_merge
+from trip_news import live as trip_live, merge as trip_merge
 from autonomous_podcast import FEED, permitted, get, extract as podcast_extract
 
 def merge_owned(existing,xml,enabled=False,now=None):
@@ -32,7 +34,7 @@ def merge_owned(existing,xml,enabled=False,now=None):
         rows.append(r); ids.add(r['id']); urls.add(fingerprint(r)); count+=1
     return rows,count
 
-def transaction(existing,enable_news,enable_podcast,news_provider=read_source,podcast_provider=None,regional_provider=regional_live):
+def transaction(existing,enable_news,enable_podcast,news_provider=read_source,podcast_provider=None,regional_provider=regional_live,nbs_provider=nbs_live,trip_provider=trip_live):
     rows=list(existing); log={}
     for x in rows: validate(x)
     if len({(x['kind'],x['id']) for x in rows})!=len(rows): raise ValueError('Baseline duplicate IDs')
@@ -48,6 +50,12 @@ def transaction(existing,enable_news,enable_podcast,news_provider=read_source,po
                 log[source]={'status':mode,'source_sha256':sha}
             except Exception as e:
                 log[source]={'status':'skipped','reason':type(e).__name__+': '+str(e)[:150]}
+        for source,provider,merge_source in (("cn_nbs_service",nbs_provider,nbs_merge),("tripcom_accommodation",trip_provider,trip_merge)):
+            try:
+                r,sha=provider(); rows,mode=merge_source(rows,r)
+                log[source]={"status":mode,"source_sha256":sha}
+            except Exception as e:
+                log[source]={"status":"skipped","reason":type(e).__name__+": "+str(e)[:150]}
     if enable_podcast:
         try:
             if podcast_provider is None:
