@@ -30,7 +30,8 @@ def _head(site_base, en_path, title, desc):
     zh = EN_TO_ZH.get(en_path)
     out = ['<style>@media(min-width:1001px){html[lang=en] .public-links,html[lang=en] .nav-actions{gap:10px}'
            'html[lang=en] .public-links a{font-size:13.5px}}'
-           'html[lang=en] .auth-login,html[lang=en] .auth-account{display:none!important}</style>',
+           'html[lang=en] .auth-login,html[lang=en] .auth-account{display:none!important}'
+           '@media(max-width:1000px){html[lang=en] .quick-nav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px}html[lang=en] .quick-nav a{flex:0 0 auto}}</style>',
            '<link rel="canonical" href="%s%s">' % (site_base, en_path),
            '<meta property="og:url" content="%s%s">' % (site_base, en_path),
            '<meta property="og:locale" content="en">',
@@ -259,13 +260,14 @@ def english_news(records):
 # Latest episodes of the English podcast "The Hotel Business" (public feed https://media.rss.com/the-hotel-business/feed.xml,
 # read on 2026-12-21; 17 episodes, 17 Jun 2026 - 7 Sep 2026). Static for now; to be generated from the feed later.
 PODCAST_URL = 'https://rss.com/podcasts/the-hotel-business/'
+PODCAST_APPLE = 'https://podcasts.apple.com/us/podcast/the-hotel-business/id6781258824'
 PODCAST_EPISODES = [
-    ('7 Sep 2026', 'The Hidden Cost of Cutting Hotel Staff'),
-    ('30 Aug 2026', 'Blackstone&#39;s Hilton Deal'),
-    ('26 Aug 2026', 'Hotel Franchising: Is the Brand Worth It?'),
-    ('21 Aug 2026', 'Hotel Breakfast: Buffet, Semi Buffet, or Set Menu?'),
-    ('18 Aug 2026', 'The Cost of a Bad Hotel Opening'),
-    ('12 Aug 2026', 'Who Controls Demand?'),
+    ('7 Sep 2026', 'The Hidden Cost of Cutting Hotel Staff', 'Cutting hotel staff can make the payroll report look better while the business quietly gets weaker.'),
+    ('30 Aug 2026', 'Blackstone’s Hilton Deal', 'A hotel can be operating badly today and still become an extraordinary investment if the asset can survive, change, and be valued differently.'),
+    ('26 Aug 2026', 'Hotel Franchising: Is the Brand Worth It?', 'A hotel can pay for a brand every year and still struggle to prove what that brand adds to property level profit.'),
+    ('21 Aug 2026', 'Hotel Breakfast: Buffet, Semi Buffet, or Set Menu?', 'A hotel breakfast can look generous to guests while quietly draining profit from the room rate.'),
+    ('18 Aug 2026', 'The Cost of a Bad Hotel Opening', 'A new hotel opens at 20% occupancy while the competitor next door is already at 80%.'),
+    ('12 Aug 2026', 'Who Controls Demand?', 'A hotel can be full, rates can rise, and the business can still be more fragile than it looks.'),
 ]
 
 
@@ -284,7 +286,7 @@ def _news_cards(ctx):
 
 
 def _news(ctx):
-    eps = ''.join('<li style="padding:6px 0;border-bottom:1px solid #D9DDD8"><b style="display:inline-block;min-width:110px;color:#7A5514">%s</b>%s</li>' % (d, t) for d, t in PODCAST_EPISODES)
+    eps = ''.join('<li style="padding:10px 0;border-bottom:1px solid #D9DDD8"><b style="color:#7A5514">%s</b> &middot; <b>%s</b><br><span style="font-size:15px;color:#3a4a4d">%s</span></li>' % (d, t, s) for d, t, s in PODCAST_EPISODES)
     body = '<main id="main">' + _hero(
         'News and insights for hotel business',
         'What is changing in hotel demand, distribution and technology, and what it means for the hotel business.', ctas=False) \
@@ -292,7 +294,7 @@ def _news(ctx):
         + _section('Podcast: The Hotel Business', '<p class="oh-lead">The Hotel Business breaks down why hotels make money and why they '
                    'don&#39;t. Hosted by hotel revenue strategist Ludan Zhang. In English.</p>'
                    '<ul style="list-style:none;padding:0;margin:0 0 18px;display:block;max-width:760px">%s</ul>'
-                   '<div class="ohx-links"><a href="%s" target="_blank" rel="noopener">Listen to all episodes \u2192</a></div>' % (eps, PODCAST_URL), alt=True) \
+                   '<div class="ohx-links"><a href="%s" target="_blank" rel="noopener">Listen on RSS.com \u2192</a><a href="%s" target="_blank" rel="noopener">Apple Podcasts \u2192</a></div>' % (eps, PODCAST_URL, PODCAST_APPLE), alt=True) \
         + _talk_strip(ctx) + '</main>'
     return ('Hotel News and Podcast | Oriental Horizon',
             'Hotel business news and The Hotel Business, an English podcast on why hotels make money and why they do not.', body, 'news')
@@ -302,10 +304,17 @@ def _about(ctx):
     body = '<main id="main">' + _hero(
         'About Oriental Horizon',
         'We help small and mid-size hotels and B&amp;Bs use professional tools to price right, find more guests and keep more profit.', ctas=False) \
-        + _section('Our founder', '<div class="ohx-stats">'
-                   '<div class="ohx-stat"><div class="n">13 <small>yrs</small></div><div class="d">Zhang Ludan&#39;s hospitality experience</div></div>'
-                   '</div><p class="oh-lead" style="margin-top:16px">Zhang Ludan has worked in revenue management, pricing, channels and sales for international hotel groups '
-                   'including Hilton, IHG, Hyatt and Accor, and has managed independent hotels and B&amp;Bs.</p>') \
+        + _section('Our founder', '<div class="oh-team-grid"><article class="oh-person oh-person-photo">'
+                   '<img class="oh-person-img" src="/assets/img/team/zhang-ludan.webp" alt="Portrait of Ludan Zhang, founder of Oriental Horizon" width="360" height="450" loading="lazy">'
+                   '<div class="oh-person-info"><div class="oh-person-hd"><span class="oh-person-role">Founder &middot; CEO</span><h3>Ludan Zhang</h3></div>'
+                   '<div class="oh-timeline">'
+                   '<span>13 years in the hotel industry</span>'
+                   '<span>Work with Hilton, IHG, Hyatt, Accor, Conrad, Nikko, Sofitel</span>'
+                   '<span>Former Director of Revenue at a five-star hotel in Singapore</span>'
+                   '<span>Bachelor&#39;s in hotel management, Stenden University, the Netherlands; MBA, National University of Singapore</span>'
+                   '<span>Has worked with 30+ hotels, from first-tier to third-tier cities in China and in Southeast Asia</span>'
+                   '</div><p class="oh-person-focus"><b>Focus: </b>Revenue management, pricing, channels and sales, business diagnosis</p></div>'
+                   '</article></div>') \
         + '<section class="oh-section alt" id="contact"><div class="wrap"><div class="oh-sec-head"><h2>Contact</h2></div>' \
           '<p class="oh-lead">Tell us about your hotel. Use any of these.</p>' \
           '<div class="ohx-biz">' \
