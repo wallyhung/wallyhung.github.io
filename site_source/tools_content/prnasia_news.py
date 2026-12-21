@@ -9,7 +9,10 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit
 from content_support import validate, fingerprint, title_key
 
-FEED='https://www.prnasia.com/story/industry-group/14-1.rss'
+FEEDS=('https://www.prnasia.com/story/industry-group/14-1.rss',
+       'https://www.prnasia.com/story/industry-group/18-1.rss',
+       'https://www.prnasia.com/story/industry-group/17-1.rss')
+FEED=FEEDS[0]
 ROBOTS='https://www.prnasia.com/robots.txt'
 RIGHTS='https://www.prnasia.com/products/FAQ/'
 AGENT='OrientalHorizonPublicData/1.0 (+https://orientalhorizon.com.cn/)'
@@ -87,17 +90,22 @@ def extract(raw,now):
 class NR(urllib.request.HTTPRedirectHandler):
  def redirect_request(self,*a,**kw):return None
 def get(url,lim):
- if url not in (FEED,ROBOTS):raise ValueError('Unapproved fetch URL')
+ if url not in FEEDS+(ROBOTS,):raise ValueError('Unapproved fetch URL')
  op=urllib.request.build_opener(urllib.request.ProxyHandler({}),NR())
  with op.open(urllib.request.Request(url,headers={'User-Agent':AGENT}),timeout=20) as resp:
   raw=resp.read(lim+1)
   if resp.status!=200 or len(raw)>lim:raise ValueError('Response cap or status')
   return raw
 def live(now=None):
+ now=now or datetime.now(timezone.utc)
  rp=urllib.robotparser.RobotFileParser();rp.parse(get(ROBOTS,250000).decode('utf-8').splitlines())
- if not rp.can_fetch(AGENT,FEED):raise ValueError('Robots deny')
- raw=get(FEED,4_000_000)
- return extract(raw,now or datetime.now(timezone.utc)),hashlib.sha256(raw).hexdigest()
+ if not all(rp.can_fetch(AGENT,u) for u in FEEDS):raise ValueError('Robots deny')
+ raws=[get(u,4_000_000) for u in FEEDS]
+ by_id={}
+ for raw in raws:
+  for r in extract(raw,now):by_id.setdefault(r['id'],r)
+ out=sorted(by_id.values(),key=lambda x:x['published_at'],reverse=True)
+ return out,hashlib.sha256(b''.join(raws)).hexdigest()
 def merge(existing,incoming,now=None):
  now=now or datetime.now(timezone.utc)
  rows=list(existing); ids={r['id'] for r in rows}; urls={fingerprint(r) for r in rows}; titles={title_key(r['title']) for r in rows if r['kind']=='news'}
@@ -114,4 +122,3 @@ def merge(existing,incoming,now=None):
   c={**r,'status':'published','public_approved':True,'approval_basis':'automatic_prnasia_corporate_release_v1'}
   rows.append(c);ids.add(c['id']);urls.add(fingerprint(c));titles.add(title_key(c['title']));added+=1
  return rows,'added' if added else 'unchanged'
-
