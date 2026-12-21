@@ -2441,5 +2441,55 @@
     "public_approved": true,
     "source_verified": true,
     "approval_basis": "owner_public_feed_v2"
+  },
+  {
+    "id": "cn-nbs-service-2026-11",
+    "kind": "news",
+    "title": "2026年11月全国住宿和餐饮业生产指数同比增长5.3%",
+    "summary": "引自国家统计局网站（www.stats.gov.cn）：2026年11月全国住宿和餐饮业生产指数同比变化5.3%；全国餐饮收入6105亿元，同比变化0.8%。两项指标口径不同，均不等于酒店客房营业收入。",
+    "impact": "可用作住宿餐饮整体经营环境参照。酒店应结合所在城市、客房订单与餐饮收入分别分析，不能把全国行业指数直接当成酒店房价或入住率增长。",
+    "source_name": "国家统计局",
+    "source_url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261215_1966084.html",
+    "category": "中国内地酒店经营环境",
+    "published_at": "2026-12-15T23:59:59+08:00",
+    "original_date_type": "official_release_date",
+    "status": "published",
+    "public_approved": true,
+    "source_verified": true,
+    "source_id": "cn_nbs_service",
+    "rights_url": "https://www.stats.gov.cn/wzgl/202302/t20230217_1912857.html",
+    "facts": {
+      "period": "2026-11",
+      "filed": "2026-12-15",
+      "accommodation_catering_index_yoy": "5.3",
+      "catering_revenue_100m_cny": "6105",
+      "catering_revenue_yoy": "0.8"
+    },
+    "approval_basis": "automatic_source_and_fact_nbs_v1"
+  },
+  {
+    "id": "tripcom-accommodation-2026-q3",
+    "kind": "news",
+    "title": "携程集团2026年第3季度住宿预订收入同比增长6%",
+    "summary": "携程集团向美国证券交易委员会提交的未经审计季度财报显示，2026年第3季度住宿预订业务收入约85亿元人民币，同比增长6%。这是集团披露的住宿预订业务收入，并非酒店通过该平台获得的客房收入，也不等于国内市场单独数据。",
+    "impact": "酒店可以结合自身OTA间夜、佣金及净收入，观察平台住宿业务的规模变化；不能据此推断单家酒店需要增加渠道投入或房价上涨。",
+    "source_name": "携程集团 / SEC EDGAR 6-K",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1269238/000119312526484283/d150743dex991.htm",
+    "category": "OTA与酒店分销",
+    "published_at": "2026-12-01T23:59:59+08:00",
+    "original_date_type": "issuer_release_date",
+    "status": "published",
+    "public_approved": true,
+    "source_verified": true,
+    "source_id": "tripcom_accommodation",
+    "rights_url": "https://www.sec.gov/about/webmaster-frequently-asked-questions",
+    "facts": {
+      "period": "2026-q3",
+      "filed": "2026-12-02",
+      "released": "2026-12-01",
+      "revenue_billion_cny": "8.5",
+      "yoy_pct": "6"
+    },
+    "approval_basis": "automatic_source_and_fact_tripcom_v1"
   }
 ]
