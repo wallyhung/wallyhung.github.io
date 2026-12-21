@@ -26,7 +26,7 @@ HOTEL = re.compile(r'\b(hotels?|hoteliers?|hospitality|resorts?|lodging|accommod
 AI = re.compile(r'\b(AI|A\.I\.|artificial intelligence|agentic|agents?|LLMs?|ChatGPT|Gemini|Claude|machine learning|generative)\b', re.I)
 SALES = re.compile(r'\b(revenue|RevPAR|pricing|prices?|rates?|distribution|booking|bookings|direct|OTAs?|channels?|marketing|sales|'
                    r'demand|forecast\w*|loyalty|upsell\w*|search|visibility|commercial|conversion|metasearch)\b', re.I)
-JUNK = re.compile(r'(stock|shares|nasdaq|nyse|tsxv?\b|price target|bull case|marketbeat|\bETF\b|\([A-Z]{2,6}:[A-Z.]{1,6}\)|best \d+|top \d+|jobs?\b|careers?)', re.I)
+JUNK = re.compile(r'(stock|shares|nasdaq|nyse|tsxv?\b|price target|bull case|marketbeat|\bETF\b|\([A-Z]{2,6}:[A-Z.]{1,6}\)|\bchef\b|best \d+|top \d+|jobs?\b|careers?)', re.I)
 JUNK_SOURCES = re.compile(r'(kalkine|simply wall st|marketbeat|motley fool|seeking alpha|benzinga|investing\.com|tipranks)', re.I)
 
 

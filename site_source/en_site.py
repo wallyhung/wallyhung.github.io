@@ -301,25 +301,42 @@ AI_NEWS = [
 ]
 
 
+_HEADLINE_GROUPS = [
+    ('AI search and visibility', r'\b(search|visibility|AI-native|discoverab\w*|chatgpt|gemini|perplexity|llms?\.txt)\b'),
+    ('Sales, marketing and loyalty', r'\b(sales|marketing|loyalty|upsell\w*|conversion|commercial|campaigns?|guest engagement)\b'),
+    ('Revenue and pricing', r'\b(revenue|revpar|pricing|prices?|rates?|forecast\w*|demand|yield|rms)\b'),
+    ('Distribution and booking', r'\b(distribution|bookings?|direct|otas?|channels?|metasearch|reservations?|expedia|booking\.com|agents?)\b'),
+]
+
+
 def _headline_list():
-    """Auto-collected headlines (content/en_ai_news.json, refreshed daily by a GitHub Action). Headline, outlet and link only."""
-    import json, html as _h
+    """Auto-collected headlines (content/en_ai_news.json, refreshed daily by a GitHub Action), grouped by topic from the title.
+    Headline, outlet and link only; first matching topic wins."""
+    import json, re, html as _h
     fp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'content', 'en_ai_news.json')
     try:
         data = json.load(open(fp, encoding='utf-8'))
     except Exception:
         return ''
-    rows = ''.join(
-        '<li style="padding:9px 0;border-bottom:1px solid #D9DDD8"><b style="color:#7A5514;display:inline-block;min-width:96px">%s</b>'
-        '<a href="%s" target="_blank" rel="noopener nofollow">%s</a> <span style="color:#52625F">&middot; %s</span></li>'
-        % (_day(r['date']), _h.escape(r['url'], quote=True), _h.escape(r['title']), _h.escape(r['source']))
-        for r in data.get('items', []))
-    if not rows:
+    groups = [(name, re.compile(rx, re.I), []) for name, rx in _HEADLINE_GROUPS] + [('Other hotel AI news', None, [])]
+    for r in data.get('items', []):
+        for name, rx, bucket in groups:
+            if rx is None or rx.search(r['title']):
+                bucket.append(r); break
+    out = ''
+    for name, rx, bucket in groups:
+        if not bucket:
+            continue
+        rows = ''.join(
+            '<li style="padding:8px 0;border-bottom:1px solid #D9DDD8"><b style="color:#7A5514;display:inline-block;min-width:96px">%s</b>'
+            '<a href="%s" target="_blank" rel="noopener nofollow">%s</a> <span style="color:#52625F">&middot; %s</span></li>'
+            % (_day(r['date']), _h.escape(r['url'], quote=True), _h.escape(r['title']), _h.escape(r['source'])) for r in bucket)
+        out += '<h3 style="margin:22px 0 4px;font-size:1.05rem">%s</h3><ul style="list-style:none;padding:0;margin:0;max-width:900px">%s</ul>' % (name, rows)
+    if not out:
         return ''
-    return ('<ul style="list-style:none;padding:0;margin:0 0 12px;max-width:900px">%s</ul>'
-            '<p class="ohx-note">Headlines from other publishers, collected automatically each day and shown with a link. '
-            'We list items about AI in sales, distribution and revenue first. We do not copy their text and have not checked their claims. Updated %s.</p>'
-            % (rows, _day(data.get('updated', '2026-01-01'))))
+    return (out + '<p class="ohx-note" style="margin-top:14px">Headlines from other publishers, collected automatically each day and shown with a link to the original. '
+            'We do not copy their text and have not checked their claims. Topics are assigned by keywords in the headline. Updated %s.</p>'
+            % _day(data.get('updated', '2026-01-01')))
 
 
 def _ai_news_cards():
