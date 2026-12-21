@@ -1,43 +1,20 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Member Registration | Oriental Horizon</title><meta name="description" content="Requires a personal invitation link issued by the administrator. With the link, fill in your details and set a username and password to open a free membership and sign in automatically. No phone number or email code required.">
+<title>Subscribe | Oriental Horizon</title><meta name="description" content="Subscribe to the Oriental Horizon newsletter with your first name and email.">
 <link rel="icon" href="/assets/ico/favicon.ico" type="image/x-icon">
 <link rel="stylesheet" href="/assets/css/oh.css"><link rel="stylesheet" href="/assets/css/public.css"><link rel="stylesheet" href="/assets/css/site.css">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"></head><body>
 <header class="auth-header"><div class="wrap auth-header-inner"><a class="public-logo" href="/en/" aria-label="Oriental Horizon home"><b>新视野</b><span>ORIENTAL HORIZON</span></a><a class="auth-lang" href="/" lang="zh">中文（Chinese）</a></div></header>
 
-<main id="main" class="oh-page"><div class="wrap">
-<div class="auth-wrap">
-<div class="auth-card" id="regGate" hidden>
-<h1>Member Registration</h1>
-<p class="lead" id="gateMsg"></p>
-<img class="oh-qr" src="/assets/img/qr-wechat.png" alt="Oriental Horizon WeChat QR code"><div class="oh-wx-id"><span>WeChat: <b>Oriental_Horizon</b></span><button type="button" class="oh-wx-copy" data-copy-wx aria-label="Copy ID">Copy ID</button></div><p class="oh-wx-hint">On mobile, save the QR code or copy the WeChat ID to add us. You will receive a personal invitation link after adding us.</p>
-<p class="auth-alt">Already have an account? <a href="/en/login/">Log in</a></p>
+<main id="main" class="oh-page"><div class="wrap"><div class="auth-wrap">
+<div class="auth-card">
+<h1>Get our newsletter</h1>
+<p class="lead">Hotel business news, insights and new AI skills, by email. The sign-up form opens very soon. Until then, email us your first name and we will add you.</p>
+<a class="primary-action" href="mailto:ludanzhang54@gmail.com?subject=Subscribe%20to%20the%20newsletter" style="display:inline-flex;width:100%;margin-top:8px">Email us to subscribe</a>
+<p class="auth-tip">We use your name and email only to send the newsletter, and you can unsubscribe at any time. See our <a href="/en/privacy/">Privacy Policy</a>.</p>
+<p class="auth-alt"><a href="/en/">Back to the website</a></p>
 </div>
-<div class="auth-card" id="regCard" hidden>
-<h1>Join Free</h1>
-<p class="lead">Use your personal invitation link to fill in your details and set a username and password; you will be signed in automatically. No phone number, email, or code required.</p>
-<form id="regForm" novalidate>
-  <input type="hidden" name="invite" id="inviteField">
-  <div class="auth-row"><label for="fCompany">Hotel or company (required)</label><input id="fCompany" name="company" maxlength="50" autocomplete="organization" required placeholder="e.g. Hotel X / Company X; non-hotel professionals, enter your actual organization"></div>
-  <div class="auth-row"><label for="fPosition">Position (required)</label><input id="fPosition" name="position" maxlength="30" autocomplete="organization-title" required placeholder="e.g. GM / Revenue Manager / Founder; enter your actual role"></div>
-  <div class="auth-row"><label for="fUsername">Username (required, 3–24 letters, digits, or underscore)</label><input id="fUsername" name="username" maxlength="24" autocomplete="username" required></div>
-  <div class="auth-row"><label for="fPassword">Password (required, 8–32 chars, at least 3 of uppercase, lowercase, digit, symbol)</label><input id="fPassword" name="password" type="password" maxlength="32" autocomplete="new-password" required></div>
-  <div class="auth-row"><label for="fPassword2">Confirm password (required)</label><input id="fPassword2" name="password2" type="password" maxlength="32" autocomplete="new-password" required></div>
-  <p class="auth-err" id="regErr" hidden></p>
-  <button class="primary-action" type="submit" style="width:100%">Create and enter</button>
-  <p class="auth-tip">By registering you agree to the <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>. Member content is for personal study only.</p>
-</form>
-<p class="auth-alt">Already have an account? <a href="/en/login/">Log in</a></p>
-</div>
-<div class="auth-card auth-success" id="regOk" hidden>
-<h1>Registration Successful</h1>
-<p class="lead">Congratulations, you are now a free member of Oriental Horizon!</p>
-<p class="lead">You can now watch available member courses and download member-only AI skills.</p>
-<a class="primary-action" id="okHome" href="/en/" style="display:inline-flex;width:100%;margin-top:8px">Enter official website</a>
-</div>
-</div>
-</main><style>
+</div></div></main><style>
 .auth-header{background:var(--nav);color:#fff;border-bottom:1px solid #3B4B4C}
 .auth-header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:10px 16px}
 .auth-header .public-logo b{font-size:20px}
@@ -61,66 +38,6 @@
 .auth-footer .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:12px;color:var(--muted);max-width:430px;margin:0 auto}
 .auth-footer a{color:var(--gold-dark)}
 @media(max-width:375px){.auth-card{padding:22px}.auth-main{padding:28px 14px 36px}}
-</style><script>
-(function(){
-  var GW='https://alternative-reptile-d5bvc935ec21-1551440739.ap-shanghai.app.tcloudbase.com/wxauth', L='en';
-  var params=new URLSearchParams(location.search);
-  var invite=params.get('invite')||'';
-  // 读取凭证后立即从地址栏抹除查询串，避免凭证留在历史记录/Referer/截图中。
-  if (window.history && history.replaceState) { try{ history.replaceState(null, '', location.pathname); }catch(e){} }
-  var card=document.getElementById('regCard'), gate=document.getElementById('regGate'), gateMsg=document.getElementById('gateMsg');
-  var form=document.getElementById('regForm'), err=document.getElementById('regErr');
-  var msgs={
-    zh:{invalid:'开通会员需要专属邀请链接。请扫码添加微信 Oriental_Horizon，获取你的专属邀请链接后再注册。',used:'这个邀请链接已经使用过，请联系微信 Oriental_Horizon 获取新的邀请链接。',expired:'这个邀请链接已过期，请联系微信 Oriental_Horizon 获取新的邀请链接。',revoked:'这个邀请链接已失效，请联系微信 Oriental_Horizon 获取新的邀请链接。',retry:'网络繁忙，请稍后刷新页面重试；如仍有问题请联系微信 Oriental_Horizon。'},
-    en:{invalid:'Membership requires a personal invitation link. Scan the WeChat QR code to add Oriental_Horizon and get your invitation link.',used:'This invitation link has already been used. Please contact WeChat Oriental_Horizon for a new one.',expired:'This invitation link has expired. Please contact WeChat Oriental_Horizon for a new one.',revoked:'This invitation link is no longer valid. Please contact WeChat Oriental_Horizon for a new one.',retry:'Network busy. Please refresh and try again later, or contact WeChat Oriental_Horizon.'}
-  }[L];
-  function showGate(state){ gate.hidden=false; card.hidden=true; gateMsg.textContent=msgs[state]||msgs.invalid; }
-  function showCard(){ card.hidden=false; gate.hidden=true; document.getElementById('inviteField').value=invite; }
-  if(!invite){ showGate('invalid'); }
-  else{
-    fetch(GW+'/register/validate?invite='+encodeURIComponent(invite),{credentials:'include',cache:'no-store'})
-      .then(function(r){ if(r.status===429){ throw {retry:true}; } return r.json().then(function(j){return {s:r.status,j:j};}); })
-      .then(function(res){ if(res.j&&res.j.state==='valid'){showCard();}else{showGate((res.j&&res.j.state)||'invalid');} })
-      .catch(function(){showGate('retry');});
-  }
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    var company=form.company.value.trim();
-    var position=form.position.value.trim();
-    var username=form.username.value.trim();
-    var password=form.password.value;
-    var password2=form.password2.value;
-    if(!company||!position||!username){
-      err.hidden=false;
-      err.textContent=(L==='en'?'Please fill in your company, position and username.':'请填写酒店或公司名称、岗位和用户名');
-      return;
-    }
-    if(!password||!password2){
-      err.hidden=false;
-      err.textContent=(L==='en'?'Please enter and confirm your password.':'请填写密码并确认密码');
-      return;
-    }
-    if(password!==password2){
-      err.hidden=false;
-      err.textContent=(L==='en'?'Passwords do not match.':'两次输入的密码不一致');
-      return;
-    }
-    var body={username:username,company:company,position:position,password:password,password2:password2,invite:invite};
-    fetch(GW+'/register',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
-      .then(function(r){return r.json().then(function(j){return {status:r.status,j:j};});})
-      .then(function(res){
-        if(res.status===200){
-          card.hidden=true; gate.hidden=true;
-          document.getElementById('regOk').hidden=false;
-          return;
-        }
-        var zh={COMPANY_REQUIRED:'请填写酒店或公司名称',POSITION_REQUIRED:'请填写岗位',USERNAME_INVALID:'用户名需为 3–24 位字母/数字/下划线',PASSWORD_WEAK:'密码强度不足：需 8–32 位，含大小写字母、数字、特殊字符中至少 3 类',PASSWORD_MISMATCH:'两次输入的密码不一致',USERNAME_TAKEN:'该用户名已被使用',RATE_LIMIT:'尝试次数过多，请稍后再试',INVITE_REQUIRED:'请联系微信 Oriental_Horizon 获取专属邀请链接',INVITE_INVALID:'邀请链接无效，请联系微信 Oriental_Horizon',INVITE_USED:'这个邀请链接已经使用过，请联系微信获取新链接',INVITE_EXPIRED:'这个邀请链接已过期，请联系微信获取新链接',INVITE_REVOKED:'这个邀请链接已失效，请联系微信获取新链接',REGISTER_SAVE_RETRY:'注册暂未完成，请稍后刷新重试，不要重复提交'};
-        var en={COMPANY_REQUIRED:'Please enter your hotel or company',POSITION_REQUIRED:'Please enter your position',USERNAME_INVALID:'Username must be 3–24 letters, digits, or underscore',PASSWORD_WEAK:'Password too weak: 8–32 chars with at least 3 of upper, lower, digit, symbol',PASSWORD_MISMATCH:'Passwords do not match',USERNAME_TAKEN:'This username is taken',RATE_LIMIT:'Too many attempts, please try again later',INVITE_REQUIRED:'Please contact WeChat Oriental_Horizon for an invitation link',INVITE_INVALID:'Invalid invitation link. Please contact WeChat Oriental_Horizon',INVITE_USED:'This invitation link has already been used',INVITE_EXPIRED:'This invitation link has expired',INVITE_REVOKED:'This invitation link is no longer valid',REGISTER_SAVE_RETRY:'Registration did not finish. Please refresh and try again; do not resubmit repeatedly.'};
-        var map=(L==='en')?en:zh;
-        err.hidden=false; err.textContent=map[res.j.error]||(L==='en'?'Registration failed, please try again.':'注册失败，请稍后再试');
-      }).catch(function(){ err.hidden=false; err.textContent=(L==='en'?'Network error, please try again.':'网络异常，请稍后再试'); });
-  });
-})();
-</script><footer class="auth-footer"><div class="wrap"><a href="/terms/">Terms</a><a href="/privacy/">Privacy Policy</a><span>© 2026 Beijing Oriental Horizon Hotel Service Co., Ltd. All rights reserved</span></div></footer>
+</style><footer class="auth-footer"><div class="wrap"><a href="/terms/">Terms (Chinese)</a><a href="/en/privacy/">Privacy Policy</a><span>© 2026 Beijing Oriental Horizon Hotel Service Co., Ltd. All rights reserved</span></div></footer>
 <script src="/assets/js/oh-auth.js"></script>
 </body></html>

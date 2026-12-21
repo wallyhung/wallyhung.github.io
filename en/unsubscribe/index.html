@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unsubscribe | Oriental Horizon</title><meta name="description" content="Unsubscribe from the Oriental Horizon newsletter.">
+<link rel="icon" href="/assets/ico/favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="/assets/css/oh.css"><link rel="stylesheet" href="/assets/css/public.css"><link rel="stylesheet" href="/assets/css/site.css">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"></head><body>
+<header class="auth-header"><div class="wrap auth-header-inner"><a class="public-logo" href="/en/" aria-label="Oriental Horizon home"><b>新视野</b><span>ORIENTAL HORIZON</span></a><a class="auth-lang" href="/" lang="zh">中文（Chinese）</a></div></header>
+
+<main id="main" class="oh-page"><div class="wrap"><div class="auth-wrap">
+<div class="auth-card" id="uCard">
+<h1>Unsubscribe</h1>
+<p class="lead" id="uLead">Stop receiving the Oriental Horizon newsletter.</p>
+<p class="auth-err" id="uErr" hidden></p>
+<button class="primary-action" id="uBtn" type="button" style="width:100%" hidden>Unsubscribe</button>
+<p class="auth-alt"><a href="/en/">Back to the website</a></p>
+</div>
+</div></div></main><style>
+.auth-header{background:var(--nav);color:#fff;border-bottom:1px solid #3B4B4C}
+.auth-header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:10px 16px}
+.auth-header .public-logo b{font-size:20px}
+.auth-lang{color:#D6DEDC;font-size:13px;white-space:nowrap}
+.auth-main{padding:36px 16px 44px;min-height:55vh}
+.auth-wrap{max-width:430px;margin:0 auto}
+.auth-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:28px}
+.auth-card h1{font-size:22px;margin:0 0 6px}
+.auth-card .lead{color:var(--muted);font-size:14px;margin:0 0 14px}
+.auth-row{margin:12px 0}
+.auth-row label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+.auth-row input{width:100%;border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:15px}
+.auth-err{color:#A32626;font-size:14px;margin:10px 0;min-height:20px}
+.auth-alt{margin-top:14px;font-size:14px;color:var(--muted)}
+.auth-alt a{color:var(--gold-dark)}
+.auth-tip{font-size:12px;color:var(--muted);margin-top:12px}
+.auth-card img{max-width:100%;height:auto}
+.auth-success{text-align:center}
+.auth-success .lead{margin:0 0 10px}
+.auth-footer{border-top:1px solid var(--line);padding:18px 16px}
+.auth-footer .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:12px;color:var(--muted);max-width:430px;margin:0 auto}
+.auth-footer a{color:var(--gold-dark)}
+@media(max-width:375px){.auth-card{padding:22px}.auth-main{padding:28px 14px 36px}}
+</style><script>
+(function(){
+  var GW='https://alternative-reptile-d5bvc935ec21-1551440739.ap-shanghai.app.tcloudbase.com/wxauth', q=new URLSearchParams(location.search), e=q.get('e')||'', t=q.get('t')||'';
+  var lead=document.getElementById('uLead'), err=document.getElementById('uErr'), btn=document.getElementById('uBtn');
+  if(!e||!t){ lead.textContent='This link is incomplete. Please use the unsubscribe link in your email, or write to us and we will remove you.'; return; }
+  lead.textContent='Unsubscribe '+e+' from the Oriental Horizon newsletter?';
+  btn.hidden=false;
+  btn.addEventListener('click',function(){
+    btn.disabled=true; err.hidden=true;
+    fetch(GW+'/unsubscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:e,t:t})})
+      .then(function(r){return r.json().then(function(j){return {s:r.status,j:j};});})
+      .then(function(res){
+        if(res.s===200){ lead.textContent='You have been unsubscribed. You will not receive any more newsletters.'; btn.hidden=true; return; }
+        btn.disabled=false; err.hidden=false;
+        err.textContent=(res.j&&res.j.error==='BAD_TOKEN')?'This link is not valid. Please use the link in your email, or write to us.':'Something went wrong. Please try again later, or write to us.';
+      }).catch(function(){ btn.disabled=false; err.hidden=false; err.textContent='Network error. Please try again.'; });
+  });
+})();
+</script><footer class="auth-footer"><div class="wrap"><a href="/terms/">Terms (Chinese)</a><a href="/en/privacy/">Privacy Policy</a><span>© 2026 Beijing Oriental Horizon Hotel Service Co., Ltd. All rights reserved</span></div></footer>
+<script src="/assets/js/oh-auth.js"></script>
+</body></html>

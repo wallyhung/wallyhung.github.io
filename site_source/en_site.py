@@ -1,0 +1,515 @@
+# -*- coding: utf-8 -*-
+"""English site (/en/...) — top-level column skeleton.
+
+Kept in its own file so the shared Chinese generator (build_site.py) only needs a single call:
+    import en_site; en_site.build(page, art, ctx)
+Rules for this file:
+  * English pages link only to English pages (the only exceptions are the language switch and links
+    explicitly labelled "(Chinese)").
+  * Nothing here may say a skill, course or tool is "available" unless it really is.
+  * No prices, no invented cases, no invented client numbers.
+"""
+import os
+
+# English URL  ->  Chinese counterpart (None = no Chinese counterpart)
+EN_TO_ZH = {
+    '/en/': '/',
+    '/en/consulting/': '/consult/',
+    '/en/skills/': '/skills/',
+    '/en/tools/': None,
+    '/en/training/': '/training/',
+    '/en/news/': '/news/',
+    '/en/about/': '/about/',
+}
+
+EN_URLS = list(EN_TO_ZH.keys())
+
+
+def _head(site_base, en_path, title, desc):
+    """canonical + hreflang + twitter card for one English page (appended to the shared <head>)."""
+    zh = EN_TO_ZH.get(en_path)
+    out = ['<style>@media(min-width:1001px){html[lang=en] .public-links,html[lang=en] .nav-actions{gap:10px}'
+           'html[lang=en] .public-links a{font-size:13.5px}}'
+           'html[lang=en] .auth-login,html[lang=en] .auth-account{display:none!important}</style>',
+           '<link rel="canonical" href="%s%s">' % (site_base, en_path),
+           '<meta property="og:url" content="%s%s">' % (site_base, en_path),
+           '<meta property="og:locale" content="en">',
+           '<meta property="og:site_name" content="Oriental Horizon">',
+           '<meta name="twitter:card" content="summary_large_image">',
+           '<meta name="twitter:title" content="%s">' % title,
+           '<meta name="twitter:description" content="%s">' % desc]
+    out.append('<link rel="alternate" hreflang="en" href="%s%s">' % (site_base, en_path))
+    if zh:
+        out.append('<link rel="alternate" hreflang="zh-Hans" href="%s%s">' % (site_base, zh))
+    out.append('<link rel="alternate" hreflang="x-default" href="%s%s">' % (site_base, en_path))
+    return '\n'.join(out) + '\n'
+
+
+def _hero(h1, lead, ctas=True):
+    cta = ''
+    if ctas:
+        cta = ('<div class="oh-hero-cta"><a class="primary-action" href="/en/about/#contact">Talk to us</a>'
+               '<a class="outline-action" href="/en/consulting/">See how we work</a></div>')
+    return ('<section class="oh-hero"><div class="wrap"><div class="oh-hero-in">'
+            '<h1>%s</h1><p class="oh-hero-sub">%s</p>%s</div></div></section>' % (h1, lead, cta))
+
+
+def _cards(items):
+    """items: list of (number, title, [bullets])"""
+    out = ['<div class="ohx-biz">']
+    for n, t, bullets in items:
+        lis = ''.join('<li>%s</li>' % b for b in bullets)
+        out.append('<article class="ohx-card"><span class="ohx-n">%s</span><h3>%s</h3><ul class="ohx-kw">%s</ul></article>' % (n, t, lis))
+    out.append('</div>')
+    return ''.join(out)
+
+
+def _section(h2, inner, alt=False):
+    return ('<section class="oh-section%s"><div class="wrap"><div class="oh-sec-head"><h2>%s</h2></div>%s</div></section>'
+            % (' alt' if alt else '', h2, inner))
+
+
+def _talk_strip(ctx):
+    return _section('Talk to us', (
+        '<p class="oh-lead">Tell us about your hotel and the problem you most want to solve. '
+        'We will reply by email or WhatsApp.</p>'
+        '<div class="oh-hero-cta" style="margin-top:0">'
+        '<a class="primary-action" style="background:#0D1D21;color:#fff;border-color:#0D1D21" href="mailto:%s">Email us</a>'
+        '<a class="outline-action" href="%s" target="_blank" rel="noopener">WhatsApp</a>'
+        '<a class="outline-action" href="%s" target="_blank" rel="noopener">LinkedIn</a></div>'
+        % (ctx['email'], ctx['whatsapp_link'], ctx['linkedin'])), alt=True)
+
+
+# ---------------------------------------------------------------- pages
+
+def _consulting(ctx):
+    body = '<main id="main">' + _hero(
+        'Consulting for independent hotel owners and general managers',
+        'Practical help with pricing, channels, sales and profit. We start from the problem you have, not from a tool.') \
+        + _section('Four ways to work with us', _cards([
+            ('01', 'AI training for your team', ['Using AI in pricing, reviews, sales and content',
+                                                 'Hands-on, so your team can use it the same day',
+                                                 'Online or on site']),
+            ('02', 'Ongoing support', ['Pricing, channel, sales and content operations',
+                                       'Regular reviews with your team']),
+            ('03', 'Business diagnostic', ['A clear report: what works, what does not, what to do next',
+                                           'With an action list']),
+            ('04', 'AI business reports and custom builds', ['Give us the data; we run the right AI tools and check the results',
+                                                              'Or we build something specific to your hotel']),
+        ])) \
+        + _section('How we start', _cards([
+            ('1', 'Understand your hotel', ['Location, current performance, the problem you most want to solve']),
+            ('2', 'Agree the scope', ['Which channels and data to look at, and what to focus on']),
+            ('3', 'Agree the plan', ['What we deliver, in what form, and the follow-up']),
+            ('4', 'Deliver', ['Reports, diagnostics or hands-on support, as agreed']),
+        ]) + '<p class="ohx-note">Scope and fees are agreed after a first conversation.</p>', alt=True) \
+        + _section('A past case from our founder', (
+            '<div class="ohx-biz">'
+            '<article class="ohx-card"><span class="ohx-n">Case</span><h3>A four-star hotel in a third-tier Chinese city: from loss to profit in one year</h3>'
+            '<ul class="ohx-kw"><li>Annual profit: about RMB &minus;1.8 million before, about RMB +2.0 million after (a swing of about RMB 3.8 million)</li>'
+            '<li>Online: OTA ranking went from behind its competitive set to among the top</li>'
+            '<li>Offline: corporate and meeting clients, many unattended for years, were won back one by one with added sales staff</li>'
+            '<li>Cost: fewer roles and merged departments (staff down by half), and even small purchases compared item by item</li></ul></article></div>'
+            '<p class="ohx-note">This is our founder&#39;s earlier experience leading a hotel management team. It is a hotel operations case, '
+            'not a result of our AI tools, and not a result of Oriental Horizon as a company. The hotel is not named, to protect its confidentiality. '
+            'Our point: a hotel losing money often does not lack guests; price, channels and costs were not being managed.</p>'),
+            alt=False) \
+        + _talk_strip(ctx) + '</main>'
+    return ('Consulting for Hotels | Oriental Horizon',
+            'Practical hotel consulting on pricing, channels, sales and profit: diagnostics, team training and ongoing support.', body, 'consult')
+
+
+READY_SKILLS = ('hotel-competitor-price-survey', 'hotel-review-analysis')   # H03 held back until its review is fixed
+
+
+def _skills(ctx):
+    skills = [
+        ('Competitor rate check', 'hotel-competitor-price-survey', '385 KB',
+         'Puts competitor prices on one board: where you stand today, what changed since the last run, a trend chart and a calendar. It shows data only; it does not write conclusions for you.',
+         ['Works from your own price CSV, or the Ctrip collector included in the package', 'Built around Ctrip, the channel many mainland-China guests use to book hotels abroad']),
+        ('Guest review analysis', 'hotel-review-analysis', '3.5 MB',
+         'Combines reviews from several platforms into one report: the conclusion and what to do first at the top, then charts, complaint themes, low-score reviews one by one and recent change.',
+         ['Platforms: Ctrip/Trip.com, Meituan, Fliggy, Booking.com, Agoda; Expedia scores only', 'Report, Excel and charts are in English; review text stays in its original language']),
+        ('OTA channel diagnostic', 'hotel-ota-channel-diagnosis', '89 KB',
+         'With the hotel&#39;s consent, an AI assistant reads the hotel&#39;s own booking-platform back offices and turns the numbers into one cross-channel workbook and a one-to-two-page diagnosis.',
+         ['Use it only if the owner or general manager agrees to an AI reading the back offices', 'Your staff log in; the AI never receives or stores your passwords']),
+    ]
+    cards = ''.join(
+        '<article class="ohx-card"><h3>%s</h3><p>%s</p><ul style="margin:10px 0 0;padding-left:18px;line-height:1.6;font-size:15px">%s</ul>'
+        '%s</article>'
+        % (title, desc, ''.join('<li>%s</li>' % x for x in notes),
+           ('<p style="margin-top:14px"><a class="primary-action" style="background:#0D1D21;color:#fff;border-color:#0D1D21" href="/en/skills/download/%s.zip" download>Download (.zip, %s)</a></p>' % (slug, size))
+           if slug in READY_SKILLS else '<p class="ohx-note" style="margin-top:14px">Coming soon. We are still reviewing this one.</p>')
+        for title, slug, size, desc, notes in skills)
+    how = _cards([
+        ('1', 'Download', ['Free. No sign-up and no login']),
+        ('2', 'Install', ['Extract the ZIP and copy the folder that contains SKILL.md into your AI tool&#39;s skills folder. The README inside explains it step by step']),
+        ('3', 'Try the sample', ['Each package has an example project with invented data, so you can see the result before using your own hotel&#39;s data']),
+    ])
+    body = '<main id="main">' + _hero(
+        'AI skills that turn hotel data into a report',
+        'Free, open-source skills for hotel teams. Each takes data you already have and turns it into a short report you can act on.', ctas=False) \
+        + _section('Free to download', '<div class="ohx-biz">%s</div>' % cards
+                   + '<p class="ohx-note">Open source under the MIT licence. These skills were first built for the Chinese market and the Chinese-language channels, so check each README for what it covers. '
+                     'Want one set up for your hotel, or a different skill? Talk to us.</p>') \
+        + _section('How to use them', how, alt=True) \
+        + _talk_strip(ctx) + '</main>'
+    return ('Free AI Skills for Hotels | Oriental Horizon',
+            'Free, open-source AI skills for hotels: competitor rate board, guest review analysis and OTA channel diagnostics.', body, 'skills')
+
+
+def _tools(ctx):
+    body = '<main id="main">' + _hero(
+        'Online AI tools for hotels',
+        'We are building online tools that run in the browser. None is open to the public yet.', ctas=False) \
+        + _section('What to expect', '<p class="oh-lead">The first tool will help hotel teams design a menu. '
+                   'More will follow. Tell us which hotel problem you would most like a tool for - it helps us choose what to build next.</p>') \
+        + _talk_strip(ctx) + '</main>'
+    return ('AI Tools for Hotels | Oriental Horizon',
+            'Online AI tools for hotel teams, in development. Tell us what you would like them to solve.', body, 'tools')
+
+
+def _training(ctx):
+    body = '<main id="main">' + _hero(
+        'AI training for hotel teams',
+        'Courses built around real hotel work: pricing, channels, reviews and guest acquisition.', ctas=False) \
+        + _section('Course path', _cards([
+            ('01', 'Free introductory lesson', ['What an AI skill is and what repetitive hotel work it can take over',
+                                                '4 min 32 s, free, no login. <a href="/training/lesson-01/">Watch it (in Chinese)</a>']),
+            ('02', 'Hands-on lessons', ['Pricing, channels, reviews and guest acquisition, step by step']),
+            ('03', 'Full series', ['A learning path from first steps to daily use, being completed']),
+            ('04', 'Team training', ['Content arranged around your team&#39;s roles and your hotel&#39;s needs']),
+        ]) + '<p class="ohx-note">Our courses are currently recorded in Chinese. We are looking at English subtitles, '
+             'starting with the free introductory lesson. We will list English courses here once they exist.</p>') \
+        + _section('Training for your team', '<p class="oh-lead">We also teach hotel teams in person or online. '
+                   'Tell us your team and what it needs to do better.</p>', alt=True) \
+        + _talk_strip(ctx) + '</main>'
+    return ('AI Training for Hotels | Oriental Horizon',
+            'AI training for hotel teams: pricing, channels, reviews and guest acquisition. Courses are currently in Chinese.', body, 'training')
+
+
+
+# ---- English news, generated only from open-data records that already passed the source/rights gate ----
+_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+_IMPACT = ('A reference point for demand. Compare it with your own source markets, supply and pricing. '
+           'It does not by itself say what rate any one hotel should charge, or what demand looks like elsewhere.')
+
+
+def _period(s):  # '2026-09' -> 'September 2026'
+    y, m = s.split('-')
+    return '%s %s' % (_MONTHS[int(m) - 1], y)
+
+
+def _day(iso):  # '2026-11-30T23:00:00+01:00' -> '30 Nov 2026'
+    y, m, d = iso[:10].split('-')
+    return '%d %s %s' % (int(d), _MONTHS[int(m) - 1][:3], y)
+
+
+def _chg(cur, prev, unit):
+    d = round(cur - prev, 1)
+    return ('up %g%s' % (abs(d), unit)) if d > 0 else (('down %g%s' % (abs(d), unit)) if d < 0 else 'unchanged')
+
+
+def english_news(records):
+    """Return [(date, title, summary, impact, source_name, source_url)] for the open-data sources that have an English source."""
+    out = []
+    for r in records:
+        if r.get('kind') != 'news' or not (r.get('public_approved') and r.get('source_verified') and r.get('status') == 'published'):
+            continue
+        f = r.get('facts') or {}
+        sid = r.get('source_id')
+        try:
+            if sid == 'eurostat_tour_occ_nim':
+                cur, prev = float(f['nights']), float(f['prior_nights'])
+                pct = round((cur / prev - 1) * 100, 1)
+                word = 'up' if pct > 0 else ('down' if pct < 0 else 'flat')
+                title = 'EU hotel nights %s %s%% year on year in %s' % (word, abs(pct), _period(f['period'])) if pct else 'EU hotel nights flat year on year in %s' % _period(f['period'])
+                summ = ('According to Eurostat, hotels and similar accommodation in the EU-27 recorded {c:,} nights spent in {p}, '
+                        'against {q:,} in {pp} ({s}{a}%). Data updated {u}. Calculated by Oriental Horizon from the source data; '
+                        'Eurostat is not responsible for this adaptation.').format(
+                    c=int(cur), q=int(prev), p=_period(f['period']), pp=_period(f['prior']), s='+' if pct > 0 else ('-' if pct < 0 else ''),
+                    a=abs(pct), u=_day(f['updated_original']))
+                src = 'Eurostat'
+            elif sid == 'hk_hotel':
+                cur, prev = float(f['current']), float(f['previous'])
+                title = 'Hong Kong hotel room occupancy %d%% in %s' % (round(cur), _period(f['period']))
+                summ = ('According to the Hong Kong Tourism Board and the Culture, Sports and Tourism Bureau, hotel room occupancy in {p} '
+                        'was {c:g}%, against {q:g}% in {pp}: {ch} points. Source: DATA.GOV.HK; data rights remain with the original owners. '
+                        'Change calculated by Oriental Horizon.').format(p=_period(f['period']), c=cur, q=prev, pp=_period(f['prior']),
+                                                                         ch=_chg(cur, prev, '').replace('up ', 'up ').replace('down ', 'down '))
+                src = 'Hong Kong Tourism Board / DATA.GOV.HK'
+            elif sid == 'sg_hotel':
+                cur, prev = float(f['current']), float(f['previous'])
+                adr, adrp = float(f['adr']), float(f['adr_prior'])
+                title = 'Singapore hotels: average rate S$%g, occupancy %g%% in %s' % (adr, cur, _period(f['period']))
+                summ = ('According to public data from the Singapore Tourism Board and SingStat, licensed hotels in the release averaged S${a:g} '
+                        'a night in {p} (S${ap:g} a year earlier) with average occupancy of {c:g}% ({q:g}% a year earlier, {ch} points). '
+                        'Historical data were revised in November 2026. Compiled by Oriental Horizon.').format(
+                    a=adr, ap=adrp, p=_period(f['period']), c=cur, q=prev, ch=_chg(cur, prev, ''))
+                src = 'Singapore Tourism Board / SingStat via data.gov.sg'
+            else:
+                continue
+        except (KeyError, ValueError, ZeroDivisionError):
+            continue
+        out.append((r['published_at'], title, summ, _IMPACT, src, r.get('rights_url') or r.get('source_url')))
+    return sorted(out, key=lambda x: x[0], reverse=True)
+
+
+# Latest episodes of the English podcast "The Hotel Business" (public feed https://media.rss.com/the-hotel-business/feed.xml,
+# read on 2026-12-21; 17 episodes, 17 Jun 2026 - 7 Sep 2026). Static for now; to be generated from the feed later.
+PODCAST_URL = 'https://rss.com/podcasts/the-hotel-business/'
+PODCAST_EPISODES = [
+    ('7 Sep 2026', 'The Hidden Cost of Cutting Hotel Staff'),
+    ('30 Aug 2026', 'Blackstone&#39;s Hilton Deal'),
+    ('26 Aug 2026', 'Hotel Franchising: Is the Brand Worth It?'),
+    ('21 Aug 2026', 'Hotel Breakfast: Buffet, Semi Buffet, or Set Menu?'),
+    ('18 Aug 2026', 'The Cost of a Bad Hotel Opening'),
+    ('12 Aug 2026', 'Who Controls Demand?'),
+]
+
+
+def _news_cards(ctx):
+    items = english_news(ctx.get('records') or [])
+    if not items:
+        return '<p class="oh-lead">Our English news section is being prepared. New items will appear here as soon as they pass our source checks.</p>'
+    cards = ''.join(
+        '<article class="ohx-card"><span class="ohx-n">%s</span><h3>%s</h3><p>%s</p><p>%s</p>'
+        '<p class="ohx-note" style="margin-top:8px">Source and terms: <a href="%s" target="_blank" rel="noopener">%s</a></p></article>'
+        % (_day(d), ti, su, im, url, src) for d, ti, su, im, src, url in items)
+    return ('<div class="ohx-biz">%s</div><p class="ohx-note">We publish only items from sources whose terms allow it, '
+            'and we say where every number comes from. More sources are being added.</p>' % cards)
+
+
+def _news(ctx):
+    eps = ''.join('<li style="padding:6px 0;border-bottom:1px solid #D9DDD8"><b style="display:inline-block;min-width:110px;color:#7A5514">%s</b>%s</li>' % (d, t) for d, t in PODCAST_EPISODES)
+    body = '<main id="main">' + _hero(
+        'News and insights for hotel business',
+        'What is changing in hotel demand, distribution and technology, and what it means for the hotel business.', ctas=False) \
+        + _section('Industry news', _news_cards(ctx)) \
+        + _section('Podcast: The Hotel Business', '<p class="oh-lead">The Hotel Business breaks down why hotels make money and why they '
+                   'don&#39;t. Hosted by hotel revenue strategist Ludan Zhang. In English.</p>'
+                   '<ul style="list-style:none;padding:0;margin:0 0 18px;display:block;max-width:760px">%s</ul>'
+                   '<div class="ohx-links"><a href="%s" target="_blank" rel="noopener">Listen to all episodes \u2192</a></div>' % (eps, PODCAST_URL), alt=True) \
+        + _talk_strip(ctx) + '</main>'
+    return ('Hotel News and Podcast | Oriental Horizon',
+            'Hotel business news and The Hotel Business, an English podcast on why hotels make money and why they do not.', body, 'news')
+
+
+def _about(ctx):
+    body = '<main id="main">' + _hero(
+        'About Oriental Horizon',
+        'We help small and mid-size hotels and B&amp;Bs use professional tools to price right, find more guests and keep more profit.', ctas=False) \
+        + _section('Our founder', '<div class="ohx-stats">'
+                   '<div class="ohx-stat"><div class="n">13 <small>yrs</small></div><div class="d">Zhang Ludan&#39;s hospitality experience</div></div>'
+                   '</div><p class="oh-lead" style="margin-top:16px">Zhang Ludan has worked in revenue management, pricing, channels and sales for international hotel groups '
+                   'including Hilton, IHG, Hyatt and Accor, and has managed independent hotels and B&amp;Bs.</p>') \
+        + '<section class="oh-section alt" id="contact"><div class="wrap"><div class="oh-sec-head"><h2>Contact</h2></div>' \
+          '<p class="oh-lead">Tell us about your hotel. Use any of these.</p>' \
+          '<div class="ohx-biz">' \
+          '<article class="ohx-card"><h3>Email</h3><p><a href="mailto:%(email)s">%(email)s</a></p></article>' \
+          '<article class="ohx-card"><h3>WhatsApp</h3><p><a href="%(whatsapp_link)s" target="_blank" rel="noopener">%(whatsapp)s</a></p></article>' \
+          '<article class="ohx-card"><h3>LinkedIn</h3><p><a href="%(linkedin)s" target="_blank" rel="noopener">linkedin.com/in/ludan-zhang54</a></p></article>' \
+          '</div></div></section></main>' % ctx
+    return ('About Oriental Horizon | Hotel AI, Training and Consulting',
+            'Oriental Horizon: hotel pricing, channel and sales expertise from international hotel groups, applied with AI. Contact us.', body, 'about')
+
+
+_PAGES = {
+    '/en/consulting/': _consulting,
+    '/en/skills/': _skills,
+    '/en/tools/': _tools,
+    '/en/training/': _training,
+    '/en/news/': _news,
+    '/en/about/': _about,
+}
+
+
+def _home(ctx):
+    """Existing English home content (frag/en.html); only its internal links are pointed to English pages."""
+    body = open(os.path.join(ctx['frag_dir'], 'en.html'), encoding='utf-8').read()
+    body = (body.replace('href="/about/"', 'href="/en/about/"')
+                .replace('href="/consult/"', 'href="/en/consulting/"')
+                .replace('See case studies &rarr;', 'How we work &rarr;').replace('See case studies →', 'How we work →')
+                .replace('Past hotel management cases are shown on the consulting and about pages.', 'Read how we work on the consulting page.')
+                .replace('<h3>Hotel smart pricing system (RMS)</h3>', '<h3>Hotel smart pricing system (RMS) <small>(in development)</small></h3>')
+                )
+    cta = ('<div class="oh-hero-cta"><a class="primary-action" href="/en/consulting/">Talk to us</a>'
+           '<a class="outline-action" href="/en/news/">Read the news</a></div>')
+    hero_end = 'Smart pricing</li></ul>'
+    assert hero_end in body
+    body = body.replace(hero_end, hero_end + cta, 1)
+    return ('Oriental Horizon | Hotel AI, training and consulting',
+            'Oriental Horizon helps hotels use AI in pricing, distribution, reviews and sales, with diagnostics, training and hands-on support.', body, 'home')
+
+
+# ---------------------------------------------------------------- member pages (English): email + password
+
+SUBSCRIBE_LIVE = False   # flip to True only after the new backend (/register/email) is deployed and tested
+
+_REG_BODY = '''
+<main id="main" class="oh-page"><div class="wrap"><div class="auth-wrap">
+<div class="auth-card" id="regCard">
+<h1>Get our newsletter</h1>
+<p class="lead">Hotel business news, insights and new AI skills, by email. Leave your first name and email. No password, no account to log in to.</p>
+<form id="regForm" novalidate>
+  <div class="auth-row"><label for="fName">First name</label><input id="fName" name="name" maxlength="30" autocomplete="given-name" required></div>
+  <div class="auth-row"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" maxlength="100" autocomplete="email" required></div>
+  <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+  <p class="auth-err" id="regErr" hidden></p>
+  <button class="primary-action" type="submit" style="width:100%">Subscribe</button>
+  <p class="auth-tip">By subscribing you agree to receive our newsletter by email. You can unsubscribe at any time. See our <a href="/en/privacy/">Privacy Policy</a>.</p>
+</form>
+</div>
+<div class="auth-card auth-success" id="regOk" hidden>
+<h2>Thank you</h2>
+<p class="lead">You are on our list. We will email you when we have something worth reading.</p>
+<a class="primary-action" href="/en/" style="display:inline-flex;width:100%;margin-top:8px">Back to the website</a>
+</div>
+</div></div></main>'''
+
+_REG_FALLBACK = '''
+<main id="main" class="oh-page"><div class="wrap"><div class="auth-wrap">
+<div class="auth-card">
+<h1>Get our newsletter</h1>
+<p class="lead">Hotel business news, insights and new AI skills, by email. The sign-up form opens very soon. Until then, email us your first name and we will add you.</p>
+<a class="primary-action" href="mailto:%(email)s?subject=Subscribe%%20to%%20the%%20newsletter" style="display:inline-flex;width:100%%;margin-top:8px">Email us to subscribe</a>
+<p class="auth-tip">We use your name and email only to send the newsletter, and you can unsubscribe at any time. See our <a href="/en/privacy/">Privacy Policy</a>.</p>
+<p class="auth-alt"><a href="/en/">Back to the website</a></p>
+</div>
+</div></div></main>'''
+
+_REG_JS = '''<script>
+(function(){
+  var GW=%(gw)s;
+  var form=document.getElementById('regForm'), err=document.getElementById('regErr');
+  var msg={NAME_REQUIRED:'Please enter your first name.',EMAIL_INVALID:'Please enter a valid email address.',RATE_LIMIT:'Too many attempts. Please try again in a minute.',
+    REGISTER_SAVE_RETRY:'Subscribing was not completed. Please try again later.',NOT_ALLOWED:'This email cannot be used here. Please contact us.',FORBIDDEN_ORIGIN:'Subscribing is not available from this address.'};
+  function show(t){ err.hidden=false; err.textContent=t; }
+  form.addEventListener('submit',function(e){
+    e.preventDefault(); err.hidden=true;
+    var name=form.name.value.trim(), email=form.email.value.trim();
+    if(!name||!email){ show('Please enter your first name and email.'); return; }
+    fetch(GW+'/register/email',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,email:email,website:form.website.value})})
+      .then(function(r){return r.json().then(function(j){return {s:r.status,j:j};});})
+      .then(function(res){
+        if(res.s===200){ document.getElementById('regCard').hidden=true; document.getElementById('regOk').hidden=false; return; }
+        show(msg[res.j&&res.j.error]||'Subscribing failed. Please try again later.');
+      }).catch(function(){ show('Network error. Please try again.'); });
+  });
+})();
+</script>'''
+
+_LOGIN_BODY = '''
+<main id="main" class="oh-page"><div class="wrap">
+<div class="auth-wrap"><div class="auth-card">
+<h1>Member Login</h1>
+<p class="lead">Log in with the email you used to join. No password needed.</p>
+<form id="loginForm" novalidate>
+  <div class="auth-row"><label for="lEmail">Email</label><input id="lEmail" name="email" type="email" maxlength="100" autocomplete="email" required></div>
+  <p class="auth-err" id="loginErr" hidden></p>
+  <button class="primary-action" type="submit" style="width:100%">Log in</button>
+</form>
+<p class="auth-alt">Not a member yet? <a href="/en/register/">Join Free</a></p>
+</div></div>
+</main>'''
+
+_LOGIN_JS = '''<script>
+(function(){
+  var GW=%(gw)s;
+  var form=document.getElementById('loginForm'), err=document.getElementById('loginErr');
+  var msg={EMAIL_INVALID:'Please enter a valid email address.',NOT_FOUND:'We could not find this email. Please join free first.',RATE_LIMIT:'Too many attempts. Please try again in a minute.'};
+  form.addEventListener('submit',function(e){
+    e.preventDefault(); err.hidden=true;
+    var email=form.email.value.trim();
+    fetch(GW+'/login/email',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email})})
+      .then(function(r){return r.json().then(function(j){return {s:r.status,j:j};});})
+      .then(function(res){
+        if(res.s===200){ location.href='/en/'; return; }
+        err.hidden=false; err.textContent=msg[res.j&&res.j.error]||'Login failed. Please try again later.';
+      }).catch(function(){ err.hidden=false; err.textContent='Network error. Please try again.'; });
+  });
+})();
+</script>'''
+
+
+# ---------------------------------------------------------------- privacy policy and unsubscribe (English)
+
+_PRIVACY_BODY = '''
+<style>.pp h1{font-size:1.7rem;margin:0 0 6px}.pp h2{font-size:1.1rem;margin:22px 0 4px}.pp p{margin:0 0 8px;font-size:15px}</style>
+<main id="main" class="oh-page"><div class="wrap pp" style="max-width:760px;margin:32px auto;padding:0 18px;line-height:1.7">
+<h1>Privacy Policy</h1>
+<p><small>Last updated: December 2026. English summary for visitors of the English site.</small></p>
+<h2>Who we are</h2>
+<p>Beijing Oriental Horizon Hotel Service Co., Ltd. (&ldquo;Oriental Horizon&rdquo;), Beijing, China. Contact: <a href="mailto:%(email)s">%(email)s</a>.</p>
+<h2>What we collect</h2>
+<p>If you subscribe to our newsletter, we collect your first name and your email address, and the time you subscribed. That is all. We do not ask for a password, a phone number or payment details. If you email us, we keep that correspondence.</p>
+<h2>What we use it for</h2>
+<p>We use your first name and email address only to send you our newsletter (hotel business news, insights and new AI skills and lessons) and to answer you if you write to us. We do not sell your details and we do not share them with other companies for their own marketing.</p>
+<h2>Where it is stored</h2>
+<p>Subscriber details are stored in a database hosted in mainland China (Tencent CloudBase, Shanghai region). By subscribing you understand that your details are processed there. We will use a separate email-sending service when the newsletter starts; we will name it here before we do.</p>
+<h2>How long we keep it</h2>
+<p>We keep your details until you unsubscribe or ask us to delete them. After you unsubscribe we stop emailing you; we may keep a minimal record that you unsubscribed so that we do not email you again.</p>
+<h2>Unsubscribe and your choices</h2>
+<p>Every newsletter will contain an unsubscribe link, and one click is enough. You can also email <a href="mailto:%(email)s">%(email)s</a> to ask us to access, correct or delete your details, and we will respond within 30 days.</p>
+<h2>Cookies and tracking</h2>
+<p>Subscribing does not set a cookie or create an account. This site does not use advertising or analytics trackers.</p>
+<h2>Changes</h2>
+<p>If we change this policy we will update the date above. The full Chinese-language policy at <a href="/privacy/">/privacy/</a> covers the Chinese member site.</p>
+</div></main>'''
+
+_UNSUB_BODY = '''
+<main id="main" class="oh-page"><div class="wrap"><div class="auth-wrap">
+<div class="auth-card" id="uCard">
+<h1>Unsubscribe</h1>
+<p class="lead" id="uLead">Stop receiving the Oriental Horizon newsletter.</p>
+<p class="auth-err" id="uErr" hidden></p>
+<button class="primary-action" id="uBtn" type="button" style="width:100%" hidden>Unsubscribe</button>
+<p class="auth-alt"><a href="/en/">Back to the website</a></p>
+</div>
+</div></div></main>'''
+
+_UNSUB_JS = '''<script>
+(function(){
+  var GW=%(gw)s, q=new URLSearchParams(location.search), e=q.get('e')||'', t=q.get('t')||'';
+  var lead=document.getElementById('uLead'), err=document.getElementById('uErr'), btn=document.getElementById('uBtn');
+  if(!e||!t){ lead.textContent='This link is incomplete. Please use the unsubscribe link in your email, or write to us and we will remove you.'; return; }
+  lead.textContent='Unsubscribe '+e+' from the Oriental Horizon newsletter?';
+  btn.hidden=false;
+  btn.addEventListener('click',function(){
+    btn.disabled=true; err.hidden=true;
+    fetch(GW+'/unsubscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:e,t:t})})
+      .then(function(r){return r.json().then(function(j){return {s:r.status,j:j};});})
+      .then(function(res){
+        if(res.s===200){ lead.textContent='You have been unsubscribed. You will not receive any more newsletters.'; btn.hidden=true; return; }
+        btn.disabled=false; err.hidden=false;
+        err.textContent=(res.j&&res.j.error==='BAD_TOKEN')?'This link is not valid. Please use the link in your email, or write to us.':'Something went wrong. Please try again later, or write to us.';
+      }).catch(function(){ btn.disabled=false; err.hidden=false; err.textContent='Network error. Please try again.'; });
+  });
+})();
+</script>'''
+
+def _member_pages(ctx):
+    ap, css = ctx['auth_page'], ctx['auth_css']
+    ap('en/register/index.html', 'Subscribe | Oriental Horizon',
+       'Subscribe to the Oriental Horizon newsletter with your first name and email.',
+       (_REG_BODY + css + _REG_JS % {'gw': repr(ctx['gw'])}) if SUBSCRIBE_LIVE else (_REG_FALLBACK % {'email': ctx['email']} + css),
+       extra_head=ctx['register_head'], lang='en')
+    ap('en/privacy/index.html', 'Privacy Policy | Oriental Horizon',
+       'How Oriental Horizon handles the first name and email you give us when you subscribe.',
+       _PRIVACY_BODY % {'email': ctx['email']}, lang='en')
+    ap('en/unsubscribe/index.html', 'Unsubscribe | Oriental Horizon', 'Unsubscribe from the Oriental Horizon newsletter.',
+       _UNSUB_BODY + css + _UNSUB_JS % {'gw': repr(ctx['gw'])}, extra_head=ctx['register_head'], lang='en')
+    ap('en/login/index.html', 'Oriental Horizon', 'Oriental Horizon',
+       '<main id="main" class="oh-page"><div class="wrap"><p class="oh-lead">Free content on this site needs no login. <a href="/en/">Back to the website</a></p></div></main>'
+       '<script>location.replace("/en/")</script>', extra_head=ctx['register_head'], lang='en')
+
+
+def build(page, ctx):
+    """Write all English pages. `page` is build_site.page; ctx carries site constants."""
+    site_base = ctx['site_base']
+    for en_path, fn in [('/en/', _home)] + list(_PAGES.items()):
+        title, desc, body, cur = fn(ctx)
+        zh = EN_TO_ZH.get(en_path)
+        page(en_path.strip('/') + '/index.html', title, desc, body, cur=cur,
+             extra_head=_head(site_base, en_path, title, desc), lang='en', alt_href=zh or '/')
+    _member_pages(ctx)
