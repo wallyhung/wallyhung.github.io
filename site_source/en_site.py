@@ -301,6 +301,27 @@ AI_NEWS = [
 ]
 
 
+def _headline_list():
+    """Auto-collected headlines (content/en_ai_news.json, refreshed daily by a GitHub Action). Headline, outlet and link only."""
+    import json, html as _h
+    fp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'content', 'en_ai_news.json')
+    try:
+        data = json.load(open(fp, encoding='utf-8'))
+    except Exception:
+        return ''
+    rows = ''.join(
+        '<li style="padding:9px 0;border-bottom:1px solid #D9DDD8"><b style="color:#7A5514;display:inline-block;min-width:96px">%s</b>'
+        '<a href="%s" target="_blank" rel="noopener nofollow">%s</a> <span style="color:#52625F">&middot; %s</span></li>'
+        % (_day(r['date']), _h.escape(r['url'], quote=True), _h.escape(r['title']), _h.escape(r['source']))
+        for r in data.get('items', []))
+    if not rows:
+        return ''
+    return ('<ul style="list-style:none;padding:0;margin:0 0 12px;max-width:900px">%s</ul>'
+            '<p class="ohx-note">Headlines from other publishers, collected automatically each day and shown with a link. '
+            'We list items about AI in sales, distribution and revenue first. We do not copy their text and have not checked their claims. Updated %s.</p>'
+            % (rows, _day(data.get('updated', '2026-01-01'))))
+
+
 def _ai_news_cards():
     cards = ''.join(
         '<article class="ohx-card"><span class="ohx-n">%s</span><h3>%s</h3><p>%s</p><p><b>Why it matters: </b>%s</p>'
@@ -331,12 +352,13 @@ def _news(ctx):
     body = '<main id="main">' + _hero(
         'News and insights for hotel business',
         'What is changing in hotel demand, distribution and technology, and what it means for the hotel business.', ctas=False) \
-        + _section('Hotel AI news', _ai_news_cards()) \
-        + _section('Market data', _news_cards(ctx), alt=True) \
+        + (_section('Hotel AI: sales, distribution and revenue', _headline_list()) if _headline_list() else '') \
+        + _section('Company announcements we read in full', _ai_news_cards(), alt=True) \
+        + _section('Market data', _news_cards(ctx)) \
         + _section('Podcast: The Hotel Business', '<p class="oh-lead">The Hotel Business breaks down why hotels make money and why they '
                    'don&#39;t. Hosted by hotel revenue strategist Ludan Zhang. In English.</p>'
                    '<ul style="list-style:none;padding:0;margin:0 0 18px;display:block;max-width:760px">%s</ul>'
-                   '<div class="ohx-links"><a href="%s" target="_blank" rel="noopener">Listen on RSS.com \u2192</a><a href="%s" target="_blank" rel="noopener">Apple Podcasts \u2192</a></div>' % (eps, PODCAST_URL, PODCAST_APPLE)) \
+                   '<div class="ohx-links"><a href="%s" target="_blank" rel="noopener">Listen on RSS.com \u2192</a><a href="%s" target="_blank" rel="noopener">Apple Podcasts \u2192</a></div>' % (eps, PODCAST_URL, PODCAST_APPLE), alt=True) \
         + _talk_strip(ctx) + '</main>'
     return ('Hotel News and Podcast | Oriental Horizon',
             'Hotel business news and The Hotel Business, an English podcast on why hotels make money and why they do not.', body, 'news')
@@ -350,10 +372,10 @@ def _about(ctx):
                    '<img class="oh-person-img" src="/assets/img/team/zhang-ludan.webp" alt="Portrait of Ludan Zhang, founder of Oriental Horizon" width="360" height="450" loading="lazy">'
                    '<div class="oh-person-info"><div class="oh-person-hd"><span class="oh-person-role">Founder &middot; CEO</span><h3>Ludan Zhang</h3></div>'
                    '<div class="oh-timeline">'
-                   '<span>13 years in the hotel industry</span>'
-                   '<span>Work with Hilton, IHG, Hyatt, Accor, Conrad, Nikko, Sofitel</span>'
-                   '<span>Former Director of Revenue at a five-star hotel in Singapore</span>'
-                   '<span>Bachelor&#39;s in hotel management, Stenden University, the Netherlands; MBA, National University of Singapore</span>'
+                   '<span>13 years in hotel revenue management, 2013 to 2026</span>'
+                   '<span>Director of Revenue Management at The Standard, Singapore (2024&ndash;2026), Sofitel Singapore Sentosa, InterContinental Beijing Sanlitun and Niccolo Suzhou</span>'
+                   '<span>Hilton: Cluster Revenue Manager for Southeast Asia, including Conrad Singapore and Conrad Maldives; earlier Hilton Yantai and Hilton Beijing Wangfujing</span>'
+                   '<span>Bachelor&#39;s in hotel management, Stenden University, the Netherlands; MBA, NUS Business School, Singapore</span>'
                    '<span>Has worked with 30+ hotels, from first-tier to third-tier cities in China and in Southeast Asia</span>'
                    '</div><p class="oh-person-focus"><b>Focus: </b>Revenue management, pricing, channels and sales, business diagnosis</p></div>'
                    '</article></div>') \
