@@ -163,10 +163,22 @@ def i18n(lang):
     )
 
 
-def page(path, title, desc, body, cur='', extra_head='', lang='zh', alt_href=None):
+ZH_TO_EN = {'index.html': ('/', '/en/'), 'consult/index.html': ('/consult/', '/en/consulting/'),
+            'skills/index.html': ('/skills/', '/en/skills/'), 'training/index.html': ('/training/', '/en/training/'),
+            'news/index.html': ('/news/', '/en/news/'), 'about/index.html': ('/about/', '/en/about/')}
+
+
+def page(path, title, desc, body, cur='', extra_head='', lang='zh', alt_href=None, alt_text=None):
     t = i18n(lang)
+    if lang == 'zh' and path in ZH_TO_EN:
+        zh_url, en_url = ZH_TO_EN[path]
+        alt_href = alt_href or en_url
+        extra_head += ('<link rel="alternate" hreflang="zh-Hans" href="%s%s"><link rel="alternate" hreflang="en" href="%s%s">'
+                       % (SITE_BASE, zh_url, SITE_BASE, en_url))
     if alt_href:
         t = dict(t, lang_href=alt_href)
+    if alt_text:
+        t = dict(t, lang_text=alt_text)
     head = HEAD.format(title=title, desc=desc, nav=nav(cur, lang), quick_nav=quick_nav(lang), extra_head=extra_head,
                        lang=lang, gw=GW, login_href=t['login_href'], og_image=(SITE_BASE + '/assets/img/share-en.png' if lang == 'en' else SHARE_IMG),
                        **{k: t[k] for k in ('logo_aria', 'home_href', 'lang_href', 'lang_switch', 'lang_text', 'join_btn', 'login_btn', 'account_btn', 'burger_aria')})
