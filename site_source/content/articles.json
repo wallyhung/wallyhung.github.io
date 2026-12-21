@@ -2491,5 +2491,101 @@
       "yoy_pct": "6"
     },
     "approval_basis": "automatic_source_and_fact_tripcom_v1"
+  },
+  {
+    "id": "prnasia-561154",
+    "kind": "news",
+    "title": "苍山洱海间再添生活方式新地标，希尔顿格芮精选品牌首入云南",
+    "summary": "企业新闻稿（来源：美通社）。公告要点：希尔顿集团（Nasdaq: HLT）今日宣布，大理那山那海酒店，希尔顿格芮精选于苍山山腰、洱海之滨开门迎客。以上为企业披露，非独立调查结果；详情以原文为准。",
+    "impact": "关注新增供给所在商圈、房型与目标客群；可能影响同类酒店的竞争组合，但不能仅凭公告判断入住率或房价。",
+    "source_name": "美通社（企业新闻稿）",
+    "source_url": "https://www.prnasia.com/story/561154-1.shtml",
+    "category": "品牌与供给",
+    "published_at": "2026-12-18T12:00:00+08:00",
+    "original_date_type": "rss_publication_datetime",
+    "status": "published",
+    "public_approved": true,
+    "source_verified": true,
+    "source_id": "prnasia_hotel",
+    "rights_url": "https://www.prnasia.com/products/FAQ/",
+    "facts": {
+      "headline": "苍山洱海间再添生活方式新地标，希尔顿格芮精选品牌首入云南",
+      "publication": "2026-12-18T12:00:00+08:00",
+      "category": "品牌与供给",
+      "short_fact": "希尔顿集团（Nasdaq: HLT）今日宣布，大理那山那海酒店，希尔顿格芮精选于苍山山腰、洱海之滨开门迎客"
+    },
+    "approval_basis": "automatic_prnasia_corporate_release_v1"
+  },
+  {
+    "id": "prnasia-561036",
+    "kind": "news",
+    "title": "希尔顿集团持续扩大大中华区奢华及生活方式酒店布局",
+    "summary": "企业新闻稿（来源：美通社）。公告要点：希尔顿集团（Nasdaq: HLT）今日宣布，其在大中华区市场的奢华及生活方式酒店布局持续取得重要进展。以上为企业披露，非独立调查结果；详情以原文为准。",
+    "impact": "关注新增供给所在商圈、房型与目标客群；可能影响同类酒店的竞争组合，但不能仅凭公告判断入住率或房价。",
+    "source_name": "美通社（企业新闻稿）",
+    "source_url": "https://www.prnasia.com/story/561036-1.shtml",
+    "category": "品牌与供给",
+    "published_at": "2026-12-17T18:08:00+08:00",
+    "original_date_type": "rss_publication_datetime",
+    "status": "published",
+    "public_approved": true,
+    "source_verified": true,
+    "source_id": "prnasia_hotel",
+    "rights_url": "https://www.prnasia.com/products/FAQ/",
+    "facts": {
+      "headline": "希尔顿集团持续扩大大中华区奢华及生活方式酒店布局",
+      "publication": "2026-12-17T18:08:00+08:00",
+      "category": "品牌与供给",
+      "short_fact": "希尔顿集团（Nasdaq: HLT）今日宣布，其在大中华区市场的奢华及生活方式酒店布局持续取得重要进展"
+    },
+    "approval_basis": "automatic_prnasia_corporate_release_v1"
+  },
+  {
+    "id": "prnasia-560966",
+    "kind": "news",
+    "title": "成都天府新区万丽酒店于蓉城会展核心区闪耀启幕",
+    "summary": "企业新闻稿（来源：美通社）。公告要点：万豪旅享家旗下超30个卓越酒店品牌之一的万丽酒店今日宣布，成都天府新区万丽酒店闪耀启幕。以上为企业披露，非独立调查结果；详情以原文为准。",
+    "impact": "关注新增供给所在商圈、房型与目标客群；可能影响同类酒店的竞争组合，但不能仅凭公告判断入住率或房价。",
+    "source_name": "美通社（企业新闻稿）",
+    "source_url": "https://www.prnasia.com/story/560966-1.shtml",
+    "category": "品牌与供给",
+    "published_at": "2026-12-17T11:31:00+08:00",
+    "original_date_type": "rss_publication_datetime",
+    "status": "published",
+    "public_approved": true,
+    "source_verified": true,
+    "source_id": "prnasia_hotel",
+    "rights_url": "https://www.prnasia.com/products/FAQ/",
+    "facts": {
+      "headline": "成都天府新区万丽酒店于蓉城会展核心区闪耀启幕",
+      "publication": "2026-12-17T11:31:00+08:00",
+      "category": "品牌与供给",
+      "short_fact": "万豪旅享家旗下超30个卓越酒店品牌之一的万丽酒店今日宣布，成都天府新区万丽酒店闪耀启幕"
+    },
+    "approval_basis": "automatic_prnasia_corporate_release_v1"
+  },
+  {
+    "id": "prnasia-560899",
+    "kind": "news",
+    "title": "世界在等着你：Accor公布了其2027年部分最引人注目的开业酒店",
+    "summary": "企业新闻稿（来源：美通社）。公告要点：全球领先的酒店集团Accor展望新的一年非凡旅行体验，公布了其2027年最受期待的开业酒店。以上为企业披露，非独立调查结果；详情以原文为准。",
+    "impact": "关注新增供给所在商圈、房型与目标客群；可能影响同类酒店的竞争组合，但不能仅凭公告判断入住率或房价。",
+    "source_name": "美通社（企业新闻稿）",
+    "source_url": "https://www.prnasia.com/story/560899-1.shtml",
+    "category": "品牌与供给",
+    "published_at": "2026-12-16T23:00:00+08:00",
+    "original_date_type": "rss_publication_datetime",
+    "status": "published",
+    "public_approved": true,
+    "source_verified": true,
+    "source_id": "prnasia_hotel",
+    "rights_url": "https://www.prnasia.com/products/FAQ/",
+    "facts": {
+      "headline": "世界在等着你：Accor公布了其2027年部分最引人注目的开业酒店",
+      "publication": "2026-12-16T23:00:00+08:00",
+      "category": "品牌与供给",
+      "short_fact": "全球领先的酒店集团Accor展望新的一年非凡旅行体验，公布了其2027年最受期待的开业酒店"
+    },
+    "approval_basis": "automatic_prnasia_corporate_release_v1"
   }
 ]
