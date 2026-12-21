@@ -1,0 +1,77 @@
+"""Autonomous content transaction using the ONE versioned content store.
+Outputs a staged JSON file only. Does not mutate the source or deploy.
+Enable each verified source once; no daily human approvals.
+"""
+import argparse, json, os, sys, tempfile
+from pathlib import Path
+from datetime import datetime, timezone
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from content_support import validate, fingerprint, title_key
+from autonomous_news import read_source, extract, draft, prepare_release
+from regional_news import live as regional_live, merge as regional_merge
+from autonomous_podcast import FEED, permitted, get, extract as podcast_extract
+
+def merge_owned(existing,xml,enabled=False,now=None):
+    now=now or datetime.now(timezone.utc)
+    candidates=podcast_extract(xml,now)
+    if not enabled: return list(existing),0
+    rows=list(existing)
+    approved=[x for x in existing if x['kind']=='insight' and x.get('status')=='published' and x.get('public_approved')]
+    ids={x['id'] for x in existing if x['kind']=='insight'}
+    urls={fingerprint(x) for x in approved}
+    # Preserve manually approved cross-platform articles; titles alone never hide distinct RSS items.
+    manual=[x for x in approved if not x['id'].startswith('xmly-')]
+    count=0
+    for item in candidates:
+        validate(item,now)
+        if item['id'] in ids or fingerprint(item) in urls: continue
+        from datetime import timedelta
+        match=[x for x in manual if title_key(x['title'])==title_key(item['title']) and abs(datetime.fromisoformat(x['published_at'])-datetime.fromisoformat(item['published_at']))<=timedelta(days=1)]
+        if len(match)==1: continue
+        r={**item,'status':'published','public_approved':True,'source_verified':True,'approval_basis':'owner_public_feed_v2'}
+        rows.append(r); ids.add(r['id']); urls.add(fingerprint(r)); count+=1
+    return rows,count
+
+def transaction(existing,enable_news,enable_podcast,news_provider=read_source,podcast_provider=None,regional_provider=regional_live):
+    rows=list(existing); log={}
+    for x in rows: validate(x)
+    if len({(x['kind'],x['id']) for x in rows})!=len(rows): raise ValueError('Baseline duplicate IDs')
+    if enable_news:
+        try:
+            data,sha=news_provider(); r=draft(extract(data)); rows,mode=prepare_release(rows,data,r,True)
+            log['news']={'status':mode,'source_sha256':sha}
+        except Exception as e:
+            log['news']={'status':'skipped','reason':type(e).__name__+': '+str(e)[:150]}
+        for source in ('hk_hotel','sg_hotel'):
+            try:
+                r,sha=regional_provider(source); rows,mode=regional_merge(rows,r)
+                log[source]={'status':mode,'source_sha256':sha}
+            except Exception as e:
+                log[source]={'status':'skipped','reason':type(e).__name__+': '+str(e)[:150]}
+    if enable_podcast:
+        try:
+            if podcast_provider is None:
+                permitted(FEED); xml=get(FEED)
+            else: xml=podcast_provider()
+            rows,count=merge_owned(rows,xml,True)
+            log['podcast']={'status':'added' if count else 'unchanged','count':count}
+        except Exception as e:
+            log['podcast']={'status':'skipped','reason':type(e).__name__+': '+str(e)[:150]}
+    return rows,log
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument('--current',required=True,type=Path); p.add_argument('--staged',required=True,type=Path)
+    p.add_argument('--enable-news',action='store_true');p.add_argument('--enable-podcast',action='store_true')
+    a=p.parse_args()
+    if a.current.resolve()==a.staged.resolve() or a.staged.exists(): raise ValueError('Staging must be new and separate')
+    before=a.current.read_bytes(); old=json.loads(before)
+    rows,log=transaction(old,a.enable_news,a.enable_podcast)
+    a.staged.parent.mkdir(parents=True,exist_ok=True)
+    tmp=a.staged.with_suffix('.tmp')
+    if tmp.exists(): raise ValueError('Staging temp exists')
+    tmp.write_text(json.dumps(rows,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    os.replace(tmp,a.staged)
+    assert a.current.read_bytes()==before
+    print(json.dumps({'changed':rows!=old,'records_before':len(old),'records_after':len(rows),'sources':log,'source_preserved':True},ensure_ascii=False))
+if __name__=='__main__': main()
+

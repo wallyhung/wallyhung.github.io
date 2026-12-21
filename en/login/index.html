@@ -63,8 +63,17 @@
             }
             try{
               var u=new URL(n, location.origin);
-              if(u.origin!==location.origin) return null;
-              return u.pathname+u.search+u.hash;
+              if(u.origin!==location.origin || u.username || u.password) return null;
+              if(n.slice(0,2)==='//') return null;
+              var p=u.pathname;
+              for(var depth=0;depth<8;depth++){
+                if(/%2f|%5c|%0[0-9a-f]|%1[0-9a-f]|%7f/i.test(p)) return null;
+                var decoded=decodeURIComponent(p);
+                if(decoded===p) break;
+                p=decoded;
+              }
+              if(/%[0-9a-f]{2}/i.test(p)) return null;
+              return u.href;
             }catch(e){ return null; }
           }
           var n=safeNext(new URLSearchParams(location.search).get('next')||'');

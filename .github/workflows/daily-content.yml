@@ -1,0 +1,78 @@
+name: Daily content check
+
+on:
+  schedule:
+    - cron: '15 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: oh-daily-content
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+
+      - name: Check qualified new content
+        id: stage
+        run: |
+          python3 site_source/tools_content/stage_release.py \
+            --source site_source --current . \
+            --output "$RUNNER_TEMP/oh-stage" \
+            --enable-news --enable-podcast | tee "$RUNNER_TEMP/stage-result.json"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          r = json.loads((Path(os.environ['RUNNER_TEMP'])/'stage-result.json').read_text(encoding='utf-8-sig'))
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
+              f.write('```json\n'+json.dumps(r, ensure_ascii=False, indent=2)+'\n```\n')
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as f:
+              f.write('changed='+str(bool(r.get('changed'))).lower()+'\n')
+          PY
+
+      - name: Apply verified content patch
+        if: steps.stage.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          python3 site_source/tools_content/apply_stage.py \
+            --source site_source --current . --patch "$RUNNER_TEMP/oh-stage"
+          python3 - <<'PY'
+          import os, json, subprocess
+          from pathlib import Path
+          m = json.loads((Path(os.environ['RUNNER_TEMP'])/'oh-stage'/'manifest.json').read_text(encoding='utf-8'))
+          paths = ['site_source/content/articles.json'] + [x['path'] for x in m['pages']]
+          subprocess.run(['git', 'add', '--', *paths], check=True)
+          staged = subprocess.check_output(['git', 'diff', '--cached', '--name-only', '-z']).decode().strip('\0').split('\0')
+          if set(staged) != set(paths):
+              raise SystemExit('Unexpected staged paths: '+repr(set(staged)^set(paths)))
+          print('staged', len(staged), 'files')
+          PY
+
+      - name: Commit and request Pages build
+        if: steps.stage.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update qualified public hotel content"
+          git push origin HEAD:refs/heads/main
+          # GITHUB_TOKEN commits do not trigger a Pages build on branch publishing; request it explicitly.
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" --jq '{status,message}'
