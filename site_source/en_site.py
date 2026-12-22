@@ -120,7 +120,7 @@ def _consulting(ctx):
             'Practical hotel consulting on pricing, channels, sales and profit: diagnostics, team training and ongoing support.', body, 'consult')
 
 
-# H03 (OTA channel diagnostic) is held back until its review is fixed
+# Only the skills she has published on GitHub (ludanzhang54) are offered here
 READY_SKILLS = ('hotel-competitor-price-survey', 'hotel-review-analysis', 'hotel-sales-prospecting-intl', 'hotel-xiaohongshu-content-pack')
 
 
@@ -144,9 +144,6 @@ def _skills(ctx):
         ('Xiaohongshu (RED) post pack', 'hotel-xiaohongshu-content-pack',
          'Turns a hotel or guesthouse brief into a note for Xiaohongshu (RED), a Chinese social app where travellers look for places to stay: title, text, tags, a banned-word check and a cover image.',
          ['It never publishes for you: you paste and post it yourself', 'The files it saves have Chinese names, ready for the app']),
-        ('OTA channel diagnostic', 'hotel-ota-channel-diagnosis',
-         'With the hotel&#39;s consent, an AI assistant reads the hotel&#39;s own booking-platform back offices and turns the numbers into one cross-channel workbook and a one-to-two-page diagnosis.',
-         ['Use it only if the owner or general manager agrees to an AI reading the back offices', 'Your own staff log in themselves; you never give your passwords to the assistant']),
     ]
     cards = ''.join(
         '<article class="ohx-card"><h3>%s</h3><p>%s</p><ul style="margin:10px 0 0;padding-left:18px;line-height:1.6;font-size:15px">%s</ul>'
