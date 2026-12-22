@@ -31,7 +31,7 @@ def _head(site_base, en_path, title, desc):
     out = ['<style>@media(min-width:1001px){html[lang=en] .public-links,html[lang=en] .nav-actions{gap:10px}'
            'html[lang=en] .public-links a{font-size:13.5px}}'
            'html[lang=en] .auth-login,html[lang=en] .auth-account{display:none!important}'
-           '@media(max-width:1000px){html[lang=en] .quick-nav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px}html[lang=en] .quick-nav a{flex:0 0 auto}}</style>',
+           '@media(max-width:1000px){html[lang=en] .quick-nav{display:none}}</style>',
            '<link rel="canonical" href="%s%s">' % (site_base, en_path),
            '<meta property="og:url" content="%s%s">' % (site_base, en_path),
            '<meta property="og:locale" content="en">',
@@ -127,7 +127,7 @@ def _skills(ctx):
     skills = [
         ('Competitor rate check', 'hotel-competitor-price-survey', '385 KB',
          'Puts competitor prices on one board: where you stand today, what changed since the last run, a trend chart and a calendar. It shows data only; it does not write conclusions for you.',
-         ['Works from your own price CSV, or the Ctrip collector included in the package', 'Built around Ctrip, the channel many mainland-China guests use to book hotels abroad']),
+         ['Works from your own price CSV, or the Ctrip collector included in the package (the sample board is fictional and in USD; live Ctrip prices come in the channel&#39;s currency)', 'Built around Ctrip, the channel many mainland-China guests use to book hotels abroad']),
         ('Guest review analysis', 'hotel-review-analysis', '3.5 MB',
          'Combines reviews from several platforms into one report: the conclusion and what to do first at the top, then charts, complaint themes, low-score reviews one by one and recent change.',
          ['Platforms: Ctrip/Trip.com, Meituan, Fliggy, Booking.com, Agoda; Expedia scores only', 'Report, Excel and charts are in English; review text stays in its original language']),
@@ -277,7 +277,7 @@ AI_NEWS = [
     ('2026-12-17', 'citizenM&#39;s owner puts AI agents on back-office work',
      'Another Star, which owns and runs the citizenM hotels in Europe and the US, says it is using Google&#39;s Gemini to build AI agents for routine work in customer service, sales and finance. '
      'Examples it gives: pre-arrival questions from booking sites, corporate event requests and supplier invoices.',
-     'The target is paperwork, not guest-facing staff. A small hotel can start the same way: list the repetitive inbox tasks first.',
+     'The aim is to take back-office load off staff; the release also mentions cancelling bookings, drafting replies and following up with clients. A small hotel can start by listing its repetitive inbox tasks.',
      'Another Star and Google Cloud, via PR Newswire',
      'https://www.prnewswire.com/news-releases/another-star-collaborates-with-google-cloud-to-elevate-the-citizenm-guest-experience-with-agentic-ai-302970168.html'),
     ('2026-12-17', 'Royalton rolls out an AI concierge on WhatsApp and its app',
@@ -294,7 +294,7 @@ AI_NEWS = [
      'https://www.globenewswire.com/news-release/2026/12/02/3414298/0/en/tambourine-delivers-global-ai-search-upgrade-to-hotel-website-portfolio.html'),
     ('2026-10-28', 'Vendor study of 10 million AI guest conversations',
      'Canary Technologies analysed more than 10 million AI-handled guest calls, texts and web chats from thousands of hotels in over 100 countries. '
-     'It reports that about six in ten AI replies were specific to the guest, that guests who used the AI were 11% more likely to leave a five-star rating, and that hotels with AI messaging grew upsell revenue by 54% on average in their first six months.',
+     'It reports that about six in ten AI replies were specific to the guest, that guests who used the AI were 11% more likely to leave a five-star rating, and that, in the year before the report, hotels with AI messaging grew upsell revenue by 54% on average in their first six months.',
      'These are one vendor&#39;s figures about its own customers, so treat them as a direction, not a benchmark for your hotel.',
      'Canary Technologies, via PR Newswire',
      'https://www.prnewswire.com/news-releases/ai-powered-guest-engagement-linked-to-higher-hotel-revenue-better-personalization-and-happier-guests-study-of-10-million-interactions-finds-302922282.html'),
@@ -302,7 +302,7 @@ AI_NEWS = [
 
 
 _HEADLINE_GROUPS = [
-    ('AI search and visibility', r'\b(search|visibility|AI-native|discoverab\w*|chatgpt|gemini|perplexity|llms?\.txt)\b'),
+    ('AI search and visibility', r'\b(search|searches|SEO|visibility|AI-native|discoverab\w*|chatgpt|gemini|perplexity|llms?\.txt)\b'),
     ('Sales, marketing and loyalty', r'\b(sales|marketing|loyalty|upsell\w*|conversion|commercial|campaigns?|guest engagement)\b'),
     ('Revenue and pricing', r'\b(revenue|revpar|pricing|prices?|rates?|forecast\w*|demand|yield|rms)\b'),
     ('Distribution and booking', r'\b(distribution|bookings?|direct|otas?|channels?|metasearch|reservations?|expedia|booking\.com|agents?)\b'),
@@ -311,9 +311,13 @@ _HEADLINE_GROUPS = [
 
 def _headline_list():
     """Auto-collected headlines (content/en_ai_news.json: a 90-day archive refreshed daily by a GitHub Action).
-    Newest day first. On each day, sales / distribution / revenue items are shown; other hotel-AI items only fill a day that has none.
+    Newest day first; within a day, sales / distribution / revenue items come first. Only https links to the listed publishers are rendered.
     Each item carries a topic tag taken from keywords in its headline. Headline, outlet and link only."""
-    import json, re, html as _h
+    import json, re, sys, html as _h
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tools_content')
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    from en_ai_news_fetch import safe_url
     fp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'content', 'en_ai_news.json')
     try:
         data = json.load(open(fp, encoding='utf-8'))
@@ -328,12 +332,12 @@ def _headline_list():
         return 'Hotel AI'
     days = {}
     for r in data.get('items', []):
+        if not safe_url(r.get('url')):
+            continue
         days.setdefault(r['date'], []).append(r)
     shown = []
     for d in sorted(days, reverse=True):
-        rows = days[d]
-        keep = [r for r in rows if r.get('tier') == 1] or rows
-        shown.append((d, keep))
+        shown.append((d, sorted(days[d], key=lambda r: r.get('tier', 2))))
 
     def day_block(d, rows):
         lis = ''.join(
@@ -352,7 +356,7 @@ def _headline_list():
     if not head:
         return ''
     more = ('<details style="margin-top:14px"><summary style="cursor:pointer;color:#7A5514;font-weight:600">Earlier headlines</summary>%s</details>' % tail) if tail else ''
-    return (head + more + '<p class="ohx-note" style="margin-top:14px">Headlines from other publishers, collected automatically each day and shown with a link to the original. '
+    return (head + more + '<p class="ohx-note" style="margin-top:14px">Headlines from hotel trade publications&#39; own news feeds, collected automatically each day. Each link goes straight to the publisher&#39;s article. '
             'We do not copy their text and have not checked their claims. Topic tags come from keywords in the headline. Updated %s.</p>'
             % _day(data.get('updated', '2026-01-01')))
 
@@ -407,9 +411,10 @@ def _about(ctx):
                    '<img class="oh-person-img" src="/assets/img/team/zhang-ludan.webp" alt="Portrait of Ludan Zhang, founder of Oriental Horizon" width="360" height="450" loading="lazy">'
                    '<div class="oh-person-info"><div class="oh-person-hd"><span class="oh-person-role">Founder &middot; CEO</span><h3>Ludan Zhang</h3></div>'
                    '<div class="oh-timeline">'
-                   '<span>13 years in hotel revenue management, 2013 to 2026</span>'
-                   '<span>Director of Revenue Management at The Standard, Singapore (2024&ndash;2026), Sofitel Singapore Sentosa, InterContinental Beijing Sanlitun and Niccolo Suzhou</span>'
-                   '<span>Hilton: Cluster Revenue Manager for Southeast Asia, including Conrad Singapore and Conrad Maldives; earlier Hilton Yantai and Hilton Beijing Wangfujing</span>'
+                   '<span>13 years in the hotel industry</span>'
+                   '<span>Director of Revenue Management: The Standard, Singapore (2024&ndash;2026); Sofitel Singapore Sentosa (2023&ndash;2024); InterContinental Beijing Sanlitun (2021&ndash;2023)</span>'
+                   '<span>Director of Revenue: Niccolo Suzhou (2020&ndash;2021)</span>'
+                   '<span>Hilton: Cluster Revenue Manager (2017&ndash;2020), including Conrad Singapore and Conrad Maldives; Revenue Manager, Hilton Yantai Golden Coast (2016&ndash;2017); Assistant Revenue Manager and Revenue Analyst, Hilton Beijing Wangfujing (2013&ndash;2016)</span>'
                    '<span>Bachelor&#39;s in hotel management, Stenden University, the Netherlands; MBA, NUS Business School, Singapore</span>'
                    '<span>Has worked with 30+ hotels, from first-tier to third-tier cities in China and in Southeast Asia</span>'
                    '</div><p class="oh-person-focus"><b>Focus: </b>Revenue management, pricing, channels and sales, business diagnosis</p></div>'
@@ -448,7 +453,7 @@ def _home(ctx):
            '<a class="outline-action" href="/en/news/">Read the news</a></div>')
     hero_end = 'Smart pricing</li></ul>'
     assert hero_end in body
-    body = body.replace(hero_end, hero_end + cta, 1)
+    body = body.replace(hero_end, 'Smart pricing <small>(in development)</small></li></ul>' + cta, 1)
     return ('Oriental Horizon | Hotel AI, training and consulting',
             'Oriental Horizon helps hotels use AI in pricing, distribution, reviews and sales, with diagnostics, training and hands-on support.', body, 'home')
 
@@ -618,10 +623,11 @@ def _member_pages(ctx):
        _PRIVACY_BODY % {'email': ctx['email']}, extra_head='<link rel="canonical" href="%s/en/privacy/">' % ctx['site_base'], lang='en')
     ap('en/unsubscribe/index.html', 'Unsubscribe | Oriental Horizon', 'Unsubscribe from the Oriental Horizon newsletter.',
        (_UNSUB_BODY + css + _UNSUB_JS % {'gw': repr(ctx['gw'])}) if SUBSCRIBE_LIVE else (_UNSUB_FALLBACK % {'email': ctx['email']} + css),
-       extra_head=ctx['register_head'], lang='en')
+       extra_head=ctx['register_head'] + '<link rel="canonical" href="%s/en/unsubscribe/">' % ctx['site_base'], lang='en')
     ap('en/login/index.html', 'Oriental Horizon', 'Oriental Horizon',
        '<main id="main" class="oh-page"><div class="wrap"><p class="oh-lead">Free content on this site needs no login. <a href="/en/">Back to the website</a></p></div></main>'
-       '<script>location.replace("/en/")</script>', extra_head=ctx['register_head'], lang='en')
+       '<script>location.replace("/en/")</script><noscript><main><h1>Oriental Horizon</h1><p><a href="/en/">Go to the English website</a></p></main></noscript>',
+       extra_head=ctx['register_head'] + '<meta name="robots" content="noindex">', lang='en')
 
 
 def build(page, ctx):

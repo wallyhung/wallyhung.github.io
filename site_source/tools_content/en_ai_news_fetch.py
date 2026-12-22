@@ -1,102 +1,152 @@
 #!/usr/bin/env python3
 """English hotel-AI headline list for /en/news/. Standard library only, no AI model, no cost.
 
-Collects headlines (title, outlet, date, link) from public news RSS feeds, keeps hotel + AI items,
-ranks market / sales / distribution / revenue items first, and writes content/en_ai_news.json.
-It stores no article text. Exit code 1 (file untouched) if nothing could be fetched.
+Reads the public RSS feeds that hotel trade publishers offer on their own sites, keeps AI items,
+ranks market / sales / distribution / revenue items first, and merges them into content/en_ai_news.json.
+Only the headline, publisher, date and a direct link to the publisher's page are stored. No article text.
+No aggregator feeds (their terms limit them to personal use).
+
+Exit code 1 with the archive left untouched when: too few sources return a valid feed, the existing archive
+cannot be read, or the result would be empty.
 """
 import json, re, sys, html, urllib.parse, urllib.request, email.utils, datetime as dt
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parents[1] / 'content' / 'en_ai_news.json'
 UA = 'Mozilla/5.0 (compatible; OrientalHorizonHeadlines/1.0; +https://orientalhorizon.com.cn/en/)'
 MAX_AGE_DAYS = 90      # how long an item stays in the archive
 MAX_ITEMS = 400
+MIN_GOOD_SOURCES = 2
+MAX_BYTES = 4_000_000
 
-GN = 'https://news.google.com/rss/search?hl=en-US&gl=US&ceid=US:en&q='
-QUERIES = [
-    'hotel AI (revenue management OR pricing OR "rate strategy") when:60d',
-    'hotel AI (distribution OR booking OR "direct booking" OR OTA OR "channel manager") when:60d',
-    'hotel AI (marketing OR sales OR "AI search" OR visibility OR loyalty) when:60d',
-    'hotel AI when:60d',
-]
-DIRECT_FEEDS = [('Hospitality Net', 'https://www.hospitalitynet.org/rss/news.xml')]
 
-HOTEL = re.compile(r'\b(hotels?|hoteliers?|hospitality|resorts?|lodging|accommodation|b&bs?)\b', re.I)
-AI = re.compile(r'\b(AI|A\.I\.|artificial intelligence|agentic|agents?|LLMs?|ChatGPT|Gemini|Claude|machine learning|generative)\b', re.I)
+
+def _pages(url, n):
+    """A WordPress feed and its older pages."""
+    return [url] + ['%s%spaged=%d' % (url, '&' if '?' in url else '?', i) for i in range(2, n + 1)]
+
+
+# publisher name -> (site host, feeds). Extra pages and search feeds reach back to older AI articles.
+SOURCES = {
+    'Hotel Technology News': ('hoteltechnologynews.com', _pages('https://hoteltechnologynews.com/feed/', 5)
+                              + _pages('https://hoteltechnologynews.com/?s=AI&feed=rss2', 2)),
+    'Hotel Speak': ('hotelspeak.com', _pages('https://www.hotelspeak.com/feed/', 4) + ['https://www.hotelspeak.com/?s=AI&feed=rss2']),
+    'eHotelier': ('insights.ehotelier.com', _pages('https://insights.ehotelier.com/feed/', 5)),
+    'Asian Hospitality': ('asianhospitality.com', _pages('https://www.asianhospitality.com/feed/', 3)),
+    'Lodging Magazine': ('lodgingmagazine.com', _pages('https://lodgingmagazine.com/feed/', 5)),
+    'Boutique Hotel News': ('boutiquehotelnews.com', _pages('https://boutiquehotelnews.com/feed/', 4)),
+    'Hotel Dive': ('hoteldive.com', ['https://www.hoteldive.com/feeds/news/']),
+}
+ALLOWED_HOSTS = {h for h, _ in SOURCES.values()}
+
+AI = re.compile(r'\b(AI|A\.I\.|artificial intelligence|agentic|LLMs?|ChatGPT|Gemini|machine learning|generative)\b', re.I)
 SALES = re.compile(r'\b(revenue|RevPAR|pricing|prices?|rates?|distribution|booking|bookings|direct|OTAs?|channels?|marketing|sales|'
-                   r'demand|forecast\w*|loyalty|upsell\w*|search|visibility|commercial|conversion|metasearch)\b', re.I)
-JUNK = re.compile(r'(stock|shares|nasdaq|nyse|tsxv?\b|price target|bull case|marketbeat|\bETF\b|\([A-Z]{2,6}:[A-Z.]{1,6}\)|\bchef\b|best \d+|top \d+|jobs?\b|careers?)', re.I)
-JUNK_SOURCES = re.compile(r'(kalkine|simply wall st|marketbeat|motley fool|seeking alpha|benzinga|investing\.com|tipranks)', re.I)
+                   r'demand|forecast\w*|loyalty|upsell\w*|search|searches|visibility|commercial|conversion|metasearch|reservations?|SEO|recommend\w*)\b', re.I)
+JUNK = re.compile(r'(\bstocks?\b|\bshares\b|nasdaq|nyse|\btsxv?\b|\botcq?[bx]?\b|price target|bull case|\bETF\b|\([A-Z]{2,6}:[A-Z.]{1,6}\)|'
+                  r'\bchef\b|culinary|best \d+|top \d+|\bjobs?\b|careers?|appoint\w*|\bnamed\b|\bhires?\b|promoted to|webinar|register now|'
+                  r'free assessment|sponsored)', re.I)
+
+
+def safe_url(u):
+    """True only for a plain https link to one of the listed publishers."""
+    if not isinstance(u, str) or len(u) > 500 or re.search(r'[\s<>"\'`\\]', u):
+        return False
+    try:
+        p = urllib.parse.urlsplit(u)
+        host = (p.hostname or '').lower()
+        if p.scheme != 'https' or p.username or p.password or p.port not in (None, 443):
+            return False
+    except ValueError:
+        return False
+    return (host[4:] if host.startswith('www.') else host) in ALLOWED_HOSTS
 
 
 def get(url):
     req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'application/rss+xml, application/xml, text/xml'})
     with urllib.request.urlopen(req, timeout=30) as r:
-        return r.read().decode('utf-8', errors='replace')
+        data = r.read(MAX_BYTES + 1)
+    if len(data) > MAX_BYTES:
+        raise ValueError('feed too large')
+    return data
 
 
-def unwrap(s):
-    return html.unescape(re.sub(r'<!\[CDATA\[|\]\]>', '', s or '')).strip()
-
-
-def parse(xml, default_source):
+def parse(data):
+    """Items of an RSS 2.0 document. Raises when the response is not RSS, so a blank or HTML page never counts as a success."""
+    if b'<!DOCTYPE' in data[:2000] and b'<rss' not in data[:2000]:
+        raise ValueError('not an RSS document')
+    root = ET.fromstring(data.lstrip())
+    if root.tag != 'rss':
+        raise ValueError('not an RSS document')
     out = []
-    for it in re.findall(r'<item>(.*?)</item>', xml, re.S):
-        g = lambda tag: unwrap((re.findall(r'<%s[^>]*>(.*?)</%s>' % (tag, tag), it, re.S) or [''])[0])
-        title, link, pub = g('title'), g('link'), g('pubDate')
-        src = g('source') or default_source
-        if src and title.endswith(' - ' + src):
-            title = title[:-(len(src) + 3)].strip()
-        elif ' - ' in title and not g('source') is None and g('source'):
-            title = title.rsplit(' - ', 1)[0].strip()
+    for it in root.iter('item'):
+        title = re.sub(r'\s+', ' ', html.unescape(it.findtext('title') or '')).strip(' |')
+        link = (it.findtext('link') or '').strip()
         try:
-            d = email.utils.parsedate_to_datetime(pub).astimezone(dt.timezone.utc)
+            d = email.utils.parsedate_to_datetime((it.findtext('pubDate') or '').strip()).astimezone(dt.timezone.utc)
         except Exception:
             continue
-        if title and link:
-            out.append({'title': re.sub(r'\s+', ' ', title), 'source': src or default_source, 'url': link, 'date': d})
+        if title and safe_url(link):
+            ai_cat = any((c.text or '').strip().lower() in ('ai', 'artificial intelligence') for c in it.findall('category'))
+            out.append({'title': title[:220], 'url': link, 'date': d, 'ai_cat': ai_cat})
     return out
+
+
+def wanted(title, ai_cat=False):
+    """AI in the headline, or filed by the publisher under an AI category; never junk."""
+    return bool(ai_cat or AI.search(title)) and not JUNK.search(title)
+
+
+def merge(fresh, old, now):
+    cutoff = (now - dt.timedelta(days=MAX_AGE_DAYS)).strftime('%Y-%m-%d')
+    latest = (now + dt.timedelta(days=1)).strftime('%Y-%m-%d')
+    seen_t, seen_u, rows = set(), set(), []
+    for x in sorted(fresh + old, key=lambda x: x.get('date', ''), reverse=True):
+        title, url, date = x.get('title'), x.get('url'), x.get('date', '')
+        if not (isinstance(title, str) and title and safe_url(url) and re.fullmatch(r'\d{4}-\d{2}-\d{2}', date)):
+            continue
+        key = re.sub(r'[^a-z0-9]+', ' ', title.lower()).strip()[:70]
+        if key in seen_t or url in seen_u or not (cutoff <= date <= latest) or not wanted(title, x.get('ai_cat')):
+            continue
+        seen_t.add(key); seen_u.add(url)
+        row = {'title': title, 'source': x.get('source') or '', 'url': url, 'date': date, 'tier': 1 if SALES.search(title) else 2}
+        if x.get('ai_cat'):
+            row['ai_cat'] = True
+        rows.append(row)
+    return rows[:MAX_ITEMS]
 
 
 def main():
     now = dt.datetime.now(dt.timezone.utc)
-    pool, ok = [], 0
-    for q in QUERIES:
+    fresh, good = [], 0
+    for name, (_host, feeds) in SOURCES.items():
+        got = 0
+        for url in feeds:
+            try:
+                for x in parse(get(url)):
+                    got += 1
+                    fresh.append({'title': x['title'], 'source': name, 'url': x['url'], 'date': x['date'].strftime('%Y-%m-%d'), 'ai_cat': x['ai_cat']})
+            except Exception as e:
+                print('feed failed:', url, type(e).__name__, e, file=sys.stderr)
+        good += bool(got)
+    if good < MIN_GOOD_SOURCES:
+        print('only %d sources returned a valid feed; archive left as it is' % good, file=sys.stderr)
+        return 1
+    old = []
+    if OUT.exists():
         try:
-            pool += parse(get(GN + urllib.parse.quote(q)), 'Google News'); ok += 1
+            old = json.loads(OUT.read_text(encoding='utf-8'))['items']
+            assert isinstance(old, list) and all(isinstance(x, dict) for x in old)
         except Exception as e:
-            print('feed failed:', q[:40], e, file=sys.stderr)
-    for name, url in DIRECT_FEEDS:
-        try:
-            pool += parse(get(url), name); ok += 1
-        except Exception as e:
-            print('feed failed:', name, e, file=sys.stderr)
-    if not ok:
-        print('no feed could be fetched; keeping the old file', file=sys.stderr); return 1
-    # new items from this run
-    fresh = []
-    for x in pool:
-        t_ = x['title'].strip(' |')
-        if not (HOTEL.search(t_) and AI.search(t_)) or JUNK.search(t_) or JUNK_SOURCES.search(x['source']):
-            continue
-        fresh.append({'title': re.sub(r'\s+', ' ', t_), 'source': x['source'], 'url': x['url'], 'date': x['date'].strftime('%Y-%m-%d'),
-                      'tier': 1 if SALES.search(t_) else 2})
-    # archive: keep what we showed before, add the new items, drop the old ones
-    try:
-        old = json.loads(OUT.read_text(encoding='utf-8')).get('items', [])
-    except Exception:
-        old = []
-    cutoff = (now - dt.timedelta(days=MAX_AGE_DAYS)).strftime('%Y-%m-%d')
-    seen, rows = set(), []
-    for x in sorted(fresh + old, key=lambda x: x['date'], reverse=True):
-        key = re.sub(r'[^a-z0-9]+', ' ', x['title'].lower()).strip()[:70]
-        if key in seen or x['date'] < cutoff or JUNK.search(x['title']) or JUNK_SOURCES.search(x['source']):
-            continue
-        seen.add(key); rows.append(x)
-    rows = rows[:MAX_ITEMS]
+            print('existing archive cannot be read; left as it is:', e, file=sys.stderr)
+            return 1
+    rows = merge(fresh, old, now)
+    if not rows:
+        print('nothing to show; archive left as it is', file=sys.stderr)
+        return 1
     OUT.write_text(json.dumps({'updated': now.strftime('%Y-%m-%d'), 'items': rows}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
-    print('wrote %d items in the archive (%d market/sales/distribution, %d other)' % (len(rows), sum(r['tier'] == 1 for r in rows), sum(r['tier'] == 2 for r in rows)))
+    print('%d sources ok; %d items in the archive (%d market/sales/distribution, %d other)'
+          % (good, len(rows), sum(r['tier'] == 1 for r in rows), sum(r['tier'] == 2 for r in rows)))
     return 0
 
 

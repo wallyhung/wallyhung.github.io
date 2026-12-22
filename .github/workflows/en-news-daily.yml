@@ -40,7 +40,8 @@ jobs:
         run: |
           set -euo pipefail
           OH_BUILD_OUT="$RUNNER_TEMP/site-out" python3 site_source/build_site.py > "$RUNNER_TEMP/build.log"
-          test -s "$RUNNER_TEMP/site-out/en/news/index.html"
+          # never publish a page that lost the headline list
+          grep -q "day by day" "$RUNNER_TEMP/site-out/en/news/index.html"
           cp "$RUNNER_TEMP/site-out/en/news/index.html" en/news/index.html
 
       - name: Commit and request Pages build
@@ -50,10 +51,12 @@ jobs:
           set -euo pipefail
           git add -- site_source/content/en_ai_news.json en/news/index.html
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
-          staged="$(git diff --cached --name-only | sort | tr '\n' ' ')"
-          test "$staged" = "en/news/index.html site_source/content/en_ai_news.json " || { echo "unexpected files: $staged"; exit 1; }
+          # either file may change alone; anything else is refused
+          others="$(git diff --cached --name-only | grep -v -x -e 'en/news/index.html' -e 'site_source/content/en_ai_news.json' || true)"
+          test -z "$others" || { echo "unexpected files: $others"; exit 1; }
+          page_changed="$(git diff --cached --name-only -- en/news/index.html)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Update English hotel-AI headlines"
           git push origin HEAD:refs/heads/main
-          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" --jq '{status,message}'
+          if [ -n "$page_changed" ]; then gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" --jq '{status,message}'; fi

@@ -1,796 +1,268 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "items": [
   {
-   "title": "What Makes a Hotel Website AI-Native? Evidence From Five Independent Hotels Scoring 100/100 in AI-Agent Readiness",
-   "source": "Hospitality Net",
-   "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQVXVQZE51aWV0a0dTa1l2RzQ4eUwwYjlpQ1pINnYxWEVXWmZwdnBXc2tLQTBJVTNpQWF6dU11T0tMVGgtdlhXM1RuWkhFUDlPQ1VGdzRJUV95NmFIaC1CbTF3YmJVbi1xM3BKOVFlVU1MODVUR3R6cXRTQzU3SjUxQWI2UGFxTW9pRExXSmtiVEVqTFZDUWFtNGpLNnMtRUR3RlRjeXpuNkUzMDNtUFpqNkpOUjNKU0VOWDhtYkR0c0tRX3FPTXZ2OUpPR1R1YlNhek5sNW83OVp5dVFrclN1Sk1PRi1qY1pCdTlET1RSSUhoZw?oc=5",
+   "title": "AI reshapes hotel talent strategies",
+   "source": "Asian Hospitality",
+   "url": "https://www.asianhospitality.com/ai-reshapes-hotel-talent-strategies/",
    "date": "2026-12-21",
-   "tier": 2
+   "tier": 2,
+   "ai_cat": true
   },
   {
    "title": "Hotel Tech-in: The AI-powered platform driving loyalty and revenue",
    "source": "Hotel Dive",
-   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQMXp0RkF2LXpvRzdpa0RSdFk0SFVZZVhLTmVxel9rT1hVN3NabWNPOFNmeUtQZEJOYVkwV0lJb243V2p5VnJDTVdLZDBnN3ZlWUJpRGRueW5VSjdTaVJDVllibU1kZl93UmZ5cFh3Vm01NFBnNjRFZ1ZDaTlrdHpLSnFzZnZrb0Q3?oc=5",
+   "url": "https://www.hoteldive.com/news/bilt-neighborhood-os-hotels-travel-loyalty/886410/",
    "date": "2026-12-21",
    "tier": 1
   },
   {
-   "title": "New dailypoint white paper: AI agents are rewriting how hotels sell",
-   "source": "Hospitality Net",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOSW0tMGdQMmx2cXJCeExFTXdLb3lvZk81X1NzbjBrSVVNem9EaTAtWUhfYnU4UF85VzE2WExFVmVJdWx5YzVITGJrQnR0LTVRUGtOeF9tX0gxWmEtVWRvUmF0dUR0WDBkR0FxVVlnRHp3ZmlBU1gyQWFCczBpY040eVBia3J2dkVvaFdFQWZVVkpQeDNrSkMyaGRFOXV4MG1qVjJndUJPTFdZMEpFTFhBQlVIWEZZekk?oc=5",
-   "date": "2026-12-21",
-   "tier": 2
-  },
-  {
-   "title": "AI reshapes hotel talent strategies",
-   "source": "Asian Hospitality",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1rSmJ2dFRrNm93VzZ6QmNuNTVhUldBYkFXZnNUUDg1RlluX2tuLWE2TWtROGQzbVJ5al9tQ19jYTZmZFV6dVBteTZxLW9udThLcTBaeWk1Ml9qMDl5R21VOW9Mcy1uRGIwaGs0NnJSeHpSS1EtTDFRLQ?oc=5",
-   "date": "2026-12-21",
-   "tier": 2
-  },
-  {
-   "title": "How Hotel Groups Roll Out AI Agents Across a Portfolio: Lessons From Dextr AI's Work With a 50+ Property Chain",
-   "source": "Hospitality Net",
-   "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNbjNQR095dGhfYndZX20zb1B5bkNqMzZWV0NKdE9PM291X2VOLVV1NGZJM0JsNUN5c3IwdEpZaE5qMlVpSVlLcjNzMkhIUXlGRWEzUTYtM2ZMT3ZEVHpDUUhsdE9UUHBRaWd3dF9xd05sSHJhNkQ3VElEeUJaWEdmekhYcVFOLXZJUXcxYWc1ZEtrTXl3SFJQZ1VTQVppYTlLSnA5NDlLTkFycDZ3M2hyei1RSTM4VzY1cWJGZkh6a3N0SXdRNGdkdUhQMlZuaDJocmZhMk5RejFoTHd0SlRVLXJrcWdSR0JnLWM0YmpB?oc=5",
-   "date": "2026-12-19",
-   "tier": 2
-  },
-  {
-   "title": "AI Recommendations: The New Battleground for Hotel Distribution",
-   "source": "Skift",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOMGVDZ1RmQ2J3UGVnVVhQdndMaTJLSE1jWVVQcENFSTlmQnA0aXRqNDQ1R3UxX0ZOczRCVXNPTFFPLVd1Qi1jNTB5cHJrVXYtMTR2d0Q3d2dXMFYzajNyMGgtVDM3ekhsYmNUcnFVQ0Y5Y0x6MmN5Z2ZnRFVWa1dzelF2SkR4QVd4eWtqajlEdm1GWDE1?oc=5",
+   "title": "Orderly AI Review for Hotels: Direct Bookings and Revenue Beyond the Room",
+   "source": "Hotel Speak",
+   "url": "https://www.hotelspeak.com/2026/12/orderly-ai-review-for-hotels-direct-bookings-and-revenue-beyond-the-room/",
    "date": "2026-12-18",
-   "tier": 1
+   "tier": 1,
+   "ai_cat": true
   },
   {
-   "title": "What Hospitality Will Ask of AI in 2027",
-   "source": "Hospitality Net",
-   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPWnFVcWljblg4M2tPYTJlanpnUkpRTkFpc2p4OGdId3pyV0lZWWNsRFJRT0hpSkZSS3VrcnZfOE9nVExoR3RSN3hRdFBoUEtyYnZyemFRM29YWnBwYldvdlgwY2k5OTdHMDY0WTdHQ0w2eWxWN3d6WXJmMTVlV21zSGZzY0pGcnAtM1VvRmlCaw?oc=5",
-   "date": "2026-12-18",
-   "tier": 2
-  },
-  {
-   "title": "How AI, Wellness And New Hotel Concepts Are Reshaping Hospitality",
+   "title": "Hotels need clearer content for AI searches",
    "source": "Asian Hospitality",
-   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNTTlETWUwVzZsMlF1LW53Y0JINURadVd0QU1zeVRnenQ3LXdLeFhEcVVNbDJ2QzVxU21HTFlnT1lnaFExWFRGWnlGdFRacUVfdE9obDhJN0xDWEZXeGwyR0VNYWljbG9idW1iTHl0b2UzWW5icXRENnB4ZkxjOXUtZWFmeUdRbG4wZEE?oc=5",
-   "date": "2026-12-18",
-   "tier": 2
-  },
-  {
-   "title": "AI-Friendly Is No Longer Enough: Why AI-Native Hotel Websites Matter in AI Search",
-   "source": "Hospitality Net",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOcXJmNjhCeEhEbWc4UlNsME5XRXVQRks1S0ZCTnczMGNkaGpuTVhKa3hsX1gtNWZPOXBLNTNVYlBSNFVKaTFwMll6bzRleFJ5QlBUdXotclJOblFnemJaUTVlS0lnUF9ITXV3VmcydTlPNUtFM0kxTmdmM2J4ck1Ya01CT3ZKZ0pPWUF6R2pxQXRMZUVHTUI5N1lMMm1xMFltdFFRVmtHcGg3UDRrSi1JUlozMU5MOF9qZk9LR1N5bjFGRjROTUE?oc=5",
-   "date": "2026-12-17",
-   "tier": 1
-  },
-  {
-   "title": "GuestCentric’s AI Sales Assistant for Hotels Drives 26% Higher Room Rates Than Booking",
-   "source": "Detroit Free Press",
-   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQTzN2OFQtVmszek4wNXNiVXJmN1Mzb2htYjlLdTdFa09TX1I4eFBZX0E0dlRmQnVSYkZwR2JNMFgtUE5tQVUtOWlOd2c0OVZpd0ZkcjFDS1lTQjgzWTh0Y09PWXNYU1hfX1BXVkVsRE1EQll6VVRYOUdfOGRQZXhIYmUwZk5jWWVRZU43RnNyRjJhSWxQaC1WQWQtcFhtZmdPM1RTaHpjRG5mdGdyaTlhZzlnZmRVak1aWVNSYlNPaGtHS0hYQjJtUTVkUlNOZ1k?oc=5",
-   "date": "2026-12-17",
-   "tier": 1
-  },
-  {
-   "title": "Hotels Risk Losing Bookings Without Better AI Search Visibility",
-   "source": "Asian Hospitality",
-   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFB3M0VRYWU0bWVfejdpV2U2UE5vMllKd0lESi03ZE1hQmgzbVFGTEcwSUQ5RmJwTHE2U205b3FQdXp1QVV4M2QxQ0U4Sm1HZU9MSmJrRHFPdGJvOFpxVnJBZWZYLXR1MmNtY2JKOVdFMEs2ZVp4LXpn?oc=5",
-   "date": "2026-12-17",
-   "tier": 1
-  },
-  {
-   "title": "Google AI warned about a busy pool at a resort where every villa has its own",
-   "source": "Hospitality Net",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPOWRhbE5ZbVZULUpIM0xleWlFV2RmN1NNVEp6dnRRQ0tZNXdPaTAxRG9mY3pBZTRQY3hoZVBHTDdzQ1NNSFo1ZDl5YUVZamx6SFRlLXh2ODJmWEhKdHMyU084bGw2dU5ZTDdmUk50VzR4dFUzZlVGMnU3cTNXZFJaMVdXVXV2MHFiRTJRbUxKVFZjS0ZmSGM0SlRUX3hLVzBCTnMzdmlhd3d2SlRHVnJkR2RJdUdKQVcycEkwTzJUSEU?oc=5",
+   "url": "https://www.asianhospitality.com/hotel-seo-ai-search-visibility-geo/",
    "date": "2026-12-17",
    "tier": 2
   },
   {
-   "title": "Hotel AI Agents Need a Guest-Data Checkout Time",
-   "source": "Hotel Online",
-   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNQlhCbXYzVHdpS3ZreHI4TlY0c0NsQzJwZWV5WkxnQlBLdkxGOHoyQUNGR0ljbFdMb0lMLVk0c1hOMHJleFBQekxCeTFqdHhFUU1oaTFzWTBUUG43YWxjM1lweU5NVjBvVDdkNUVqQ24tdnZmMUxkQ0dJVWtJMUNPWEFXTlZUSGZY?oc=5",
+   "title": "ILUNION Hotels and Les Roches publish Hotel Innovation Barometer",
+   "source": "Hotel Speak",
+   "url": "https://www.hotelspeak.com/2026/12/ilunion-hotels-and-les-roches-publish-hotel-innovation-barometer/",
    "date": "2026-12-16",
-   "tier": 2
+   "tier": 2,
+   "ai_cat": true
   },
   {
-   "title": "SPYR’s Ledjr AI Secures Barbados Hotel Contract and Provides Corporate Update Following OTC Markets Approval",
-   "source": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNck5DLVZkZVBPSmZFX1NuXzI2ZHB5U0pTTUppR2dSQWMwOUdpRVZvVkdrZ2U0bVA5cUtDUHdTSjU3aXVSbm43WWNLYml1RkJmUHZMUlRqaEgyR192ZGRiT0dmaU9fMVpCSDdGMWU5SnZ1a2RVaWhaajVIUjlQRTRGNFZCYmtiOU9MOEpWZG96YmNqTDVlcVJnVkx3?oc=5",
-   "date": "2026-12-16",
-   "tier": 2
-  },
-  {
-   "title": "Ledjr AI Secures Contract with Blue Monkey Hotel & Beach Club in Barbados; SPYR Provides Corporate Update Following OTC Markets Approval",
-   "source": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOeWtiU00wMm9BbkZWWHhySlR4amJyZ3oyaElVNXVDZlVJUHdGVEpqek01MnBENjhBYjdKOVpFZkVwVUxPTjc4TkUyaUJfNURUS2h6RERUNE1DRktaNl9GVkVfWDVJaDNXTTczZnozV3k3OTNKMnROZWhkTnBBaWcxZmlDTWpmNEMxcUp6RVNUZDkyZHZiLTUzSjJB?oc=5",
-   "date": "2026-12-16",
-   "tier": 2
-  },
-  {
-   "title": "US Hotels Lead Global AI Adoption as 62% Embrace the Technology",
-   "source": "Asian Hospitality",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9sY295bEpnQW96bkNBeGtkalhRWHJwRFVfYnZGejVDVThEQ3QyUFh5Wlh2N3c1eDkxT1pxNEliMFhzM1ZLdkVUQ3lSMzl3a0E3Y09udzJlRXFCWV8tUmU5cVJUYzhRU3dBc3JwSw?oc=5",
-   "date": "2026-12-16",
-   "tier": 2
-  },
-  {
-   "title": "Noetiex Launches AI-Powered Platform to Transform Hotel Operations",
-   "source": "https://safariindia.com/",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFAwVWRKV2pHRHoxQk1WOWxmb2N3TkllbGRsWnVUUllWQjhKOFJZSkFDNzhhbGVGOU0xTk9aaERPNHVuVjZJNHpfNGtRS2ZTOHJpbFpsdDIxMkhNb1JzdWs5QW9qd01sT1FXS0RlX2J3?oc=5",
-   "date": "2026-12-15",
-   "tier": 2
-  },
-  {
-   "title": "AI Agent Instinct Adds Text-to-Book Support for Booking, Expedia Hotels",
-   "source": "Bloomberg.com",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQU1pXWUVyUVZYZFI2YUw4MmNJSENRRjA3UVpOby1acVZzdVNkMGV0N0Z3SElDbFZlaUFCdkI0TGd3bWhSTi1oRksyQ0FIM2NuUkN4aEwwWXVPSG1uZkQzQVZTb1JSNFNZcE1SMXBBUXZVVldaN2NHcjJDakZ2X21QR1VtNVo4a0lKYjFKVklKQ2lyWV82YVNCak41V1dCNVlHaFpNcFpaZUNKQ1hfal9jbGphdFk1QS1EaU1IeXd3?oc=5",
+   "title": "Beyond the Al: How AI is Elevating Hospitality Marketing",
+   "source": "Hotel Speak",
+   "url": "https://www.hotelspeak.com/2026/12/post-ai-for-hospitality-marketing-peregryn/",
    "date": "2026-12-14",
-   "tier": 1
+   "tier": 1,
+   "ai_cat": true
   },
   {
-   "title": "5 key steps to optimize your hotel website for AI search",
-   "source": "Hospitality Net",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxORDhWbXVYczZGb0hnQm9DaUxVdzh0MjlqTV9PYUlfamJUY2o5NmJfN0R1Qnh0YUVmaVpnZFNrOHppUG43Yk02TmxRSWRnaFhHZDZ0UjdwUmVSRXI2VDVsVFNSQXhEbV9KOGRPNGxWOEIxMmFmMjFEOGpoQlBQa1VZTkx3eXdCZGZYMWwxUnlMc0lPQW8yckUwMXZvQkUxQ2V4SkNIMmdBYUY?oc=5",
-   "date": "2026-12-14",
-   "tier": 1
-  },
-  {
-   "title": "AI-powered robot massage comes to luxury Minnesota hotel",
-   "source": "Bring Me The News",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOdWctalFJMlQ2ZXMyN21KU1F2em9JVmFLVkFrYXd0dWN2MlktN19iWDJ2YjJZeFd1Q3lwQXdXNnNNdHZmbnFhV3RGT2pMTndzXzNodW9ReHh0VjFhVkFtc3pnVWwxYnVRQktjOHQxXzlWdmRoOUlxbFV4cWNpZ1ZHYVczaFE5ajgwbkZwWTQ0NTBkeXFhSUQ2X2FSMEYxbDhUTnlnVXdB?oc=5",
-   "date": "2026-12-14",
-   "tier": 2
-  },
-  {
-   "title": "How does AI weigh hotel guest reviews?",
-   "source": "Tourism Update",
-   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9SNktZWGtXUEtja29OUVQ1WTRNcmp3TVBhNHpIdDRjOTVoNFppYWQ3cG1OQWt5VmladkgwOUNobzBwYS1Ld3VwcjQwOE05U1U1Yjl5X05ncHA3MVVmVHNaMDk5S3ZCOWdVOFJoYjBBSWJfMkVzWjdSLWZ0NA?oc=5",
-   "date": "2026-12-14",
+   "title": "What Hotel Technology Leaders Need to Know Before Scaling AI Across Multiple Properties",
+   "source": "Hotel Technology News",
+   "url": "https://hoteltechnologynews.com/2026/12/what-hotel-technology-leaders-need-to-know-before-scaling-ai-across-multiple-properties/?utm_source=rss&utm_medium=rss&utm_campaign=what-hotel-technology-leaders-need-to-know-before-scaling-ai-across-multiple-properties&utm_source=rss&utm_medium=rss&utm_campaign=what-hotel-technology-leaders-need-to-know-before-scaling-ai-across-multiple-properties",
+   "date": "2026-12-13",
    "tier": 2
   },
   {
    "title": "Is Your Hotel’s Booking Stack Ready to Take a Reservation From an AI Agent?",
    "source": "Hotel Technology News",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNYjcyVVlzTW16ZmJkSkMzTVFlaV9QV21yZzZpZUdJVXFjN2Y5OE9lZTYtcTI3Ukw4a1NLekxsODZaYkJFSVRaWG4yRGtldEpQbmJtcjN2WEJUSVJhNzdmLWdENWhiRHcwVzVvd09Va3RZbVY1QXdSaXl3NVNrcUQ5NDZQcGh1eFF2OWNwNi1WeTFfalBYU0cxWmJaa1U5dzk3YmtLWXA0QlY4TDlQQUVHUVVSeEo?oc=5",
+   "url": "https://hoteltechnologynews.com/2026/12/is-your-hotels-booking-stack-ready-to-take-a-reservation-from-an-ai-agent/?utm_source=rss&utm_medium=rss&utm_campaign=is-your-hotels-booking-stack-ready-to-take-a-reservation-from-an-ai-agent&utm_source=rss&utm_medium=rss&utm_campaign=is-your-hotels-booking-stack-ready-to-take-a-reservation-from-an-ai-agent",
    "date": "2026-12-13",
    "tier": 1
   },
   {
-   "title": "Hotel Ivy to become first Twin Cities hotel to offer AI-powered robotic massages",
-   "source": "The Business Journals",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNM2JnUng5NUgyRXQwa2xKRndPbmM1R2xreTgwbER2UlRfcVJaR1B0Zl9ESG4tZlRzcGpnMVgycHFuY1k4bDZpYUhFVHJWVXFfeG9qczUxS3lmNEZ0cjZVckdXSlFYY0tEbERLbTFnRklfVkN6RXh6U3pieVBudXJEcVZxdlN5WWxIb085MzFqcTdUVlJZby13MkdBRlo?oc=5",
+   "title": "Time to Data Capture Equals Time to Value",
+   "source": "Hotel Speak",
+   "url": "https://www.hotelspeak.com/2026/12/time-to-data-capture-equals-time-to-value/",
    "date": "2026-12-10",
-   "tier": 2
-  },
-  {
-   "title": "The Profitability Advantage: Why Hotel AI Needs Context To Deliver Results",
-   "source": "Hotel Online",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQc2IxVDBWdmxiZ0Q5ZU1CSTFMb1g4eDhvc0ZnaWRqc2s4eDhlVmFnVFhPUVdXNjdNcEdBaGtRa1MyRjV5NFZyS1ZMWXRBdXpGNmNNNzRUcDloazJ6ekNiSHAzcFZwRlI0REJPZ3REQlJDVmdvRTJXS2Y0Zk00aEZvVmI0YjZrR1VETTZaRUFNT1pLWDBHWG5qLUcwMVBPc1FMR01JZ05BVXpPbWM?oc=5",
-   "date": "2026-12-09",
-   "tier": 2
-  },
-  {
-   "title": "The State of AI in Hospitality in 2026: Insights from 761 Hospitality Professionals - By Joe Hanly",
-   "source": "Hotel News Resource",
-   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE12X2I0SjkzMmVsNEZTS3dWYXM4Z1RJSWVtNUIyTkdMQjhmQ3JMQVl6RlhJZHQxVHZ5eElhSThCUloyNmR3TWxKRUdDdjZfN3Q4bjUzcTdaZV9xWlVuSEtGWTZR?oc=5",
-   "date": "2026-12-09",
-   "tier": 2
-  },
-  {
-   "title": "Brand vs. Non-Brand: What it takes for your hotel to show up in AI search",
-   "source": "Hospitality Net",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPVFdyUzVjUEY3YWtrekU2eW5aT0Z6ZG1pb2p4bFJaZHNCUGNzQ1BCRHR1bHo2dnljbHpOR3hqVmE2azRfS0F1MkNvM3A5YkZXVWpCc3NMTjZ4RGZNM0JFaGk3aHRyUXVMbWF2QUNldzR4eS1QbVhyTGJxZ2tzZ3dJY0NfMkNCLWU4ZGZxc1ZZalk3NHJmMFpWb3Q4UnFYYkhoNDMxbHUydGt1OW42TVFDTDJTaUtJT3BqYkE?oc=5",
-   "date": "2026-12-09",
-   "tier": 1
-  },
-  {
-   "title": "Accor Brings Hotel Reservations to Meta’s AI Assistant Across More Than 45 Brands",
-   "source": "Rus Tourism News",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQWXNjcE96TW1jVjdZSnR0Y090SklHQWQtaGc0MWppV3BNWU1TYnhpODNoNFZjODBRRDhISWI3b01JZWRDZF9HdWFVM2VUdDZ1dmlERkhaR2taZjZHN1h5SkxuR2d3cjFZSWt1VVJkZEExYjdZejBKQnROd2k2cGxJeEFrMDFtdVFZQm5iNG9lZ3lCTUx3YmxSY2RjTlJ2TURvd1E4NFVMMUFhUlpSMnB3Ym1pUjhKRjJqcjRYZXUxNW0?oc=5",
-   "date": "2026-12-09",
-   "tier": 2
-  },
-  {
-   "title": "Amex adds AI tools for hotel and restaurant discovery",
-   "source": "PhocusWire",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQNzBaYjRwS3NYZmNpZnM3cUdWRVQtTy16ZUtGNTJNSUpERkV4eTNYTU1wQmJQTmkzZUJ4aVBoTFBmZzhndjQ0cXBKbU5yb0d1ZXJpTnVUMXNzRmM5U3FaeExkNXFBYU5aSnFIcWV0NXVEd3plY2R2TmZ1XzFIY2ZoYU4wMTZJeGxqMUl3WW5FRndzdw?oc=5",
-   "date": "2026-12-09",
-   "tier": 2
-  },
-  {
-   "title": "AI Readiness Guide for Hotels (by AIHA)",
-   "source": "Hospitality Net",
-   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNcXVqaGdFNWJtdjZZaVQ1ei1kWHJhbE5IY1VGMmt1aVlicTlHNE43X0tuVTg0enhFdnU3M3pIemZaRC0tVFBGSFF4OTRGWURveWo1N1ZtcFA5dXRyVzM2UlVyZ3FOX1NBX1F2QUJFY3QwTG03WW42RFRmdFBxcHZqZ3hHMlhDbUpI?oc=5",
-   "date": "2026-12-09",
-   "tier": 2
+   "tier": 2,
+   "ai_cat": true
   },
   {
    "title": "Ramsi Launches Rate Explanations, Length-of-Stay Restrictions and an AI Chatbot for Independent and Boutique Hotels",
    "source": "Hotel Technology News",
-   "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNVmJQcTQ1YzRrYXdMQks5Z2dhZEF0dWdtbWh3elY0bU80enUxcnNFdnhjVFVHa1IxaFQ1di0yeVNzcEhWYUN3TmlqNmdJVW5ERk82S3dheXdLQnlwZ1B0aVI0a0hjSWZFdWVSVFkwcFNBRGFyQ2M1dUVVVFRYcVRhZHNQenVtWkpvZlVlRVdTenBuR0hCRTlFNzlDc0VzVmpKUEVDczhQV1pTWWo4ak05NzNRWHJkdHktRElicDBsSDJJNGFlbE53am5PQkN1UUlCeHBFcGF5MG1hZW03TDRpZUNUbHJrMlYtUi00?oc=5",
+   "url": "https://hoteltechnologynews.com/2026/12/ramsi-launches-rate-explanations-length-of-stay-restrictions-and-an-ai-chatbot-for-independent-and-boutique-hotels/?utm_source=rss&utm_medium=rss&utm_campaign=ramsi-launches-rate-explanations-length-of-stay-restrictions-and-an-ai-chatbot-for-independent-and-boutique-hotels&utm_source=rss&utm_medium=rss&utm_campaign=ramsi-launches-rate-explanations-length-of-stay-restrictions-and-an-ai-chatbot-for-independent-and-boutique-hotels",
    "date": "2026-12-08",
    "tier": 1
   },
   {
-   "title": "How AI Assistants Recommend Hotels: Mastering AI Visibility and Direct Bookings",
-   "source": "Hospitality Net",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPSjJlX29mczlWcGx6TzI0OXpzV1JSTEpNU1cxOEJxcTdRZVFpbkdPNXJIUDV6Q0lyalE3d2w0WXNtU0dLRllNUGV3NHVJY1Fud3dwTUQ4QlVzUHdvUDk1eWdsY1hWWHNWVEZuaEh2enFsWWpwNlBGTnFjRUI4Rmg5eGVxd29PX2hkRTZlLVRoTW9PS0lVTmRMeWxEdFI1THJtR05heUtteVFIVXExb1ZfVHdwTktYWWdqalJUTGxDUVRhSVk?oc=5",
+   "title": "Hotel Technology Upgrades That Are Smarter, Not Bigger",
+   "source": "Lodging Magazine",
+   "url": "https://lodgingmagazine.com/hotel-technology-upgrades-that-are-smarter-not-bigger/",
    "date": "2026-12-08",
-   "tier": 1
-  },
-  {
-   "title": "The AI luxury hotel accuracy gap: What hospitality marketers should fix first",
-   "source": "Travel Daily News International",
-   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNRndTaEJpVll3c0h1SmRHOE9pdEhyWG1OT1JiQWhfQzRFcVhSeUFyenBOTFg2MWoycEhpeU9zQXFBUnB3SmdLN3RkNnRWYmhhNE5mbkhRcGRlV2hPb0dVTGhLWlFXanlTbkRYUU16d3NhZ05uWTVYNWVEM0w3ZEtxRmcwWURxczY1QzhURw?oc=5",
-   "date": "2026-12-08",
-   "tier": 2
-  },
-  {
-   "title": "SPYR’s Ledjr AI Secures Hotel Finance Automation Contract With Crowne Plaza Toronto and Completes Initial Integration",
-   "source": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPVFBUampiUUlHYktFS0dyWHZIOHkyODJaYnBTcFJoUFJ3OC1reXJ0bHduQ01IekhzZk1EMWJZclFDcGE5OXB5c0FGVjhJb0NPeGswN0NFcTdmMzVHbTNDVlBQZVdWRDM5QnNTUzJwT282VFdCVV9lTWdINjJuUTFBd2JIRHNsQ2JMU3pDMFdfdFlCLV9IR2c?oc=5",
-   "date": "2026-12-08",
-   "tier": 2
-  },
-  {
-   "title": "How 2 California Hotels Tracked Housekeeping Labor Room by Room With Dextr AI",
-   "source": "Hospitality Net",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQWW1pVWNtM0VlYVRucHcybmJFZW5iOXlRVW9LLVZ2ZjMtUnM2TTY4dE1qc3pzN3ZzdGJXRG5rSHc4VzNORmJMS3NDLVEzUHNUcHZqZWFYdmZIWlZTQnFMQ0o5Zlg5alBZc2dGTmNkZElsM3BEaFg5QWtqT1ZRMVNMVkpJd1pZek1kaWlQcFFXaVpfXzh0aW5FSzUwbjNWMkZkSkMyV0YyQzFaZ19WaFpOV3JjbFFjR0F1MEoxYmtfWWoxZlFj?oc=5",
-   "date": "2026-12-08",
-   "tier": 2
-  },
-  {
-   "title": "Ledjr AI Secures Contract with IHG’s Crowne Plaza Toronto to Digitally Transform Hotel Finance Operations",
-   "source": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPWkZRMkJpVVRrQ2l3Ni0wX0FwNGpHdXJ1VTluRC1fdmVsakQ5Z3FUdktGQVRMSXpteVVGWDJ6aEw1aFJta0FHQnQ5VkZlOFF1MWo1YmY4aGNwZ1YxazhiSWVEM1NINHZtMmZIeXJjR3lENDJZdF9UbUxhYXl3aHRBdG5GUTVhb2V6RFJDQ0ZNR1p6VGFYXzRrMA?oc=5",
-   "date": "2026-12-08",
-   "tier": 2
-  },
-  {
-   "title": "Hotel discovery has moved: How AI search and younger travelers are reshaping the path to booking",
-   "source": "Kantar",
-   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNWUxudFVHemV0SS1iU2tlXzNUa216ZHhCOXJWelFrS0t6ekNQdnUwSjkyeUtXeVVKd2hEU2lncGxBTmJKSWlsWEI5dWVIb19Ya2xmZ3JhY1lVZU9hTmVvb3Q2MmlNLUpRd3ZrbjNRVUdTdnctc1pITGtnTDVheHE4TXZTSGZrOVpL?oc=5",
-   "date": "2026-12-07",
-   "tier": 1
-  },
-  {
-   "title": "Cendyn targets AI-native infrastructure as ChatGPT and Gemini reshape hotel discovery",
-   "source": "Travel Daily Media",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQVDhWRVU0RkJkLU5FN2ZtX1hYSkVaaWVvTzBuWHR5Z0ZtZ2hxcnJ4RlFnRlpZcFVWRDlhbmsybGZPSEIzXzVmd3g4UHdRdDIxa2FCWWJYcFRfazE5Rnh0UXBEZUxkcXMycjRWLWxham5Pc21yVE9mWWZSbGhKSDdtd1ROZmVTUXNwTlBEaVVQdWo1UjNDd2hxNW5XNGdjUGQ1bEZwSnUwN01abVRYa0J5R0Nzb296cWtkYV9V?oc=5",
-   "date": "2026-12-07",
-   "tier": 2
-  },
-  {
-   "title": "Paris Hilton’s Hotel Venture Plans AI Back Office, Targets 2028 Debut",
-   "source": "Hotel News Resource",
-   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1ZNF9WdHV4MmRRYUV3X1FJOGlWcDdOUkFlSzdDeFhUT2R0WE9YNHVGeHBja1hSRHFSc204c2RZVE11M1NhZ08zUF9Oc0ZRd3FkRE9zSWE0RkpHaGFxR214Uzln?oc=5",
-   "date": "2026-12-07",
-   "tier": 2
-  },
-  {
-   "title": "How Radisson Is Protecting Guest Data as Hotels Adopt AI",
-   "source": "Asian Hospitality",
-   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxObXNRMHRIR05DUlJnN2MtbnRWeE1EOFJGYjhoTndrSERqY2xuVVNsbGU2UVRsZzhZYWlLRUk2OE9LeEdYSnIzYzgxUmhwY1hCYUVRbDExWXJvYk9TOE1rczl6bEdfWXN5TlhVd2lIWHpoeHVHV25uamJfRjVsLTJHYW9Rb0ZCZw?oc=5",
-   "date": "2026-12-07",
-   "tier": 2
-  },
-  {
-   "title": "Paris Hilton's Big Bet on AI, Human Connection and Hotel Profitability",
-   "source": "Hospitality Net",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQZlZJbUdEZ0ZRaUpwREl1Z1kxeDctWFM0V2czZUZaVllsM2RKMl9yV0pYRTBzMWV5RHNmekd3VE9ZZjdpN19ZX0kyUE5MYnlRZ29USlllNnA3clROTXNZaW1tM1U3akl4ekR2Z2RfcmJQbGd5TG9ELXkxT3pUd0JFbkxsbGJtVUE3U2l0WEpTS2dBbGdBNkU3TTdjZXdsNWpVT1JFTkxqbkJwMHlyZzRSR2xWMGJNdw?oc=5",
-   "date": "2026-12-05",
-   "tier": 2
-  },
-  {
-   "title": "When AI Says Yes: The Emotional Cost of Saying No in Hospitality",
-   "source": "Hospitality Net",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNNEc1Z1BzTGlHSkVXaXJwbm1qcnRPVEh0SzlnbGFnUFJXd3hMdjljSW5NMVNabEJhcDRVb0lWY3ZsNnhadnU3aHljaE92S1l5RVdfTUNhVDhOQnlCWnd5OEZSNmFhNG1nNy15ZjFIY3dPN09UNTBFYmJZNjBuRGduMWh1NGJHTFRhOVgwT1htNkdMcVRrQ3ljbFZ0d2lGMldhb2ZOSWhrNlFQQ0p3VTFr?oc=5",
-   "date": "2026-12-04",
-   "tier": 2
-  },
-  {
-   "title": "How 3 California Hotels Raised Their Booking.com and Expedia Scores With Dextr AI Guest Messaging",
-   "source": "Hospitality Net",
-   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOcnJlRF9ycWIzV0NwQzhGejJLM28wOUNuRlZoUUVxWWwtY0JPekF2QVdObEFYODhfWGFQVFVzRGZ4SW16UWpvTmdKMVo5R2ZYNk5UV2Q5d3ZydVNmYktmalhKY1VDb2p2cWlWdUNBN25jSmNpZklUQTdJVEhKSDkyZjJINGt6LVhEbENOMmgwcU9ON1dKRDUyVDl1XzNObDI3ZHVYb2pmdkdHcGkxMlhPQm9lamJzUVNZbWVUOTFNWmVoM0xfVnJ3elBqTFUyWmt2SF90U3JaTE1sdkFOSVE?oc=5",
-   "date": "2026-12-03",
-   "tier": 1
-  },
-  {
-   "title": "Hotels Chasing AI Rankings May Be Measuring the Wrong Thing",
-   "source": "Skift",
-   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQTEktaHR5ampDbHZkUzZBLW43OWhaQjVHX3RwMlVtZFJ3X2VUTW1IZ2pQWldudXVpLW5IUkNaT1cwVGxNcHpGWEJtS2xCZjNpdkM5M2xFTHQ1VTRrMFlUR0M3T1J1bjhhNXJVaXQzSFZnWHFxdjdJcDR6ckxzZ1JoQmFjUnJQYmxuVkMtczRudnZfZzA?oc=5",
-   "date": "2026-12-03",
-   "tier": 2
-  },
-  {
-   "title": "How a 50+ Property Hotel Chain Added $80K in Revenue per Property in 2 Months With Dextr AI",
-   "source": "Hospitality Net",
-   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNRUp5YkZnMDQ1LWFVc0xlbEtNaE9zLW5QNnQ3elhuYWxCZHpFelgzTjJmb3pjZGFmSXlYRW9faFViRnhWdFBPTklNbzAzaDN1M3NYeFE3UlVVRjJkX2lNX0NBUDlqdl9pSFRQSnVVZWZabm9GRktCWDMySVRfNzBGRWRqWHNpekJKNmVBZE5fSXFWajFhYmNXSDd2bDBuN1A5dFA1c3B5YlVQTXlCRmtWdzgtSXZJR1phQ0dXMFNXMlAzOTNTSUp2SHNRTW9OMzB1VXFkbw?oc=5",
-   "date": "2026-12-02",
-   "tier": 1
-  },
-  {
-   "title": "Yanolja Launches AI Hotel Platform Connecting ChatGPT and Claude",
-   "source": "Rus Tourism News",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPLWhBYnlaOXJ0ZUtoREZCQVBWNW9FdWdtTzd5ejNDdUprVG9EU2g1Y1d1c201ZXFDNGpyMHdoZzJrYjVjOXNZcm9weHRRVjJoMFhuenNUNk9saWpzN3hiRWVqU0cyajdWTDZlbUMydjUtVW8xQ1lRMGRRZTJ1VVl4cDQtWVNfcUNWbGFjUlQ3bElNRjdwcEtZMDNaZXlVVHQ4d0hzcnpCQnIyRmc?oc=5",
-   "date": "2026-12-02",
-   "tier": 2
+   "tier": 2,
+   "ai_cat": true
   },
   {
    "title": "Travel Outlook Expands Annette Voice AI for Hotel Reservations and Guest Service",
    "source": "Hotel Technology News",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOelFGTUtFa0l3NkxvdnJ6V3pFQTFFQ1VRT3MxaG9TeVd3UGNVeE9SUEtEU0hVUHVENC1zT0RYQUo5RjJrcjdOVUhtN1NqNm5Xcml1b3E1TC1sSHNCRTBXYVFCbC1iQVppT2tjUkRNb2RlOWFnVFRNblFjRTA0cUdCOUZUME83azdhVHlsYXYtZklzbGN5V3VKVDk3QUYyWlBJWS1nWFZUNHQ3OTJiRUlEYmU2SkNJSWM5SDNHaEV3?oc=5",
-   "date": "2026-12-02",
+   "url": "https://hoteltechnologynews.com/2026/12/travel-outlook-expands-annette-voice-ai-for-hotel-reservations-and-guest-service/?utm_source=rss&utm_medium=rss&utm_campaign=travel-outlook-expands-annette-voice-ai-for-hotel-reservations-and-guest-service&utm_source=rss&utm_medium=rss&utm_campaign=travel-outlook-expands-annette-voice-ai-for-hotel-reservations-and-guest-service",
+   "date": "2026-12-03",
    "tier": 2
   },
   {
-   "title": "‘Frugal AI’ can help smaller hospitality businesses compete",
-   "source": "Texas A&M Stories",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPd0NxODM3cUhCbm5lWHJjc3Z2aWJLejRlN2VwNUdrbXlHM3N1R1pYdkQ4cWhILW50aDNtREFCZ05YT3FCTmNnTTA3U3NzamZwV0pRWmd6NHk4ek9XQzh0WGd2c1hOOTliLVBGVGhEVFpFOVNWeUNJOGdKTjJjZzJjai1aR01qaVk0dzN1WWxJYk54bE04UDJPNHJNUDRwdUZy?oc=5",
-   "date": "2026-12-02",
+   "title": "Travel Outlook expands Annette, The Virtual Hotel Agent™, with advanced AI for hotel reservations and guest services",
+   "source": "eHotelier",
+   "url": "https://insights.ehotelier.com/suppliers/2026/12/03/travel-outlook-expands-annette-the-virtual-hotel-agent-with-advanced-ai-for-hotel-reservations-and-guest-services/?utm_source=rss&utm_medium=rss&utm_campaign=travel-outlook-expands-annette-the-virtual-hotel-agent-with-advanced-ai-for-hotel-reservations-and-guest-services",
+   "date": "2026-12-03",
    "tier": 2
   },
   {
-   "title": "Radisson Uses AI to Match Lower Hotel Rates Before Guests Book Elsewhere",
-   "source": "PYMNTS.com",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOcW11Ti05REhmc3NrWkQtQy1lT09HaWo0V1lsUUhpVTJNb1JIMHItSVNDMjBKMkhzaEZUaUVqLUZHdFh2bjI2RmxBWEFwbXVydXRBYkpXU0ZmVXdGNE5GNHA2OEViUHYtRWppNXF6alZvck9EODRYbl9lMHo4a3dyZzJ0N3ZWdExDZ2ZYWmtzLWtpcHNYSFE3RFBYV3kwZ21QTk1ES3BVQzVYWWJueUpybmJIVXFuNXY0VDRhUDdMa1BuMXc1UzBwMjQ5cWg?oc=5",
-   "date": "2026-12-02",
-   "tier": 1
+   "title": "Yanolja launches API with generative AI functionality to simplify integrations",
+   "source": "Boutique Hotel News",
+   "url": "https://boutiquehotelnews.com/news/technology/yanolja-api-generative-ai/?utm_source=rss&utm_medium=rss&utm_campaign=yanolja-api-generative-ai",
+   "date": "2026-12-03",
+   "tier": 2,
+   "ai_cat": true
   },
   {
-   "title": "Speakers announced for the AI Hospitality Summit",
-   "source": "Hospitality Net",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQYlZLTEtaWVV6ZXhXUkctNHFkRnBvYWNFLVBiQnUyZ0hWb1lYd0U3azN5ZHN2RUZ0d2xGOFNELURlX2lSTkpXdWhzUk9NWnpXWUFVb1VQbXo1YXpiRFhBV0E2OUhZODUxMG51RnFJWUViV183cVFpZkQ4SXNFMERjUHhQQnowalRhVTJ3MVBpN1UySF9mZDRR?oc=5",
+   "title": "Eleven Signs Five-Year Agreement as Accor’s Global Partner for “Wi-Fi for ALL”",
+   "source": "Lodging Magazine",
+   "url": "https://lodgingmagazine.com/eleven-signs-five-year-agreement-as-accors-global-partner-for-wi-fi-for-all/",
    "date": "2026-12-02",
-   "tier": 2
-  },
-  {
-   "title": "Your Hotel Has AI. Is It Making a Difference?",
-   "source": "Hospitality Net",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQVDdncloxV0xFYlN1dEp0OEJrSWtiajlhU3IwdnVleUJiSF9kMDVublFBOWhSTm9WUjQ2UWFrMEZnNndrSEFuWkprYUh2VXotWHRURTFaRGVsc0ZKc21PUHc2a05uQ3NCMG5kek1Rb19GTjhBOEpKWkFxRF9FVV8yUk9POEVlZUFJZEx0dU81dDFGa3Nw?oc=5",
-   "date": "2026-12-01",
-   "tier": 2
+   "tier": 2,
+   "ai_cat": true
   },
   {
    "title": "Yanolja Launches API and AI Tools to Help Hotels Connect POS, Payments and Other Systems",
    "source": "Hotel Technology News",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOa19RRmVDTjVNWUxzS3VldDgtVTZQaW5zaTF0N2xvbmhkNlZuY0MwM0I4djgwRU1jX0ZLVkVsWG1MdF80RU11U3hYU01LLTh5SFIxNlRpYnJlS2Jwd2h0a1JkNWFvNUsyNjJncTZ3WnV5VlIxMlc1Z1oxYl9xR2NkaEVCYTV0TmNpUlFmc0dHaEtYRENEOXBLNjZ4YlExZFRSbFl5Rl9NUV9EaUUyWExwaWJoWVVMeEVyamZqeFkyT2tiWWd2eXJJ?oc=5",
+   "url": "https://hoteltechnologynews.com/2026/12/yanolja-launches-api-and-ai-tools-to-help-hotels-connect-pos-payments-and-other-systems/?utm_source=rss&utm_medium=rss&utm_campaign=yanolja-launches-api-and-ai-tools-to-help-hotels-connect-pos-payments-and-other-systems&utm_source=rss&utm_medium=rss&utm_campaign=yanolja-launches-api-and-ai-tools-to-help-hotels-connect-pos-payments-and-other-systems",
    "date": "2026-12-01",
    "tier": 2
   },
   {
-   "title": "Everyone Is About to Publish Their 2027 Hotel AI Trends. They Will All Miss the Same Thing.",
-   "source": "Hospitality Net",
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNd1V6MVZpcnppdVREeHJOejZPVTBteHp6dDhBZ0k3SGdPM3BaT0tpSDFGSXQ4MDgxWHpOTU9xamJQbEY5eEJkeXk2MlNISHRvbXYydG5ZR2hsSFpsMVFCOXdvaE0xVWkwNnhmZTVRM2VpNjl0czB0UTVXZE15QU9teGcxMkRYQ1VaZkxFQzdFclVQcmFYcTFtbWctd1lDNHVfR1FyZ2l1YlBlVkhCZGI5UHJTdGZkbGRLQ2JtRzdEVVJOUlByQkx1VVNrRm5oMy1CTlE?oc=5",
+   "title": "Four in five developers in Southeast Asia and India now work under AI usage limits",
+   "source": "eHotelier",
+   "url": "https://insights.ehotelier.com/properties/2026/12/01/four-in-five-developers-in-southeast-asia-and-india-now-work-under-ai-usage-limits/?utm_source=rss&utm_medium=rss&utm_campaign=four-in-five-developers-in-southeast-asia-and-india-now-work-under-ai-usage-limits",
    "date": "2026-12-01",
-   "tier": 2
+   "tier": 2,
+   "ai_cat": true
   },
   {
-   "title": "Minor Hotels Expands AI-Powered Travel Discovery with New App in ChatGPT",
-   "source": "Hospitality Net",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNUEFqNmFuZ2V4YnF1eEtlM2hoU1Y3c2tiQUVUdDdhRUVSTUt6WUtlTUJJNmxrMlp2STBjTXkyZXNXQmhuMmJIMU9JQ1VncGoxWGFYVU8zS3dfT0dlenBZdlVDdFJvd0J1MEdvZ0xtMnlLMUwyekM3Z2pibW5fSGRCNWROSnVMazRnNWdUaEp2UW1mQ2hleklkTUR6T2ZvMGRTQXFUeXkxb1lnTGNUa0g5X1VKTkZJWnc?oc=5",
-   "date": "2026-12-01",
-   "tier": 2
+   "title": "AI Hotel IT Platforms Better Start Replacing Not Adding",
+   "source": "eHotelier",
+   "url": "https://insights.ehotelier.com/insights/2026/11/30/ai-hotel-it-platforms-better-start-replacing-not-adding/?utm_source=rss&utm_medium=rss&utm_campaign=ai-hotel-it-platforms-better-start-replacing-not-adding",
+   "date": "2026-11-30",
+   "tier": 2,
+   "ai_cat": true
   },
   {
-   "title": "Archipelago Hotels, Dida Holdings deepen partnership with AI booking capabilities",
-   "source": "TTG Asia",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOWWp1SzdSM2V2cGZFOXFTMnVzQUJjWV9nZ3dUM2UzSDY4VGx5VzRiM25MeFI5Ynl4Zk1LdWc4Sk1ycmx0b1N6T3dJOGdxdUpUOTluUlBrS3JJU1FnS0dfRkdNSGJzbmxMUzZyYTFEVnpQZG9nN3lBWFNENWdLTkJDd1A1dFJsV0I0dXlOUElPZDlIVHcxZXZhVUhySlhuSFVXdHJnbmt4aUhLNEN4OF9Qa1NySldYYkE?oc=5",
-   "date": "2026-12-01",
+   "title": "Radisson Hotel Group wins 2026 Hotel Visionary Award for AI-powered revenue management innovation",
+   "source": "eHotelier",
+   "url": "https://insights.ehotelier.com/global-news/2026/11/30/radisson-hotel-group-wins-2026-hotel-visionary-award-for-ai-powered-revenue-management-innovation/?utm_source=rss&utm_medium=rss&utm_campaign=radisson-hotel-group-wins-2026-hotel-visionary-award-for-ai-powered-revenue-management-innovation",
+   "date": "2026-11-30",
    "tier": 1
-  },
-  {
-   "title": "\"These Walls Can Talk\": Strax Networks Unveils Patented AI-Powered Technology at Washington's Iconic Willard Hotel",
-   "source": "Morningstar",
-   "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxQbmJTdHJxSXl0Nllqd3ZMQUYta0I0YURYR0lDbVRDb1BJcnI3M2V1UTUxLUd1alBxM0xnOFB1dVZJS2E3akFUSFRycXA5X0RXLXdKckRUVFFSa3F4UDBKQkYxTEZSQmtDQ1hCSGtLR2F0czdIX3hUSnF1VnVsUGVscnQ3VS1MdGh0UWZfRlVDOUZSbnpmd0xleFFnaDVmLXdMS0VVZjlMQnlpbWlTNVItN1RXQ2xnb1hXRkh1M1M0akFaV05ONWh4YVlnWldsYy03c2trTGw5MkF1UkxCcUVvSG16YmFEVXJNWV9HUV9lSW9wdXhKdV9qNk41RVpoZ1ht?oc=5",
-   "date": "2026-12-01",
-   "tier": 2
-  },
-  {
-   "title": "HM on Location: Hotel brands shift AI strategies from experimentation to scale",
-   "source": "Hotel Management",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNWDV2aHVoOWlBVEJWVDJxd0t5VFkzY1JBTzFZZXVwV05KM3lfV2ZqVXVOMW5nWFVTekVrWTUtUTFyZDM1SDFlOEZfQmhRaFBJS1RlNjltUmNvTXRLTENZSFNRcjNEYXhkbzUtbXRIblhoZGRyYnh5YlhrQ3R0UjJMZG5hMi1yZlcxM0RNb3hlTWZtbFVfa3YzbUV3dWRya0tERlBpS3R3?oc=5",
-   "date": "2026-11-30",
-   "tier": 2
-  },
-  {
-   "title": "Your hotel can be ChatGPT’s source while Expedia buys the ad",
-   "source": "Hospitality Net",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPakpJWkZuMjhTSnFtekRiSXJ3RGhBR0IyMkp0NWRINTdaMDJrcThaSjZUSmYwVk5UZGFQa2NfRUhNTE1VYnREa1dKRERWRjNDX1U2aHNrYjdJOG9MdXhBTHFPMUpjd2JLX214OW50aERBVTNBQnE3Zzl1NFpsLWp2WTAyTjAzZ2c3a2RTYmhpS1FqaGFkM01QUy1NZERGZTdiYzlvNHlOY29BQQ?oc=5",
-   "date": "2026-11-30",
-   "tier": 2
-  },
-  {
-   "title": "The 5 things AI looks at before it recommends your hotel",
-   "source": "Hospitality Net",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPS0liaU5aTTJEMXY2b2JUNG14RzFNajM1UmhqNEp1TnRFOEhWV01OeXo2QzF3WWI1WnNBbHBrWk9ZMzl3eEVhYzk5bDNWZ04zbjkzelpEZnRJQ3RwczE4X3pHZWQtbDF4MUE3Yk1MUXNFdkpXaGhHeDJaTzRvTmZtdHFKcHozZW56WU55X1RTbl8xbk9HWlJJSmsxOXJyZXBtQ0I4SEdPMXc?oc=5",
-   "date": "2026-11-30",
-   "tier": 2
   },
   {
    "title": "Why Faster Guest Data Capture Is the Key to Unlocking AI’s Value in Hotels",
    "source": "Hotel Technology News",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxONnRSYXRFQ1NGTHVwazduWTJ0QXpNckJtNkdHSEdMYlRUejRCRUExa181aC1hTVJoOVhCTWE0RmswU1dMaE1EeXpWTktzTld4WXp0Y21XNFZfbjJtdG1TWTNPM1hCUnV5ZjNQN2pkYXpZR1lZRTlFZFN1c1lVUGxHTTlWZ0ZoN0w1d2d6WFhIMFdZYzN1RXR5Ry1tXzByazc4cEJrTEdWZTNndFB2NGl4MUdUNmw?oc=5",
+   "url": "https://hoteltechnologynews.com/2026/11/why-faster-guest-data-capture-is-the-key-to-unlocking-ais-value-in-hotels/?utm_source=rss&utm_medium=rss&utm_campaign=why-faster-guest-data-capture-is-the-key-to-unlocking-ais-value-in-hotels&utm_source=rss&utm_medium=rss&utm_campaign=why-faster-guest-data-capture-is-the-key-to-unlocking-ais-value-in-hotels",
    "date": "2026-11-29",
    "tier": 2
   },
   {
-   "title": "Radisson Hotel Group wins 2026 Hotel Visionary Award for AI-powered revenue management innovation",
-   "source": "Hospitality Net",
-   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQNVNOamNHZ0JuVVdvMnJUVUozQm5EdjhPVTEzSk9ySmpncWo0NExSOWRhU1NzaWE0U0ZKd1ZYWmtCRXA2TGszNVkxeVIwNzhLVFo4MjNaQnp1X0ZfYUM0VTdXaks3VkhvLTJ1V3RQUDlYWnFZUGJ4SzV4MXEybWgtQ0NVSTl3d1VnYlRjcV9hM2l2N2J5MExydzkwSEdiVVQzXzl0UmoxVzUxQk9GY01EaDVNakFDaVBCNE42cUh2ZEQwVmlkbkdWcmJ2bU9GM09nMU1lTkZJZmk?oc=5",
-   "date": "2026-11-26",
-   "tier": 1
-  },
-  {
-   "title": "RWS commits SG$5m to test AI across attractions, hotels",
-   "source": "Marketing-Interactive",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOY0VTdG9BMWxOLTBmaVAtbERzbkh0M2NvbFpZQkxCNWJaWkdxN2Q5WnR3WFpUNlpyMjc4WEtha1pGMUF2b18xclpUVmtVbGlhTENyNmxLaHNmNVFJVUZVRVVKVU1rN2ljdUZ4MWZveGdwbUdERmtXSUNaRUg4NklZTUw4dTBSWkhfYXUwSmtvSEFwTUtmbDNYWHE1NVE2a3c?oc=5",
-   "date": "2026-11-26",
+   "title": "Resorts World Sentosa Tests AI and Robotics Across Its Hotels and Attractions",
+   "source": "Hotel Technology News",
+   "url": "https://hoteltechnologynews.com/2026/11/resorts-world-sentosa-tests-ai-and-robotics-across-its-hotels-and-attractions/?utm_source=rss&utm_medium=rss&utm_campaign=resorts-world-sentosa-tests-ai-and-robotics-across-its-hotels-and-attractions&utm_source=rss&utm_medium=rss&utm_campaign=resorts-world-sentosa-tests-ai-and-robotics-across-its-hotels-and-attractions",
+   "date": "2026-11-27",
    "tier": 2
   },
   {
-   "title": "AI-generated hotel photos are backfiring",
-   "source": "China Travel News",
-   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9EaWN2T21DSVlhUzFScUZzcUdpNkNnUXU1bHBCcVdFNDFzc1NQbUZ3ZzFlaTEyd3RtbG5qaUpuSmFwbEszdXlqQzBVMEFCTlhnVl9pYnh2SjFLT00?oc=5",
+   "title": "Five Questions to Ask Before an AI Answers Your Hotel Guests",
+   "source": "Hotel Speak",
+   "url": "https://www.hotelspeak.com/2026/11/five-questions-to-ask-before-an-ai-answers-your-hotel-guests/",
+   "date": "2026-11-27",
+   "tier": 2,
+   "ai_cat": true
+  },
+  {
+   "title": "What Hotels Should Test Before an AI Assistant Confirms a Guest Request",
+   "source": "Hotel Technology News",
+   "url": "https://hoteltechnologynews.com/2026/11/what-hotels-should-test-before-an-ai-assistant-confirms-a-guest-request/?utm_source=rss&utm_medium=rss&utm_campaign=what-hotels-should-test-before-an-ai-assistant-confirms-a-guest-request&utm_source=rss&utm_medium=rss&utm_campaign=what-hotels-should-test-before-an-ai-assistant-confirms-a-guest-request",
    "date": "2026-11-25",
    "tier": 2
   },
   {
-   "title": "Voice AI and the potential to train hotel staff",
-   "source": "PhocusWire",
-   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPNF9xVHNnblVMUzdMNE9jQmdyYXQxaFFabmw0WTB1Q1ZIQS0wWlRVc2ZxM0oyVjFiMnAxNm9WNHpoMWFNWVllX09NaEVXUnYxR0NDaGVSNlR5djVjeGlrU3ctX2xXYmlfYUxhOG5feTdLOTR0SlZTV0wxUjlGTE5jWVE3Q2xsbURTZFFacExB?oc=5",
+   "title": "Amadeus Expands Its Partnership With IHG Hotels & Resorts",
+   "source": "Lodging Magazine",
+   "url": "https://lodgingmagazine.com/amadeus-expands-its-partnership-ihg-hotels-resorts/",
    "date": "2026-11-24",
-   "tier": 2
-  },
-  {
-   "title": "Hospitality associations form AI council",
-   "source": "Travel Weekly",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQSGVBT1hkWFNkWHhySkVrYXcyaWNPQ3kxTnFDRDVmRkdGczAyTFluWWZMTG5uR3pXUmFpNGViZUdpY3pxQzN5YnBGeVJ1VFh0dW1mM2tva0hlMTQyN2tkZ0l1emZoOXVGdFJwZWNldFoxZ2h4RTV6Mi1SRURiMEViQVZfeldHamloeG9BZmRnS0hOZEhJeHVv?oc=5",
-   "date": "2026-11-24",
-   "tier": 2
-  },
-  {
-   "title": "Guests Now Arrive With AI Itineraries. Hotels Need a Second Look.",
-   "source": "Hospitality Net",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNVWFXZTdtZFZwRUhWUjVGY1k2Vm91S0ZwTmd6TTZXTDF0OGtwbVdGMEtSdTVVd2tEdV9SU1pZdmNwTUpRbEI4V3lORjFLeUFCNDdKaWYyVUw3TW9xOU1WaGw2OFVWZWxCOV96NGVtZ3d5cEZCWFpSYktEMEVGVUxZN3Q4dENpVWJvVUZvLU9weTV2YjlYSWZibTFOeDB1UXY3U0Z2WEJ2bjM4b2JIdFV3?oc=5",
-   "date": "2026-11-24",
-   "tier": 2
-  },
-  {
-   "title": "New Global AI Council Forms for Hotel Industry",
-   "source": "Recommend Magazine",
-   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPZXIwWXh4cEJ6RkNnQVhtalZKVU5hR3lmcENTT2l5VU52RzdqT1hXRkpNREVWcU1ISW5BWVppTVBVVlJJWkFVazhpME5YTUdkdnVCQzk4c0FjNUtZVHJIMWdtMUlhUVNWdXhYbWVqZnpkOHdqMlVJb0Y4WnJFc2RCUkdQcUVrWHZ3VUpJ?oc=5",
-   "date": "2026-11-24",
-   "tier": 2
-  },
-  {
-   "title": "HFTP, HSMAI and AHLA Unite to Create Global Hospitality AI Coordinating Council",
-   "source": "Hospitality Net",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOeXJLOHBQRGtpdENZdG4za1BHSXRPNmFWa240dWkyY1ZJVGdHVGliTEhKTDZ6MVVObHRHRlgyeFJnVlpZallvZF9EbUV4aHBaV3A0cWM4bzg3dEdqT2xyUThldDRYenhyU3FKVTVLWUR3NnI0QW1yUDZMVElxQ0R5Skd0eXFDbWZnYWt0ekNPSEVheHNVaGNabnZvZnRVV1pkWndGOFB2ekFOTkR5bUo2MGxqUDBFOEp0UEY2WWtLUQ?oc=5",
-   "date": "2026-11-23",
-   "tier": 2
-  },
-  {
-   "title": "Agoda 2027 Asia Travel Pulse: 53% of Asian travelers plan with AI but 89% want the final say on hotel bookings",
-   "source": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQa1ZjLVZQUWFKVTlnb0JOU0hKNHNKMHA1cDdRcWQxZmY1aE5HUTFIdzNyVmNpb2hRTWpjdmc1U1c2UkdQYkJuVjRaMGtuTlZheVM4MlJWYVhTYmxETWl6UVZHRkZGYU1KU2o3MU54OEZDT2lCc3JPN2NzVmtMSXpoU3VhRm5LU0JDODRhMHkwcWJWUVlTV1Ew?oc=5",
-   "date": "2026-11-22",
-   "tier": 1
-  },
-  {
-   "title": "Hotel Black Friday got longer every year. AI might never let it end.",
-   "source": "Hospitality Net",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOM3loS1lwV2tscmV4NlFTUnJxRjd0MjJyaS1XSTkydU9lVzVJbEZ0b1JSU3VWMXBsZlFuS2FEU1NfSXNaYWdCdTZxaGpnczlLVTUxQmR5OHdFSWR3NDJMVk9WWEFYaHU3UTl5djZkd09OSjBzUDQxMXMzdWNkdWFudXp6Sng5VnNIaHRaNm9fOWpBV1VhaXBCdTIzRTVhRHJpbUJ0RlVKeC1PeEpnbXhpNHBBQQ?oc=5",
-   "date": "2026-11-20",
-   "tier": 2
-  },
-  {
-   "title": "As AI Changes How Travelers Book, Independent Hotels Can’t Afford to Lose the Guest Relationship - By Jon Sanford",
-   "source": "Hotel News Resource",
-   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE8xZjY5dGNzMWNIY044RERFLXZSNFc0aVN4bDVUWHc0SnpXQkFfYVZLTGRseGU5TVZPdFRpQ19YNVZvZkF3MXg1X1BoUEdNMThjT0t6bVlZS3V0amo2S1hsSk5R?oc=5",
-   "date": "2026-11-20",
-   "tier": 2
-  },
-  {
-   "title": "AI, hotel loyalty programmes to influence travel decisions in 2027: GHA",
-   "source": "TTG Asia",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNaHI3cnQtb2ZPNjhobTNXYWlyZExST2xBSXF5bHRFVm80d04xRFZiSkJrUDdGM2NuM3pIaTZNTkxpU1JHZy1fVTlud193LWJoUG9BbEZNSG1KazV4ZUlWNWxNaEVkODM0TGtfd1NPb01xcUlETzJibzMtM2tESDdYMW1fNXVhWEhmOGNGQ2NzMExhWmZIQkp5VnNOY1dFNHZ0bGVKX2RVSUI?oc=5",
-   "date": "2026-11-20",
-   "tier": 1
-  },
-  {
-   "title": "When a guest asks ChatGPT what your hotel costs, whose price do they hear?",
-   "source": "Hospitality Net",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNT0FGYkZOQVlpd0RydEJVYVJnVF9lSms4VzFJOEUwcDJYZmlpMTZFQWgtSUVzZWVPY0FndlczS3lzTjM5QnoyQm1rQzdtRVhrUTNiaFFJWmFHdkx4bmxSTktBWF9wWUdiNEhsUXNSbHhWdHA5NEhqSmFSWmQ4SXJyT0kwMFVzbHF1UWhjUzBEQ1FueFMybFh3Mm9lWS1ZcmNoei1yXzZLN1Rhd3l5NVlPQVdjTzllOXNNTlVF?oc=5",
-   "date": "2026-11-19",
-   "tier": 1
-  },
-  {
-   "title": "Hospitality executives debate AI's impact on distribution",
-   "source": "PhocusWire",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPUmRiTHF0RDR2eUUzYW1uc2ZRWE00bEYxQVRna05aNDFJdGl4LWVtTTRfa0g0UUVCVEcyOWR4elg2bUZ5T2tHMHpmcjNLZWJVYWFHbEItQWQ0N3FOT2k2MUFTR2tNLWdmRkd1Wnd3UFhtYTJOM3QzWFZzeUNYVVlicFVLa09QbF9LdlBiZEJRTmtLYzkxRmE3QmU1OVd4azdCcG1EbnFia1FrM0pHdVNZSTFzM3J5X1U4cTFTaDBSYWNlN1FN?oc=5",
-   "date": "2026-11-19",
-   "tier": 1
-  },
-  {
-   "title": "Google Hotel Search Listings With Continue On Google To Book In AI Mode",
-   "source": "Search Engine Roundtable",
-   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBuak9IN21Uc2phcV9IUFBLWndHamdGTG1MTFpOd1VfMUtERUMzNkVTSjZ0dzFuNmE0OXJPWFZpTzNPSGJka3EtdkI4Yi1YUlBZTUZnelJwZmFXMEN0Qlp5Vk5LNVcxTXdIR2NXUnNDWktQZEMyUWR2UnJlRQ?oc=5",
-   "date": "2026-11-19",
-   "tier": 1
-  },
-  {
-   "title": "Should Hotels Let AI Agents Book?",
-   "source": "Hospitality Net",
-   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPeFpKMjF5dHJ2cnFhLS0zamc5bXVqdzRQbXZ1cDhWTlZiWjNtRVFyVl9IMFR1TWVPS1RfWFZMemk3bVhGSHE4dlZkVl9lUk9GT1NoZEE0RGJjM3R5TGRvWThsUXJ0b2drQUliS2c3cjNEdUpmeUs1OUNha1I2cF9qWHVZUzhkdw?oc=5",
-   "date": "2026-11-19",
-   "tier": 2
-  },
-  {
-   "title": "AI can quote your hotel’s own website and still give guests the wrong answer",
-   "source": "Hospitality Net",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPNUtKTmxiUHg1b2RFU09tRDVDenBpY2tsRmduTjBLWE1yUHBXdW40V0JQRTJ5NUNjSXRSOWxmZmdPX3lzQnotMnQtSDFUbnNwVXBVTVF0M1hTZW5zTHJnTWduVmZhMFdwcE1rUDk1am84SzUwUEZ3TjZqTWtIWTdYQlRkT1JtVWdWQWFjVXpoMThZRndXZTBRNnNUaEE1XzZadjl3R3ppSGZicTBlbkp1RTFMUlluYTNKNGNmUVo1cw?oc=5",
-   "date": "2026-11-19",
-   "tier": 2
-  },
-  {
-   "title": "Katanox, Mobi partner to connect agentic hotel booking and payments",
-   "source": "PhocusWire",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNUHZzamo3ZTJXSGZyWHEyd3ViWHphbE5vOFpqalJZellwOFh1S21oNE8wd2tEbEtwMkZoUTlWOUQ5SjhvSmM1NkNIUmg2Qm9iNDgtdHFNWC0zMnZYUnFvQzNzVWFKZGpyOF9CSTBHZDFlLU5fRUphVk12OWVIcTA0djFNNnZEcy1PaDVrNG81Qmd5alJ6MFB3X1N2NmtCVTg2WXZqQg?oc=5",
-   "date": "2026-11-18",
-   "tier": 1
-  },
-  {
-   "title": "Hotel websites are just 8% of the sources AI engines cite in Milestone's benchmark",
-   "source": "MarketScale",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPelhaQ0VYVzJDQzZLVHNuZTRHX0FaT3FsQ0huWTd1djlDbm80aUpUTnIwTkpxSld6SGdoeUJGdU9vZUJtaGUxZmN0MjJEM3Rma0xzblQ3ZnZKZEJwUzBOb3VKTzZtdHp2aWFoUEgwSjV5aDRzUG15Q1N2aFVlMmFvNE5XaUhyaXBPcnNHb1Zkenh0aWZaVWFlRjFKcTRsaG1QdmRzR3FNLVlxVHNndzdVSkV0TmVZMGdqcVhmRlpBNjRvNVNXakl2ak5TWQ?oc=5",
-   "date": "2026-11-18",
-   "tier": 2
-  },
-  {
-   "title": "Global Hotel Alliance Reveals the New Traveller Mindset in 2027: Travel for Happiness, AI for Inspiration, Loyalty for Benefits, and Hotels That Make Every Trip Special",
-   "source": "Hospitality Net",
-   "url": "https://news.google.com/rss/articles/CBMisgJBVV95cUxNNWp6c1JkeVZhZzJKVzJqanQ1T3B4ZS1HRzNVNWJVNlFLNWRoQzZXWkZhMFNsQW4xa1haX0hOa3FjU2NwN1gwNm4xVTFRSUIzZGRlM0o5dTA2OHVTbHRYb3I1cjJtdkY2RVBQdE9wODBENGJtVTI2bU5pN3ZCVHdxYU9fQTA4TlZFR1RlTWpKUmtUQWtLNE4wUGdqNzFsOFlacE9pWVNqcXZiZC1tMnJUQXctUTh5Vk1pcDJTR05zV3VwYUdrOXZnRW1MM3gya0JEZC1wTkMxd2ZRS0tEQTVwa2UwbG5LNUJKZE9XOHVQbElROENLQURuMlZPR1NKWmp2MzRueGRzNnlvLWl4ZDVjWGF2UDNZR19DaU0wb1hpaWtRdjFoNzl3NjB2NGpSTENlVFE?oc=5",
-   "date": "2026-11-18",
-   "tier": 1
-  },
-  {
-   "title": "Global Hotel Alliance Travel Trends 2027: 81% of Members Expect to Use AI to Plan Trips",
-   "source": "Hospitality & Catering News",
-   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOd0Y2ak5HSDJaUjNVclVNSTlFQ3F2MmhJaGRoaU5CeHNCY3UxUVM1MHhCOXdZZ09BZHhhazNGR2JSd3l4UmZDNVJNd0tkYnhpSE5fS0NtVDRSRXRQcHAzelZRT3Z1a3V0R0wzSDdWaHpRbURIUy1EeXd2a0ZDZ0RWSDlpaUpIU1NzRVgzUzlVTHlLVkdRMVkzdWV4QmRocnBKLUk4QkNtQUZKSzg5Y21UU1plZnZaVTU0MkNRNlpGaWV5VkJYbjUyek80TTFWcFB1a1Bn?oc=5",
-   "date": "2026-11-18",
-   "tier": 2
-  },
-  {
-   "title": "Booking Holdings’ AI Agent Vayo Can Now Reserve Flights and Hotels",
-   "source": "Skift",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPU1p2RndyN3oyS2lETzRPd0JnTFRtblczQUs4ZDAzNXI1YUJmOS1sWVpMcS1xR012VUxNQ21uYjRIbnRJeVdqckxaQkhNaHNnQ1pLelVmMmEwUVpncmkyTnRIalV6T1RRZDBCRzhodmc4UHByYnphMl9UM1lnU2wwUEIyTXdyUV9YUHlySjRWYXJGbG16cTZvWkNKOA?oc=5",
-   "date": "2026-11-17",
-   "tier": 1
-  },
-  {
-   "title": "Hospitality AI Visibility Benchmark 2026",
-   "source": "Hospitality Net",
-   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOcUt6Y19QSzk5UjZueWZ2WkxRbjR2ZGlRMlIwV3ZhM0JQUlJKNzVRUXgtR0JXbW1yWlJ5TFktc0pnLXpoQmdxYkxhRDI3M282R01ORVRMLU52bV9VUzZlMkJkRjdvb1FxR0JrSUxLYU5pcW9rUEZWNWRqM0R2NEpzTDJXRUU3eU16RDNKeQ?oc=5",
-   "date": "2026-11-17",
-   "tier": 1
-  },
-  {
-   "title": "The Future of Hotel Revenue Management Is AI-Driven - IDeaS",
-   "source": "The Hotel Conversation",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOei1QLXV1cm9KOGNzcU13SGhyR3E1U2EtekNvVng4blh3SC1RenZaRUNHczMtQ3dHTW8tXzFxYlNKTVExMjdEQTYycXZEVm84ZTBvS3hUcEZrdjFfVFBDX0thVldRUlZhTGFTOUZFZ2pVSEszeDlNLU5VUnFlc2diS2VTTkh5OTF6NnJmOGhPckxjUFJSQnFWR1kxTmx4QnVKZnlQeXpTY3NOcHBCQ3c?oc=5",
-   "date": "2026-11-16",
-   "tier": 1
-  },
-  {
-   "title": "How a seasoned hotelier built an agentic AI tool for hotel management",
-   "source": "The Business Times",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPb05jMWZVVkFTUDB3Mlc1eFRtazJxaWF6X29PRHN5QTh0QnlxNTNlb19lZFhTYjdMbkpRa1prX3F4ZHRTWmwtYVV0OFVsS19BTkNOQmJKVmtRa1dCbVFKSkVBVlJFQkl6TmR2cERKa2tRRUpBSXpkQ3lXaGYzTzY3ekJmVlp4TVdyQWp0djFwOXNlczkwTVpzR2NrVWMydkYyb3lxQXFmam8tS3RfbDczZWxtdzRNcXc?oc=5",
-   "date": "2026-11-16",
-   "tier": 2
-  },
-  {
-   "title": "Checking In on AI: Hotel Cos. Streamline Sales and Search",
-   "source": "BTN Business Travel News",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNZGkzTFVlZGJRWmZ5MnNqZkFrLVgyeGs2NUZ6R0tQcUZ3WFZLU2V5cFVaSmt5RVdfUXhRQTNqRm95eGNwRnBwb3c4SFJHcGpQZmpRSkpuTXVWLWJMTlZ5cGd5Z1N6Y3huUWI0and1UHFXaG1GVW1CVS1raWR3bUlIbThrZ1A1N2hqMmQ4a2s2NFNSLTBoZEhwZXlFTHVsLTA?oc=5",
-   "date": "2026-11-13",
-   "tier": 1
-  },
-  {
-   "title": "Traversing.ai Enables Direct Hotel Bookings Through ChatGPT at Rio Las Vegas",
-   "source": "LODGING Magazine",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNZXVlbzFkZm9XQzQ4TmtmRHBlSHFRdFowTmlCdVFWWm9kSDlMRjFzU1hfVHRzQl8yQ0EzMktKTmdtb3RSc2puVHpza3hKWXRSTng4M3Y3alZma0NoRzQ0N3FsTk1XOWpPRlZnX0NVTkpPTmVJa1NqS3BnYm5FQWFLOGVfYjJrNS16dlo5aDJKa0V6UFpDZlFUeGJ5MXZYX19uekJKMHpGbGg?oc=5",
-   "date": "2026-11-13",
-   "tier": 1
-  },
-  {
-   "title": "What Hospitality Leaders Need to Understand About Agentic AI and the Hotel Booking Journey - By Mirja Sickel",
-   "source": "Hotel News Resource",
-   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE0ybkpRNDBVOEI0R2djM2w3VTR4X1ExLUZzT01xMTB6bmxldklBV0ZjTHRaV2VaRU1idV8xLXZLUloyYU5sNGhBcnR3OG9ZaXpxdFBscld6cVRoM2pJZEVvNWlB?oc=5",
-   "date": "2026-11-13",
-   "tier": 1
-  },
-  {
-   "title": "How to List Your Hotel on ChatGPT",
-   "source": "Hospitality Net",
-   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQUU1JRlFqRDRtVi1lckZXdF9qWllTaEZVbzJDQkR6dTN4QVFlQ095OUxja2VsWTVxLXptb1QxWklJN3lRajU2ZUZSWmtJLXpaWXIybUR4cUw3R2RfRXZIajRZUDExc3pvVm1IUWpFdmhrLXJISjlRbU85Q2JLbm1NUUt5XzlFYTg?oc=5",
-   "date": "2026-11-13",
-   "tier": 2
-  },
-  {
-   "title": "Are Hotels Getting Too Dependent on AI? Aviation Already Knows How This Story Ends",
-   "source": "Hospitality Net",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPeGd6Rkw0UkxLXzNmclNjdFBGOTI1cUZUTHFYLVZRVXdMaGNzWXBrMGpVVVF4dV9QLU81NjZnNWR4Uk1ZOWVZb1l2X09EY0VFT3NhNWFOUEwyU2JHblV5Z0l4ZVNFa2FueXpWSzdHdk5hRC1mLVk3MUVJcXhUaTNhWGNjUS1lckp1M3BKTk5jTGNGZ1pPTUxMb1hQdzlKelRLaXZrc1NDdVVWVHpfLXRlbWdkTzloa2xEM1hyS3AxMW5LQjI4RE5r?oc=5",
-   "date": "2026-11-12",
-   "tier": 2
-  },
-  {
-   "title": "Enclaves hotel delays blamed on contractor, weather and AI as extension looms",
-   "source": "The Suffolk Times",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPU01jbGROUzVIOERfa0NBTWVpaVBnQ0FGRHlfN2NndW9fY2h0U0tvQ3RZdUZmRExXazZ5Sl9DZGp1WVpENkJBUjd5YnhYRjEtWm9wU0RaMUh4bmMzcDgyTmNTQUhLLXpmeHEwakltTXNyd3pQejhOOHc4RUJFYnFrOFBxVVd6NDdVbjlXNndTd2RjYmZBbjNzTFVXS3N1M3d6T0pDN3prYThJTm1DUEVxS1ZWeDlORkRjYmYwUTlkOA?oc=5",
-   "date": "2026-11-12",
-   "tier": 2
-  },
-  {
-   "title": "AI will reshape how hotels are found, booked and run",
-   "source": "Hospitality Net",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNZ1FtbUlZM2pUY3pxQ3pkSXVRSjRpVFhiRDhWSDhDX3FVemtXdGJOVElQaUNTemhvYUlnMzdvUF9KQUxId19RSEVkRzNLRnJUS1dQUzQ5aE1yWFRnck1KNkpjOHlyYl9BYWJfYTA5VG11LXBsNDVfRG1KUGZHZ01oWWNhZnpkR3dicm1ZRU53cV9kcGlqZ2psQzVkbw?oc=5",
-   "date": "2026-11-11",
-   "tier": 2
-  },
-  {
-   "title": "MCR’s Tyler Morse Wants to Ban AI Bots From Booking His Hotels",
-   "source": "Skift",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxONzE4eU1HU05TSU5lRWR5ajQ0VGpfWXVXTzBPeWNEV0pNWHZrNXJ4cllkb3dsa3h2dXloNEZ6WUVYdVJnWFhXdk9vQmZ6RW0xb3ZieGs4Q3RqVUlncnU2YmdQaXQ3NUtEZ2ZzeHVLTHI3U1pXNXoxTFJUR2E4MHFMYmM2TzJqUmRGcF9EN0pmOUJjNk95Z3c?oc=5",
-   "date": "2026-11-11",
-   "tier": 1
-  },
-  {
-   "title": "84% and 15%: Hotels Are Handing AI to Everyone Except the People Who Touch the Guest",
-   "source": "Hospitality Net",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPZVJpZ1ljRXZlNW90Yk9saXJxa0F5WVVWLW5NNnZMRWI4c0tJT3V5TDZET0hxeFBXX0Q3TVp0bi1jMWJqcmRWV1J6amVUVHc4NjVhTTdQUDl1Qk5oYUxZTGk5cEFUcnlUYkZXenJFOTFTZkhsdVl3UnpfLVVRN09mWUIwNndCejNlR2hvTDVKelZCdEVaMjRGblUxWjZnMzdMbVIzWmtQTzJZUGdwT25VOGZmYnBCa1ZsQVg3NWZyMkwxWXdEMEZn?oc=5",
-   "date": "2026-11-10",
-   "tier": 2
-  },
-  {
-   "title": "AI Hospitality Group adds three executives",
-   "source": "Hotel Management",
-   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPUzduY3pnenEzc2puNXVQUEtKYzlCalVxQ042Y0NwQ2liejBJQjF6dUZRR21Ual82d3NNV3NfMEEwMmNtWktnQWktVkN3Z2hDeFZ1YXV1dzhBTTNwMGlzVXVxcHVnQ3M3YnpVOTlkTzM1SklvdVlPT3ZJdU5nYzZqbW1JQjFtd1lxc3c?oc=5",
-   "date": "2026-11-10",
-   "tier": 2
-  },
-  {
-   "title": "Are Hotels Ready for AI? dailypoint Introduces Free Assessment Tool",
-   "source": "Hospitality Upgrade",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPTzFmWHJCR1dpY2hNb1hPdElFZW5CeWJBUGxqeHFyYUQ4N25WTXpFOFh2VGdXVHU5cG9FWm5vNFRZbklnUVg0THE4MThkdWlLZVByd3FkMlVhaF9pbXQ4dmkxVUxkbGJmRTRFRHZvbDhNb0FZODNrSmsxMlVWSFowSUl1VXVCdGFTdlJDTDRVaFg0TUF0bVZ1N3hjRWFJTkRPOHRHTWpOSDJ2QQ?oc=5",
-   "date": "2026-11-10",
-   "tier": 2
-  },
-  {
-   "title": "Oracle's no-cost OPERA Cloud AI changes the ROI question for hotels",
-   "source": "MarketScale",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOU3dCc1A2aS14NkFyQWVhS3h4OXpOWUVGV1hWY3JIRzQ5UHMyaUF2MjJMdjA5X3V3VGlZeDBRai0tcUc2dnhNd1lodlRQUzB1NDlMMGFwX1lObXRURFQyeGZCRGlXTEZzaEpTZ2R2R2FXVTFsSFo3emhHbW1CYzhkR2lpWU1GdlVzSVJlSUpDTHJ3cTFuaFdkQ09uSEJfVEFhSjVMaGNnSk5WekVIWUs4YXhORDdMNkQ1?oc=5",
-   "date": "2026-11-09",
-   "tier": 2
-  },
-  {
-   "title": "Hotel Rates Rise 26.94% Post-Diwali, Finds Sciative’s ZettaRMS.ai",
-   "source": "Soul Of Hospitality",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPLTVwR0Y4cU9YVlI4Y0JmRVY0a2lCZzdaQnhWaVlyZWtvNnQ2YmhxdURzVWVBdkRTMkVtTTh1Q2VTM3FIUmIyQTdEV2wtenFnODF0V2pUb05yblRTZjF2aldEMEJ2akpRX2V0X0h6WHp0Rk9hQVU0b3liWE5VeVl3MHhUZ01Oc3QtY1ZldnJfdnhwcVBncENHS2JsWVJ4NjZWY2F0REFKX0hPZTQ5RHA0ZGZJQXBoX2kxdWc?oc=5",
-   "date": "2026-11-07",
-   "tier": 1
-  },
-  {
-   "title": "AI, loyalty to test hotels’ 2027 growth",
-   "source": "Asian Hospitality",
-   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE44WUtNNk5kMHA3aFJsTHVsY2xFMUJMTndHZTdJZjE4SktpX1hHSHlhVVZvbzROOGI1WkRDSWU2M0owZEdXUENHTjRoS3Qxc1VtYkxqRWdDTnFpaVdaZEQwZ3RJQlpoR3FHckNzU29IN0xob2hU?oc=5",
-   "date": "2026-11-07",
-   "tier": 1
-  },
-  {
-   "title": "Hotels losing to AI. Agents collapsing travel funnel. Video platforms impacting booking.",
-   "source": "Web In Travel",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOQTRoZjBZVWxEY2hMUWc1REhtNWpFeEZ1ZnJEMEN5bFpMTlMxNXpVS3h3YzRqVjZzelVlM25Jb0ZCNXBiZlhCVXJFWDJob1I4R2NRc2RZN0E0ZFlGZUtLbUZ6YmhQemc5Qkg3bGdjVlZtZlJFX1B0MnN5VGpZMFRpNkFyN3NuTDhzVkJReWdLNHV6R2FHWGJHd0JiVmt2ejFZcGE3dW9ncmh2S2UzM082U20xbG8?oc=5",
-   "date": "2026-11-06",
-   "tier": 1
-  },
-  {
-   "title": "GHA Hotel Brand CEO Outlook 2027: Hospitality Leaders Navigate Uncertainty as Loyalty and AI Reshape the Future of Hotel Growth",
-   "source": "The Wise Marketer",
-   "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOcXQ2NHlvYzRUM2dpSFpIbnBncU5BZGprZk9VMUlYRGZpVElKcGI1eGY0ZWpmUFAwT1pOQTJ0dUdVV3hqNG02V1JTZEhtY0dMclh5elRVc2FhV2cwZVY5eDlSLTBNTWlRMDB4OXhIVzdFbFdsc2dTZHJNR2tsMkNWNk0yVDdTNWlPQ0dHNDZZbVI5QVRpbkItSmNvTmIxNmo0cm9TY2ZwVFBVSVZpMGI1cXFfbTZ0UWVzdUFqN1RlWmVDamJaWkpFODdpVWQxV05rRGhaQ2hDWnM0RjhIankxaHNnT2UzcEhlVXcw?oc=5",
-   "date": "2026-11-05",
-   "tier": 1
-  },
-  {
-   "title": "Hotel CEOs Reveal Where They Think Travel Is Headed—But AI Could Make Them Lower Room Prices",
-   "source": "View from the Wing",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPMTM3VXdQcVRobWtwM2FuM0ZqbGhCZnY1LXZxNzV0TGV2TXBMdmx2T0RrZmRRdE9mbzNwbDdCUXlHeHloVGkwQTRDSHpGbGJLMlFHdzl0a2pnb1pkSzlXX3VSNDU4RTNEcHppaEprTUFZd1BjSEJzU0QwMjNramYwemMwZzJXTWlfckFUWEVRY2tZN1RHaXk2VndISUxKSzdRZlhvZ21NNlUySjVMY2VHLS1DZHJCWGNsZkxfWnFR?oc=5",
-   "date": "2026-11-04",
-   "tier": 1
-  },
-  {
-   "title": "HotelsByDay Reports 422% Growth in AI-Referred Bookings, Showcases ChatGPT-Assisted Hotel Checkout",
-   "source": "The Des Moines Register",
-   "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQeW94VVhUM1RHUTJQUXMwZXpLcm5JdjJSQWpkUWRDZU9acHJzWjMzQ1llYkw2eER2YTlnUVMxNm1NTnEzU0x3a09TaUEwMFJlb2c0aVE5VURfNUNIYXVFbGVHRDZHM3gxU0xUYzJoZlhWcnlNb3k3SVd1OEFDd05vUkFPTlpPVHZJSVFrbzFLb0hXeVJKeTJVLXhBYlEtd2FyWXNJR0hRQXduNnlTNXBmVEJtR1Boc0NsUlJUa2lOQTRqWmVPM0lQZnJVdGVTUG9mTEFxclM2SUZnQzdQSC12M1lKa09ueURucUY5eTBQcw?oc=5",
-   "date": "2026-11-04",
-   "tier": 1
-  },
-  {
-   "title": "Expedia, Hotels.com and Vrbo Bring More AI to the Travel Booking Experience",
-   "source": "CNET",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNa0IzTm4xOVpzWkVKNEdVZnc5YW9HazR4SFhkcldUeEJQTTc5NW1HNVJfb3pHRmNtWmZaYjlDY2tFc2pTVm5zbkZCSlRzM3RlOGNJdzJxSHphNTFYRUlKemRMNGZSR0dsZHVvNTV1X1JGS0lPaG1zYVQ4M29Hd1FXS3FpRWtsWkVwMnJHeDE0ZFk5ZXBvbkpkT09IUmw2NUNzMm1BWjhCZ2l0cWhFdzFRX0RhNzQ3WVNieC05aDcxeHk?oc=5",
-   "date": "2026-11-03",
-   "tier": 1
-  },
-  {
-   "title": "Google's AI Surge Redefines Hotel Discovery: DMscore Delivers First-to-Market AI Search Rankings for Hospitality",
-   "source": "The Journal News | lohud.com",
-   "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQTmdSU1oxdmlQY1dER19wSTRJY2FpVXdnNDZuRVFnOHl6ZGd3RTlaWnMxV0lSNXhOTUI1R2NpbmdmOHNaZUZNZktBWEVHamxIQjRTM0hxMGprNFM1c0VMZExxd2NVVk9PSThpcW5TaWtScmpHVjNPeTdPMmI0U2dWSElxeDlSbDdCMC1ZY21PWjIyRm53TU1kUWJNY3ppOENYWDFhbnd1aUUtRUp1d09OMXlOZmN3UGV0NWdXRGE3UjhkMFFVV2d4Y0NjamRucW1TRkprUmxNSG1aMHdZU21SdXA0enR6Z3NqaC1LQlJEbnBTUQ?oc=5",
-   "date": "2026-11-03",
-   "tier": 1
-  },
-  {
-   "title": "GHA Survey Finds 87% of Hotel CEOs Expect AI to Transform Bookings by 2030",
-   "source": "Accessible Hospitality Alliance",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPeXV4YjNwRWpPSS1CNzZHZG1GbUhMTDBhRGx4d3V5OEQ3S0kydmtBejFCRlVXWHd4UmxaT0x0MDRmRFJZVWZaNUlKbFdOQlFTNFF0MC1yOGlnVktXSDhjVnJDam1tazJkblktQ3lzWWhTZmdhN0JJZExfSDNrOHhMb00tZDd4ZWo0UkJBeDJpOU1lU25FbHFYVHExUHJyUi1mQ2VWQnl1SnlCc3NQcEpHZWVEcG4zcVlEN1R5OUMwYlE0djN2?oc=5",
-   "date": "2026-11-02",
-   "tier": 1
-  },
-  {
-   "title": "AI Visibility for Hotels and Resorts: No Company Holds More Than 3.1% of Mentions in AI Answers",
-   "source": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNR1NzaDRMVFRSY1R2X0Y0N1RuckxjSEprMDBBRU9fcG5ySEdsUGFoZlBTUkFndUUtRFFpLVpJMUhjQ1RuOFlfV3lUVGtOakd3QWFCZ012WGF2ckRXS2FQTGxkYTVOdGtPMVVpM1M4aFdSbmJYRGpKTUNtcWNUNzJMdEVMeGFxdXF3OTBvdDhKVE9ramc3dXVIa19Bb2JrTm9B?oc=5",
-   "date": "2026-10-30",
-   "tier": 1
-  },
-  {
-   "title": "Google Starts Booking Hotels in AI Mode, Forcing Hotels to Rethink Their Websites",
-   "source": "DesignRush",
-   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFB1VnlwTldCVkkwMjlyMkswY0V4aklvLUVPRzZjbENBNkNuZEFtbTFNQVQyNVZLb1B5YXhmSndIeHhxSGhkQm9OVG0yczBfZXJ1aTU4RS1vcnRMc1lLMjJBZ1pEYU9qMDZmNHdhY1dwbUJLUFE?oc=5",
-   "date": "2026-10-29",
-   "tier": 1
-  },
-  {
-   "title": "GuestCentric Boosts Hotel AI Search Visibility with 91% Faster Data Extraction",
-   "source": "Hospitality Net",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOaTZXZUo1OGt0R3pCSGN2cXlvVTdxWE5LSks2Z2tzSFhDVUo3NkY5SDFJcGpBRDhPZUs1Y2dhTVZKd25JYUxvNW5kUW9tTFhKd3JXQjRsSDJ2MmNqdFZyQ21TNjZDdXpCZWc2a3NaTG9ua1hzUm9zR3JpQndNWS1QNFp6R1dvTmtpSVhvRVROcTZEc1NuWWZ4bEhEc1pFdlQyUnhkMEtNcVM3eUpTX2VidDFRMXVneW9OYTJEdnB3?oc=5",
-   "date": "2026-10-29",
-   "tier": 1
-  },
-  {
-   "title": "Study: AI drives hotel revenue, guest satisfaction",
-   "source": "Hotel Management",
-   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPUHFiSDQ3bmY2TE9fVENTUUVoSXRNTHZ1NFFYbmlzaDBkdE9uV3NTcWFBWWx2Y1IxOW1hZE5janVWOC1ueUpnQnM4WmlmNmNvS1FyUEZ4bVpPUXpxNnRtSWM2eE50akFkb09wRVhoUzc0dGpjbDlKWnBVb1NHS1ZtUFZCeUE3UmdJSVlVaWV3?oc=5",
-   "date": "2026-10-28",
-   "tier": 1
+   "tier": 2,
+   "ai_cat": true
   },
   {
    "title": "AI-Powered Guest Engagement Linked to Higher Hotel Revenue, Better Personalization and Happier Guests, Study of 10+ Million Interactions Finds",
-   "source": "Hospitality Net",
-   "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxPUERoSEcxOHBQMzZvbVQyZ1FCRXJYS1JmanEyeVVTNjV0NWUtVFZkU1hicFdUNzBZeFF2RWxxTHhSb0dWcEhYOUxybUU5UWUzQUtjX24xNHN0X2U5dVpOSUlqYThndTZhN1M5RE95OThxMXoyc01lblJ5SmVWVEpxYW16RThtWWYxTkkxYlQ2M0RRTEZ4RFZqbkxmLVd3WjVMeGJISXIyX2xWbDBHZFJCVl9veDFwUjY4Qkc3RVk1M09lSWlIX1NzRFRuMk5WT21tSy00MVMyc3NyTEpQQnd0RnR6aUZtNnJiYlRJWTBKQk1KZ2h5QWNFZWQ3TUZvRVZuZUVQNmdicHFyNk40UlpJUw?oc=5",
-   "date": "2026-10-28",
-   "tier": 1
+   "source": "Hotel Speak",
+   "url": "https://www.hotelspeak.com/2026/11/ai-powered-guest-engagement-linked-to-higher-hotel-revenue-better-personalization-and-happier-guests-study-of-10-million-interactions-finds/",
+   "date": "2026-11-11",
+   "tier": 1,
+   "ai_cat": true
   },
   {
-   "title": "Personal AI assistants could be re-shopping ‘landmine’ for hotels",
-   "source": "PhocusWire",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQWmpiLXMxeFlxT0JDb0NHVUVHTkRTVGY0Q052c0RaYUpHUGJkd18zYXFUSkNQU3BQNWdFNjZaTTlOYnh6c1AweFY5eFotLW4xWnBpZUF1RDd0bklZWWlsbHd3N0FlYkhYVzQ2TXFMT2VlRHV4MHZMcXA4YkY2amJtUTNOejZ3M3NIWnZxM2hiaTlnRHg0eml1MWIwNXREdE1rTllPRk9DRklQdw?oc=5",
-   "date": "2026-10-28",
-   "tier": 2
+   "title": "AI Adoption in Hospitality: How Hotel Operators Can Turn AI Efficiency into Lasting Value",
+   "source": "Hotel Speak",
+   "url": "https://www.hotelspeak.com/2026/11/ai-adoption-in-hospitality-how-hotel-operators-can-turn-ai-efficiency-into-lasting-value/",
+   "date": "2026-11-11",
+   "tier": 2,
+   "ai_cat": true
   },
   {
-   "title": "Hilton expects agentic AI to simplify the hotel customer experience",
-   "source": "Customer Experience Dive",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQQkpZc3FkVXBsQ3ZESVB3SVFReGcxM2JzaXA3bDdVZ3Z3UUtqY2RteWZZWENxRm56R19ydURBNVJraWhXR3VtMy1ZVkJDLUFIck5EOWJkZXo2OTN2NzZMS29hQlYzZUZ1MzRmMjhfcjhfQjNPQmhtcVVSeERLeXdDODVKaWlMMUIyQXFFQjQwc2ZEaUxMYkl4SHloYUxGN1FzeWhOc2M3bk5wS3VvdV9jcmwtbmtxelNfc0Y4?oc=5",
+   "title": "Hotels Need an AI Compute Budget Before It Becomes an IT Crisis",
+   "source": "Hotel Speak",
+   "url": "https://www.hotelspeak.com/2026/11/hotels-need-an-ai-compute-budget-before-it-becomes-an-it-crisis/",
+   "date": "2026-11-11",
+   "tier": 2,
+   "ai_cat": true
+  },
+  {
+   "title": "Is AI search a distraction? Not for hotels, judging by our data",
+   "source": "Hotel Speak",
+   "url": "https://www.hotelspeak.com/2026/10/is-ai-search-a-distraction-for-hotels/",
+   "date": "2026-10-29",
+   "tier": 1,
+   "ai_cat": true
+  },
+  {
+   "title": "Otel Publishes Free Guide to Help Hotels Build a 2027 AI Strategy and Test Their First Use Case in Four Weeks",
+   "source": "Hotel Technology News",
+   "url": "https://hoteltechnologynews.com/2026/10/otel-publishes-free-guide-to-help-hotels-build-a-2027-ai-strategy-and-test-their-first-use-case-in-four-weeks/?utm_source=rss&utm_medium=rss&utm_campaign=otel-publishes-free-guide-to-help-hotels-build-a-2027-ai-strategy-and-test-their-first-use-case-in-four-weeks&utm_source=rss&utm_medium=rss&utm_campaign=otel-publishes-free-guide-to-help-hotels-build-a-2027-ai-strategy-and-test-their-first-use-case-in-four-weeks",
    "date": "2026-10-27",
    "tier": 2
   },
   {
-   "title": "Why Hotel Reviews and Responses Are More Important than Ever in the AI Era",
-   "source": "Hospitality Net",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNSFBxNDB2dGlobVJxU3RtbG1pbTF2bnpyMjBxZzlWN3BZNFlFZlNINkI5NndEMU5UQWx3eU9BdHRSZmxEOTVZTzVNVUlXdkZ4Sy03OWhJRDB2Q0N4QTVYTkRfM3B3akllVDdiN3JWaFRuUjc2T0YxQmpOYzM0UDRfN25fV2dkSzI4RGZ6NHdfd3diRDU4ZHV3VUR6alFwSU5ocF9BVld2VWZuMkNqeTJUWU1YdDNlU1lYdXRUX213?oc=5",
-   "date": "2026-10-26",
+   "title": "Avendra Expands Culinary Innovation Group With AI Tools for Hotel Menu Planning and Procurement",
+   "source": "Hotel Technology News",
+   "url": "https://hoteltechnologynews.com/2026/10/avendra-expands-culinary-innovation-group-with-ai-tools-for-hotel-menu-planning-and-procurement/?utm_source=rss&utm_medium=rss&utm_campaign=avendra-expands-culinary-innovation-group-with-ai-tools-for-hotel-menu-planning-and-procurement&utm_source=rss&utm_medium=rss&utm_campaign=avendra-expands-culinary-innovation-group-with-ai-tools-for-hotel-menu-planning-and-procurement",
+   "date": "2026-10-23",
    "tier": 2
+  },
+  {
+   "title": "AI Hotel Recommendations & The Intermediary Link Trap",
+   "source": "Hotel Speak",
+   "url": "https://www.hotelspeak.com/2026/10/ai-hotel-recommendations-the-intermediary-link-trap/",
+   "date": "2026-10-22",
+   "tier": 2
+  },
+  {
+   "title": "Why the real AI advantage for hotels is the freedom to switch",
+   "source": "Hotel Speak",
+   "url": "https://www.hotelspeak.com/2026/10/why-the-real-ai-advantage-for-hotels-is-the-freedom-to-switch/",
+   "date": "2026-10-20",
+   "tier": 2,
+   "ai_cat": true
+  },
+  {
+   "title": "Hotel SEO Isn’t Dead – AI Just Removed the Shortcuts",
+   "source": "Hotel Speak",
+   "url": "https://www.hotelspeak.com/2026/10/hotel-seo-isnt-dead-ai-just-removed-the-shortcuts/",
+   "date": "2026-10-20",
+   "tier": 2
+  },
+  {
+   "title": "Booking Holdings Launches Vayo With Planned $100 Million Investment as AI Reshapes Hotel Distribution",
+   "source": "Hotel Technology News",
+   "url": "https://hoteltechnologynews.com/2026/10/booking-holdings-launches-vayo-with-planned-100-million-investment-as-ai-reshapes-hotel-distribution/?utm_source=rss&utm_medium=rss&utm_campaign=booking-holdings-launches-vayo-with-planned-100-million-investment-as-ai-reshapes-hotel-distribution&utm_source=rss&utm_medium=rss&utm_campaign=booking-holdings-launches-vayo-with-planned-100-million-investment-as-ai-reshapes-hotel-distribution",
+   "date": "2026-10-19",
+   "tier": 1
+  },
+  {
+   "title": "HiJiffy Launches Email Copilot: AI That Drafts Hotel Email Replies",
+   "source": "Hotel Speak",
+   "url": "https://www.hotelspeak.com/2026/10/hijiffy-launches-email-copilot-ai-that-drafts-hotel-email-replies/",
+   "date": "2026-10-16",
+   "tier": 2,
+   "ai_cat": true
   }
  ]
 }
