@@ -464,7 +464,8 @@ def _home(ctx):
 
 # ---------------------------------------------------------------- member pages (English): email + password
 
-SUBSCRIBE_LIVE = False   # flip to True only after the new backend (/register/email) is deployed and tested
+SUBSCRIBE_LIVE = False   # flip to True only after the newsletter backend (/newsletter/...) is reviewed, deployed and tested
+MAIL_PROVIDER = ''       # name of the email sending service; goes into the privacy page, required before SUBSCRIBE_LIVE
 
 _REG_BODY = '''
 <main id="main" class="oh-page"><div class="wrap"><div class="auth-wrap">
@@ -480,9 +481,16 @@ _REG_BODY = '''
   <p class="auth-tip">By subscribing you agree to receive our newsletter by email. You can unsubscribe at any time. See our <a href="/en/privacy/">Privacy Policy</a>.</p>
 </form>
 </div>
+<div class="auth-card" id="cfCard" hidden>
+<h1>Confirm your subscription</h1>
+<p class="lead" id="cfLead">Press the button to start receiving our newsletter.</p>
+<p class="auth-err" id="cfErr" hidden></p>
+<button class="primary-action" id="cfBtn" type="button" style="width:100%">Confirm</button>
+<p class="auth-alt"><a href="/en/">Back to the website</a></p>
+</div>
 <div class="auth-card auth-success" id="regOk" hidden>
-<h2>Thank you</h2>
-<p class="lead">You are on our list. We will email you when we have something worth reading.</p>
+<h2>Check your email</h2>
+<p class="lead">We have sent you a message. Open the link in it to confirm. The link works for 48 hours.</p>
 <a class="primary-action" href="/en/" style="display:inline-flex;width:100%;margin-top:8px">Back to the website</a>
 </div>
 </div></div></main>'''
@@ -503,18 +511,35 @@ _REG_JS = '''<script>
   var GW=%(gw)s;
   var form=document.getElementById('regForm'), err=document.getElementById('regErr');
   var msg={NAME_REQUIRED:'Please enter your first name.',EMAIL_INVALID:'Please enter a valid email address.',RATE_LIMIT:'Too many attempts. Please try again in a minute.',
-    REGISTER_SAVE_RETRY:'Subscribing was not completed. Please try again later.',NOT_ALLOWED:'This email cannot be used here. Please contact us.',FORBIDDEN_ORIGIN:'Subscribing is not available from this address.'};
-  function show(t){ err.hidden=false; err.textContent=t; }
+    NOT_AVAILABLE:'Subscribing is not available yet. Please try again later.',RETRY:'Subscribing was not completed. Please try again later.'};
+  function post(path,body){
+    return fetch(GW+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok&&j.ok===true,error:j.error};});});
+  }
+  function show(el,t){ el.hidden=false; el.textContent=t; }
   form.addEventListener('submit',function(e){
     e.preventDefault(); err.hidden=true;
-    var name=form.name.value.trim(), email=form.email.value.trim();
-    if(!name||!email){ show('Please enter your first name and email.'); return; }
-    fetch(GW+'/register/email',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,email:email,website:form.website.value})})
-      .then(function(r){return r.json().then(function(j){return {s:r.status,j:j};});})
+    var name=form.elements['name'].value.trim(), email=form.elements['email'].value.trim();
+    if(!name||!email){ show(err,'Please enter your first name and email.'); return; }
+    post('/newsletter/subscribe',{name:name,email:email,website:form.elements['website'].value})
       .then(function(res){
-        if(res.s===200){ document.getElementById('regCard').hidden=true; document.getElementById('regOk').hidden=false; return; }
-        show(msg[res.j&&res.j.error]||'Subscribing failed. Please try again later.');
-      }).catch(function(){ show('Network error. Please try again.'); });
+        if(res.ok){ document.getElementById('regCard').hidden=true; document.getElementById('regOk').hidden=false; return; }
+        show(err,msg[res.error]||'Subscribing failed. Please try again later.');
+      }).catch(function(){ show(err,'Network error. Please try again.'); });
+  });
+  // link from the confirmation email: confirming needs a button press, so mail scanners cannot confirm by opening it
+  var h=/^#confirm=(n_[A-Za-z0-9_-]{16})\\.([A-Za-z0-9_-]{43})$/.exec(location.hash);
+  if(!h) return;
+  history.replaceState(null,'',location.pathname);
+  var card=document.getElementById('cfCard'), lead=document.getElementById('cfLead'), cerr=document.getElementById('cfErr'), btn=document.getElementById('cfBtn');
+  document.getElementById('regCard').hidden=true; card.hidden=false;
+  btn.addEventListener('click',function(){
+    btn.disabled=true; cerr.hidden=true;
+    post('/newsletter/confirm',{id:h[1],t:h[2]}).then(function(res){
+      if(res.ok){ lead.textContent='Your subscription is confirmed. Thank you.'; btn.hidden=true; return; }
+      btn.disabled=false;
+      show(cerr,res.error==='LINK_INVALID'?'This link has expired or was already replaced. Please subscribe again.':'Something went wrong. Please try again later.');
+    }).catch(function(){ btn.disabled=false; show(cerr,'Network error. Please try again.'); });
   });
 })();
 </script>'''
@@ -528,17 +553,9 @@ _PRIVACY_BODY = '''
 <p><small>Last updated: December 2026. This is an English summary for visitors of the English site. It covers what we do today, and we will update it when that changes.</small></p>
 <h2>Who we are</h2>
 <p>Beijing Oriental Horizon Hotel Service Co., Ltd. (&ldquo;Oriental Horizon&rdquo;), Beijing, China. Contact: <a href="mailto:%(email)s">%(email)s</a>.</p>
-<h2>What we collect</h2>
-<p>Today you can subscribe to our newsletter by emailing us. We then have what you send us: your email address and your first name. If you write to us about anything else, we keep that correspondence. The English pages of this site do not ask for passwords, phone numbers or payment details.</p>
-<h2>What we use it for</h2>
+%(collect)s<h2>What we use it for</h2>
 <p>We use your first name and email address only to send you our newsletter (hotel business news, insights and new AI skills and lessons) and to answer you if you write to us. We do not sell your details and we do not share them with other companies for their own marketing.</p>
-<h2>Where it is kept</h2>
-<p>Emails to us arrive in our own mailbox, which is provided by Google (Gmail), and we keep the newsletter list ourselves. Google keeps Gmail data on its own servers, which may be outside your country and outside China. We have not yet chosen a service for sending the newsletter. When we do, we will name it here before we use it. If we later add an online sign-up form, we will say here where that data is stored.</p>
-<h2>How long we keep it</h2>
-<p>We keep your first name and email address while you are on the newsletter list. When you unsubscribe, we stop sending to you. If you ask us to delete your details, we will handle the request; copies held by our email provider may remain for a limited time under its own policies.</p>
-<h2>Unsubscribe and your choices</h2>
-<p>To unsubscribe, or to ask us to show, correct or delete your details, email <a href="mailto:%(email)s?subject=Unsubscribe">%(email)s</a> and we will act on it. Once the newsletter starts, each issue will carry an unsubscribe link.</p>
-<h2>Cookies and tracking</h2>
+%(keep)s<h2>Cookies and tracking</h2>
 <p>The English pages of this site do not set cookies of their own and do not use advertising or analytics trackers.</p>
 <h2>Changes</h2>
 <p>If we change this policy we will update the date above. The Chinese-language policy at <a href="/privacy/">/privacy/</a> covers the Chinese member site.</p>
@@ -567,23 +584,56 @@ _UNSUB_FALLBACK = '''
 
 _UNSUB_JS = '''<script>
 (function(){
-  var GW=%(gw)s, q=new URLSearchParams(location.search), e=q.get('e')||'', t=q.get('t')||'';
+  var GW=%(gw)s;
   var lead=document.getElementById('uLead'), err=document.getElementById('uErr'), btn=document.getElementById('uBtn');
-  if(!e||!t){ lead.textContent='This link is incomplete. Please use the unsubscribe link in your email, or write to us and we will remove you.'; return; }
-  lead.textContent='Unsubscribe '+e+' from the Oriental Horizon newsletter?';
+  var h=/^#u=(n_[A-Za-z0-9_-]{16})\\.([A-Za-z0-9_-]{43})$/.exec(location.hash);
+  if(!h){ lead.textContent='This link is incomplete. Please use the unsubscribe link in your email, or write to us and we will remove you.'; return; }
+  history.replaceState(null,'',location.pathname);
+  lead.textContent='Stop receiving the Oriental Horizon newsletter?';
   btn.hidden=false;
   btn.addEventListener('click',function(){
     btn.disabled=true; err.hidden=true;
-    fetch(GW+'/unsubscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:e,t:t})})
-      .then(function(r){return r.json().then(function(j){return {s:r.status,j:j};});})
+    fetch(GW+'/newsletter/unsubscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:h[1],t:h[2]})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok&&j.ok===true,error:j.error};});})
       .then(function(res){
-        if(res.s===200){ lead.textContent='You have been unsubscribed. You will not receive any more newsletters.'; btn.hidden=true; return; }
+        if(res.ok){ lead.textContent='You have been unsubscribed. You will not receive any more newsletters.'; btn.hidden=true; return; }
         btn.disabled=false; err.hidden=false;
-        err.textContent=(res.j&&res.j.error==='BAD_TOKEN')?'This link is not valid. Please use the link in your email, or write to us.':'Something went wrong. Please try again later, or write to us.';
+        err.textContent=res.error==='LINK_INVALID'?'This link is not valid. Please use the link in your email, or write to us.':'We could not complete this. Please try again later, or write to us and we will remove you.';
       }).catch(function(){ btn.disabled=false; err.hidden=false; err.textContent='Network error. Please try again.'; });
   });
 })();
 </script>'''
+
+_PRIVACY_NOW = {'collect': '''<h2>What we collect</h2>
+<p>Today you can subscribe to our newsletter by emailing us. We then have what you send us: your email address and your first name. If you write to us about anything else, we keep that correspondence. The English pages of this site do not ask for passwords, phone numbers or payment details.</p>
+''',
+'keep': '''<h2>Where it is kept</h2>
+<p>Emails to us arrive in our own mailbox, which is provided by Google (Gmail), and we keep the newsletter list ourselves. Google keeps Gmail data on its own servers, which may be outside your country and outside China. We have not yet chosen a service for sending the newsletter. When we do, we will name it here before we use it. If we later add an online sign-up form, we will say here where that data is stored.</p>
+<h2>How long we keep it</h2>
+<p>We keep your first name and email address while you are on the newsletter list. When you unsubscribe, we stop sending to you. If you ask us to delete your details, we will handle the request; copies held by our email provider may remain for a limited time under its own policies.</p>
+<h2>Unsubscribe and your choices</h2>
+<p>To unsubscribe, or to ask us to show, correct or delete your details, email <a href="mailto:%(email)s?subject=Unsubscribe">%(email)s</a> and we will act on it. Once the newsletter starts, each issue will carry an unsubscribe link.</p>
+'''}
+
+_PRIVACY_LIVE = {'collect': '''<h2>What we collect</h2>
+<p>When you subscribe on this site we collect your first name and email address. We send one email with a link, and you are on the newsletter list only after you confirm it. We also keep the dates you asked, confirmed and unsubscribed. If you write to us about anything else, we keep that correspondence. The English pages of this site do not ask for passwords, phone numbers or payment details.</p>
+''',
+'keep': '''<h2>Where it is kept</h2>
+<p>The newsletter list is kept in our database on Tencent Cloud in Shanghai, mainland China, which may be outside your country. Newsletter and confirmation emails are sent through %(provider)s. Emails to us arrive in our own mailbox, which is provided by Google (Gmail) and whose servers may be outside your country and outside China.</p>
+<h2>How long we keep it</h2>
+<p>We keep your first name and email address while you are on the newsletter list. When you unsubscribe, we stop sending to you and keep a record that you unsubscribed. An address that is never confirmed receives no newsletters. If you ask us to delete your details, we will handle the request; copies held by our service providers may remain for a limited time under their own policies.</p>
+<h2>Unsubscribe and your choices</h2>
+<p>To unsubscribe, use the link in any newsletter. To ask us to show, correct or delete your details, email <a href="mailto:%(email)s">%(email)s</a> and we will act on it.</p>
+'''}
+
+
+def _privacy(ctx):
+    if SUBSCRIBE_LIVE:
+        assert MAIL_PROVIDER, 'set MAIL_PROVIDER before turning the form on: the privacy page has to name it'
+    values = {'email': ctx['email'], 'provider': MAIL_PROVIDER}
+    parts = _PRIVACY_LIVE if SUBSCRIBE_LIVE else _PRIVACY_NOW
+    return _PRIVACY_BODY % dict(values, **{k: v % values for k, v in parts.items()})
+
 
 def _member_pages(ctx):
     ap, css = ctx['auth_page'], ctx['auth_css']
@@ -593,7 +643,7 @@ def _member_pages(ctx):
        extra_head=ctx['register_head'], lang='en')
     ap('en/privacy/index.html', 'Privacy Policy | Oriental Horizon',
        'How Oriental Horizon handles the first name and email you give us when you subscribe.',
-       _PRIVACY_BODY % {'email': ctx['email']}, extra_head='<link rel="canonical" href="%s/en/privacy/">' % ctx['site_base'], lang='en')
+       _privacy(ctx), extra_head='<link rel="canonical" href="%s/en/privacy/">' % ctx['site_base'], lang='en')
     ap('en/unsubscribe/index.html', 'Unsubscribe | Oriental Horizon', 'Unsubscribe from the Oriental Horizon newsletter.',
        (_UNSUB_BODY + css + _UNSUB_JS % {'gw': repr(ctx['gw'])}) if SUBSCRIBE_LIVE else (_UNSUB_FALLBACK % {'email': ctx['email']} + css),
        extra_head=ctx['register_head'] + '<link rel="canonical" href="%s/en/unsubscribe/">' % ctx['site_base'], lang='en')
