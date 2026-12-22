@@ -11,7 +11,8 @@ def files(root):
     return {p.relative_to(root).as_posix():p.read_bytes() for p in root.rglob('*') if p.is_file()}
 def allowed(k):
     import re
-    return k=='sitemap.xml' or bool(re.fullmatch(r'(news|podcast)/(?:[a-z0-9][a-z0-9-]{0,79}/)?index\.html',k))
+    # en/news/index.html lists the same open-data records, so it changes together with the Chinese pages.
+    return k in ('sitemap.xml','en/news/index.html') or bool(re.fullmatch(r'(news|podcast)/(?:[a-z0-9][a-z0-9-]{0,79}/)?index\.html',k))
 def stage(source,current,out,enable_news=True,enable_podcast=True,providers=None):
     source,current,out=map(lambda x:Path(x).resolve(),(source,current,out))
     if out.exists() or out==source or out==current or source in out.parents or current in out.parents: raise ValueError('Output must be isolated and absent')

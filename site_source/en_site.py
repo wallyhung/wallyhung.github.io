@@ -397,7 +397,7 @@ def _news(ctx):
         + _section('Podcast: The Hotel Business', '<p class="oh-lead">The Hotel Business breaks down why hotels make money and why they '
                    'don&#39;t. Hosted by hotel revenue strategist Ludan Zhang. In English.</p>'
                    '<ul style="list-style:none;padding:0;margin:0 0 18px;display:block;max-width:760px">%s</ul>'
-                   '<div class="ohx-links"><a href="%s" target="_blank" rel="noopener">Listen on RSS.com \u2192</a><a href="%s" target="_blank" rel="noopener">Apple Podcasts \u2192</a></div>' % (eps, PODCAST_URL, PODCAST_APPLE), alt=True) \
+                   '<div class="ohx-links"><a href="%s" target="_blank" rel="noopener">Listen on RSS.com \u2192</a><a href="%s" target="_blank" rel="noopener">Apple Podcasts \u2192</a><a href="https://open.spotify.com/show/033zWKVZhVlcG2zmbOBrEU" target="_blank" rel="noopener">Spotify \u2192</a><a href="https://www.youtube.com/playlist?list=PLBYmQ1sd90hM" target="_blank" rel="noopener">YouTube \u2192</a></div>' % (eps, PODCAST_URL, PODCAST_APPLE), alt=True) \
         + _talk_strip(ctx) + '</main>'
     return ('Hotel News and Podcast | Oriental Horizon',
             'Hotel business news and The Hotel Business, an English podcast on why hotels make money and why they do not.', body, 'news')
@@ -562,7 +562,9 @@ _PRIVACY_BODY = '''
 <h2>What we use it for</h2>
 <p>We use your first name and email address only to send you our newsletter (hotel business news, insights and new AI skills and lessons) and to answer you if you write to us. We do not sell your details and we do not share them with other companies for their own marketing.</p>
 <h2>Where it is kept</h2>
-<p>Emails to us arrive in our own mailbox, which is provided by Google (Gmail), and we keep the newsletter list ourselves. We have not yet chosen a service for sending the newsletter. When we do, we will name it here before we use it. If we later add an online sign-up form, we will say here where that data is stored.</p>
+<p>Emails to us arrive in our own mailbox, which is provided by Google (Gmail), and we keep the newsletter list ourselves. Google keeps Gmail data on its own servers, which may be outside your country and outside China. We have not yet chosen a service for sending the newsletter. When we do, we will name it here before we use it. If we later add an online sign-up form, we will say here where that data is stored.</p>
+<h2>How long we keep it</h2>
+<p>We keep your first name and email address for as long as you are on the newsletter list. When you unsubscribe, we take you off the list. We delete your details and our emails with you when you ask us to.</p>
 <h2>Unsubscribe and your choices</h2>
 <p>To unsubscribe, or to ask us to show, correct or delete your details, email <a href="mailto:%(email)s?subject=Unsubscribe">%(email)s</a> and we will act on it. Once the newsletter starts, each issue will carry an unsubscribe link.</p>
 <h2>Cookies and tracking</h2>
