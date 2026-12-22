@@ -33,11 +33,10 @@ def _pages(url, n):
 # publisher name -> (site host, feeds). A publisher with no feeds is no longer fetched: its archived items stay until they age out.
 SOURCES = {
     # terms of use say linking to its public articles is welcome and needs no permission
-    'Hotel Technology News': ('hoteltechnologynews.com', _pages('https://hoteltechnologynews.com/feed/', 7)
-                              + [u for q in ('AI', 'revenue', 'distribution', 'booking', 'marketing')
-                                 for u in _pages('https://hoteltechnologynews.com/?s=%s&feed=rss2' % q, 3)]),
-    # refuses automated requests from the daily job, so it is not fetched
-    'Hotel Speak': ('hotelspeak.com', []),
+    'Hotel Technology News': ('hoteltechnologynews.com', _pages('https://hoteltechnologynews.com/feed/', 3)
+                              + ['https://hoteltechnologynews.com/?s=%s&feed=rss2' % q
+                                 for q in ('AI', 'revenue', 'distribution', 'booking', 'marketing')]),
+    # Hotel Speak was removed: it gives no permission to show a running list of its headlines
     # linking is welcome, automated collection is not: items are added to the archive by hand, never fetched
     'Skift': ('skift.com', []),
 }
@@ -73,11 +72,21 @@ def safe_url(u, source=None):
     return host in ALLOWED_HOSTS
 
 
+class _SameSite(urllib.request.HTTPRedirectHandler):
+    """Refuse a redirect to another site before any request is sent there."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if _host(newurl) != _host(req.full_url):
+            raise ValueError('feed redirected to another site')
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+_OPENER = urllib.request.build_opener(_SameSite)
+
+
 def get(url):
     req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'application/rss+xml, application/xml, text/xml'})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        if _host(r.geturl()) != _host(url):
-            raise ValueError('feed redirected to another site')
+    with _OPENER.open(req, timeout=30) as r:
         data = r.read(MAX_BYTES + 1)
     if len(data) > MAX_BYTES:
         raise ValueError('feed too large')
@@ -106,8 +115,9 @@ def parse(data):
 
 
 def wanted(title):
-    """Everything the publisher puts out except stock notes, job moves, awards, sales pitches and the like."""
-    return not JUNK.search(title)
+    """English headlines only, and no stock notes, job moves, awards, sales pitches and the like."""
+    other_script = sum(c.isalpha() and ord(c) > 0x24F for c in title)
+    return not other_script and not JUNK.search(title)
 
 
 def tier(title, ai_cat=False):

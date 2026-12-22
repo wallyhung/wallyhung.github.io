@@ -27,7 +27,17 @@ bad = ['javascript:alert(1)', 'http://hoteltechnologynews.com/a', 'https://evil.
        'https://hoteltechnologynews.com:8080/a', '//hoteltechnologynews.com/a', '']
 check('bad links refused', not any(f.safe_url(u) for u in bad))
 check('publisher links accepted', f.safe_url('https://www.hoteltechnologynews.com/2026/12/a/', HTN))
-check('link must belong to the credited publisher', not f.safe_url('https://hotelspeak.com/a', HTN))
+check('link must belong to the credited publisher', not f.safe_url('https://skift.com/a', HTN))
+check('removed publisher refused', not f.safe_url('https://hotelspeak.com/a'))
+check('non-English headline left out', not f.wanted('酒店人工智能新产品') and f.wanted('Accor’s café-style AI concierge'))
+hop = f._SameSite()
+req = f.urllib.request.Request('https://hoteltechnologynews.com/feed/')
+try:
+    hop.redirect_request(req, None, 301, 'moved', {}, 'https://evil.com/feed/')
+    refused = False
+except ValueError:
+    refused = True
+check('redirect to another site refused before it is followed', refused)
 
 with tempfile.TemporaryDirectory() as d:
     f.OUT = Path(d) / 'archive.json'

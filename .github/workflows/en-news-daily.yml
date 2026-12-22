@@ -50,8 +50,21 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          request_build() {
+            for n in 1 2 3; do
+              gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" --jq '{status,message}' && return 0
+              test "$n" -lt 3 && sleep 20
+            done
+            return 1
+          }
           git add -- site_source/content/en_ai_news.json en/news/index.html
-          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          if git diff --cached --quiet; then
+            echo "no change"
+            # an earlier push may have reached main without its Pages build: ask again
+            built="$(gh api "repos/${GITHUB_REPOSITORY}/pages/builds/latest" --jq 'select(.status != "errored") | .commit')"
+            if [ "$built" != "$(git rev-parse HEAD)" ]; then echo "main is ahead of the published site"; request_build; fi
+            exit 0
+          fi
           # either file may change alone; anything else is refused
           others="$(git diff --cached --name-only | grep -v -x -e 'en/news/index.html' -e 'site_source/content/en_ai_news.json' || true)"
           test -z "$others" || { echo "unexpected files: $others"; exit 1; }
@@ -60,10 +73,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Update English hotel-AI headlines"
           git push origin HEAD:refs/heads/main
-          if [ -n "$page_changed" ]; then
-            for n in 1 2 3; do
-              gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" --jq '{status,message}' && break
-              test "$n" -lt 3 || exit 1
-              sleep 20
-            done
-          fi
+          if [ -n "$page_changed" ]; then request_build; fi

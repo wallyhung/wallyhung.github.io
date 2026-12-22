@@ -360,7 +360,7 @@ def _headline_list():
     if not head:
         return ''
     more = ('<details style="margin-top:14px"><summary style="cursor:pointer;color:#7A5514;font-weight:600">Earlier headlines</summary>%s</details>' % tail) if tail else ''
-    return (head + more + '<p class="ohx-note" style="margin-top:14px">Headlines from hotel and travel trade publications, most collected each day from their news feeds, some picked by hand. Each link goes straight to the publisher&#39;s article. '
+    return (head + more + '<p class="ohx-note" style="margin-top:14px">Most headlines are collected each day from the public news feed of Hotel Technology News; any from other publishers are picked by hand. Each headline links to the publisher&#39;s own site. '
             'We do not copy their text and have not checked their claims. Topic tags come from keywords in the headline. Updated %s.</p>'
             % _day(data.get('updated', '2026-01-01')))
 
@@ -554,6 +554,11 @@ _REG_BD = '''
 <p class="lead">Hotel business news, insights and new AI skills, by email. No password, no account to log in to.</p>
 <form action="https://buttondown.com/api/emails/embed-subscribe/%(user)s" method="post">
   <div class="auth-row"><label for="bd-email">Email</label><input id="bd-email" name="email" type="email" maxlength="100" autocomplete="email" required></div>
+  <div class="auth-tip" style="text-align:left;margin:0 0 12px">
+    <p style="margin:0 0 8px"><b>Before you subscribe.</b> Beijing Oriental Horizon Hotel Service Co., Ltd. (北京新视野酒店服务有限责任公司) collects your email address to send you this newsletter. The form sends it to Buttondown, LLC (1210 E. Cary St. #300-7, Richmond, VA 23219, USA), which stores it in the United States, outside China, and also records the time, your IP address and the page you came from. You can unsubscribe at any time, or ask us to see, correct or delete your details at <a href="mailto:%(email)s">%(email)s</a>.</p>
+    <p lang="zh-CN" style="margin:0">中文说明：北京新视野酒店服务有限责任公司收集您的邮箱地址，用于发送邮件简报。邮箱提交后由美国公司 Buttondown, LLC（地址见上）处理并存放在美国（中国境外），同时记录提交时间、IP 地址和来源页面。您可以随时退订，也可以发邮件到 %(email)s 要求查阅、更正或删除。</p>
+  </div>
+  <label class="auth-tip" style="display:flex;gap:8px;align-items:flex-start;text-align:left;margin:0 0 12px"><input type="checkbox" required style="width:auto;margin-top:3px"><span>I agree that my email address is sent to and stored by Buttondown in the United States for this newsletter. <span lang="zh-CN">我单独同意将邮箱地址提供给境外的 Buttondown，用于发送邮件简报。</span></span></label>
   <button class="primary-action" type="submit" style="width:100%%">Subscribe</button>
 </form>
 <p class="auth-tip">We will send you one email to confirm. You can unsubscribe at any time. See our <a href="/en/privacy/">Privacy Policy</a>.</p>
@@ -655,14 +660,14 @@ _PRIVACY_LIVE = {'collect': '''<h2>What we collect</h2>
 
 
 _PRIVACY_BD = {'collect': '''<h2>What we collect</h2>
-<p>When you subscribe on this site you give us your email address. The form sends it to Buttondown, the service that runs our newsletter. Buttondown emails you a link, and you are on the list only after you confirm it. Buttondown may also record technical details such as your IP address when you sign up, and whether a newsletter was opened or a link in it was clicked. If you write to us, we keep that correspondence. The English pages of this site do not ask for passwords, phone numbers or payment details.</p>
+<p>When you subscribe on this site you give us your email address. The form sends it to Buttondown, the service that runs our newsletter. Buttondown emails you a link, and you are on the list only after you confirm it. For each subscriber Buttondown records the email address, the time of signing up, whether it was confirmed, the IP address and the page the person came from. These are used to run the list and to stop abuse. Open and click tracking is a paid Buttondown add-on that we have not turned on. We rely on your consent, which you can withdraw at any time by unsubscribing. If you write to us, we keep that correspondence. The English pages of this site do not ask for passwords, phone numbers or payment details.</p>
 ''',
 'keep': '''<h2>Where it is kept</h2>
-<p>The newsletter list is kept by Buttondown, LLC, a company in Richmond, Virginia, United States, so your details are processed outside China and may be processed outside your country. See <a href="https://buttondown.com/legal/privacy" target="_blank" rel="noopener">Buttondown&rsquo;s privacy policy</a>. Emails to us arrive in our own mailbox, which is provided by Google (Gmail) and whose servers may be outside your country and outside China.</p>
+<p>The newsletter list is kept by Buttondown, LLC, 1210 E. Cary St. #300-7, Richmond, VA 23219, United States. It stores subscriber data in the United States (Amazon Web Services, Oregon), so your details are processed outside China and may be processed outside your country. It uses other service providers of its own, listed on its <a href="https://buttondown.com/legal/subprocessors" target="_blank" rel="noopener">subprocessors page</a>. See also <a href="https://buttondown.com/legal/privacy" target="_blank" rel="noopener">Buttondown&rsquo;s privacy policy</a>. Emails to us arrive in our own mailbox, which is provided by Google (Gmail) and whose servers may be outside your country and outside China.</p>
 <h2>How long we keep it</h2>
-<p>We keep your email address while you are on the newsletter list. When you unsubscribe, we stop sending to you. If you ask us to delete your details, we will handle the request; copies held by our service providers may remain for a limited time under their own policies.</p>
+<p>We keep your email address while you are on the list. After you unsubscribe, Buttondown keeps a record of the address so that nothing more is sent to it and it is not added again by mistake. An address that is never confirmed receives no newsletter. These records stay until you ask us to delete them or we close the newsletter, unless the law requires us to keep something longer. After a subscriber record is permanently deleted, Buttondown says it remains in its database backups for up to two days. We keep emails you send us while we need them to deal with your request.</p>
 <h2>Unsubscribe and your choices</h2>
-<p>To unsubscribe, use the link in any newsletter. To ask us to show, correct or delete your details, email <a href="mailto:%(email)s">%(email)s</a> and we will act on it.</p>
+<p>To stop the newsletter, use the unsubscribe link in any issue. Unsubscribing stops the emails but does not erase the record. To have your details deleted, or to see or correct them, email <a href="mailto:%(email)s">%(email)s</a> from the address concerned; once we have checked it is yours, we will act on it. You may also complain to the data protection authority where you live.</p>
 '''}
 
 
@@ -679,7 +684,7 @@ def _member_pages(ctx):
     ap, css = ctx['auth_page'], ctx['auth_css']
     ap('en/register/index.html', 'Subscribe | Oriental Horizon',
        'Subscribe to the Oriental Horizon newsletter by email.',
-       (_REG_BD % {'user': BUTTONDOWN_USER} + css) if BUTTONDOWN_USER else
+       (_REG_BD % {'user': BUTTONDOWN_USER, 'email': ctx['email']} + css) if BUTTONDOWN_USER else
        (_REG_BODY + css + _REG_JS % {'gw': repr(ctx['gw'])}) if SUBSCRIBE_LIVE else (_REG_FALLBACK % {'email': ctx['email']} + css),
        extra_head=ctx['register_head'], lang='en')
     ap('en/privacy/index.html', 'Privacy Policy | Oriental Horizon',
