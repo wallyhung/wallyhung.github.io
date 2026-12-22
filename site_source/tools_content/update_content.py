@@ -2,7 +2,7 @@
 Outputs a staged JSON file only. Does not mutate the source or deploy.
 Enable each verified source once; no daily human approvals.
 """
-import argparse, json, os, re, sys, tempfile, xml.etree.ElementTree as ET
+import argparse, json, os, re, sys, tempfile, threading, xml.etree.ElementTree as ET
 from pathlib import Path
 from datetime import datetime, timezone
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
@@ -13,6 +13,7 @@ from nbs_news import live as nbs_live, merge as nbs_merge
 from trip_news import live as trip_live, merge as trip_merge
 from prnasia_news import live as prnasia_live, merge as prnasia_merge
 from eurostat_price_news import live as price_live, merge as price_merge
+from sec_news import live as sec_live, merge as sec_merge
 from themes import assign_themes
 from autonomous_podcast import FEED, permitted, get, extract as podcast_extract
 
@@ -63,7 +64,23 @@ def merge_owned(existing,xml,enabled=False,now=None):
         rows.append(r); ids.add(r['id']); urls.add(fingerprint(r)); count+=1
     return rows,count
 
-def transaction(existing,enable_news,enable_podcast,news_provider=read_source,podcast_provider=None,regional_provider=regional_live,nbs_provider=nbs_live,trip_provider=trip_live,prnasia_provider=prnasia_live,price_provider=price_live,price_merge_fn=price_merge):
+# Seconds; above the source's own budget, so this only acts when something hangs.
+HARD_LIMITS={'sec_results':180}
+
+def bounded(call,seconds):
+    """Run call() but give up after `seconds`."""
+    box={}
+    def run():
+        try: box['value']=call()
+        except BaseException as e: box['error']=e
+    worker=threading.Thread(target=run,daemon=True)
+    worker.start(); worker.join(seconds)
+    if worker.is_alive():
+        raise TimeoutError('stopped after %s seconds' % seconds)
+    if 'error' in box: raise box['error']
+    return box['value']
+
+def transaction(existing,enable_news,enable_podcast,news_provider=read_source,podcast_provider=None,regional_provider=regional_live,nbs_provider=nbs_live,trip_provider=trip_live,prnasia_provider=prnasia_live,price_provider=price_live,price_merge_fn=price_merge,sec_provider=sec_live,limits=None):
     rows=list(existing); log={}
     for x in rows: validate(x)
     if len({(x['kind'],x['id']) for x in rows})!=len(rows): raise ValueError('Baseline duplicate IDs')
@@ -104,6 +121,15 @@ def transaction(existing,enable_news,enable_podcast,news_provider=read_source,po
             log['podcast']={'status':'added' if count else 'unchanged','count':count}
         except Exception as e:
             log['podcast']={'status':'skipped','reason':type(e).__name__+': '+str(e)[:150]}
+    # The added source runs last, so every earlier source is already collected, and it has a hard
+    # wall-clock limit: a hang there is abandoned and the run still publishes what the others found.
+    if enable_news:
+        try:
+            candidates,sha,report=bounded(lambda: sec_provider(rows),(limits or HARD_LIMITS)['sec_results'])
+            rows,mode=sec_merge(rows,candidates)
+            log['sec_results']={'status':mode,'source_sha256':sha,**report}
+        except Exception as e:
+            log['sec_results']={'status':'skipped','reason':type(e).__name__+': '+str(e)[:150]}
     rows=assign_themes(rows)
     unclassified=[r for r in rows if r.get('theme_unclassified')]
     if unclassified:
