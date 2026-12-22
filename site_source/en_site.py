@@ -120,18 +120,31 @@ def _consulting(ctx):
             'Practical hotel consulting on pricing, channels, sales and profit: diagnostics, team training and ongoing support.', body, 'consult')
 
 
-READY_SKILLS = ('hotel-competitor-price-survey', 'hotel-review-analysis')   # H03 held back until its review is fixed
+# H03 (OTA channel diagnostic) is held back until its review is fixed
+READY_SKILLS = ('hotel-competitor-price-survey', 'hotel-review-analysis', 'hotel-sales-prospecting-intl', 'hotel-xiaohongshu-content-pack')
+
+
+def _zip_size(slug):
+    fp = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'en', 'skills', 'download', slug + '.zip')
+    n = os.path.getsize(fp)
+    return '%.1f MB' % (n / 1048576) if n >= 1048576 else '%d KB' % max(1, round(n / 1024))
 
 
 def _skills(ctx):
     skills = [
-        ('Competitor rate check', 'hotel-competitor-price-survey', '362 KB',
+        ('Competitor rate check', 'hotel-competitor-price-survey',
          'Puts competitor prices on one board: where you stand today, what changed since the last run, a trend chart and a calendar. It shows data only; it does not write conclusions for you.',
          ['Works from your own price CSV, or the Ctrip collector included in the package (the sample board is fictional and in USD; live Ctrip prices come in the channel&#39;s currency)', 'Built around Ctrip, the channel many mainland-China guests use to book hotels abroad']),
-        ('Guest review analysis', 'hotel-review-analysis', '3.5 MB',
+        ('Guest review analysis', 'hotel-review-analysis',
          'Combines reviews from several platforms into one report: the conclusion and what to do first at the top, then charts, complaint themes, low-score reviews one by one and recent change.',
          ['Platforms: Ctrip/Trip.com, Meituan, Fliggy, Booking.com, Agoda; Expedia scores only', 'Report, Excel and charts are in English; review text stays in its original language']),
-        ('OTA channel diagnostic', 'hotel-ota-channel-diagnosis', '89 KB',
+        ('Sales prospecting for corporate accounts', 'hotel-sales-prospecting-intl',
+         'Give it your hotel&#39;s name. The AI searches public sources for nearby companies and other potential customers, ranks them A, B or C, and delivers an Excel prospect list and a Word visit guide.',
+         ['For hotels outside mainland China, including Hong Kong, Macau and Taiwan, with source guidance for 18 markets', 'The results are leads to check and visit, not expected bookings']),
+        ('Xiaohongshu (RED) post pack', 'hotel-xiaohongshu-content-pack',
+         'Turns a hotel or guesthouse brief into a note for Xiaohongshu (RED), a Chinese social app where travellers look for places to stay: title, text, tags, a banned-word check and a cover image.',
+         ['It never publishes for you: you paste and post it yourself', 'The files it saves have Chinese names, ready for the app']),
+        ('OTA channel diagnostic', 'hotel-ota-channel-diagnosis',
          'With the hotel&#39;s consent, an AI assistant reads the hotel&#39;s own booking-platform back offices and turns the numbers into one cross-channel workbook and a one-to-two-page diagnosis.',
          ['Use it only if the owner or general manager agrees to an AI reading the back offices', 'Your own staff log in themselves; you never give your passwords to the assistant']),
     ]
@@ -139,25 +152,25 @@ def _skills(ctx):
         '<article class="ohx-card"><h3>%s</h3><p>%s</p><ul style="margin:10px 0 0;padding-left:18px;line-height:1.6;font-size:15px">%s</ul>'
         '%s</article>'
         % (title, desc, ''.join('<li>%s</li>' % x for x in notes),
-           ('<p style="margin-top:14px"><a class="primary-action" style="background:#0D1D21;color:#fff;border-color:#0D1D21" href="/en/skills/download/%s.zip" download>Download (.zip, %s)</a></p>' % (slug, size))
+           ('<p style="margin-top:14px"><a class="primary-action" style="background:#0D1D21;color:#fff;border-color:#0D1D21" href="/en/skills/download/%s.zip" download>Download (.zip, %s)</a></p>' % (slug, _zip_size(slug)))
            if slug in READY_SKILLS else '<p class="ohx-note" style="margin-top:14px">Coming soon. We are still reviewing this one.</p>')
-        for title, slug, size, desc, notes in skills)
+        for title, slug, desc, notes in skills)
     how = _cards([
         ('1', 'Download', ['Free. No sign-up and no login']),
-        ('2', 'Install', ['Extract the ZIP and copy the folder that contains SKILL.md into your AI tool&#39;s skills folder. The README inside explains it step by step']),
-        ('3', 'Try the sample', ['Each package has an example project with invented data, so you can see the result before using your own hotel&#39;s data']),
+        ('2', 'Install', ['Extract the ZIP and give your AI tool the whole folder, following SKILL.md. The README inside explains it step by step']),
+        ('3', 'Try the sample', ['Each package includes an example with invented data, so you can see what to expect before using your own hotel&#39;s data']),
     ])
     body = '<main id="main">' + _hero(
-        'AI skills that turn hotel data into a report',
-        'Free, open-source skills for hotel teams. Each takes data you already have and turns it into a short report you can act on.', ctas=False) \
+        'AI skills for everyday hotel work',
+        'Free, open-source skills for hotel teams: check competitor rates, read guest reviews, find corporate accounts and draft posts.', ctas=False) \
         + _section('Free to download', '<div class="ohx-biz">%s</div>' % cards
-                   + '<p class="ohx-note">Open source under the MIT licence. These skills were first built for the Chinese market and the Chinese-language channels, so check each README for what it covers. '
+                   + '<p class="ohx-note">Open source under the MIT licence. Several of these skills were built around Chinese channels, so check each README for what it covers. '
                      'They run inside an AI assistant that can run skills and Python, they need your own data or accounts (you log in yourself), and some use platforms whose rules you must follow. '
                      'Want one set up for your hotel, or a different skill? Talk to us.</p>') \
         + _section('How to use them', how, alt=True) \
         + _talk_strip(ctx) + '</main>'
     return ('Free AI Skills for Hotels | Oriental Horizon',
-            'Free, open-source AI skills for hotels: competitor rate board, guest review analysis and OTA channel diagnostics.', body, 'skills')
+            'Free, open-source AI skills for hotels: competitor rate board, guest review analysis, sales prospecting and Xiaohongshu post packs.', body, 'skills')
 
 
 def _tools(ctx):
