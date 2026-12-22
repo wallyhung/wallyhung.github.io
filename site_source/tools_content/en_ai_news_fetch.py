@@ -4,7 +4,8 @@
 Reads the public RSS feeds that hotel trade publishers offer on their own sites, keeps AI items,
 ranks market / sales / distribution / revenue items first, and merges them into content/en_ai_news.json.
 Only the headline, publisher, date and a direct link to the publisher's page are stored. No article text.
-No aggregator feeds (their terms limit them to personal use).
+No aggregator feeds (their terms limit them to personal use). Before adding a publisher, read its terms of use:
+Boutique Hotel News (personal, non-commercial use only) and Industry Dive / Hotel Dive (no automated access) are left out for that reason.
 
 Exit code 1 with the archive left untouched when: too few sources return a valid feed, the existing archive
 cannot be read, or the result would be empty.
@@ -35,8 +36,6 @@ SOURCES = {
     'eHotelier': ('insights.ehotelier.com', _pages('https://insights.ehotelier.com/feed/', 5)),
     'Asian Hospitality': ('asianhospitality.com', _pages('https://www.asianhospitality.com/feed/', 3)),
     'Lodging Magazine': ('lodgingmagazine.com', _pages('https://lodgingmagazine.com/feed/', 5)),
-    'Boutique Hotel News': ('boutiquehotelnews.com', _pages('https://boutiquehotelnews.com/feed/', 4)),
-    'Hotel Dive': ('hoteldive.com', ['https://www.hoteldive.com/feeds/news/']),
 }
 ALLOWED_HOSTS = {h for h, _ in SOURCES.values()}
 
