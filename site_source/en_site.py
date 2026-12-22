@@ -360,7 +360,7 @@ def _headline_list():
     if not head:
         return ''
     more = ('<details style="margin-top:14px"><summary style="cursor:pointer;color:#7A5514;font-weight:600">Earlier headlines</summary>%s</details>' % tail) if tail else ''
-    return (head + more + '<p class="ohx-note" style="margin-top:14px">Headlines from hotel trade publications&#39; own news feeds, collected automatically each day. Each link goes straight to the publisher&#39;s article. '
+    return (head + more + '<p class="ohx-note" style="margin-top:14px">Headlines from hotel and travel trade publications, most collected each day from their news feeds, some picked by hand. Each link goes straight to the publisher&#39;s article. '
             'We do not copy their text and have not checked their claims. Topic tags come from keywords in the headline. Updated %s.</p>'
             % _day(data.get('updated', '2026-01-01')))
 

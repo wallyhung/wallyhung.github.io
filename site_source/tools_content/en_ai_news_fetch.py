@@ -38,6 +38,8 @@ SOURCES = {
                                  for u in _pages('https://hoteltechnologynews.com/?s=%s&feed=rss2' % q, 3)]),
     # refuses automated requests from the daily job, so it is not fetched
     'Hotel Speak': ('hotelspeak.com', []),
+    # linking is welcome, automated collection is not: items are added to the archive by hand, never fetched
+    'Skift': ('skift.com', []),
 }
 ALLOWED_HOSTS = {h for h, _ in SOURCES.values()}
 
