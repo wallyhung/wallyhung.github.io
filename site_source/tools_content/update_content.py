@@ -83,7 +83,8 @@ def sec_isolated(existing,seconds,command=None):
     """Collect in a separate process, which is killed when the time is up: nothing keeps running."""
     command=command or [sys.executable,str(Path(__file__).with_name('sec_news.py'))]
     request=json.dumps({'urls':[r.get('source_url') for r in existing],'seconds':seconds})
-    done=subprocess.run(command,input=request,capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=seconds)
+    try: done=subprocess.run(command,input=request,capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=seconds)
+    except subprocess.TimeoutExpired: raise TimeoutError('stopped after %d seconds' % seconds) from None
     if done.returncode: raise OSError(done.stderr.strip().splitlines()[-1][:150] if done.stderr.strip() else 'exit %d' % done.returncode)
     out=json.loads(done.stdout)
     return out['records'],out['sha'],out['report']

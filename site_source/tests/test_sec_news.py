@@ -246,7 +246,7 @@ with tempfile.TemporaryDirectory() as tmp:
     began = time.monotonic()
     kept, log = transaction(baseline, True, False, started=time.time(),
                             sec_provider=lambda rows, seconds: sec_isolated(rows, 1, sleeper), **others)
-    ok(time.monotonic() - began < 4 and kept == baseline and 'TimeoutExpired' in log['sec_results']['reason'], 'a hung source is stopped')
+    ok(time.monotonic() - began < 4 and kept == baseline and 'TimeoutError' in log['sec_results']['reason'], 'a hung source is stopped')
     time.sleep(5)
     ok(not mark.exists(), 'and nothing of it keeps running')
 
