@@ -466,6 +466,9 @@ def _home(ctx):
 
 SUBSCRIBE_LIVE = False   # flip to True only after the newsletter backend (/newsletter/...) is reviewed, deployed and tested
 MAIL_PROVIDER = ''       # name of the email sending service; goes into the privacy page, required before SUBSCRIBE_LIVE
+# Hosted newsletter: when set, the sign-up form posts straight to Buttondown, which sends the confirmation email
+# and handles unsubscribing. It takes precedence over the self-built backend above. Email only (no first name).
+BUTTONDOWN_USER = 'orientalhorizon'
 
 _REG_BODY = '''
 <main id="main" class="oh-page"><div class="wrap"><div class="auth-wrap">
@@ -544,6 +547,30 @@ _REG_JS = '''<script>
 })();
 </script>'''
 
+_REG_BD = '''
+<main id="main" class="oh-page"><div class="wrap"><div class="auth-wrap">
+<div class="auth-card">
+<h1>Get our newsletter</h1>
+<p class="lead">Hotel business news, insights and new AI skills, by email. No password, no account to log in to.</p>
+<form action="https://buttondown.com/api/emails/embed-subscribe/%(user)s" method="post">
+  <div class="auth-row"><label for="bd-email">Email</label><input id="bd-email" name="email" type="email" maxlength="100" autocomplete="email" required></div>
+  <button class="primary-action" type="submit" style="width:100%%">Subscribe</button>
+</form>
+<p class="auth-tip">We will send you one email to confirm. You can unsubscribe at any time. See our <a href="/en/privacy/">Privacy Policy</a>.</p>
+<p class="auth-alt"><a href="https://buttondown.com/refer/%(user)s" target="_blank" rel="noopener">Powered by Buttondown</a> &middot; <a href="/en/">Back to the website</a></p>
+</div>
+</div></div></main>'''
+
+_UNSUB_BD = '''
+<main id="main" class="oh-page"><div class="wrap"><div class="auth-wrap">
+<div class="auth-card">
+<h1>Unsubscribe</h1>
+<p class="lead">Every newsletter has an unsubscribe link at the bottom. You can also email us and we will remove you.</p>
+<a class="primary-action" href="mailto:%(email)s?subject=Unsubscribe" style="display:inline-flex;width:100%%;margin-top:8px">Email us to unsubscribe</a>
+<p class="auth-alt"><a href="/en/">Back to the website</a></p>
+</div>
+</div></div></main>'''
+
 # ---------------------------------------------------------------- privacy policy and unsubscribe (English)
 
 _PRIVACY_BODY = '''
@@ -554,7 +581,7 @@ _PRIVACY_BODY = '''
 <h2>Who we are</h2>
 <p>Beijing Oriental Horizon Hotel Service Co., Ltd. (&ldquo;Oriental Horizon&rdquo;), Beijing, China. Contact: <a href="mailto:%(email)s">%(email)s</a>.</p>
 %(collect)s<h2>What we use it for</h2>
-<p>We use your first name and email address only to send you our newsletter (hotel business news, insights and new AI skills and lessons) and to answer you if you write to us. We do not sell your details and we do not share them with other companies for their own marketing.</p>
+<p>We use %(what)s only to send you our newsletter (hotel business news, insights and new AI skills and lessons) and to answer you if you write to us. We do not sell your details and we do not share them with other companies for their own marketing.</p>
 %(keep)s<h2>Cookies and tracking</h2>
 <p>The English pages of this site do not set cookies of their own and do not use advertising or analytics trackers.</p>
 <h2>Changes</h2>
@@ -627,24 +654,39 @@ _PRIVACY_LIVE = {'collect': '''<h2>What we collect</h2>
 '''}
 
 
+_PRIVACY_BD = {'collect': '''<h2>What we collect</h2>
+<p>When you subscribe on this site you give us your email address. The form sends it to Buttondown, the service that runs our newsletter. Buttondown emails you a link, and you are on the list only after you confirm it. Buttondown may also record technical details such as your IP address when you sign up, and whether a newsletter was opened or a link in it was clicked. If you write to us, we keep that correspondence. The English pages of this site do not ask for passwords, phone numbers or payment details.</p>
+''',
+'keep': '''<h2>Where it is kept</h2>
+<p>The newsletter list is kept by Buttondown, LLC, a company in Richmond, Virginia, United States, so your details are processed outside China and may be processed outside your country. See <a href="https://buttondown.com/legal/privacy" target="_blank" rel="noopener">Buttondown&rsquo;s privacy policy</a>. Emails to us arrive in our own mailbox, which is provided by Google (Gmail) and whose servers may be outside your country and outside China.</p>
+<h2>How long we keep it</h2>
+<p>We keep your email address while you are on the newsletter list. When you unsubscribe, we stop sending to you. If you ask us to delete your details, we will handle the request; copies held by our service providers may remain for a limited time under their own policies.</p>
+<h2>Unsubscribe and your choices</h2>
+<p>To unsubscribe, use the link in any newsletter. To ask us to show, correct or delete your details, email <a href="mailto:%(email)s">%(email)s</a> and we will act on it.</p>
+'''}
+
+
 def _privacy(ctx):
-    if SUBSCRIBE_LIVE:
+    if SUBSCRIBE_LIVE and not BUTTONDOWN_USER:
         assert MAIL_PROVIDER, 'set MAIL_PROVIDER before turning the form on: the privacy page has to name it'
-    values = {'email': ctx['email'], 'provider': MAIL_PROVIDER}
-    parts = _PRIVACY_LIVE if SUBSCRIBE_LIVE else _PRIVACY_NOW
+    values = {'email': ctx['email'], 'provider': MAIL_PROVIDER,
+              'what': 'your email address' if BUTTONDOWN_USER else 'your first name and email address'}
+    parts = _PRIVACY_BD if BUTTONDOWN_USER else (_PRIVACY_LIVE if SUBSCRIBE_LIVE else _PRIVACY_NOW)
     return _PRIVACY_BODY % dict(values, **{k: v % values for k, v in parts.items()})
 
 
 def _member_pages(ctx):
     ap, css = ctx['auth_page'], ctx['auth_css']
     ap('en/register/index.html', 'Subscribe | Oriental Horizon',
-       'Subscribe to the Oriental Horizon newsletter with your first name and email.',
+       'Subscribe to the Oriental Horizon newsletter by email.',
+       (_REG_BD % {'user': BUTTONDOWN_USER} + css) if BUTTONDOWN_USER else
        (_REG_BODY + css + _REG_JS % {'gw': repr(ctx['gw'])}) if SUBSCRIBE_LIVE else (_REG_FALLBACK % {'email': ctx['email']} + css),
        extra_head=ctx['register_head'], lang='en')
     ap('en/privacy/index.html', 'Privacy Policy | Oriental Horizon',
-       'How Oriental Horizon handles the first name and email you give us when you subscribe.',
+       'How Oriental Horizon handles the details you give us when you subscribe.',
        _privacy(ctx), extra_head='<link rel="canonical" href="%s/en/privacy/">' % ctx['site_base'], lang='en')
     ap('en/unsubscribe/index.html', 'Unsubscribe | Oriental Horizon', 'Unsubscribe from the Oriental Horizon newsletter.',
+       (_UNSUB_BD % {'email': ctx['email']} + css) if BUTTONDOWN_USER else
        (_UNSUB_BODY + css + _UNSUB_JS % {'gw': repr(ctx['gw'])}) if SUBSCRIBE_LIVE else (_UNSUB_FALLBACK % {'email': ctx['email']} + css),
        extra_head=ctx['register_head'] + '<link rel="canonical" href="%s/en/unsubscribe/">' % ctx['site_base'], lang='en')
     ap('en/login/index.html', 'Oriental Horizon', 'Oriental Horizon',
