@@ -271,36 +271,6 @@ PODCAST_EPISODES = [
 ]
 
 
-# Hotel AI news: company announcements, each read in full on the original page (checked 2026-12-21).
-# Our own wording only. No claim here is independently verified; each card says so.
-AI_NEWS = [
-    ('2026-12-17', 'citizenM&#39;s owner puts AI agents on back-office work',
-     'Another Star, which owns and runs the citizenM hotels in Europe and the US, says it is using Google&#39;s Gemini to build AI agents for routine work in customer service, sales and finance. '
-     'Examples it gives: pre-arrival questions from booking sites, corporate event requests and supplier invoices.',
-     'The aim is to take back-office load off staff; the release also mentions cancelling bookings, drafting replies and following up with clients. A small hotel can start by listing its repetitive inbox tasks.',
-     'Another Star and Google Cloud, via PR Newswire',
-     'https://www.prnewswire.com/news-releases/another-star-collaborates-with-google-cloud-to-elevate-the-citizenm-guest-experience-with-agentic-ai-302970168.html'),
-    ('2026-12-17', 'Royalton rolls out an AI concierge on WhatsApp and its app',
-     'Royalton Hotels &amp; Resorts has launched a 24/7 AI concierge built by ryly.ai, available in its app and on WhatsApp. It answers guest questions and helps book extras such as dining, spa and excursions. '
-     'The company says guest satisfaction scores and revenue outside the package have risen, but gives no figures. After Mexico and some Dominican Republic resorts, it plans to extend it to all its resorts by early 2027.',
-     'Guests already message on WhatsApp. The open question is how much extra revenue it adds, and the company has not yet shown the numbers.',
-     'Royalton Hotels &amp; Resorts, via GlobeNewswire',
-     'https://www.globenewswire.com/news-release/2026/12/17/3423757/0/en/royalton-hotels-resorts-takes-personalized-hospitality-further-with-its-new-ai-powered-concierge.html'),
-    ('2026-12-02', 'A hotel marketing firm upgrades its client websites for AI search',
-     'Tambourine says it has upgraded the platform behind its hotel clients&#39; websites so they are easier for ChatGPT, Gemini and Google AI to read, with structured data, FAQs and a recommendation tool. '
-     'It also added a report that tracks AI visibility. The company says all of this is included for existing clients at no extra cost.',
-     'More travellers ask AI tools where to stay. Clear, structured information on your own website is now part of being found.',
-     'Tambourine, via GlobeNewswire',
-     'https://www.globenewswire.com/news-release/2026/12/02/3414298/0/en/tambourine-delivers-global-ai-search-upgrade-to-hotel-website-portfolio.html'),
-    ('2026-10-28', 'Vendor study of 10 million AI guest conversations',
-     'Canary Technologies analysed more than 10 million AI-handled guest calls, texts and web chats from thousands of hotels in over 100 countries. '
-     'It reports that about six in ten AI replies were specific to the guest, that guests who used the AI were 11% more likely to leave a five-star rating, and that, in the year before the report, hotels with AI messaging grew upsell revenue by 54% on average in their first six months.',
-     'These are one vendor&#39;s figures about its own customers, so treat them as a direction, not a benchmark for your hotel.',
-     'Canary Technologies, via PR Newswire',
-     'https://www.prnewswire.com/news-releases/ai-powered-guest-engagement-linked-to-higher-hotel-revenue-better-personalization-and-happier-guests-study-of-10-million-interactions-finds-302922282.html'),
-]
-
-
 _HEADLINE_GROUPS = [
     ('Search and visibility', r'\b(search|searches|SEO|visibility|AI-native|discoverab\w*|chatgpt|gemini|perplexity|llms?\.txt)\b'),
     ('Sales, marketing and loyalty', r'\b(sales|marketing|loyalty|upsell\w*|conversion|commercial|campaigns?|guest engagement)\b'),
@@ -334,10 +304,6 @@ def _headline_list():
     for r in data.get('items', []):
         if not safe_url(r.get('url'), r.get('source')):
             continue
-        # the same story is already summarised by hand further down the page
-        head = '-'.join(re.findall(r'[a-z0-9]+', r['title'].lower())[:5])
-        if any(head in item[5].lower() for item in AI_NEWS):
-            continue
         days.setdefault(r['date'], []).append(r)
     shown = []
     for d in sorted(days, reverse=True):
@@ -365,17 +331,6 @@ def _headline_list():
             % _day(data.get('updated', '2026-01-01')))
 
 
-def _ai_news_cards():
-    cards = ''.join(
-        '<article class="ohx-card"><span class="ohx-n">%s</span><h3>%s</h3><p>%s</p><p><b>Why it matters: </b>%s</p>'
-        '<p class="ohx-note" style="margin-top:8px">Company announcement, not independently verified. Source: %s &middot; '
-        '<a href="%s" target="_blank" rel="noopener">Read the original</a></p></article>'
-        % (_day(d), ti, su, why, src, url) for d, ti, su, why, src, url in AI_NEWS)
-    return ('<div class="ohx-biz">%s</div><p class="ohx-note">We read each announcement in full and summarise it in our own words, '
-            'name the company and link to the original. These are the companies&#39; own claims.</p>' % cards)
-
-
-
 def _news_cards(ctx):
     items = english_news(ctx.get('records') or [])
     if not items:
@@ -396,12 +351,11 @@ def _news(ctx):
         'News and insights for hotel business',
         'What is changing in hotel demand, distribution and technology, and what it means for the hotel business.', ctas=False) \
         + (_section('Hotel AI, sales and distribution news, day by day', _headline_list()) if _headline_list() else '') \
-        + _section('Company announcements we read in full', _ai_news_cards(), alt=True) \
-        + _section('Market data', _news_cards(ctx)) \
+        + _section('Market data', _news_cards(ctx), alt=True) \
         + _section('Podcast: The Hotel Business', '<p class="oh-lead">The Hotel Business breaks down why hotels make money and why they '
                    'don&#39;t. Hosted by hotel revenue strategist Ludan Zhang. In English.</p>'
                    '<ul style="list-style:none;padding:0;margin:0 0 18px;display:block;max-width:760px">%s</ul>'
-                   '<div class="ohx-links"><a href="%s" target="_blank" rel="noopener">Listen on RSS.com \u2192</a><a href="%s" target="_blank" rel="noopener">Apple Podcasts \u2192</a><a href="https://open.spotify.com/show/033zWKVZhVlcG2zmbOBrEU" target="_blank" rel="noopener">Spotify \u2192</a><a href="https://www.youtube.com/playlist?list=PLBYmQ1sd90hM" target="_blank" rel="noopener">YouTube \u2192</a></div>' % (eps, PODCAST_URL, PODCAST_APPLE), alt=True) \
+                   '<div class="ohx-links"><a href="%s" target="_blank" rel="noopener">Listen on RSS.com \u2192</a><a href="%s" target="_blank" rel="noopener">Apple Podcasts \u2192</a><a href="https://open.spotify.com/show/033zWKVZhVlcG2zmbOBrEU" target="_blank" rel="noopener">Spotify \u2192</a><a href="https://www.youtube.com/playlist?list=PLBYmQ1sd90hM" target="_blank" rel="noopener">YouTube \u2192</a></div>' % (eps, PODCAST_URL, PODCAST_APPLE)) \
         + _talk_strip(ctx) + '</main>'
     return ('Hotel News and Podcast | Oriental Horizon',
             'Hotel business news and The Hotel Business, an English podcast on why hotels make money and why they do not.', body, 'news')
