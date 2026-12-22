@@ -152,7 +152,7 @@ def _skills(ctx):
         'Free, open-source skills for hotel teams. Each takes data you already have and turns it into a short report you can act on.', ctas=False) \
         + _section('Free to download', '<div class="ohx-biz">%s</div>' % cards
                    + '<p class="ohx-note">Open source under the MIT licence. These skills were first built for the Chinese market and the Chinese-language channels, so check each README for what it covers. '
-                     'They run inside an AI assistant that can run skills and Python, they need your own data or accounts, and some use platforms whose rules you must follow. '
+                     'They run inside an AI assistant that can run skills and Python, they need your own data or accounts (you log in yourself), and some use platforms whose rules you must follow. '
                      'Want one set up for your hotel, or a different skill? Talk to us.</p>') \
         + _section('How to use them', how, alt=True) \
         + _talk_strip(ctx) + '</main>'

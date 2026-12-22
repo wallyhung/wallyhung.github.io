@@ -96,6 +96,14 @@ def wanted(title, ai_cat=False):
     return bool(ai_cat or AI.search(title)) and not JUNK.search(title)
 
 
+def same_story(row, rows):
+    """Another publisher's version of the same announcement: same first four words within a week."""
+    head = re.findall(r'[a-z0-9]+', row['title'].lower())[:4]
+    day = dt.date.fromisoformat(row['date'])
+    return any(r['source'] != row['source'] and re.findall(r'[a-z0-9]+', r['title'].lower())[:4] == head
+               and abs((dt.date.fromisoformat(r['date']) - day).days) <= 7 for r in rows)
+
+
 def merge(fresh, old, now):
     cutoff = (now - dt.timedelta(days=MAX_AGE_DAYS)).strftime('%Y-%m-%d')
     latest = (now + dt.timedelta(days=1)).strftime('%Y-%m-%d')
@@ -111,6 +119,8 @@ def merge(fresh, old, now):
         row = {'title': title, 'source': x.get('source') or '', 'url': url, 'date': date, 'tier': 1 if SALES.search(title) else 2}
         if x.get('ai_cat'):
             row['ai_cat'] = True
+        if same_story(row, rows):
+            continue
         rows.append(row)
     return rows[:MAX_ITEMS]
 
