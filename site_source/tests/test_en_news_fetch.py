@@ -52,10 +52,13 @@ with tempfile.TemporaryDirectory() as d:
 
     same = rss('AI booking test', 'https://hoteltechnologynews.com/a')
     check('nothing new: success, file and date unchanged', run(lambda u: same) == 0 and f.OUT.read_bytes() == before)
-    other = rss('Weather today', 'https://hoteltechnologynews.com/w')
+    other = rss('New chef appointed', 'https://hoteltechnologynews.com/w')
     check('only unrelated items: date unchanged', run(lambda u: other) == 0 and f.OUT.read_bytes() == before)
     new = rss('AI pricing arrives', 'https://hoteltechnologynews.com/b')
     check('new item: date moves', run(lambda u: new) == 0 and json.loads(f.OUT.read_text(encoding='utf-8'))['updated'] == NOW.strftime('%Y-%m-%d'))
+
+    check('AI first, then sales and distribution, then the rest',
+          [f.tier(x) for x in ('AI lifts hotel revenue', 'AI concierge opens', 'Direct bookings grow', 'New door locks')] == [1, 2, 3, 4])
 
     f.OUT.write_bytes(b'{broken')
     check('unreadable archive: error, untouched', run(lambda u: new) == 1 and f.OUT.read_bytes() == b'{broken')

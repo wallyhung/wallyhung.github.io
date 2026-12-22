@@ -302,7 +302,7 @@ AI_NEWS = [
 
 
 _HEADLINE_GROUPS = [
-    ('AI search and visibility', r'\b(search|searches|SEO|visibility|AI-native|discoverab\w*|chatgpt|gemini|perplexity|llms?\.txt)\b'),
+    ('Search and visibility', r'\b(search|searches|SEO|visibility|AI-native|discoverab\w*|chatgpt|gemini|perplexity|llms?\.txt)\b'),
     ('Sales, marketing and loyalty', r'\b(sales|marketing|loyalty|upsell\w*|conversion|commercial|campaigns?|guest engagement)\b'),
     ('Revenue and pricing', r'\b(revenue|revpar|pricing|prices?|rates?|forecast\w*|demand|yield|rms)\b'),
     ('Distribution and booking', r'\b(distribution|bookings?|direct|otas?|channels?|metasearch|reservations?|expedia|booking\.com|agents?)\b'),
@@ -329,7 +329,7 @@ def _headline_list():
         for name, rx in topics:
             if rx.search(title):
                 return name
-        return 'Hotel AI'
+        return 'Hotel technology'
     days = {}
     for r in data.get('items', []):
         if not safe_url(r.get('url'), r.get('source')):
@@ -386,8 +386,8 @@ def _news_cards(ctx):
         % (_day(d), ti, su, im, src,
            ('<a href="%s" target="_blank" rel="noopener">Source data</a> &middot; ' % surl) if surl and surl != url else '', url)
         for d, ti, su, im, src, url, surl in items)
-    return ('<div class="ohx-biz">%s</div><p class="ohx-note">We publish only items from sources whose terms allow it, '
-            'and we say where every number comes from. More sources are being added.</p>' % cards)
+    return ('<div class="ohx-biz">%s</div><p class="ohx-note">We say where every number comes from, '
+            'and we link to the original.</p>' % cards)
 
 
 def _news(ctx):
@@ -395,7 +395,7 @@ def _news(ctx):
     body = '<main id="main">' + _hero(
         'News and insights for hotel business',
         'What is changing in hotel demand, distribution and technology, and what it means for the hotel business.', ctas=False) \
-        + (_section('Hotel AI: sales, distribution and revenue, day by day', _headline_list()) if _headline_list() else '') \
+        + (_section('Hotel AI, sales and distribution news, day by day', _headline_list()) if _headline_list() else '') \
         + _section('Company announcements we read in full', _ai_news_cards(), alt=True) \
         + _section('Market data', _news_cards(ctx)) \
         + _section('Podcast: The Hotel Business', '<p class="oh-lead">The Hotel Business breaks down why hotels make money and why they '

@@ -34,7 +34,8 @@ def _pages(url, n):
 SOURCES = {
     # terms of use say linking to its public articles is welcome and needs no permission
     'Hotel Technology News': ('hoteltechnologynews.com', _pages('https://hoteltechnologynews.com/feed/', 7)
-                              + _pages('https://hoteltechnologynews.com/?s=AI&feed=rss2', 3)),
+                              + [u for q in ('AI', 'revenue', 'distribution', 'booking', 'marketing')
+                                 for u in _pages('https://hoteltechnologynews.com/?s=%s&feed=rss2' % q, 3)]),
     # refuses automated requests from the daily job, so it is not fetched
     'Hotel Speak': ('hotelspeak.com', []),
 }
@@ -45,7 +46,7 @@ SALES = re.compile(r'\b(revenue|RevPAR|pricing|prices?|rates?|distribution|booki
                    r'demand|forecast\w*|loyalty|upsell\w*|search|searches|visibility|commercial|conversion|metasearch|reservations?|SEO|recommend\w*)\b', re.I)
 JUNK = re.compile(r'(\bstocks?\b|\bshares\b|nasdaq|nyse|\btsxv?\b|\botcq?[bx]?\b|price target|bull case|\bETF\b|\([A-Z]{2,6}:[A-Z.]{1,6}\)|'
                   r'\bchef\b|culinary|best \d+|top \d+|\bjobs?\b|careers?|appoint\w*|\bnamed\b|\bhires?\b|promoted to|webinar|register now|'
-                  r'free assessment|free guide|free e-?book|white ?paper|sponsored)', re.I)
+                  r'free assessment|free guide|free e-?book|white ?paper|sponsored|\bawards?\b|\bwins\b)', re.I)
 
 
 def _host(u):
@@ -102,9 +103,15 @@ def parse(data):
     return out
 
 
-def wanted(title, ai_cat=False):
-    """AI in the headline, or filed by the publisher under an AI category; never junk."""
-    return bool(ai_cat or AI.search(title)) and not JUNK.search(title)
+def wanted(title):
+    """Everything the publisher puts out except stock notes, job moves, awards, sales pitches and the like."""
+    return not JUNK.search(title)
+
+
+def tier(title, ai_cat=False):
+    """Order within a day: AI about sales / distribution / revenue, other AI, sales / distribution / revenue, the rest."""
+    ai, sales = bool(ai_cat or AI.search(title)), bool(SALES.search(title))
+    return (1 if sales else 2) if ai else (3 if sales else 4)
 
 
 def same_story(row, rows):
@@ -124,10 +131,10 @@ def merge(fresh, old, now):
         if not (isinstance(title, str) and title and safe_url(url, x.get('source')) and re.fullmatch(r'\d{4}-\d{2}-\d{2}', date)):
             continue
         key = re.sub(r'[^a-z0-9]+', ' ', title.lower()).strip()[:70]
-        if key in seen_t or url in seen_u or not (cutoff <= date <= latest) or not wanted(title, x.get('ai_cat')):
+        if key in seen_t or url in seen_u or not (cutoff <= date <= latest) or not wanted(title):
             continue
         seen_t.add(key); seen_u.add(url)
-        row = {'title': title, 'source': x.get('source') or '', 'url': url, 'date': date, 'tier': 1 if SALES.search(title) else 2}
+        row = {'title': title, 'source': x.get('source') or '', 'url': url, 'date': date, 'tier': tier(title, x.get('ai_cat'))}
         if x.get('ai_cat'):
             row['ai_cat'] = True
         if same_story(row, rows):
@@ -170,8 +177,8 @@ def main():
         print('no new or expired items; archive not rewritten')
         return 0
     OUT.write_text(json.dumps({'updated': now.strftime('%Y-%m-%d'), 'items': rows}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
-    print('%d sources ok; %d items in the archive (%d market/sales/distribution, %d other)'
-          % (good, len(rows), sum(r['tier'] == 1 for r in rows), sum(r['tier'] == 2 for r in rows)))
+    print('%d sources ok; %d items in the archive (by tier 1-4: %s)'
+          % (good, len(rows), '/'.join(str(sum(r['tier'] == n for r in rows)) for n in (1, 2, 3, 4))))
     return 0
 
 
