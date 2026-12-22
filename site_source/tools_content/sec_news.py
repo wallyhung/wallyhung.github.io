@@ -4,11 +4,20 @@ SEC: EDGAR public filing content is free to access and reuse; automated requests
 User-Agent and stay under 10 per second. Only the fact that a results announcement was filed is
 published, with a link: no figures are extracted, so nothing needs translating or interpreting.
 US filers: form 8-K item 2.02 (results of operations). Foreign filers (H World, Atour): form 6-K whose
-first exhibit is headed as quarterly results or preliminary quarterly operating results and states
-amounts. Cancellations, postponements, date notices, corrections and anything unrecognised are skipped.
+first exhibit is, block by block, the results release the company itself writes: the exhibit label and
+investor contacts only, then a heading that is nothing but "<issuer> Reports <quarter> ... Financial
+Results" (or H World's preliminary hotel operating results), then the facts of that same quarter.
+The match is on the whole of each part, so anything else in or before the heading is simply not a
+results release; a release the company words differently is not published either.
+
+Run as a script, it reads one request on stdin and prints what it found: the daily update does that so
+the whole collection can be killed when its time is up.
 """
-import hashlib, html, json, re, time, urllib.request
-from datetime import datetime, timezone, timedelta
+import hashlib, html, json, re, sys, time, urllib.request
+from datetime import date, datetime, timezone, timedelta
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from content_support import validate, fingerprint, title_key
 from themes import strip_theme_fields
@@ -33,26 +42,21 @@ RIGHTS = 'https://www.sec.gov/about/webmaster-frequently-asked-questions'
 MAX_AGE = timedelta(days=14)
 BUDGET = 120  # seconds; companies not reached in time are read on a later day
 QUARTER = {'first': '第一', 'second': '第二', 'third': '第三', 'fourth': '第四'}
-# A release of results opens "<company> Reports/Announces <quarter> ... Results". Only the words below may
-# stand between the verb and "Results", so a cancellation, postponement, date notice, correction or any
-# wording not foreseen simply does not match and nothing is published.
-_Q = r'(?P<q>first|second|third|fourth) quarter'
-_ALSO = r'(?:,? and (?:full[- ]year|interim|half[- ]year|first half|second half|nine months|fiscal year))?'
-_YEAR = r'(?:(?: of| for)? (?:fiscal )?20\d\d)?'
-_KIND = r'(?:(?: preliminary| unaudited| financial| operating))*'
-HEADLINE = re.compile(
-    r'(?<!\bto )(?<!\bwill )\b(?:announces|reports|announced|reported) (?:its )?(?:(?:preliminary|unaudited) )*'
-    r'(?:' + _Q + _ALSO + _YEAR + _ALSO + _YEAR + _KIND + r' results'
-    r'|(?:operating )?results(?: for hotel operations)? (?:in|for|of) the (?P<q2>first|second|third|fourth) quarter'
-    + _YEAR + r')\b', re.I)
-CHANGED = re.compile(r'\b(cancel\w*|postpone\w*|delay\w*|reschedul\w*|revis\w+|restat\w+|correct\w*|amend\w*|withdr[ae]w\w*|'
-                     r'supplement\w*|re-?issu\w*|clarif\w+)\b', re.I)
-SCHEDULING = re.compile(r'\b(?:(?:to|will) (?:report|announce|release)|announces? (?:the )?(?:date|timing)|(?:earnings|results) (?:release|announcement|call) date)\b', re.I)
-# "... Results Conference Call" announces an event, not the results
-EVENT_AFTER = re.compile(r'\W*(?:conference|earnings call|call\b|webcast|briefing|release date|announcement date|date\b)', re.I)
-FIGURE = re.compile(r'(?:RMB|US\$|\$)\s?\d')  # an actual release states amounts; a notice does not
+QUARTER_END = {'first': (3, 31), 'second': (6, 30), 'third': (9, 30), 'fourth': (12, 31)}
+MONTH = {3: 'March', 6: 'June', 9: 'September', 12: 'December'}
+FILED_WITHIN = timedelta(days=150)  # a quarter's release is filed within a few months of its end
+ISSUER = {1483994: 'H World Group Limited', 1853717: 'Atour Lifestyle Holdings Limited'}
+BULLET = '[·•●▪]'
+# The only lines a release carries above its heading.
+PREAMBLE = re.compile(r'EX-99\.1 \d+ \S+\.htm(?: .{0,40})?|Exhibit 99\.1|Contact Information|(?:H World )?Investor Relations'
+                      r'|Tel: ?\+?[\d ()+-]{6,30}|Email: ?\S+@\S+|https?://\S+', re.I)
+_QUARTER = r'(?P<q>First|Second|Third|Fourth) Quarter(?: and (?:the )?(?:Full Year|Interim|Half Year))?'
+HEADINGS = (  # (preliminary operating results?, the whole heading)
+    (False, r'%s (?:Reports|Announces) ' + _QUARTER + r'(?: of)? (?P<y>20\d\d)(?: Unaudited)? Financial Results'),
+    (True, r'%s Announces Preliminary(?: Operating)? Results for Hotel Operations in the ' + _QUARTER + r' of (?P<y>20\d\d)'),
+)
+BLOCK_TAG = re.compile(r'(?i)</?(?:p|div|br|tr|table|h[1-6]|li|ul|ol|center|body|head|hr)\b[^>]*>')
 RECENT = 60  # newest filings looked at per company
-QUARTER_WORD = re.compile(r'\b(first|second|third|fourth) quarter\b', re.I)
 SUBMISSIONS = 'https://data.sec.gov/submissions/CIK%010d.json'
 ARCHIVE = 'https://www.sec.gov/Archives/edgar/data/%d/%s/'
 ALLOWED = re.compile(r'https://(data\.sec\.gov/submissions/CIK\d{10}\.json|www\.sec\.gov/Archives/edgar/data/\d+/\d{18}/[A-Za-z0-9_.\-]+)\Z')
@@ -63,11 +67,15 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def get(url, limit=6_000_000):
+class TimeUp(OSError):
+    pass
+
+
+def get(url, limit=6_000_000, timeout=20):
     if not ALLOWED.match(url):
         raise ValueError('Unapproved URL')
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
-    with opener.open(urllib.request.Request(url, headers={'User-Agent': AGENT}), timeout=20) as res:
+    with opener.open(urllib.request.Request(url, headers={'User-Agent': AGENT}), timeout=timeout) as res:
         raw = res.read(limit + 1)
     time.sleep(0.3)
     if res.status != 200 or len(raw) > limit:
@@ -95,24 +103,66 @@ def filings(cik, data, now):
     return out[:6]
 
 
-def results_headline(document):
-    """(quarter word, year or None, preliminary) when the exhibit is an actual quarterly results release.
+def blocks(document, limit=60):
+    """The document's text, one entry per paragraph, heading or table row."""
+    text = re.sub(r'(?is)<(script|style|title)\b.*?</\1>', ' ', document)
+    text = BLOCK_TAG.sub('\n', re.sub(r'\s+', ' ', text))
+    out = []
+    for line in html.unescape(re.sub(r'<[^>]+>', '', text)).split('\n'):
+        line = ' '.join(line.replace('\u200b', '').split())
+        if not line:
+            continue
+        if out and re.fullmatch(BULLET, out[-1]):
+            out[-1] += line  # a bullet laid out in its own cell
+        elif len(out) < limit:
+            out.append(line)
+        else:
+            break
+    return out
 
-    None for anything else: notices, cancellations, postponements, corrections, revised releases,
-    unfamiliar wording, or a document that states no amounts.
+
+def heading(rows, cik):
+    """(match, preliminary, index of the block after it) for the release heading, else None."""
+    for start, first in enumerate(rows):
+        for size in (1, 2, 3):  # a long heading is set over several lines
+            text = ' '.join(rows[start:start + size])
+            for preliminary, pattern in HEADINGS:
+                m = re.fullmatch(pattern % re.escape(ISSUER[cik]), text, re.I)
+                if m:
+                    return m, preliminary, start + size
+        if not PREAMBLE.fullmatch(first):
+            return None
+    return None
+
+
+def results_headline(document, cik, filed):
+    """(quarter word, year, preliminary) when the exhibit is this company's quarterly results release.
+
+    None for anything that cannot be shown to be one.
     """
-    text = re.sub(r'(?is)<(script|style)\b.*?</\1>', ' ', document)
-    text = ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', text)).split())
-    top = text[:700]
-    m = HEADLINE.search(top)
-    if not m or SCHEDULING.search(top[:max(250, m.end())]) or CHANGED.search(top[:m.end() + 80]) \
-            or EVENT_AFTER.match(top, m.end()):
+    rows = blocks(document)
+    found = heading(rows, cik)
+    if not found or found[2] >= len(rows):
         return None
-    if len(FIGURE.findall(text[:40_000])) < 3:
+    m, preliminary, after = found
+    quarter, year = m['q'].lower(), int(m['y'])
+    month, day = QUARTER_END[quarter]
+    if not timedelta(0) < filed - date(year, month, day) <= FILED_WITHIN:
         return None
-    quarter = m['q'] or m['q2']
-    year = re.search(r'\b20\d\d\b', m[0])
-    return quarter.lower(), year and year[0], bool(re.search(r'preliminary|operating results|hotel operations', m[0], re.I))
+    if preliminary:
+        # The dateline paragraph says what is announced, for which quarter and to which day.
+        facts = re.match(r'[^–—]{0,90}[–—-]{1,2} ?' + re.escape(ISSUER[cik])
+                         + r' \(NASDAQ: HTHT\b.{0,200}?\btoday announced (?:its )?preliminary (?:operating )?results for '
+                         + r'(?:its )?hotel operations in the ' + quarter + r' quarter\b.{0,80}?\bended '
+                         + '%s %d, %d' % (MONTH[month], day, year), rows[after], re.I)
+    else:
+        # The bullet list opens straight under the heading and gives that quarter's revenue.
+        facts = re.match(BULLET, rows[after]) and any(
+            re.match(BULLET + r' ?(?:Net )?Revenues?\b', row, re.I)
+            and re.search(r'\b%s quarter of %d\b' % (quarter, year), row, re.I)
+            and re.search(r'\bRMB ?\d[\d,.]* ?(?:million|billion)\b', row)
+            for row in rows[after:after + 12])
+    return (quarter, str(year), preliminary) if facts else None
 
 
 def build(cik, accession, when, detail):
@@ -148,17 +198,22 @@ def exhibit_name(index):
     return None
 
 
-def live(existing, now=None, fetch=get, budget=BUDGET, clock=time.monotonic):
+def live(existing, now=None, fetch=None, budget=BUDGET, clock=time.monotonic):
     now = now or datetime.now(timezone.utc)
     urls = {r.get('source_url') for r in existing}
     records, failed, digest = [], [], hashlib.sha256()
-    start = clock()
+    deadline = clock() + budget
+    if fetch is None:
+        fetch = lambda url: get(url, timeout=max(1, min(20, deadline - clock())))
+
+    def read(url):  # no request is started once the time is used
+        if clock() >= deadline:
+            raise TimeUp('not read: time budget used')
+        return fetch(url)
+
     for cik, (_, name, form) in COMPANIES.items():
-        if clock() - start > budget:
-            failed.append({'company': name, 'reason': 'not read: time budget used'})
-            continue
         try:
-            raw = fetch(SUBMISSIONS % cik)
+            raw = read(SUBMISSIONS % cik)
             digest.update(raw)
             for accession, accepted in filings(cik, json.loads(raw), now):
                 url = ARCHIVE % (cik, accession.replace('-', '')) + accession + '-index.htm'
@@ -167,8 +222,8 @@ def live(existing, now=None, fetch=get, budget=BUDGET, clock=time.monotonic):
                 detail = None
                 if form == '6-K':
                     base = ARCHIVE % (cik, accession.replace('-', ''))
-                    exhibit = exhibit_name(json.loads(fetch(base + 'index.json')))
-                    detail = exhibit and results_headline(fetch(base + exhibit).decode('utf-8', 'replace'))
+                    exhibit = exhibit_name(json.loads(read(base + 'index.json')))
+                    detail = exhibit and results_headline(read(base + exhibit).decode('utf-8', 'replace'), cik, accepted.date())
                     if not detail:
                         continue  # an ordinary 6-K (meeting notice, buyback, ...)
                 record = build(cik, accession, accepted.isoformat(), detail)
@@ -205,3 +260,15 @@ def merge(existing, incoming, now=None):
         titles.add(title_key(r['title']))
         added += 1
     return rows, 'added' if added else 'unchanged'
+
+
+def main():
+    request = json.loads(sys.stdin.read())
+    seconds = request['seconds']
+    # Stop on its own a little before the caller would kill it, so what was found is kept.
+    records, sha, report = live([{'source_url': u} for u in request['urls']], budget=max(1, seconds - min(15, seconds / 4)))
+    sys.stdout.write(json.dumps({'records': records, 'sha': sha, 'report': report}))
+
+
+if __name__ == '__main__':
+    main()

@@ -2,7 +2,7 @@
 Outputs a staged JSON file only. Does not mutate the source or deploy.
 Enable each verified source once; no daily human approvals.
 """
-import argparse, json, os, re, sys, tempfile, threading, xml.etree.ElementTree as ET
+import argparse, json, math, os, re, subprocess, sys, tempfile, time, xml.etree.ElementTree as ET
 from pathlib import Path
 from datetime import datetime, timezone
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
@@ -13,7 +13,7 @@ from nbs_news import live as nbs_live, merge as nbs_merge
 from trip_news import live as trip_live, merge as trip_merge
 from prnasia_news import live as prnasia_live, merge as prnasia_merge
 from eurostat_price_news import live as price_live, merge as price_merge
-from sec_news import live as sec_live, merge as sec_merge
+from sec_news import merge as sec_merge
 from themes import assign_themes
 from autonomous_podcast import FEED, permitted, get, extract as podcast_extract
 
@@ -64,23 +64,31 @@ def merge_owned(existing,xml,enabled=False,now=None):
         rows.append(r); ids.add(r['id']); urls.add(fingerprint(r)); count+=1
     return rows,count
 
-# Seconds; above the source's own budget, so this only acts when something hangs.
-HARD_LIMITS={'sec_results':180}
+# The whole workflow job is stopped at its limit (timeout-minutes in daily-content.yml). The added source
+# only gets what is left after keeping time back for page generation, checks, commit and push.
+JOB_SECONDS=15*60
+CLOSING_SECONDS=5*60
+SEC_SECONDS=180
+SEC_MINIMUM=30  # with less than this left it is not started
+SETUP_SECONDS=120  # assumed already used when the workflow did not record its start
+LOADED=time.time()
 
-def bounded(call,seconds):
-    """Run call() but give up after `seconds`."""
-    box={}
-    def run():
-        try: box['value']=call()
-        except BaseException as e: box['error']=e
-    worker=threading.Thread(target=run,daemon=True)
-    worker.start(); worker.join(seconds)
-    if worker.is_alive():
-        raise TimeoutError('stopped after %s seconds' % seconds)
-    if 'error' in box: raise box['error']
-    return box['value']
+def job_started(env=None):
+    """When the job began, as recorded by its first step."""
+    try: started=float((os.environ if env is None else env)['OH_JOB_STARTED'])
+    except (KeyError,ValueError): return LOADED-SETUP_SECONDS
+    return min(started,LOADED) if math.isfinite(started) else LOADED-SETUP_SECONDS
 
-def transaction(existing,enable_news,enable_podcast,news_provider=read_source,podcast_provider=None,regional_provider=regional_live,nbs_provider=nbs_live,trip_provider=trip_live,prnasia_provider=prnasia_live,price_provider=price_live,price_merge_fn=price_merge,sec_provider=sec_live,limits=None):
+def sec_isolated(existing,seconds,command=None):
+    """Collect in a separate process, which is killed when the time is up: nothing keeps running."""
+    command=command or [sys.executable,str(Path(__file__).with_name('sec_news.py'))]
+    request=json.dumps({'urls':[r.get('source_url') for r in existing],'seconds':seconds})
+    done=subprocess.run(command,input=request,capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=seconds)
+    if done.returncode: raise OSError(done.stderr.strip().splitlines()[-1][:150] if done.stderr.strip() else 'exit %d' % done.returncode)
+    out=json.loads(done.stdout)
+    return out['records'],out['sha'],out['report']
+
+def transaction(existing,enable_news,enable_podcast,news_provider=read_source,podcast_provider=None,regional_provider=regional_live,nbs_provider=nbs_live,trip_provider=trip_live,prnasia_provider=prnasia_live,price_provider=price_live,price_merge_fn=price_merge,sec_provider=sec_isolated,started=None,clock=time.time):
     rows=list(existing); log={}
     for x in rows: validate(x)
     if len({(x['kind'],x['id']) for x in rows})!=len(rows): raise ValueError('Baseline duplicate IDs')
@@ -121,15 +129,19 @@ def transaction(existing,enable_news,enable_podcast,news_provider=read_source,po
             log['podcast']={'status':'added' if count else 'unchanged','count':count}
         except Exception as e:
             log['podcast']={'status':'skipped','reason':type(e).__name__+': '+str(e)[:150]}
-    # The added source runs last, so every earlier source is already collected, and it has a hard
-    # wall-clock limit: a hang there is abandoned and the run still publishes what the others found.
+    # The added source runs last, so every earlier source is already collected, and gets only the time the
+    # job can spare: a slow or hung source is stopped and the run still publishes what the others found.
     if enable_news:
-        try:
-            candidates,sha,report=bounded(lambda: sec_provider(rows),(limits or HARD_LIMITS)['sec_results'])
-            rows,mode=sec_merge(rows,candidates)
-            log['sec_results']={'status':mode,'source_sha256':sha,**report}
-        except Exception as e:
-            log['sec_results']={'status':'skipped','reason':type(e).__name__+': '+str(e)[:150]}
+        seconds=min(SEC_SECONDS,(job_started() if started is None else started)+JOB_SECONDS-CLOSING_SECONDS-clock())
+        if seconds<SEC_MINIMUM:
+            log['sec_results']={'status':'skipped','reason':'not enough time left in the job'}
+        else:
+            try:
+                candidates,sha,report=sec_provider(rows,seconds)
+                rows,mode=sec_merge(rows,candidates)
+                log['sec_results']={'status':mode,'source_sha256':sha,**report}
+            except Exception as e:
+                log['sec_results']={'status':'skipped','reason':type(e).__name__+': '+str(e)[:150]}
     rows=assign_themes(rows)
     unclassified=[r for r in rows if r.get('theme_unclassified')]
     if unclassified:
