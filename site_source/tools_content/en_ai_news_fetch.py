@@ -4,10 +4,12 @@
 Reads the public RSS feeds that hotel trade publishers offer on their own sites, keeps AI items,
 ranks market / sales / distribution / revenue items first, and merges them into content/en_ai_news.json.
 Only the headline, publisher, date and a direct link to the publisher's page are stored. No article text.
-No aggregator feeds (their terms limit them to personal use). Before adding a publisher, read its terms of use:
-Boutique Hotel News (personal, non-commercial use only) and Industry Dive / Hotel Dive (no automated access) are left out for that reason.
+No aggregator feeds (their terms limit them to personal use). Before adding a publisher, read its terms of use. Left out for that reason:
+Boutique Hotel News and Asian Hospitality (no display without permission), eHotelier (commercial use needs permission),
+Industry Dive / Hotel Dive (no automated access), Lodging Magazine (all rights reserved, rights changing hands).
 
-Exit code 1 with the archive left untouched when: too few sources return a valid feed, the existing archive
+The file is rewritten only when the list of items changes, so its date is the date of the last real change.
+Exit code 1 with the archive left untouched when: no source returns a valid feed, the existing archive
 cannot be read, or the result would be empty.
 """
 import json, re, sys, html, urllib.parse, urllib.request, email.utils, datetime as dt
@@ -18,7 +20,7 @@ OUT = Path(__file__).resolve().parents[1] / 'content' / 'en_ai_news.json'
 UA = 'Mozilla/5.0 (compatible; OrientalHorizonHeadlines/1.0; +https://orientalhorizon.com.cn/en/)'
 MAX_AGE_DAYS = 90      # how long an item stays in the archive
 MAX_ITEMS = 400
-MIN_GOOD_SOURCES = 2
+MIN_GOOD_SOURCES = 1
 MAX_BYTES = 4_000_000
 
 
@@ -28,14 +30,13 @@ def _pages(url, n):
     return [url] + ['%s%spaged=%d' % (url, '&' if '?' in url else '?', i) for i in range(2, n + 1)]
 
 
-# publisher name -> (site host, feeds). Extra pages and search feeds reach back to older AI articles.
+# publisher name -> (site host, feeds). A publisher with no feeds is no longer fetched: its archived items stay until they age out.
 SOURCES = {
-    'Hotel Technology News': ('hoteltechnologynews.com', _pages('https://hoteltechnologynews.com/feed/', 5)
-                              + _pages('https://hoteltechnologynews.com/?s=AI&feed=rss2', 2)),
-    'Hotel Speak': ('hotelspeak.com', _pages('https://www.hotelspeak.com/feed/', 4) + ['https://www.hotelspeak.com/?s=AI&feed=rss2']),
-    'eHotelier': ('insights.ehotelier.com', _pages('https://insights.ehotelier.com/feed/', 5)),
-    'Asian Hospitality': ('asianhospitality.com', _pages('https://www.asianhospitality.com/feed/', 3)),
-    'Lodging Magazine': ('lodgingmagazine.com', _pages('https://lodgingmagazine.com/feed/', 5)),
+    # terms of use say linking to its public articles is welcome and needs no permission
+    'Hotel Technology News': ('hoteltechnologynews.com', _pages('https://hoteltechnologynews.com/feed/', 7)
+                              + _pages('https://hoteltechnologynews.com/?s=AI&feed=rss2', 3)),
+    # refuses automated requests from the daily job, so it is not fetched
+    'Hotel Speak': ('hotelspeak.com', []),
 }
 ALLOWED_HOSTS = {h for h, _ in SOURCES.values()}
 
@@ -44,11 +45,16 @@ SALES = re.compile(r'\b(revenue|RevPAR|pricing|prices?|rates?|distribution|booki
                    r'demand|forecast\w*|loyalty|upsell\w*|search|searches|visibility|commercial|conversion|metasearch|reservations?|SEO|recommend\w*)\b', re.I)
 JUNK = re.compile(r'(\bstocks?\b|\bshares\b|nasdaq|nyse|\btsxv?\b|\botcq?[bx]?\b|price target|bull case|\bETF\b|\([A-Z]{2,6}:[A-Z.]{1,6}\)|'
                   r'\bchef\b|culinary|best \d+|top \d+|\bjobs?\b|careers?|appoint\w*|\bnamed\b|\bhires?\b|promoted to|webinar|register now|'
-                  r'free assessment|sponsored)', re.I)
+                  r'free assessment|free guide|free e-?book|white ?paper|sponsored)', re.I)
 
 
-def safe_url(u):
-    """True only for a plain https link to one of the listed publishers."""
+def _host(u):
+    h = (urllib.parse.urlsplit(u).hostname or '').lower()
+    return h[4:] if h.startswith('www.') else h
+
+
+def safe_url(u, source=None):
+    """True only for a plain https link to one of the listed publishers (to that publisher, when source is given)."""
     if not isinstance(u, str) or len(u) > 500 or re.search(r'[\s<>"\'`\\]', u):
         return False
     try:
@@ -58,12 +64,17 @@ def safe_url(u):
             return False
     except ValueError:
         return False
-    return (host[4:] if host.startswith('www.') else host) in ALLOWED_HOSTS
+    host = host[4:] if host.startswith('www.') else host
+    if source is not None:
+        return source in SOURCES and host == SOURCES[source][0]
+    return host in ALLOWED_HOSTS
 
 
 def get(url):
     req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'application/rss+xml, application/xml, text/xml'})
     with urllib.request.urlopen(req, timeout=30) as r:
+        if _host(r.geturl()) != _host(url):
+            raise ValueError('feed redirected to another site')
         data = r.read(MAX_BYTES + 1)
     if len(data) > MAX_BYTES:
         raise ValueError('feed too large')
@@ -110,7 +121,7 @@ def merge(fresh, old, now):
     seen_t, seen_u, rows = set(), set(), []
     for x in sorted(fresh + old, key=lambda x: x.get('date', ''), reverse=True):
         title, url, date = x.get('title'), x.get('url'), x.get('date', '')
-        if not (isinstance(title, str) and title and safe_url(url) and re.fullmatch(r'\d{4}-\d{2}-\d{2}', date)):
+        if not (isinstance(title, str) and title and safe_url(url, x.get('source')) and re.fullmatch(r'\d{4}-\d{2}-\d{2}', date)):
             continue
         key = re.sub(r'[^a-z0-9]+', ' ', title.lower()).strip()[:70]
         if key in seen_t or url in seen_u or not (cutoff <= date <= latest) or not wanted(title, x.get('ai_cat')):
@@ -133,6 +144,8 @@ def main():
         for url in feeds:
             try:
                 for x in parse(get(url)):
+                    if not safe_url(x['url'], name):
+                        continue
                     got += 1
                     fresh.append({'title': x['title'], 'source': name, 'url': x['url'], 'date': x['date'].strftime('%Y-%m-%d'), 'ai_cat': x['ai_cat']})
             except Exception as e:
@@ -153,6 +166,9 @@ def main():
     if not rows:
         print('nothing to show; archive left as it is', file=sys.stderr)
         return 1
+    if rows == old:
+        print('no new or expired items; archive not rewritten')
+        return 0
     OUT.write_text(json.dumps({'updated': now.strftime('%Y-%m-%d'), 'items': rows}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
     print('%d sources ok; %d items in the archive (%d market/sales/distribution, %d other)'
           % (good, len(rows), sum(r['tier'] == 1 for r in rows), sum(r['tier'] == 2 for r in rows)))

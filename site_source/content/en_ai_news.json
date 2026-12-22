@@ -2,27 +2,12 @@
  "updated": "2026-12-22",
  "items": [
   {
-   "title": "AI reshapes hotel talent strategies",
-   "source": "Asian Hospitality",
-   "url": "https://www.asianhospitality.com/ai-reshapes-hotel-talent-strategies/",
-   "date": "2026-12-21",
-   "tier": 2,
-   "ai_cat": true
-  },
-  {
    "title": "Orderly AI Review for Hotels: Direct Bookings and Revenue Beyond the Room",
    "source": "Hotel Speak",
    "url": "https://www.hotelspeak.com/2026/12/orderly-ai-review-for-hotels-direct-bookings-and-revenue-beyond-the-room/",
    "date": "2026-12-18",
    "tier": 1,
    "ai_cat": true
-  },
-  {
-   "title": "Hotels need clearer content for AI searches",
-   "source": "Asian Hospitality",
-   "url": "https://www.asianhospitality.com/hotel-seo-ai-search-visibility-geo/",
-   "date": "2026-12-17",
-   "tier": 1
   },
   {
    "title": "ILUNION Hotels and Les Roches publish Hotel Innovation Barometer",
@@ -70,14 +55,6 @@
    "tier": 1
   },
   {
-   "title": "Hotel Technology Upgrades That Are Smarter, Not Bigger",
-   "source": "Lodging Magazine",
-   "url": "https://lodgingmagazine.com/hotel-technology-upgrades-that-are-smarter-not-bigger/",
-   "date": "2026-12-08",
-   "tier": 2,
-   "ai_cat": true
-  },
-  {
    "title": "Travel Outlook Expands Annette Voice AI for Hotel Reservations and Guest Service",
    "source": "Hotel Technology News",
    "url": "https://hoteltechnologynews.com/2026/12/travel-outlook-expands-annette-voice-ai-for-hotel-reservations-and-guest-service/?utm_source=rss&utm_medium=rss&utm_campaign=travel-outlook-expands-annette-voice-ai-for-hotel-reservations-and-guest-service&utm_source=rss&utm_medium=rss&utm_campaign=travel-outlook-expands-annette-voice-ai-for-hotel-reservations-and-guest-service",
@@ -85,40 +62,11 @@
    "tier": 1
   },
   {
-   "title": "Eleven Signs Five-Year Agreement as Accor’s Global Partner for “Wi-Fi for ALL”",
-   "source": "Lodging Magazine",
-   "url": "https://lodgingmagazine.com/eleven-signs-five-year-agreement-as-accors-global-partner-for-wi-fi-for-all/",
-   "date": "2026-12-02",
-   "tier": 2,
-   "ai_cat": true
-  },
-  {
    "title": "Yanolja Launches API and AI Tools to Help Hotels Connect POS, Payments and Other Systems",
    "source": "Hotel Technology News",
    "url": "https://hoteltechnologynews.com/2026/12/yanolja-launches-api-and-ai-tools-to-help-hotels-connect-pos-payments-and-other-systems/?utm_source=rss&utm_medium=rss&utm_campaign=yanolja-launches-api-and-ai-tools-to-help-hotels-connect-pos-payments-and-other-systems&utm_source=rss&utm_medium=rss&utm_campaign=yanolja-launches-api-and-ai-tools-to-help-hotels-connect-pos-payments-and-other-systems",
    "date": "2026-12-01",
    "tier": 2
-  },
-  {
-   "title": "Four in five developers in Southeast Asia and India now work under AI usage limits",
-   "source": "eHotelier",
-   "url": "https://insights.ehotelier.com/properties/2026/12/01/four-in-five-developers-in-southeast-asia-and-india-now-work-under-ai-usage-limits/?utm_source=rss&utm_medium=rss&utm_campaign=four-in-five-developers-in-southeast-asia-and-india-now-work-under-ai-usage-limits",
-   "date": "2026-12-01",
-   "tier": 2
-  },
-  {
-   "title": "AI Hotel IT Platforms Better Start Replacing Not Adding",
-   "source": "eHotelier",
-   "url": "https://insights.ehotelier.com/insights/2026/11/30/ai-hotel-it-platforms-better-start-replacing-not-adding/?utm_source=rss&utm_medium=rss&utm_campaign=ai-hotel-it-platforms-better-start-replacing-not-adding",
-   "date": "2026-11-30",
-   "tier": 2
-  },
-  {
-   "title": "Radisson Hotel Group wins 2026 Hotel Visionary Award for AI-powered revenue management innovation",
-   "source": "eHotelier",
-   "url": "https://insights.ehotelier.com/global-news/2026/11/30/radisson-hotel-group-wins-2026-hotel-visionary-award-for-ai-powered-revenue-management-innovation/?utm_source=rss&utm_medium=rss&utm_campaign=radisson-hotel-group-wins-2026-hotel-visionary-award-for-ai-powered-revenue-management-innovation",
-   "date": "2026-11-30",
-   "tier": 1
   },
   {
    "title": "Why Faster Guest Data Capture Is the Key to Unlocking AI’s Value in Hotels",
@@ -148,14 +96,6 @@
    "url": "https://hoteltechnologynews.com/2026/11/what-hotels-should-test-before-an-ai-assistant-confirms-a-guest-request/?utm_source=rss&utm_medium=rss&utm_campaign=what-hotels-should-test-before-an-ai-assistant-confirms-a-guest-request&utm_source=rss&utm_medium=rss&utm_campaign=what-hotels-should-test-before-an-ai-assistant-confirms-a-guest-request",
    "date": "2026-11-25",
    "tier": 2
-  },
-  {
-   "title": "Amadeus Expands Its Partnership With IHG Hotels & Resorts",
-   "source": "Lodging Magazine",
-   "url": "https://lodgingmagazine.com/amadeus-expands-its-partnership-ihg-hotels-resorts/",
-   "date": "2026-11-24",
-   "tier": 2,
-   "ai_cat": true
   },
   {
    "title": "AI-Powered Guest Engagement Linked to Higher Hotel Revenue, Better Personalization and Happier Guests, Study of 10+ Million Interactions Finds",
@@ -188,13 +128,6 @@
    "date": "2026-10-29",
    "tier": 1,
    "ai_cat": true
-  },
-  {
-   "title": "Otel Publishes Free Guide to Help Hotels Build a 2027 AI Strategy and Test Their First Use Case in Four Weeks",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/10/otel-publishes-free-guide-to-help-hotels-build-a-2027-ai-strategy-and-test-their-first-use-case-in-four-weeks/?utm_source=rss&utm_medium=rss&utm_campaign=otel-publishes-free-guide-to-help-hotels-build-a-2027-ai-strategy-and-test-their-first-use-case-in-four-weeks&utm_source=rss&utm_medium=rss&utm_campaign=otel-publishes-free-guide-to-help-hotels-build-a-2027-ai-strategy-and-test-their-first-use-case-in-four-weeks",
-   "date": "2026-10-27",
-   "tier": 2
   },
   {
    "title": "AI Hotel Recommendations & The Intermediary Link Trap",
@@ -232,6 +165,20 @@
    "date": "2026-10-16",
    "tier": 2,
    "ai_cat": true
+  },
+  {
+   "title": "CADD Emirates Partners with Hotelworld.ai to Expand AI Hotel Technology Across the Middle East",
+   "source": "Hotel Technology News",
+   "url": "https://hoteltechnologynews.com/2026/09/cadd-emirates-partners-with-hotelworld-ai-to-expand-ai-hotel-technology-across-the-middle-east/?utm_source=rss&utm_medium=rss&utm_campaign=cadd-emirates-partners-with-hotelworld-ai-to-expand-ai-hotel-technology-across-the-middle-east&utm_source=rss&utm_medium=rss&utm_campaign=cadd-emirates-partners-with-hotelworld-ai-to-expand-ai-hotel-technology-across-the-middle-east",
+   "date": "2026-09-27",
+   "tier": 2
+  },
+  {
+   "title": "Why AI-Powered Translation and Sentiment Analysis Can Misread Hotel Reviews Across Languages and Cultures",
+   "source": "Hotel Technology News",
+   "url": "https://hoteltechnologynews.com/2026/09/why-ai-powered-translation-and-sentiment-analysis-can-misread-hotel-reviews-across-languages-and-cultures/?utm_source=rss&utm_medium=rss&utm_campaign=why-ai-powered-translation-and-sentiment-analysis-can-misread-hotel-reviews-across-languages-and-cultures&utm_source=rss&utm_medium=rss&utm_campaign=why-ai-powered-translation-and-sentiment-analysis-can-misread-hotel-reviews-across-languages-and-cultures",
+   "date": "2026-09-26",
+   "tier": 2
   }
  ]
 }

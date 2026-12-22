@@ -125,7 +125,7 @@ READY_SKILLS = ('hotel-competitor-price-survey', 'hotel-review-analysis')   # H0
 
 def _skills(ctx):
     skills = [
-        ('Competitor rate check', 'hotel-competitor-price-survey', '385 KB',
+        ('Competitor rate check', 'hotel-competitor-price-survey', '362 KB',
          'Puts competitor prices on one board: where you stand today, what changed since the last run, a trend chart and a calendar. It shows data only; it does not write conclusions for you.',
          ['Works from your own price CSV, or the Ctrip collector included in the package (the sample board is fictional and in USD; live Ctrip prices come in the channel&#39;s currency)', 'Built around Ctrip, the channel many mainland-China guests use to book hotels abroad']),
         ('Guest review analysis', 'hotel-review-analysis', '3.5 MB',
@@ -332,7 +332,11 @@ def _headline_list():
         return 'Hotel AI'
     days = {}
     for r in data.get('items', []):
-        if not safe_url(r.get('url')):
+        if not safe_url(r.get('url'), r.get('source')):
+            continue
+        # the same story is already summarised by hand further down the page
+        head = '-'.join(re.findall(r'[a-z0-9]+', r['title'].lower())[:5])
+        if any(head in item[5].lower() for item in AI_NEWS):
             continue
         days.setdefault(r['date'], []).append(r)
     shown = []
@@ -515,39 +519,6 @@ _REG_JS = '''<script>
 })();
 </script>'''
 
-_LOGIN_BODY = '''
-<main id="main" class="oh-page"><div class="wrap">
-<div class="auth-wrap"><div class="auth-card">
-<h1>Member Login</h1>
-<p class="lead">Log in with the email you used to join. No password needed.</p>
-<form id="loginForm" novalidate>
-  <div class="auth-row"><label for="lEmail">Email</label><input id="lEmail" name="email" type="email" maxlength="100" autocomplete="email" required></div>
-  <p class="auth-err" id="loginErr" hidden></p>
-  <button class="primary-action" type="submit" style="width:100%">Log in</button>
-</form>
-<p class="auth-alt">Not a member yet? <a href="/en/register/">Join Free</a></p>
-</div></div>
-</main>'''
-
-_LOGIN_JS = '''<script>
-(function(){
-  var GW=%(gw)s;
-  var form=document.getElementById('loginForm'), err=document.getElementById('loginErr');
-  var msg={EMAIL_INVALID:'Please enter a valid email address.',NOT_FOUND:'We could not find this email. Please join free first.',RATE_LIMIT:'Too many attempts. Please try again in a minute.'};
-  form.addEventListener('submit',function(e){
-    e.preventDefault(); err.hidden=true;
-    var email=form.email.value.trim();
-    fetch(GW+'/login/email',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email})})
-      .then(function(r){return r.json().then(function(j){return {s:r.status,j:j};});})
-      .then(function(res){
-        if(res.s===200){ location.href='/en/'; return; }
-        err.hidden=false; err.textContent=msg[res.j&&res.j.error]||'Login failed. Please try again later.';
-      }).catch(function(){ err.hidden=false; err.textContent='Network error. Please try again.'; });
-  });
-})();
-</script>'''
-
-
 # ---------------------------------------------------------------- privacy policy and unsubscribe (English)
 
 _PRIVACY_BODY = '''
@@ -564,7 +535,7 @@ _PRIVACY_BODY = '''
 <h2>Where it is kept</h2>
 <p>Emails to us arrive in our own mailbox, which is provided by Google (Gmail), and we keep the newsletter list ourselves. Google keeps Gmail data on its own servers, which may be outside your country and outside China. We have not yet chosen a service for sending the newsletter. When we do, we will name it here before we use it. If we later add an online sign-up form, we will say here where that data is stored.</p>
 <h2>How long we keep it</h2>
-<p>We keep your first name and email address for as long as you are on the newsletter list. When you unsubscribe, we take you off the list. We delete your details and our emails with you when you ask us to.</p>
+<p>We keep your first name and email address while you are on the newsletter list. When you unsubscribe, we stop sending to you. If you ask us to delete your details, we will handle the request; copies held by our email provider may remain for a limited time under its own policies.</p>
 <h2>Unsubscribe and your choices</h2>
 <p>To unsubscribe, or to ask us to show, correct or delete your details, email <a href="mailto:%(email)s?subject=Unsubscribe">%(email)s</a> and we will act on it. Once the newsletter starts, each issue will carry an unsubscribe link.</p>
 <h2>Cookies and tracking</h2>
@@ -629,7 +600,7 @@ def _member_pages(ctx):
     ap('en/login/index.html', 'Oriental Horizon', 'Oriental Horizon',
        '<main id="main" class="oh-page"><div class="wrap"><p class="oh-lead">Free content on this site needs no login. <a href="/en/">Back to the website</a></p></div></main>'
        '<script>location.replace("/en/")</script><noscript><main><h1>Oriental Horizon</h1><p><a href="/en/">Go to the English website</a></p></main></noscript>',
-       extra_head=ctx['register_head'] + '<meta name="robots" content="noindex">', lang='en')
+       extra_head=ctx['register_head'], lang='en')
 
 
 def build(page, ctx):
