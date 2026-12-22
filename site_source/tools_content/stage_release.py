@@ -24,6 +24,9 @@ def stage(source,current,out,enable_news=True,enable_podcast=True,providers=None
         return {'changed':False,'sources':logs,'reason':'No qualified new content; preserve published files'}
     with tempfile.TemporaryDirectory() as t:
         tmp=Path(t); src=tmp/'src'; shutil.copytree(source,src,ignore=shutil.ignore_patterns('__pycache__'))
+        # The English skills page reads the size of each download file, kept next to the source folder.
+        downloads=source.parent/'en/skills/download'
+        if downloads.is_dir(): shutil.copytree(downloads,tmp/'en/skills/download')
         a=build(src,tmp/'old',False)
         (src/'content/articles.json').write_text(json.dumps(next_records,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
         b=build(src,tmp/'new',False)
