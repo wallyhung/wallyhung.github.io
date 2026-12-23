@@ -54,7 +54,7 @@ jobs:
           for n in 1 2; do
             python3 "$work/site_source/tools_content/stage_release.py" --source "$work/site_source" --current "$work" \
               --output "$RUNNER_TEMP/patch$n" --enable-news --enable-podcast > "$RUNNER_TEMP/run$n.json"
-            echo "== run $n"; python3 -m json.tool --no-ensure-ascii "$RUNNER_TEMP/run$n.json" | head -400
+            echo "== run $n"; python3 -m json.tool --no-ensure-ascii "$RUNNER_TEMP/run$n.json"
             python3 "$work/site_source/tools_content/source_health.py" --result "$RUNNER_TEMP/run$n.json" \
               --state "$RUNNER_TEMP/health.json" --summary "$GITHUB_STEP_SUMMARY" || true
             python3 "$work/site_source/tools_content/apply_stage.py" --source "$work/site_source" --current "$work" --patch "$RUNNER_TEMP/patch$n"
