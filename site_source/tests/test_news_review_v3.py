@@ -240,11 +240,16 @@ result = m.collect((), now, m.Polite(throttled, quiet))
 ok(all('paused' in entry for entry in result.values()) and not asked, 'a source not accepted is not even requested')
 rights.OWNER_ACCEPTS = accepted
 # pictures: every one shown has a recorded source and licence, and nothing else is in the folder
-import build_site
+import ast, re  # build_site.py writes pages when imported, so read its tables instead
+source = ast.parse((ROOT / 'build_site.py').read_text(encoding='utf-8'))
+tables = {node.targets[0].id: ast.literal_eval(node.value) for node in source.body
+          if isinstance(node, ast.Assign) and getattr(node.targets[0], 'id', '') in ('PHOTO_ALT', 'THEME_PHOTOS')}
 listed = set(json.loads((ROOT / 'content' / 'photo_sources.json').read_text(encoding='utf-8'))['photos'])
 shipped = {f.stem for f in (ROOT / 'assets' / 'img' / 'news' / 'photos').glob('*.webp')}
-ok(set(build_site.PHOTO_ALT) == listed == shipped, 'pictures, their record and the files agree')
-ok(set(build_site.NEWS_PHOTO.values()) <= listed, 'no page uses an unrecorded picture')
+ok(set(tables['PHOTO_ALT']) == listed == shipped, 'pictures, their record and the files agree')
+ok({k for pool in tables['THEME_PHOTOS'].values() for k in pool} <= listed, 'no theme asks for an unrecorded picture')
+used = {m for page in (ROOT.parent / 'news').rglob('*.html') for m in re.findall(r'news/photos/([a-z]+)\.webp', page.read_text(encoding='utf-8'))}
+ok(used and used <= listed, 'no published page uses an unrecorded picture')
 
 for name in ('daily-content.yml', 'en-news-daily.yml'):
     flow = (ROOT.parent / '.github' / 'workflows' / name)

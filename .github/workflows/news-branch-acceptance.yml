@@ -32,6 +32,8 @@ jobs:
         run: |
           set -euo pipefail
           for t in site_source/tests/test_*.py; do echo "== $t"; python3 "$t" | tail -4; done
+          changed="$(git status --porcelain | grep -v __pycache__ || true)"
+          if [ -n "$changed" ]; then echo "tests wrote into the source tree:"; echo "$changed" | head; exit 1; fi
 
       - name: Two full builds are identical and match the committed pages
         run: |
