@@ -17,7 +17,8 @@ BEIJING = timezone(timedelta(hours=8))
 MAX_AGE = timedelta(days=7)
 PER_DAY = 8  # per source and publication day
 # Taken down by an editorial decision: never listed again.
-BLOCKED = {'https://www.meadin.com/jd/305889.html'}  # a staff piece praising one hotel company
+BLOCKED = {'https://www.meadin.com/jd/305889.html',  # brand features praising one hotel company
+           'https://www.btiii.com/article/13961'}
 BYLINE_SECONDS = 60  # total time for reading bylines in one run
 BYLINE_READS = 12    # articles opened in one run, at most
 BYLINE_PAUSE = 2     # seconds between two of them: the site blocks rapid requests
