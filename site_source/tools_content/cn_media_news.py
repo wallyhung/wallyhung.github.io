@@ -13,13 +13,13 @@ Every address fetched is checked against that site's robots rules; if the rules 
 """
 import hashlib, html, re, sys, time, unicodedata, urllib.error, urllib.request, urllib.robotparser, xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
-from difflib import SequenceMatcher
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import urlsplit
 if __package__ in (None, ''):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from content_support import validate, fingerprint, title_key
+import source_rights
 from themes import classify_news_text
 
 AGENT = 'OrientalHorizonPublicData/1.0 (+https://orientalhorizon.com.cn/)'
@@ -99,7 +99,7 @@ SUBSIDIARY = re.compile(r'旗下.{2,30}(上半年|半年|前三季度|季度)')
 
 # 2. About running a hotel.
 BRANDS = '华住|锦江|首旅|如家|汉庭|亚朵|东呈|尚美|君亭|开元|万豪|希尔顿|洲际|雅高|凯悦|香格里拉|温德姆|OYO'
-LODGING = re.compile('酒店|酒管|住宿|饭店业|民宿|宾馆|客房|房型|房价|订房|入住|旅宿|酒旅|RevPAR|' + BRANDS, re.I)
+LODGING = re.compile('酒店|酒管|住宿|饭店业|民宿|宾馆|客房|房型|房价|订房|入住|单房|间夜|房晚|住客|住店|旅宿|酒旅|RevPAR|' + BRANDS, re.I)
 PLATFORM = re.compile(r'携程|美团|飞猪|同程|爱彼迎|缤客|途家|去哪儿|Airbnb|Booking|Agoda|OTA', re.I)
 MERCHANT = re.compile(r'商家|商户|佣金|抽成|扣点|流量|排名|规则|监管|处罚|罚单|反垄断|立案|约谈|二选一|价格管控|展示|下架|上架|房源|退改|取消政策')
 TRANSPORT = re.compile(r'机票|购票|火车|高铁|航班|机场|民航|租车|打车|自驾|门票|景区|景点')
@@ -202,49 +202,30 @@ def soft(text):
     return ''
 
 
-# 4. The same story twice.
-NAMES = re.compile(BRANDS + r'|雅阁|携程|美团|飞猪|同程|途家|去哪儿|缤客|爱彼迎|Airbnb|Booking|Agoda', re.I)
-FACTS = {
-    '数字': re.compile(r'\d+(?:\.\d+)?\s*(?:%|％|亿|万|元|成|家|间|倍|个百分点)?'),
-    '时间': re.compile(r'春节|元旦|清明|五一|端午|中秋|国庆|暑期|寒假|跨年|双十一|周末|\d{1,2}月|\d{4}年|[一二三四]季度|Q[1-4]|上半年|下半年|全年'),
-    '指标': re.compile(r'入住率|房价|RevPAR|预订|订单|营收|收入|利润|客流|客源|搜索|价格|佣金|成本|供给|门店', re.I),
-    '地区': re.compile(r'全国|中国|美国|日本|泰国|欧洲|欧盟|中东|东南亚|香港|澳门|台湾|新加坡|北京|上海|广州|深圳|成都|重庆|杭州|南京|西安|苏州|三亚|海南|云南|大理|丽江|新疆|西藏|江苏|浙江|福建|广东|山东|河南|河北|四川|陕西|湖南|湖北'),
-    '分篇': re.compile(r'[（(][上中下一二三四五\d]+[)）]|第[一二三四五六七八九十\d]+[期篇部讲]|[上下]篇'),
-    '方向': re.compile(r'增长|上涨|上升|提升|下降|下滑|下跌|回落|减少|增加|涨|跌'),
-}
-DOWN = ('下降', '下滑', '下跌', '回落', '减少', '跌')
-FILLER = re.compile(r'[约近超逾的了将已超过正式]|今日|最新|消息')
-SAME_STORY_DAYS = 7
-
-
-def facts(title):
-    title = unicodedata.normalize('NFKC', title)
-    found = {k: frozenset(x.replace(' ', '') for x in rx.findall(title)) for k, rx in FACTS.items()}
-    found['方向'] = frozenset('down' if x in DOWN else 'up' for x in found['方向'])
-    found['公司'] = frozenset(x.lower() for x in NAMES.findall(title))
-    return found
+# 4. The same story twice. Deliberately conservative: two headlines are one story only when nothing is left
+# over after removing hedging words and matching plain synonyms. Any other difference (a city, a business
+# line, a period, a company, a figure, a verb) keeps both: listing a story twice is better than losing one.
+SYNONYMS = (
+    (r'上涨|上升|提升|攀升|增加', '增长'), (r'下滑|下跌|回落|减少', '下降'), (r'预定', '预订'),
+    (r'占比', '占'), (r'客群|人群', '人'),
+    (r'q1|第?一季度', '一季度'), (r'q2|第?二季度', '二季度'), (r'q3|第?三季度', '三季度'), (r'q4|第?四季度', '四季度'),
+    (r'\b(rose|rises|rise|grew|grows|climbed|climbs|increased|increases)\b', 'up'),
+    (r'\b(fell|falls|dropped|drops|declined|declines|decreased|decreases)\b', 'down'),
+    (r'\b(per ?cent|pct)\b', '%'),
+)
+HEDGES = re.compile(r'同比|超过|超|约|近|逾|已经|已|正式|的|了|今日|最新|消息|快讯|\b(a|an|the|by|about|nearly|over)\b')
+SAME_STORY_DAYS = 5  # shorter than a week, so a weekly column with a fixed headline is not swallowed
 
 
 def plain(title):
-    return FILLER.sub('', title_key(title))
-
-
-def pairs(text):
-    return {text[i:i + 2] for i in range(len(text) - 1)}
+    text = unicodedata.normalize('NFKC', title).casefold()
+    for pattern, word in SYNONYMS:
+        text = re.sub(pattern, word, text)
+    return re.findall(r'\d+(?:\.\d+)?|[a-z]+|%|[\u4e00-\u9fff]', HEDGES.sub(' ', text))
 
 
 def same_story(one, two):
-    """Only when nothing factual differs: company, number, period, measure, place and direction."""
-    a, b = facts(one), facts(two)
-    if any(a[k] and b[k] and a[k] != b[k] for k in a):
-        return False
-    x, y = plain(one), plain(two)
-    if x == y or SequenceMatcher(None, x, y).ratio() >= 0.85 and all(a[k] == b[k] for k in ('数字', '时间', '指标', '地区')):
-        return True
-    # another outlet's wording: needs the same company or figure to stand on, and half the words
-    anchored = (a['公司'] and a['公司'] == b['公司']) and (a['数字'] == b['数字']) and a['指标'] == b['指标'] and (a['数字'] or a['指标'])
-    px, py = pairs(x), pairs(y)
-    return bool(anchored and px and py and len(px & py) / min(len(px), len(py)) >= 0.45)
+    return plain(one) == plain(two)
 
 
 def reported(record, rows):
@@ -407,15 +388,23 @@ class Polite:
     def __init__(self, fetch=get, sleep=time.sleep, clock=time.monotonic, seconds=TOTAL_SECONDS):
         self.fetch, self.sleep, self.clock = fetch, sleep, clock
         self.deadline = clock() + seconds
-        self.rules, self.asked = {}, False
+        self.rules, self.asked, self.limited = {}, False, set()
 
     def request(self, url):
         if self.clock() >= self.deadline:
             raise TimeoutError('time budget used up')
+        host = urlsplit(url).hostname
+        if host in self.limited:
+            raise OSError('rate limited by %s: not asked again in this run' % host)
         if self.asked:
             self.sleep(PAUSE)
         self.asked = True
-        return self.fetch(url)
+        try:
+            return self.fetch(url)
+        except urllib.error.HTTPError as error:
+            if error.code == 429:
+                self.limited.add(host)
+            raise
 
     def __call__(self, url):
         host = urlsplit(url).hostname
@@ -428,53 +417,80 @@ class Polite:
         return self.request(url)
 
 
-def vetted(source, records, web, rejected=None):
+def trouble(error):
+    """A site saying no is not the same as a fault."""
+    said_no = getattr(error, 'code', None) in (401, 403, 429) or re.search(r'Robots deny|disallows|refused: HTTP 4|rate limit', str(error), re.I)
+    return '%s：%s' % ('网站拒绝' if said_no else '读取故障', str(error)[:60])
+
+
+def vetted(source, records, web, rejected=None, problems=None, tally=None):
     """Open each article: publisher's own desk where that is required, and no advertising."""
     spec = SOURCES[source]
     wanted, prefix = spec.get('editorial'), spec.get('editorial_prefix')
-    kept, read, failed, unreadable = [], 0, 0, 0
-    for record in records[:READS]:
+    problems = [] if problems is None else problems  # what stopped us judging; empty on a healthy read
+    kept, read, failed, unreadable, judged, gone, fetched = [], 0, 0, 0, 0, 0, 0
+    batch = records[:READS]
+    for position, record in enumerate(batch):
         try:
             raw = web(record['source_url'])
         except TimeoutError:
+            problems.append('时间用完：%d 条没读到' % (len(batch) - position))
             break
         except (OSError, ValueError) as error:
             failed += 1
+            if getattr(error, 'code', None) in (404, 410):
+                gone += 1  # withdrawn by the publisher: not our failure unless nothing else can be read
+            else:
+                problems.append(trouble(error))
             if rejected is not None:
                 rejected.append((record['title'], '打不开或 robots 不允许：%s' % str(error)[:60]))
             continue
+        fetched += 1
         why = ''
-        if wanted or prefix:
-            author = byline(raw)
-            read += bool(author)
+        body = body_text(record['source_url'], raw)
+        author = byline(raw) if wanted or prefix else ''
+        if (wanted or prefix) and not author:
+            why = '读不到署名'
+        elif wanted or prefix:
+            read += 1
             if not (author.startswith(prefix) if prefix else author in wanted):
                 why = '不是本站编辑部稿件'
-        why = why or soft(body_text(record['source_url'], raw))
+        why = why or soft(body)
         unreadable += why == '正文读不到'
+        if why in ('正文读不到', '读不到署名'):
+            problems.append(why)
+        else:
+            judged += 1
         if why:
             if rejected is not None:
                 rejected.append((record['title'], why))
         else:
             kept.append(record)
-    if (wanted or prefix) and records and failed < len(records[:READS]) and not read:
+    if tally is not None:
+        tally.update(candidates=len(batch), judged=judged, failed=failed, unread=len(batch) - fetched - failed)
+    if (wanted or prefix) and fetched and not read:
         raise ValueError('No byline found on any article: page format changed')
-    if unreadable >= 3 and unreadable == len(records[:READS]) - failed:
+    if unreadable >= 3 and unreadable == fetched:
         raise ValueError('No article text found: page format changed')
+    if batch and not judged:
+        raise ValueError('No article could be checked: %s' % (problems[-1] if problems else 'all %d gone' % gone))
     return kept
 
 
-def live(source, known=(), now=None, web=None, rejected=None):
+def live(source, known=(), now=None, web=None, rejected=None, problems=None, tally=None):
     now = now or datetime.now(timezone.utc)
     spec, web = SOURCES[source], web or Polite()
+    problems = [] if problems is None else problems
     raw = web(spec['page'])
     found = extract(source, raw, now, rejected)
     for url in spec.get('more', ()):
         try:
             found += [r for r in extract(source, web(url), now, rejected) if r['id'] not in {f['id'] for f in found}]
-        except (OSError, ValueError, ET.ParseError):
+        except (OSError, ValueError, ET.ParseError) as error:
+            problems.append('分页' + trouble(error))
             break  # keep what the first page gave
     fresh = [r for r in found if r['source_url'] not in known]  # stored ones are not reopened
-    return vetted(source, fresh, web, rejected), hashlib.sha256(raw).hexdigest()
+    return vetted(source, fresh, web, rejected, problems, tally), hashlib.sha256(raw).hexdigest()
 
 
 def collect(known=(), now=None, web=None):
@@ -482,13 +498,16 @@ def collect(known=(), now=None, web=None):
     web = web or Polite()
     end, out = web.clock() + TOTAL_SECONDS, {}
     for source in SOURCES:
-        rejected = []
+        if not source_rights.may_add(source):
+            out[source] = source_rights.paused(source)
+            continue
+        rejected, problems, tally = [], [], {}
         web.deadline = min(end, web.clock() + SOURCE_SECONDS)
         try:
-            records, sha = live(source, known, now, web, rejected)
-            out[source] = {'records': records, 'sha': sha, 'rejected': rejected}
+            records, sha = live(source, known, now, web, rejected, problems, tally)
+            out[source] = {'records': records, 'sha': sha, 'rejected': rejected, 'problems': problems, 'tally': tally}
         except Exception as error:
-            out[source] = {'error': type(error).__name__ + ': ' + str(error)[:150], 'rejected': rejected}
+            out[source] = {'error': type(error).__name__ + ': ' + str(error)[:150], 'rejected': rejected, 'tally': tally}
     return out
 
 
@@ -497,7 +516,6 @@ def merge(existing, incoming, now=None):
     rows = list(existing)
     ids = {r['id'] for r in rows}
     urls = {fingerprint(r) for r in rows}
-    titles = {title_key(r['title']) for r in rows if r['kind'] == 'news'}
     taken = {}
     for r in rows:
         if r.get('approval_basis') == APPROVAL:
@@ -511,7 +529,7 @@ def merge(existing, incoming, now=None):
         validate(r, now)
         if now - datetime.fromisoformat(r['published_at']) > SOURCES[source].get('max_age', MAX_AGE):
             continue
-        if r['id'] in ids or fingerprint(r) in urls or title_key(r['title']) in titles or reported(r, rows):
+        if r['id'] in ids or fingerprint(r) in urls or reported(r, rows):
             continue
         key = (r['source_id'], r['published_at'][:10])
         if taken.get(key, 0) >= PER_DAY:
@@ -519,7 +537,6 @@ def merge(existing, incoming, now=None):
         rows.append({**r, 'status': 'published', 'public_approved': True, 'approval_basis': APPROVAL})
         ids.add(r['id'])
         urls.add(fingerprint(r))
-        titles.add(title_key(r['title']))
         taken[key] = taken.get(key, 0) + 1
         added += 1
     return rows, 'added' if added else 'unchanged'

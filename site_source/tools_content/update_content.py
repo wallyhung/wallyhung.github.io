@@ -143,13 +143,17 @@ def transaction(existing,enable_news,enable_podcast,news_provider=read_source,po
             found={source:{'error':type(e).__name__+': '+str(e)[:150]} for source in CN_MEDIA}
         for source,result in found.items():
             entry={'status':'skipped','reason':result.get('error','')}
-            if 'error' not in result:
+            if 'paused' in result:
+                entry={'status':'paused','reason':result['paused']}
+            elif 'error' not in result:
                 try:
                     rows,mode=cn_media_merge(rows,result['records'])
                     entry={'status':mode,'source_sha256':result['sha'],'candidates':len(result['records'])}
+                    if result.get('problems'): entry['degraded']='; '.join(dict.fromkeys(result['problems']))[:200]
                 except Exception as e:
                     entry={'status':'skipped','reason':type(e).__name__+': '+str(e)[:150]}
             if result.get('rejected'): entry['refused']=[list(x) for x in result['rejected'][:15]]
+            if result.get('tally'): entry['tally']=result['tally']
             log['cn_media_'+source]=entry
         # English trade news, original headline only, every third day.
         if not en_original_news.due(datetime.fromtimestamp(clock(),timezone.utc)):
@@ -162,13 +166,17 @@ def transaction(existing,enable_news,enable_podcast,news_provider=read_source,po
                 found={source:{'error':type(e).__name__+': '+str(e)[:150]} for source in en_original_news.SOURCES}
             for source,result in found.items():
                 entry={'status':'skipped','reason':result.get('error','')}
-                if 'error' not in result:
+                if 'paused' in result:
+                    entry={'status':'paused','reason':result['paused']}
+                elif 'error' not in result:
                     try:
                         rows,mode=en_original_news.merge(rows,result['records'])
                         entry={'status':mode,'source_sha256':result['sha'],'candidates':len(result['records'])}
+                        if result.get('problems'): entry['degraded']='; '.join(dict.fromkeys(result['problems']))[:200]
                     except Exception as e:
                         entry={'status':'skipped','reason':type(e).__name__+': '+str(e)[:150]}
                 if result.get('rejected'): entry['refused']=[list(x) for x in result['rejected'][:15]]
+                if result.get('tally'): entry['tally']=result['tally']
                 log[source+'_original']=entry
         try:
             r,sha=within(SOURCE_SECONDS,price_provider); rows,mode=price_merge_fn(rows,r)

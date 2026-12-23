@@ -16,6 +16,8 @@ jobs:
     env:
       SOURCE_HOSTS: ec.europa.eu data.gov.sg tablebuilder.singstat.gov.sg www.tourism.gov.hk www.stats.gov.cn data.sec.gov www.sec.gov www.meadin.com www.pinchain.com www.btiii.com hoteltechnologynews.com www.hospitalitynet.org www.ximalaya.com
       OH_FORCE_ENGLISH: '1'
+      # Exercise every reader here, where nothing is published. The step below checks the real setting.
+      OH_TEST_ALL_SOURCES: '1'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -64,6 +66,24 @@ jobs:
           second = json.load(open(os.environ['RUNNER_TEMP'] + '/run2.json', encoding='utf-8-sig'))
           assert second['changed'] is False, 'second run changed something'
           print('second run changed nothing')
+          PY
+
+      - name: As it would run in production, unconfirmed sources are not requested
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/real"; mkdir -p "$work"; git archive HEAD | tar -x -C "$work"
+          env -u OH_TEST_ALL_SOURCES python3 "$work/site_source/tools_content/stage_release.py" --source "$work/site_source" \
+            --current "$work" --output "$RUNNER_TEMP/patch-real" --enable-news --enable-podcast > "$RUNNER_TEMP/real.json"
+          python3 "$work/site_source/tools_content/source_health.py" --result "$RUNNER_TEMP/real.json" \
+            --state "$RUNNER_TEMP/health-real.json" --summary "$GITHUB_STEP_SUMMARY"
+          python3 - <<'PY'
+          import json, os
+          s = json.load(open(os.environ['RUNNER_TEMP'] + '/real.json', encoding='utf-8-sig'))['sources']
+          for name, entry in s.items():
+              print(name, entry.get('status'), str(entry.get('reason', ''))[:100], entry.get('degraded', ''))
+          paused = sorted(k for k, e in s.items() if e.get('status') == 'paused')
+          assert paused == sorted(['cn_media_meadin', 'cn_media_meadin-zl', 'cn_media_meadin-gyl', 'cn_media_meadin-report',
+                                   'cn_media_pinchain', 'cn_media_jinlv', 'hnet_original']), paused
           PY
 
       - name: One source unreachable
@@ -153,6 +173,7 @@ jobs:
         with:
           name: news-acceptance
           path: |
+            ${{ runner.temp }}/real.json
             ${{ runner.temp }}/run1.json
             ${{ runner.temp }}/run2.json
             ${{ runner.temp }}/one.json

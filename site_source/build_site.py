@@ -597,19 +597,19 @@ NEWS_SUMMARY = {r['id']: r.get('card_summary', r['summary']) for r in RECORDS if
 # 配图用本站已有的实拍照片；按主题挑，最近几条用过的不再用
 PHOTO_ALT = {
     'door': '刷卡打开客房门', 'sign': '酒店招牌与休息区', 'pool': '度假酒店泳池', 'balcony': '海景露台',
-    'breakfast': '酒店早餐', 'office': '玻璃隔间办公室', 'glass': '玻璃幕墙大楼', 'city': '城市楼群',
+    'breakfast': '酒店早餐', 
     'hamburg': '傍晚的运河街区', 'miami': '海滨城市全景', 'maldives': '海岛与沙滩', 'sunrise': '清晨湖面小船',
     'map': '地图、护照与相机', 'trip': '带着行李看地图的旅客', 'gear': '出行装备', 'summer': '度假随身物品',
-    'backpack': '背包徒步的旅客', 'summit': '坐在山顶远眺', 'hat': '戴草帽的游客',
+    'backpack': '背包徒步的旅客', 'summit': '坐在山顶远眺',
 }
 THEME_PHOTOS = {
-    'AI与酒店技术': ['door', 'office', 'glass', 'gear', 'sign', 'city'],
-    '定价与收益管理': ['city', 'miami', 'hamburg', 'sign', 'door'],
+    'AI与酒店技术': ['door', 'gear', 'sign', 'map', 'trip'],
+    '定价与收益管理': ['miami', 'hamburg', 'sign', 'door'],
     'OTA与渠道分销': ['map', 'gear', 'trip', 'summer', 'backpack'],
-    '销售与营销': ['summit', 'hat', 'sunrise', 'summer', 'balcony'],
-    '市场需求与经营数据': ['miami', 'hamburg', 'maldives', 'city', 'backpack', 'summit'],
-    '酒店品牌与供给': ['sign', 'pool', 'balcony', 'maldives', 'glass'],
-    '成本与经营效率': ['breakfast', 'office', 'door', 'pool'],
+    '销售与营销': ['summit', 'sunrise', 'summer', 'balcony'],
+    '市场需求与经营数据': ['miami', 'hamburg', 'maldives', 'backpack', 'summit'],
+    '酒店品牌与供给': ['sign', 'pool', 'balcony', 'maldives'],
+    '成本与经营效率': ['breakfast', 'door', 'pool', 'sign'],
 }
 
 

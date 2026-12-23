@@ -15,6 +15,7 @@ import hashlib, html, os, re, time, urllib.request, xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
 import cn_media_news as cn
+import source_rights
 from content_support import validate, fingerprint, title_key
 
 APPROVAL = 'automatic_english_original_headline_v1'
@@ -34,7 +35,7 @@ SOURCES = {
         'rights': 'https://hoteltechnologynews.com/terms-of-use/',
         'link': re.compile(r'https://hoteltechnologynews\.com/20\d\d/\d\d/(?P<slug>[a-z0-9-]+)/'),
         # the publisher's own categories
-        'sections': frozenset(('Market Research', 'Viewpoints', 'Hotel Technology News')),
+        'sections': frozenset(('Market Research', 'Market Research & Opinion', 'Viewpoints', 'Hotel Technology News')),
         'vendor': frozenset(('Announcement', 'Solution Provider News')),
     },
     'hnet': {
@@ -67,13 +68,28 @@ THEMES = (  # first match wins
 )
 
 
+# A piece that praises rather than explains: by its headline, or by how thick the praise is in the text.
+PRAISE_TITLE = re.compile(r"\b(embodies|epitomi[sz]es?|the best of|redefin\w+|reimagin\w+|sets? (?:a |the )?new (?:standard|benchmark)"
+                          r"|unforgettable|iconic|legendary|timeless|finest|world[- ]class|a new era)\b", re.I)
+PRAISE = re.compile(r"\b(luxur\w+|elegan\w+|exquisite|timeless|iconic|unforgettable|exceptional|impeccable|legendary|finest"
+                    r"|breathtaking|refined|sophisticat\w+|charm(?:ing)?|indulg\w+|world[- ]class|jewel|magic\w*|embodies"
+                    r"|celebrat\w+|bespoke|unparalleled|unrivall?ed)\b", re.I)
+PRAISE_PER_THOUSAND, PRAISE_MIN = 1.2, 4
+# A headline about one named company needs figures behind it to count as a business case.
+BRAND_TITLE = re.compile(r"\b(Marriott|Hilton|Hyatt|Accor|IHG|InterContinental|Wyndham|Choice Hotels|Best Western|Radisson|Fairmont"
+                         r"|Four Seasons|Ritz[- ]Carlton|Rosewood|Aman|Mandarin Oriental|Shangri-La|Kempinski|Sofitel|Raffles"
+                         r"|Sheraton|Westin|St\. Regis|Waldorf|Conrad|Peninsula|Banyan Tree|Six Senses|Belmond|Hard Rock|Scandic"
+                         r"|Meli[aá]|Dusit|Oberoi|Jumeirah|Kimpton|OYO|Sonder)\b")
+FIGURE = re.compile(r"\d[\d,.]*\s*(?:%|percent\b|per cent\b|million\b|billion\b)|[$€£]\s?\d", re.I)
+
+
 def due(now):
     if os.environ.get('OH_FORCE_ENGLISH') == '1':  # test runs only
         return True
     return now.astimezone(cn.BEIJING).date().toordinal() % EVERY_DAYS == 0
 
 
-def refused(source, title, categories=(), text=''):
+def refused(source, title, categories=(), text='', full=True):
     """Why an item may not be listed; '' when nothing forbids it."""
     spec = SOURCES[source]
     if set(categories) & spec.get('vendor', frozenset()):
@@ -86,6 +102,11 @@ def refused(source, title, categories=(), text=''):
         return 'not about hotels'
     if SELLS.search(text) or SUPPLIER_AUTHOR.search(text):
         return 'supplier article or sales pitch'
+    praise = len(PRAISE.findall(text))
+    if PRAISE_TITLE.search(title) or praise >= PRAISE_MIN and praise * 1000 >= PRAISE_PER_THOUSAND * len(text):
+        return 'praise of a property or brand, not a business case'
+    if full and BRAND_TITLE.search(title) and len(FIGURE.findall(text)) < 2:
+        return 'about one company, without figures to check'
     return ''
 
 
@@ -168,18 +189,20 @@ def get(url):
             time.sleep(cn.PAUSE)
 
 
-def live_one(source, known, now, web, rejected):
+def live_one(source, known, now, web, rejected, problems=None, tally=None):
     """The publisher's PER_RUN places go to its newest acceptable items, AI first. An item already listed
     keeps its place, so running again adds nothing instead of reaching further back."""
     spec = SOURCES[source]
+    problems = [] if problems is None else problems
     found, seen, digest = [], set(), hashlib.sha256()
     for number, feed in enumerate(spec['feeds']):
         try:
             raw = web(feed)
             rows = list(rows_of(raw))
-        except (OSError, ValueError, ET.ParseError):
+        except (OSError, ValueError, ET.ParseError) as error:
             if not number:
                 raise
+            problems.append('分页' + cn.trouble(error))
             break  # keep what the first page gave
         digest.update(raw)
         for url, title, date, categories, text in rows:
@@ -187,14 +210,14 @@ def live_one(source, known, now, web, rejected):
             if url in seen or date > now or now - date > MAX_AGE or not spec['link'].fullmatch(url):
                 continue
             seen.add(url)
-            why = refused(source, title, categories, text)
+            why = refused(source, title, categories, text, full=not spec.get('read_article'))
             if why and url not in known:
                 rejected.append((title, why))
             else:
                 found.append((url, title, date, categories))
     found.sort(key=lambda row: row[2], reverse=True)
     found.sort(key=lambda row: theme_of(row[1]) != 'AI与酒店技术')
-    out, places, reads = [], PER_RUN, 0
+    out, places, reads, judged, failed = [], PER_RUN, 0, 0, 0
     for url, title, date, categories in found:
         if not places:
             break
@@ -208,9 +231,17 @@ def live_one(source, known, now, web, rejected):
             reads += 1
             try:
                 body = article_text(web(url))
-                why = 'article text not found' if len(body) < 400 else refused(source, title, categories, body)
+                if len(body) < 400:
+                    why = 'article text not found'
+                    problems.append(why)
+                else:
+                    judged += 1
+                    why = refused(source, title, categories, body)
             except (OSError, ValueError) as error:
                 why = 'article not readable: %s' % str(error)[:60]
+                failed += 1
+                if getattr(error, 'code', None) not in (404, 410):
+                    problems.append(cn.trouble(error))
         if not why:
             try:
                 record = candidate(source, url, title, date.isoformat())
@@ -221,6 +252,10 @@ def live_one(source, known, now, web, rejected):
             except (ValueError, TypeError) as error:
                 why = str(error)
         rejected.append((title, why))
+    if tally is not None:
+        tally.update(candidates=reads, judged=judged, failed=failed, unread=0)
+    if reads and not judged:
+        raise ValueError('No article could be checked: %s' % (problems[-1] if problems else 'all gone'))
     return out, digest.hexdigest()
 
 
@@ -230,13 +265,16 @@ def collect(known=(), now=None, web=None):
     web = web or cn.Polite(fetch=get, seconds=SECONDS * len(SOURCES))
     end, out = web.clock() + SECONDS * len(SOURCES), {}
     for source in SOURCES:
-        rejected = []
+        if not source_rights.may_add(source):
+            out[source] = source_rights.paused(source)
+            continue
+        rejected, problems, tally = [], [], {}
         web.deadline = min(end, web.clock() + SECONDS)
         try:
-            records, sha = live_one(source, known, now, web, rejected)
-            out[source] = {'records': records, 'sha': sha, 'rejected': rejected}
+            records, sha = live_one(source, known, now, web, rejected, problems, tally)
+            out[source] = {'records': records, 'sha': sha, 'rejected': rejected, 'problems': problems, 'tally': tally}
         except Exception as error:
-            out[source] = {'error': type(error).__name__ + ': ' + str(error)[:150], 'rejected': rejected}
+            out[source] = {'error': type(error).__name__ + ': ' + str(error)[:150], 'rejected': rejected, 'tally': tally}
     return out
 
 
@@ -245,7 +283,6 @@ def merge(existing, incoming, now=None):
     rows = list(existing)
     ids = {r['id'] for r in rows}
     urls = {fingerprint(r) for r in rows}
-    titles = {title_key(r['title']) for r in rows if r['kind'] == 'news'}
     added = 0
     for r in incoming:
         source = r['facts']['source']
@@ -254,11 +291,10 @@ def merge(existing, incoming, now=None):
         validate(r, now)
         if now - datetime.fromisoformat(r['published_at']) > MAX_AGE:
             continue
-        if r['id'] in ids or fingerprint(r) in urls or title_key(r['title']) in titles or cn.reported(r, rows):
+        if r['id'] in ids or fingerprint(r) in urls or cn.reported(r, rows):
             continue
         rows.append({**r, 'status': 'published', 'public_approved': True, 'approval_basis': APPROVAL})
         ids.add(r['id'])
         urls.add(fingerprint(r))
-        titles.add(title_key(r['title']))
         added += 1
     return rows, 'added' if added else 'unchanged'

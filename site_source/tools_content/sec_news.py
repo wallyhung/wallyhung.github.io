@@ -295,4 +295,6 @@ def main():
 
 
 if __name__ == '__main__':
+    import robots_gate
+    robots_gate.install()  # a rate limit or refusal stops further requests here too
     main()

@@ -5,6 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / 'tools_content'))
 os.environ.pop('OH_FORCE_ENGLISH', None)  # the schedule itself is under test here
+os.environ['OH_TEST_ALL_SOURCES'] = '1'  # reading is tested here; the permission gate in test_news_review_v3
 import cn_media_news as m
 import en_original_news as e
 import source_health as health
@@ -132,6 +133,8 @@ def site(rules=b'User-agent: *\nAllow: /', body=plain, author='迈点网'):
             return feed(('酒店房价数据观察', 'https://www.pinchain.com/article/20100', 'Wed, 23 Dec 2026 02:00:00 GMT'))
         if url == m.SOURCES['meadin']['page']:
             return page
+        if url.startswith('https://www.pinchain.com/article/'):
+            return ('<div class="article-content">%s</div>' % body).encode()
         return article(body, author)
     return fetch
 
@@ -147,7 +150,9 @@ ok([r['id'] for r in m.live('meadin', (), now, web, refusals)[0]] == ['meadin-30
 ok('https://www.meadin.com/jd/300008.html' not in asked and 'robots' in refusals[-1][1].lower(), 'and never requested')
 del asked[:]
 web = m.Polite(site(b'User-agent: *\nDisallow: /feed?paged='), quiet)
-m.live('pinchain', (), now, web)
+problems = []
+m.live('pinchain', (), now, web, [], problems)
+ok(problems and problems[0].startswith('分页网站拒绝'), 'and the refusal is recorded')
 ok(not any('paged=' in url for url in asked), 'denied feed pages never requested')
 def no_rules(url):
     asked.append(url)
