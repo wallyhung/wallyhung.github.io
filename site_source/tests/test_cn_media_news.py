@@ -112,4 +112,19 @@ feed = ('<?xml version="1.0"?><rss><channel><item><title>途家元旦民宿订�
 ok([r['id'] for r in m.extract('jinlv', feed, now)] == ['jinlv-13952'], 'Jinlv feed item read')
 ok(not m.acceptable('酒店名人堂新增3位功勋'), 'industry event notices left out')
 
+ok(not m.acceptable('君亭酒店旗下三亚朗廷上半年净利润157万'), 'subsidiary figures left out')
+ok(not m.acceptable('芝麻分800以上用户在飞猪购票:1小时内免费改'), 'ticket news from a platform left out')
+ok(m.acceptable('美团跨年异地酒店预订增17%'), 'platform hotel news kept')
+for one, two in (('“同程好住”打造场景化住宿体系,优化特色住宿供给', '同程好住落地六大主题房型，存量客房轻改造切入细分赛道'),
+                 ('途家：元旦民宿预订“00后”占六成', '途家元旦民宿报告：00后订单占六成，连住三天订单增约三成')):
+    ok(m.same_story(one, two), 'same story: ' + one)
+for one, two in (('君亭酒店终止筹划公司控制权变更事项', '君亭酒店前三季度酒店营收增长'),
+                 ('美团跨年异地酒店预订增17%', '美团民宿报告：特色民宿搜索增33%'),
+                 ('途家：元旦民宿预订“00后”占六成', '跨年民宿提前半年被抢订，途家：元旦假期独栋别墅预订火热')):
+    ok(not m.same_story(one, two), 'different stories: ' + one)
+first = m.candidate('jinlv', 'https://www.btiii.com/article/20001', '同程好住落地六大主题房型', (now - timedelta(hours=3)).isoformat())
+second = m.candidate('pinchain', 'https://www.pinchain.com/article/20002', '“同程好住”打造场景化住宿体系', (now - timedelta(hours=2)).isoformat())
+rows, _ = m.merge([], [first], now)
+ok(len(m.merge(rows, [second], now)[0]) == 1, 'second source of one story not added')
+
 print('PASS', count, 'checks')

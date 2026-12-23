@@ -62,6 +62,19 @@ PROMOTION = re.compile(r'荣获|荣膺|荣登|荣耀|获评|斩获|喜获|摘得
                        r'|最具|夯实|勾勒|品鉴会|发布会|创未来|共舞|稳拓|重塑|领航|领跑|深耕|短片|代言|大使'
                        r'|开业|开幕|签约|落户|进驻')
 
+# A listed company's subsidiary figures: too small to matter to a hotel.
+SUBSIDIARY = re.compile(r'旗下.{2,30}(上半年|半年|前三季度|季度)')
+# A booking platform's ticket or transport news is not about lodging.
+PLATFORM = re.compile(r'携程|美团|飞猪|同程|爱彼迎|Airbnb|Booking|Agoda', re.I)
+TRANSPORT = re.compile(r'机票|购票|火车|高铁|航班|租车|打车|自驾|门票')
+
+# Companies and channels, to tell whether two headlines are about the same one.
+NAMES = re.compile(r'华住|锦江|首旅|如家|汉庭|亚朵|东呈|尚美|君亭|金陵|开元|万豪|希尔顿|洲际|雅高|凯悦|香格里拉|温德姆|雅阁'
+                   r'|OYO|携程|美团|飞猪|同程|途家|去哪儿|缤客|爱彼迎|Airbnb|Booking|Agoda', re.I)
+# Too common to show that two headlines tell one story.
+COMMON = frozenset('酒店 住宿 中国 公司 集团 旅行 旅游 上线 发布 推出 预订 订单 热度 增长 同比 报告 数据 全国 联合 用户 民宿 元旦 跨年'.split())
+SAME_STORY_DAYS = 2
+
 # Used only when the site's general keywords give no theme. First match wins.
 THEMES = [
     ('定价与收益管理', r'房价|涨价|降价|价格|定价|收益'),
@@ -82,8 +95,40 @@ def clean(text):
 
 
 def acceptable(title):
+    if SUBSIDIARY.search(title) or (PLATFORM.search(title) and TRANSPORT.search(title)
+                                    and not HOTEL.search(PLATFORM.sub('', title))):
+        return False
     return (8 <= len(title) <= 70 and bool(HOTEL.search(title)) and not PROMOTION.search(title)
             and not re.search(r'[<>]|[\x00-\x1f]|https?://', title))
+
+
+def pieces(title):
+    """Two-character pieces of the Chinese runs, plus longer latin words and numbers."""
+    out = set()
+    for run in re.findall(r'[\u4e00-\u9fff]+|[A-Za-z]{3,}|\d{2,}', title):
+        if re.match(r'[\u4e00-\u9fff]', run):
+            out.update(run[i:i + 2] for i in range(len(run) - 1))
+        else:
+            out.add(run.lower())
+    return out
+
+
+def same_story(one, two):
+    """Both name the same company and share two telling pieces, or are mostly the same words."""
+    a, b = pieces(one), pieces(two)
+    if not a or not b:
+        return False
+    names = {n.lower() for n in NAMES.findall(one)} & {n.lower() for n in NAMES.findall(two)}
+    telling = (a & b) - COMMON - {p for n in names for p in pieces(n)}
+    return bool(names and len(telling) >= 2) or len(a & b) / min(len(a), len(b)) >= 0.6
+
+
+def reported(record, rows):
+    """Another source already has this story."""
+    day = datetime.fromisoformat(record['published_at']).date()
+    return any(r.get('approval_basis') == APPROVAL and r['source_id'] != record['source_id']
+               and abs((datetime.fromisoformat(r['published_at']).date() - day).days) <= SAME_STORY_DAYS
+               and same_story(r['title'], record['title']) for r in rows)
 
 
 def candidate(source, url, title, published):
@@ -251,7 +296,7 @@ def merge(existing, incoming, now=None):
         validate(r, now)
         if now - datetime.fromisoformat(r['published_at']) > MAX_AGE:
             continue
-        if r['id'] in ids or fingerprint(r) in urls or title_key(r['title']) in titles:
+        if r['id'] in ids or fingerprint(r) in urls or title_key(r['title']) in titles or reported(r, rows):
             continue
         key = (r['source_id'], r['published_at'][:10])
         if taken.get(key, 0) >= PER_DAY:
