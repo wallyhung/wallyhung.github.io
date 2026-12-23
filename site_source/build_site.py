@@ -139,7 +139,7 @@ def i18n(lang):
             benefits='<li>Hotel business news and insights</li><li>New AI skills and lessons as they are released</li>',
             qr_alt='Oriental Horizon WeChat QR code',
             join_tip='Enter your email on the next page, then confirm it from your inbox. No account, no password.',
-            join_note='News, the podcast and lesson 1 are open to everyone, with or without subscribing. Unsubscribe any time.',
+            join_note='News, the podcast and lessons 1 and 2 are open to everyone, with or without subscribing. Unsubscribe any time.',
             wx_label='WeChat: ', wx_copy='Copy ID',
             wx_login_label='Already have an account? ', wx_login_href='/en/login/', wx_login_text='Log in',
             terms='Terms (Chinese)', privacy='Privacy Policy', privacy_href='/en/privacy/',
@@ -166,7 +166,8 @@ def i18n(lang):
 ZH_TO_EN = {'index.html': ('/', '/en/'), 'consult/index.html': ('/consult/', '/en/consulting/'),
             'skills/index.html': ('/skills/', '/en/skills/'), 'training/index.html': ('/training/', '/en/training/'),
             'news/index.html': ('/news/', '/en/news/'), 'about/index.html': ('/about/', '/en/about/'),
-            'training/lesson-01/index.html': ('/training/lesson-01/', '/en/training/lesson-01/')}
+            'training/lesson-01/index.html': ('/training/lesson-01/', '/en/training/lesson-01/'),
+            'training/lesson-02/index.html': ('/training/lesson-02/', '/en/training/lesson-02/')}
 
 
 def page(path, title, desc, body, cur='', extra_head='', lang='zh', alt_href=None, alt_text=None):
@@ -1335,7 +1336,7 @@ SITEMAP_URLS = [
     '/training/', '/training/lesson-01/', '/training/lesson-02/',
     '/claim/', '/consult/', '/about/', '/news/', '/podcast/',
     '/privacy/', '/terms/', '/en/privacy/',
-    '/en/', '/en/consulting/', '/en/skills/', '/en/tools/', '/en/training/', '/en/training/lesson-01/', '/en/news/', '/en/about/',
+    '/en/', '/en/consulting/', '/en/skills/', '/en/tools/', '/en/training/', '/en/training/lesson-01/', '/en/training/lesson-02/', '/en/news/', '/en/about/',
 ]
 
 ORG_LD = (
