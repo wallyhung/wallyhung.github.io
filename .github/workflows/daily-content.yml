@@ -5,6 +5,8 @@ on:
     - cron: '15 0 * * *'
   workflow_dispatch:
 
+# Runs on any branch except main commit back to that same branch and never ask for a Pages build.
+
 permissions:
   contents: read
 
@@ -32,6 +34,13 @@ jobs:
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
+
+      - name: Restore source health counts
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: ${{ runner.temp }}/oh-health/health.json
+          key: oh-source-health-${{ github.ref_name }}-${{ github.run_id }}
+          restore-keys: oh-source-health-${{ github.ref_name }}-
 
       - name: Check qualified new content
         id: stage
@@ -77,6 +86,27 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Update qualified public hotel content"
-          git push origin HEAD:refs/heads/main
+          git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
           # GITHUB_TOKEN commits do not trigger a Pages build on branch publishing; request it explicitly.
-          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" --jq '{status,message}'
+          if [ "$GITHUB_REF_NAME" = main ]; then
+            gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" --jq '{status,message}'
+          else
+            echo "test branch: no Pages build requested"
+          fi
+
+      # Last, so that an alert never holds back publishing. A failed run makes GitHub mail the owner.
+      - name: Record how each source did
+        id: health
+        if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
+        run: |
+          python3 site_source/tools_content/source_health.py \
+            --result "$RUNNER_TEMP/stage-result.json" \
+            --state "$RUNNER_TEMP/oh-health/health.json" \
+            --summary "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the health counts for the next run
+        if: ${{ !cancelled() && steps.health.outcome != 'skipped' }}
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: ${{ runner.temp }}/oh-health/health.json
+          key: oh-source-health-${{ github.ref_name }}-${{ github.run_id }}

@@ -180,7 +180,7 @@ def fail(*a):
 
 
 baseline = json.loads((Path(__file__).resolve().parents[1] / 'content/articles.json').read_text(encoding='utf-8-sig'))
-others = dict(news_provider=fail, regional_provider=fail, nbs_provider=fail, trip_provider=fail, prnasia_provider=fail, price_provider=fail, cn_media_provider=fail)
+others = dict(news_provider=fail, regional_provider=fail, nbs_provider=fail, trip_provider=fail, price_provider=fail, cn_media_provider=fail, english_provider=fail)
 # The daily update refuses old items by the real clock, so these fixtures are dated yesterday.
 from datetime import datetime, timedelta, timezone
 today = datetime.now(timezone.utc)
@@ -254,6 +254,7 @@ with tempfile.TemporaryDirectory() as tmp:
 tools = str(Path(__file__).resolve().parents[1] / 'tools_content')
 child = ('import sys; sys.path.insert(0, %r); import sec_news\n'
          'def get(url, **kw):\n'
+         '    if url.endswith("robots.txt"): return b""\n'
          '    if url.endswith("CIK0001483994.json"): return b\'{"cik":"1483994","name":"H World Group","filings":{"recent":{"form":[]}}}\'\n'
          '    raise OSError("down")\n'
          'sec_news.get = get; sec_news.main()') % tools

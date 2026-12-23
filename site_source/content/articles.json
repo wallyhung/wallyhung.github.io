@@ -82,7 +82,8 @@
     "source_verified": false,
     "provenance": "legacy website; preserved, not re-endorsed",
     "card_summary": "一家酒店屋顶餐厅把 POS、支付和刷卡接成一套流程，三个月内日均支付笔数上涨约 39%。",
-    "theme": "成本与经营效率"
+    "theme": "成本与经营效率",
+    "withdrawn": "供应商案例稿"
   },
   {
     "id": "news-06",
@@ -2623,7 +2624,8 @@
       "short_fact": "希尔顿集团（Nasdaq: HLT）今日宣布，大理那山那海酒店，希尔顿格芮精选于苍山山腰、洱海之滨开门迎客"
     },
     "approval_basis": "automatic_prnasia_corporate_release_v1",
-    "theme": "酒店品牌与供给"
+    "theme": "酒店品牌与供给",
+    "withdrawn": "企业宣传稿（美通社发布）"
   },
   {
     "id": "prnasia-561036",
@@ -2648,7 +2650,8 @@
       "short_fact": "希尔顿集团（Nasdaq: HLT）今日宣布，其在大中华区市场的奢华及生活方式酒店布局持续取得重要进展"
     },
     "approval_basis": "automatic_prnasia_corporate_release_v1",
-    "theme": "酒店品牌与供给"
+    "theme": "酒店品牌与供给",
+    "withdrawn": "企业宣传稿（美通社发布）"
   },
   {
     "id": "prnasia-560966",
@@ -2673,7 +2676,8 @@
       "short_fact": "万豪旅享家旗下超30个卓越酒店品牌之一的万丽酒店今日宣布，成都天府新区万丽酒店闪耀启幕"
     },
     "approval_basis": "automatic_prnasia_corporate_release_v1",
-    "theme": "酒店品牌与供给"
+    "theme": "酒店品牌与供给",
+    "withdrawn": "企业宣传稿（美通社发布）"
   },
   {
     "id": "prnasia-560899",
@@ -2698,7 +2702,8 @@
       "short_fact": "全球领先的酒店集团Accor展望新的一年非凡旅行体验，公布了其2027年最受期待的开业酒店"
     },
     "approval_basis": "automatic_prnasia_corporate_release_v1",
-    "theme": "酒店品牌与供给"
+    "theme": "酒店品牌与供给",
+    "withdrawn": "企业宣传稿（美通社发布）"
   },
   {
     "id": "prnasia-560669",
@@ -2723,7 +2728,8 @@
       "short_fact": "万豪旅享家旗下超30个品牌之一的AC欧轩酒店今日宣布，三亚AC欧轩酒店正式启幕"
     },
     "approval_basis": "automatic_prnasia_corporate_release_v1",
-    "theme": "酒店品牌与供给"
+    "theme": "酒店品牌与供给",
+    "withdrawn": "企业宣传稿（美通社发布）"
   },
   {
     "id": "eurostat-hotel-price-2026-11",
@@ -2855,7 +2861,8 @@
       "source": "jinlv"
     },
     "theme": "市场需求与经营数据",
-    "approval_basis": "automatic_cn_trade_media_headline_v1"
+    "approval_basis": "automatic_cn_trade_media_headline_v1",
+    "withdrawn": "平台自家产品宣传"
   },
   {
     "id": "jinlv-13973",
@@ -2880,7 +2887,8 @@
       "source": "jinlv"
     },
     "theme": "OTA与渠道分销",
-    "approval_basis": "automatic_cn_trade_media_headline_v1"
+    "approval_basis": "automatic_cn_trade_media_headline_v1",
+    "withdrawn": "平台自家产品宣传"
   },
   {
     "id": "jinlv-13952",
@@ -3085,7 +3093,7 @@
   {
     "id": "htn-2026-12-15-research-58-of-hotel-operators",
     "kind": "news",
-    "title": "调查：用或试用客户端技术的酒店经营者，58%仍每天跟进任务进度",
+    "title": "调查：用或试用住客服务技术的酒店经营者，58%仍每天跟进任务进度",
     "summary": "Hotel Technology News 2026-12-15 的英文报道，原题：Research: 58% of Hotel Operators Using or Testing Guest Technology Still Follow Up on Task Status Daily。中文标题为本站翻译，全文请到原网站阅读（英文）。",
     "card_summary": "英文报道，中文标题为本站翻译。",
     "impact": "本条只收录标题与原文链接，未做解读；是否影响您的酒店，请结合原文和本店情况判断。",

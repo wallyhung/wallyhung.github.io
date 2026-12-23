@@ -2,7 +2,7 @@
 Outputs a staged JSON file only. Does not mutate the source or deploy.
 Enable each verified source once; no daily human approvals.
 """
-import argparse, json, math, os, re, subprocess, sys, tempfile, time, xml.etree.ElementTree as ET
+import argparse, json, math, os, re, subprocess, sys, tempfile, threading, time, xml.etree.ElementTree as ET
 from pathlib import Path
 from datetime import datetime, timezone
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
@@ -11,10 +11,12 @@ from autonomous_news import read_source, extract, draft, prepare_release
 from regional_news import live as regional_live, merge as regional_merge
 from nbs_news import live as nbs_live, merge as nbs_merge
 from trip_news import live as trip_live, merge as trip_merge
-from prnasia_news import live as prnasia_live, merge as prnasia_merge
 from eurostat_price_news import live as price_live, merge as price_merge
 from sec_news import merge as sec_merge
-from cn_media_news import SOURCES as CN_MEDIA, live as cn_media_live, merge as cn_media_merge
+from cn_media_news import SOURCES as CN_MEDIA, collect as cn_media_collect, merge as cn_media_merge
+import en_original_news
+import robots_gate
+robots_gate.install()  # covers every source module here; the isolated SEC process checks in sec_news.py
 from themes import assign_themes
 from autonomous_podcast import FEED, permitted, get, extract as podcast_extract
 
@@ -90,49 +92,102 @@ def sec_isolated(existing,seconds,command=None):
     out=json.loads(done.stdout)
     return out['records'],out['sha'],out['report']
 
-def transaction(existing,enable_news,enable_podcast,news_provider=read_source,podcast_provider=None,regional_provider=regional_live,nbs_provider=nbs_live,trip_provider=trip_live,prnasia_provider=prnasia_live,price_provider=price_live,price_merge_fn=price_merge,sec_provider=sec_isolated,started=None,clock=time.time,cn_media_provider=cn_media_live):
+# Longest each source may take; a source still running after that is abandoned and the run goes on.
+SOURCE_SECONDS=45
+CN_SECONDS=320
+ENGLISH_SECONDS=100
+PODCAST_SECONDS=60
+MINIMUM_SECONDS=10
+
+def bounded(call,seconds):
+    """Run one source in a background thread and give up after the given time. It only returns data."""
+    box={}
+    def run():
+        try: box['value']=call()
+        except BaseException as e: box['error']=e
+    thread=threading.Thread(target=run,daemon=True); thread.start(); thread.join(seconds)
+    if thread.is_alive(): raise TimeoutError('stopped after %d seconds' % seconds)
+    if 'error' in box: raise box['error']
+    return box['value']
+
+def transaction(existing,enable_news,enable_podcast,news_provider=read_source,podcast_provider=None,regional_provider=regional_live,nbs_provider=nbs_live,trip_provider=trip_live,price_provider=price_live,price_merge_fn=price_merge,sec_provider=sec_isolated,started=None,clock=time.time,cn_media_provider=cn_media_collect,english_provider=en_original_news.collect,timeout=None):
     rows=list(existing); log={}
+    def within(cap,call):
+        left=(job_started() if started is None else started)+JOB_SECONDS-CLOSING_SECONDS-clock()
+        return bounded(call,timeout or max(MINIMUM_SECONDS,min(cap,left)))
     for x in rows: validate(x)
     if len({(x['kind'],x['id']) for x in rows})!=len(rows): raise ValueError('Baseline duplicate IDs')
     if enable_news:
         try:
-            data,sha=news_provider(); r=draft(extract(data)); rows,mode=prepare_release(rows,data,r,True)
+            data,sha=within(SOURCE_SECONDS,news_provider); r=draft(extract(data)); rows,mode=prepare_release(rows,data,r,True)
             log['news']={'status':mode,'source_sha256':sha}
         except Exception as e:
             log['news']={'status':'skipped','reason':type(e).__name__+': '+str(e)[:150]}
         for source in ('hk_hotel','sg_hotel'):
             try:
-                r,sha=regional_provider(source); rows,mode=regional_merge(rows,r)
+                r,sha=within(SOURCE_SECONDS,lambda: regional_provider(source)); rows,mode=regional_merge(rows,r)
                 log[source]={'status':mode,'source_sha256':sha}
             except Exception as e:
                 log[source]={'status':'skipped','reason':type(e).__name__+': '+str(e)[:150]}
         for source,provider,merge_source in (("cn_nbs_service",nbs_provider,nbs_merge),("tripcom_accommodation",trip_provider,trip_merge)):
             try:
-                r,sha=provider(); rows,mode=merge_source(rows,r)
+                r,sha=within(SOURCE_SECONDS,provider); rows,mode=merge_source(rows,r)
                 log[source]={"status":mode,"source_sha256":sha}
             except Exception as e:
                 log[source]={"status":"skipped","reason":type(e).__name__+": "+str(e)[:150]}
+        # Chinese trade media. Each source reports on its own line, so a failing one is visible.
         try:
-            candidates,sha=prnasia_provider(); rows,mode=prnasia_merge(rows,candidates)
-            log['prnasia_hotel']={'status':mode,'source_sha256':sha}
+            known={r.get('source_url') for r in rows}
+            found=within(CN_SECONDS,lambda: cn_media_provider(known))
         except Exception as e:
-            log['prnasia_hotel']={'status':'skipped','reason':type(e).__name__+': '+str(e)[:150]}
-        for source in CN_MEDIA:
+            found={source:{'error':type(e).__name__+': '+str(e)[:150]} for source in CN_MEDIA}
+        for source,result in found.items():
+            entry={'status':'skipped','reason':result.get('error','')}
+            if 'paused' in result:
+                entry={'status':'paused','reason':result['paused']}
+            elif 'error' not in result:
+                try:
+                    rows,mode=cn_media_merge(rows,result['records'])
+                    entry={'status':mode,'source_sha256':result['sha'],'candidates':len(result['records'])}
+                    if result.get('problems'): entry['degraded']='; '.join(dict.fromkeys(result['problems']))[:200]
+                except Exception as e:
+                    entry={'status':'skipped','reason':type(e).__name__+': '+str(e)[:150]}
+            if result.get('rejected'): entry['refused']=[list(x) for x in result['rejected'][:15]]
+            if result.get('tally'): entry['tally']=result['tally']
+            log['cn_media_'+source]=entry
+        # English trade news, original headline only, every third day.
+        if not en_original_news.due(datetime.fromtimestamp(clock(),timezone.utc)):
+            for source in en_original_news.SOURCES: log[source+'_original']={'status':'not_due'}
+        else:
             try:
-                candidates,sha=cn_media_provider(source,{r.get('source_url') for r in rows}); rows,mode=cn_media_merge(rows,candidates)
-                log['cn_media_'+source]={'status':mode,'source_sha256':sha}
+                known={r.get('source_url') for r in rows}
+                found=within(ENGLISH_SECONDS,lambda: english_provider(known))
             except Exception as e:
-                log['cn_media_'+source]={'status':'skipped','reason':type(e).__name__+': '+str(e)[:150]}
+                found={source:{'error':type(e).__name__+': '+str(e)[:150]} for source in en_original_news.SOURCES}
+            for source,result in found.items():
+                entry={'status':'skipped','reason':result.get('error','')}
+                if 'paused' in result:
+                    entry={'status':'paused','reason':result['paused']}
+                elif 'error' not in result:
+                    try:
+                        rows,mode=en_original_news.merge(rows,result['records'])
+                        entry={'status':mode,'source_sha256':result['sha'],'candidates':len(result['records'])}
+                        if result.get('problems'): entry['degraded']='; '.join(dict.fromkeys(result['problems']))[:200]
+                    except Exception as e:
+                        entry={'status':'skipped','reason':type(e).__name__+': '+str(e)[:150]}
+                if result.get('rejected'): entry['refused']=[list(x) for x in result['rejected'][:15]]
+                if result.get('tally'): entry['tally']=result['tally']
+                log[source+'_original']=entry
         try:
-            r,sha=price_provider(); rows,mode=price_merge_fn(rows,r)
+            r,sha=within(SOURCE_SECONDS,price_provider); rows,mode=price_merge_fn(rows,r)
             log['eurostat_hotel_price']={'status':mode,'source_sha256':sha}
         except Exception as e:
             log['eurostat_hotel_price']={'status':'skipped','reason':type(e).__name__+': '+str(e)[:150]}
     if enable_podcast:
         try:
-            if podcast_provider is None:
-                permitted(FEED); xml=get(FEED)
-            else: xml=podcast_provider()
+            def fetch_show():
+                permitted(FEED); return get(FEED)
+            xml=within(PODCAST_SECONDS,podcast_provider or fetch_show)
             rows,count=merge_owned(rows,xml,True)
             log['podcast']={'status':'added' if count else 'unchanged','count':count}
         except Exception as e:
