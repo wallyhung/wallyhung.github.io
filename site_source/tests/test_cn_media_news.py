@@ -106,4 +106,10 @@ new, log = transaction(baseline, True, False, cn_media_provider=provider, **othe
 ok(len(new) == len(baseline) + 1 and new[:len(baseline)] == baseline, 'old records kept')
 ok(log['cn_media_meadin']['status'] == 'added' and log['cn_media_pinchain']['status'] == 'skipped', str(log))
 ok(transaction(new, True, False, cn_media_provider=provider, **others)[0] == new, 'repeat adds nothing')
+feed = ('<?xml version="1.0"?><rss><channel><item><title>途家元旦民宿订单增约三成</title>'
+        '<link>https://www.btiii.com/article/13952</link><pubDate>%s</pubDate></item></channel></rss>'
+        % (now - timedelta(hours=2)).strftime('%a, %d %b %Y %H:%M:%S GMT')).encode()
+ok([r['id'] for r in m.extract('jinlv', feed, now)] == ['jinlv-13952'], 'Jinlv feed item read')
+ok(not m.acceptable('酒店名人堂新增3位功勋'), 'industry event notices left out')
+
 print('PASS', count, 'checks')

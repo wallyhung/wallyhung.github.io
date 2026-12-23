@@ -1,7 +1,7 @@
 """Chinese hotel-industry trade media: headline, date and link only.
 
 No article text, lead, image or translation is copied, and no model or paid service is used.
-Meadin: hotel channel list page. Pinchain: public feed; its pages ask for attribution when reused.
+Meadin: hotel channel list page. Pinchain and Jinlv (劲旅网): public feeds; Pinchain asks for attribution.
 Meadin also publishes companies' own releases and brand features, so an article is taken only when it
 is its newsdesk's: bylined Meadin with no writer, or with the newsflash writer. Headline wording then drops
 promotion, including single openings and signings.
@@ -35,8 +35,16 @@ SOURCES = {
     'pinchain': {
         'name': '品橙旅游',
         'page': 'https://www.pinchain.com/feed',
+        # ten items a page and most are not about hotels, so read further back
+        'more': ('https://www.pinchain.com/feed?paged=2', 'https://www.pinchain.com/feed?paged=3'),
         'robots': 'https://www.pinchain.com/robots.txt',
         'link': re.compile(r'https://www\.pinchain\.com/article/(\d{4,9})'),
+    },
+    'jinlv': {
+        'name': '劲旅网',
+        'page': 'https://www.btiii.com/rss.xml',
+        'robots': 'https://www.btiii.com/robots.txt',
+        'link': re.compile(r'https://www\.btiii\.com/article/(\d{4,9})'),
     },
 }
 
@@ -48,7 +56,7 @@ HOTEL = re.compile(r'酒店|酒管|住宿|饭店业|民宿|宾馆|客房|订房|
 PROMOTION = re.compile(r'荣获|荣膺|荣登|荣耀|获评|斩获|喜获|摘得|大奖|榜单|评选|颁奖'
                        r'|启幕|盛启|启航|焕新|重磅|盛大|璀璨|匠心|臻|奢享|美学|传奇|标杆|赋能|诠释|邂逅|礼遇|之旅|旅居|生活哲学|恰如其分'
                        r'|携手|强强联合|战略合作|共铸|共筑|共绘|助力|助推|绽放|耀世|焕启|献礼|钜献|首秀|新地标|新体验|新篇章'
-                       r'|受邀|圆满|亮相|主题分享|成功举办|成功召开|盛会|峰会|论坛|年会|大会|晚宴'
+                       r'|受邀|圆满|聚首|共议|名人堂|亮相|主题分享|成功举办|成功召开|盛会|峰会|论坛|年会|大会|晚宴'
                        r'|招商|招募|优惠|特惠|折扣|套餐|下午茶|礼包|抽奖|福利|限时'
                        r'|最具|夯实|勾勒|品鉴会|发布会|创未来|共舞|稳拓|重塑|领航|领跑|深耕|短片|代言|大使'
                        r'|开业|开幕|签约|落户|进驻')
@@ -118,7 +126,7 @@ def meadin_rows(raw):
     return rows
 
 
-def pinchain_rows(raw):
+def feed_rows(raw):
     if re.search(br'<!DOCTYPE|<!ENTITY', raw, re.I):
         raise ValueError('XML declaration')
     items = ET.fromstring(raw).findall('./channel/item')
@@ -136,7 +144,7 @@ def pinchain_rows(raw):
     return rows
 
 
-PARSERS = {'meadin': meadin_rows, 'pinchain': pinchain_rows}
+PARSERS = {'meadin': meadin_rows, 'pinchain': feed_rows, 'jinlv': feed_rows}
 
 
 def extract(source, raw, now):
@@ -193,6 +201,7 @@ def editorial_only(source, records, fetch, clock=time.monotonic, sleep=time.slee
 
 def get(url, limit=4_000_000):
     pages = {s[k] for s in SOURCES.values() for k in ('page', 'robots')}
+    pages.update(u for s in SOURCES.values() for u in s.get('more', ()))
     if url not in pages and not SOURCES['meadin']['link'].fullmatch(url):
         raise ValueError('Unapproved fetch URL')
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
@@ -211,7 +220,14 @@ def live(source, known=(), now=None, fetch=get, sleep=time.sleep):
     if not robots.can_fetch(AGENT, spec['page']):
         raise ValueError('Robots deny')
     raw = fetch(spec['page'])
-    fresh = [r for r in extract(source, raw, now) if r['source_url'] not in known]  # stored ones are not reopened
+    found = extract(source, raw, now)
+    for url in spec.get('more', ()):
+        sleep(BYLINE_PAUSE)
+        try:
+            found += [r for r in extract(source, fetch(url), now) if r['id'] not in {f['id'] for f in found}]
+        except (OSError, ValueError, ET.ParseError):
+            break  # keep what the first page gave
+    fresh = [r for r in found if r['source_url'] not in known]  # stored ones are not reopened
     return editorial_only(source, fresh, fetch, sleep=sleep), hashlib.sha256(raw).hexdigest()
 
 
