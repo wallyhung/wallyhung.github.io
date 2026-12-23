@@ -59,17 +59,43 @@ asked = []
 def fetch(url):
     asked.append(url)
     return b'User-agent: *\nDisallow: /' if url.endswith('robots.txt') else page
-try: m.live('meadin', now, fetch); ok(False, 'robots ignored')
+try: m.live('meadin', (), now, fetch); ok(False, 'robots ignored')
 except ValueError: ok(asked == [m.SOURCES['meadin']['robots']], 'robots deny stops the read')
 try: m.get('https://www.meadin.com/other'); ok(False, 'unapproved url')
 except ValueError: ok(True, 'unapproved url refused')
+
+blocked = next(iter(m.BLOCKED))
+ok(m.extract('meadin', meadin((blocked, '撤下过的酒店消息不再收录', '2026-12-23 08:00:00')), now) == [], 'taken-down article stays off')
+
+# A company's own release carries the company's name and is left out.
+def article(author):
+    return ('<div class="author-time">\n <span>%s   ·   </span><span></span>' % author).encode()
+authors = {'300001': '迈点网', '300008': '某酒店集团'}
+def site(url):
+    if url.endswith('robots.txt'): return b'User-agent: *\nAllow: /'
+    if url == m.SOURCES['meadin']['page']: return page
+    return article(authors[url.split('/')[-1][:-5]])
+quiet = lambda s: None
+waits = []
+ok([r['id'] for r in m.live('meadin', (), now, site, waits.append)[0]] == ['meadin-300001'], 'only the editorial byline')
+ok(waits == [m.BYLINE_PAUSE], 'pauses between article reads')
+opened = []
+def count_site(url):
+    opened.append(url); return site(url)
+ok(m.live('meadin', {'https://www.meadin.com/jd/300001.html'}, now, count_site, quiet)[0] == [] and not any('300001' in u for u in opened), 'stored article not reopened')
+try: m.live('meadin', (), now, lambda u: site(u) if u.endswith(('robots.txt', '/jd/')) else b'<html></html>', quiet); ok(False, 'no byline accepted')
+except ValueError: ok(True, 'missing byline everywhere is reported')
+def flaky(url):
+    if url.endswith('300001.html'): raise OSError('down')
+    return site(url)
+ok(m.live('meadin', (), now, flaky, quiet)[0] == [], 'unread or company article left out')
 
 # In the daily transaction one source failing leaves the other and the existing records untouched.
 def boom(*a, **k): raise OSError('down')
 others = dict(news_provider=boom, regional_provider=boom, nbs_provider=boom, trip_provider=boom,
               prnasia_provider=boom, price_provider=boom, sec_provider=boom)
 baseline = json.loads((ROOT / 'content' / 'articles.json').read_text(encoding='utf-8'))
-def provider(source):
+def provider(source, known):
     if source == 'pinchain': raise OSError('down')
     stamp = (datetime.now(timezone.utc) - timedelta(hours=2)).astimezone(m.BEIJING)
     return [m.candidate('meadin', 'https://www.meadin.com/jd/399999.html', '测试用酒店入住率数据消息', stamp.isoformat(timespec='seconds'))], 'x'

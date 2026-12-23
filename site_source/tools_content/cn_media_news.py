@@ -2,9 +2,10 @@
 
 No article text, lead, image or translation is copied, and no model or paid service is used.
 Meadin: hotel channel list page. Pinchain: public feed; its pages ask for attribution when reused.
-Company promotion (awards, grand openings, events, offers) is dropped by the headline rules below.
+Meadin also publishes companies' own releases under the company's name, so an article is taken only
+when its byline is Meadin itself. Headline wording then drops the usual promotion.
 """
-import hashlib, html, re, urllib.request, urllib.robotparser, xml.etree.ElementTree as ET
+import hashlib, html, re, time, urllib.request, urllib.robotparser, xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
 from content_support import validate, fingerprint, title_key
@@ -14,6 +15,11 @@ AGENT = 'OrientalHorizonPublicData/1.0 (+https://orientalhorizon.com.cn/)'
 BEIJING = timezone(timedelta(hours=8))
 MAX_AGE = timedelta(days=7)
 PER_DAY = 8  # per source and publication day
+# Taken down by an editorial decision: never listed again.
+BLOCKED = {'https://www.meadin.com/jd/305889.html'}  # a staff piece praising one hotel company
+BYLINE_SECONDS = 60  # total time for reading bylines in one run
+BYLINE_READS = 12    # articles opened in one run, at most
+BYLINE_PAUSE = 2     # seconds between two of them: the site blocks rapid requests
 APPROVAL = 'automatic_cn_trade_media_headline_v1'
 IMPACT = '本条只收录标题与原文链接，未做解读；是否影响您的酒店，请结合原文和本店情况判断。'
 
@@ -23,6 +29,7 @@ SOURCES = {
         'page': 'https://www.meadin.com/jd/',
         'robots': 'https://www.meadin.com/robots.txt',
         'link': re.compile(r'https://www\.meadin\.com/jd/(\d{5,9})\.html'),
+        'editorial': '迈点网',  # byline required
     },
     'pinchain': {
         'name': '品橙旅游',
@@ -42,7 +49,7 @@ PROMOTION = re.compile(r'荣获|荣膺|荣登|荣耀|获评|斩获|喜获|摘得
                        r'|携手|强强联合|战略合作|共铸|共筑|共绘|助力|助推|绽放|耀世|焕启|献礼|钜献|首秀|新地标|新体验|新篇章'
                        r'|受邀|圆满|亮相|主题分享|成功举办|成功召开|盛会|峰会|论坛|年会|大会|晚宴'
                        r'|招商|招募|优惠|特惠|折扣|套餐|下午茶|礼包|抽奖|福利|限时'
-                       r'|最具|夯实|勾勒|品鉴会|发布会|创未来|共舞|稳拓|重塑|领航|领跑|深耕')
+                       r'|最具|夯实|勾勒|品鉴会|发布会|创未来|共舞|稳拓|重塑|领航|领跑|深耕|短片|代言|大使')
 
 # Used only when the site's general keywords give no theme. First match wins.
 THEMES = [
@@ -135,7 +142,7 @@ def extract(source, raw, now):
         raise ValueError('Response too large')
     out, seen = [], set()
     for url, title, date in PARSERS[source](raw):
-        if url in seen or date > now or now - date > MAX_AGE:
+        if url in seen or url in BLOCKED or date > now or now - date > MAX_AGE:
             continue
         seen.add(url)
         try:
@@ -152,8 +159,38 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
+def byline(raw):
+    """The author shown beside the date on a Meadin article; '' when the page has none."""
+    found = re.search(r'class="author-time">\s*<span>(.*?)</span>', raw.decode('utf-8', 'replace'), re.S)
+    return clean(re.sub(r'<[^>]+>', '', found[1])).split('·')[0].strip() if found else ''
+
+
+def editorial_only(source, records, fetch, clock=time.monotonic, sleep=time.sleep):
+    """Keep the source's own articles. Anything unread or unrecognised is left out."""
+    wanted = SOURCES[source].get('editorial')
+    if not wanted:
+        return records
+    deadline, kept, read = clock() + BYLINE_SECONDS, [], 0
+    for number, record in enumerate(records[:BYLINE_READS]):
+        if number:
+            sleep(BYLINE_PAUSE)
+        if clock() >= deadline:
+            break
+        try:
+            author = byline(fetch(record['source_url']))
+        except (OSError, ValueError):
+            continue
+        read += bool(author)
+        if author == wanted:
+            kept.append(record)
+    if records and not read:
+        raise ValueError('No byline found on any article: page format changed')
+    return kept
+
+
 def get(url, limit=4_000_000):
-    if url not in {s[k] for s in SOURCES.values() for k in ('page', 'robots')}:
+    pages = {s[k] for s in SOURCES.values() for k in ('page', 'robots')}
+    if url not in pages and not SOURCES['meadin']['link'].fullmatch(url):
         raise ValueError('Unapproved fetch URL')
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
     with opener.open(urllib.request.Request(url, headers={'User-Agent': AGENT}), timeout=20) as response:
@@ -163,7 +200,7 @@ def get(url, limit=4_000_000):
         return raw
 
 
-def live(source, now=None, fetch=get):
+def live(source, known=(), now=None, fetch=get, sleep=time.sleep):
     now = now or datetime.now(timezone.utc)
     spec = SOURCES[source]
     robots = urllib.robotparser.RobotFileParser()
@@ -171,7 +208,8 @@ def live(source, now=None, fetch=get):
     if not robots.can_fetch(AGENT, spec['page']):
         raise ValueError('Robots deny')
     raw = fetch(spec['page'])
-    return extract(source, raw, now), hashlib.sha256(raw).hexdigest()
+    fresh = [r for r in extract(source, raw, now) if r['source_url'] not in known]  # stored ones are not reopened
+    return editorial_only(source, fresh, fetch, sleep=sleep), hashlib.sha256(raw).hexdigest()
 
 
 def merge(existing, incoming, now=None):

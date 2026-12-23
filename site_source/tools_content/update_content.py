@@ -119,7 +119,7 @@ def transaction(existing,enable_news,enable_podcast,news_provider=read_source,po
             log['prnasia_hotel']={'status':'skipped','reason':type(e).__name__+': '+str(e)[:150]}
         for source in CN_MEDIA:
             try:
-                candidates,sha=cn_media_provider(source); rows,mode=cn_media_merge(rows,candidates)
+                candidates,sha=cn_media_provider(source,{r.get('source_url') for r in rows}); rows,mode=cn_media_merge(rows,candidates)
                 log['cn_media_'+source]={'status':mode,'source_sha256':sha}
             except Exception as e:
                 log['cn_media_'+source]={'status':'skipped','reason':type(e).__name__+': '+str(e)[:150]}
