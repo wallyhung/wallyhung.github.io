@@ -105,17 +105,17 @@ def _consulting(ctx):
             ('3', 'Agree the plan', ['What we deliver, in what form, and the follow-up']),
             ('4', 'Deliver', ['Reports, diagnostics or hands-on support, as agreed']),
         ]) + '<p class="ohx-note">Scope and fees are agreed after a first conversation.</p>', alt=True, sid='how') \
-        + _section('A past case from our founder', (
+        + _section('What we have done', (
             '<div class="ohx-biz">'
             '<article class="ohx-card"><span class="ohx-n">Case</span><h3>A four-star hotel in a third-tier Chinese city: from loss to profit in one year</h3>'
             '<ul class="ohx-kw"><li>Annual profit: about RMB &minus;1.8 million before, about RMB +2.0 million after (a swing of about RMB 3.8 million)</li>'
             '<li>Online: OTA ranking went from behind its competitive set to among the top</li>'
             '<li>Offline: corporate and meeting clients, many unattended for years, were won back one by one with added sales staff</li>'
             '<li>Cost: fewer roles and merged departments (staff down by half), and even small purchases compared item by item</li></ul></article></div>'
-            '<p class="ohx-note">This is our founder&#39;s earlier experience leading a hotel management team. It is a hotel operations case, '
-            'not a result of our AI tools, and not a result of Oriental Horizon as a company. The hotel is not named, to protect its confidentiality. '
+            '<p class="ohx-note">Our company took over this hotel, with our founder leading the team. The result came from work on online channels, clients and costs, '
+            'not from our AI tools. The hotel is not named, to protect its confidentiality. '
             'Our point: a hotel losing money often does not lack guests; price, channels and costs were not being managed.</p>'),
-            alt=False) \
+            alt=False, sid='case') \
         + _talk_strip(ctx) + '</main>'
     return ('Consulting for Hotels | Oriental Horizon',
             'Practical hotel consulting on pricing, channels, sales and profit: diagnostics, team training and ongoing support.', body, 'consult')
@@ -389,8 +389,10 @@ def _news(ctx):
 
 def _about(ctx):
     body = '<main id="main">' + _hero(
-        'About Oriental Horizon',
-        'We help small and mid-size hotels and B&amp;Bs use professional tools to price right, find more guests and keep more profit.', ctas=False) \
+        'About Oriental Horizon Hospitality',
+        'Oriental Horizon Hospitality helps hotels win more business with AI, through four services: AI tools, AI training, hands-on coaching and consulting. '
+        'Many hotels have no revenue manager, no sales team and no marketing team. Our AI tools are built to take on that work, and we train hotel teams to use AI themselves. '
+        'We work with independent hotels, guesthouses and hotel groups of any size.', ctas=False) \
         + _section('Our founder', '<div class="oh-team-grid"><article class="oh-person oh-person-photo">'
                    '<img class="oh-person-img" src="/assets/img/team/zhang-ludan.webp" alt="Portrait of Ludan Zhang, founder of Oriental Horizon" width="360" height="450" loading="lazy">'
                    '<div class="oh-person-info"><div class="oh-person-hd"><span class="oh-person-role">Founder &middot; CEO</span><h3>Ludan Zhang</h3></div>'
@@ -403,6 +405,8 @@ def _about(ctx):
                    '<span>Has worked with 30+ hotels, from first-tier to third-tier cities in China and in Southeast Asia</span>'
                    '</div><p class="oh-person-focus"><b>Focus: </b>Revenue management, pricing, channels and sales, business diagnosis</p></div>'
                    '</article></div>') \
+        + _section('What we have done', '<p class="oh-lead">We took over a four-star hotel in a tier-3 city in China, with our founder leading the team, and turned an annual loss of about '
+                   'RMB 1.8 million into a profit of about RMB 2 million the following year. <a href="/en/consulting/#case">See the case</a></p>') \
         + '<section class="oh-section alt" id="contact"><div class="wrap"><div class="oh-sec-head"><h2>Contact</h2></div>' \
           '<p class="oh-lead">Tell us about your hotel. Use any of these.</p>' \
           '<div class="ohx-biz">' \
@@ -410,8 +414,8 @@ def _about(ctx):
           '<article class="ohx-card"><h3>WhatsApp</h3><p><a href="%(whatsapp_link)s" target="_blank" rel="noopener">%(whatsapp)s</a></p></article>' \
           '<article class="ohx-card"><h3>LinkedIn</h3><p><a href="%(linkedin)s" target="_blank" rel="noopener">linkedin.com/in/ludan-zhang54</a></p></article>' \
           '</div></div></section></main>' % ctx
-    return ('About Oriental Horizon | Hotel AI, Training and Consulting',
-            'Oriental Horizon: hotel pricing, channel and sales expertise from international hotel groups, applied with AI. Contact us.', body, 'about')
+    return ('About Us | Oriental Horizon Hospitality',
+            'Oriental Horizon Hospitality helps hotels win more business with AI: AI tools, AI training, hands-on coaching and consulting. Our founder, our work and how to reach us.', body, 'about')
 
 
 _PAGES = {
@@ -426,21 +430,10 @@ _PAGES = {
 
 
 def _home(ctx):
-    """Existing English home content (frag/en.html); only its internal links are pointed to English pages."""
+    """English home content (frag/en.html), section by section the same as the Chinese home page."""
     body = open(os.path.join(ctx['frag_dir'], 'en.html'), encoding='utf-8').read()
-    body = (body.replace('href="/about/"', 'href="/en/about/"')
-                .replace('href="/consult/"', 'href="/en/consulting/"')
-                .replace('See case studies &rarr;', 'How we work &rarr;').replace('See case studies →', 'How we work →')
-                .replace('Past hotel management cases are shown on the consulting and about pages.', 'Read how we work on the consulting page.')
-                .replace('<h3>Hotel smart pricing system (RMS)</h3>', '<h3>Hotel smart pricing system (RMS) <small>(in development)</small></h3>')
-                )
-    cta = ('<div class="oh-hero-cta"><a class="primary-action" href="/en/consulting/">Talk to us</a>'
-           '<a class="outline-action" href="/en/news/">Read the news</a></div>')
-    hero_end = 'Smart pricing</li></ul>'
-    assert hero_end in body
-    body = body.replace(hero_end, 'Smart pricing <small>(in development)</small></li></ul>' + cta, 1)
-    return ('Oriental Horizon | Hotel AI, training and consulting',
-            'Oriental Horizon helps hotels use AI in pricing, distribution, reviews and sales, with diagnostics, training and hands-on support.', body, 'home')
+    return ('Oriental Horizon Hospitality | AI tools, training, coaching and consulting for hotels',
+            'Oriental Horizon Hospitality helps hotels win more business with AI: AI tools, AI training, hands-on coaching and consulting for hotels of any size.', body, 'home')
 
 
 # ---------------------------------------------------------------- member pages (English): email + password
@@ -536,7 +529,7 @@ _REG_BD = '''
 <form action="https://buttondown.com/api/emails/embed-subscribe/%(user)s" method="post">
   <div class="auth-row"><label for="bd-email">Email</label><input id="bd-email" name="email" type="email" maxlength="100" autocomplete="email" required></div>
   <div class="auth-tip" style="text-align:left;margin:0 0 12px">
-    <p style="margin:0 0 8px"><b>Before you subscribe.</b> Beijing Oriental Horizon Hotel Service Co., Ltd. (北京新视野酒店服务有限责任公司) collects your email address to send you this newsletter. The form sends it to Buttondown, LLC (1210 E. Cary St. #300-7, Richmond, VA 23219, USA), which stores it in the United States, outside China, and also records the time, your IP address and the page you came from. You can unsubscribe at any time, or ask us to see, correct or delete your details at <a href="mailto:%(email)s">%(email)s</a>.</p>
+    <p style="margin:0 0 8px"><b>Before you subscribe.</b> Oriental Horizon Hospitality (北京新视野酒店服务有限责任公司) collects your email address to send you this newsletter. The form sends it to Buttondown, LLC (1210 E. Cary St. #300-7, Richmond, VA 23219, USA), which stores it in the United States, outside China, and also records the time, your IP address and the page you came from. You can unsubscribe at any time, or ask us to see, correct or delete your details at <a href="mailto:%(email)s">%(email)s</a>.</p>
     <p lang="zh-CN" style="margin:0">中文说明：北京新视野酒店服务有限责任公司收集您的邮箱地址，用于发送邮件简报。邮箱提交后由美国公司 Buttondown, LLC（地址见上）处理并存放在美国（中国境外），同时记录提交时间、IP 地址和来源页面。您可以随时退订，也可以发邮件到 %(email)s 要求查阅、更正或删除。</p>
   </div>
   <label class="auth-tip" style="display:flex;gap:8px;align-items:flex-start;text-align:left;margin:0 0 12px"><input type="checkbox" required style="width:auto;margin-top:3px"><span>I agree that my email address is sent to and stored by Buttondown in the United States for this newsletter. <span lang="zh-CN">我单独同意将邮箱地址提供给境外的 Buttondown，用于发送邮件简报。</span></span></label>
@@ -565,7 +558,7 @@ _PRIVACY_BODY = '''
 <h1>Privacy Policy</h1>
 <p><small>Last updated: December 2026. This is an English summary for visitors of the English site. It covers what we do today, and we will update it when that changes.</small></p>
 <h2>Who we are</h2>
-<p>Beijing Oriental Horizon Hotel Service Co., Ltd. (&ldquo;Oriental Horizon&rdquo;), Beijing, China. Contact: <a href="mailto:%(email)s">%(email)s</a>.</p>
+<p>Oriental Horizon Hospitality (<span lang="zh-CN">北京新视野酒店服务有限责任公司</span>, &ldquo;Oriental Horizon&rdquo;). Contact: <a href="mailto:%(email)s">%(email)s</a>.</p>
 %(collect)s<h2>What we use it for</h2>
 <p>We use %(what)s only to send you our newsletter (hotel business news, insights and new AI skills and lessons) and to answer you if you write to us. We do not sell your details and we do not share them with other companies for their own marketing.</p>
 %(keep)s<h2>Cookies and tracking</h2>
