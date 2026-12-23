@@ -213,10 +213,13 @@ ok(len(asked) == 2, 'rules and one page only')
 
 # permission register: only confirmed or owner-accepted sources add anything
 ok(set(rights.RIGHTS) == set(m.SOURCES) | set(e.SOURCES), 'every source has a recorded basis')
-ok([s for s in rights.RIGHTS if rights.may_add(s)] == ['htn'], 'only the confirmed source adds')
+ok(all(rights.may_add(s) for s in rights.RIGHTS), 'confirmed or accepted by the owner')
+ok(all(rights.RIGHTS[s][0] == 'unconfirmed' for s in rights.OWNER_ACCEPTS), 'the record still says which were not confirmed')
+accepted, rights.OWNER_ACCEPTS = rights.OWNER_ACCEPTS, frozenset()
 del asked[:]
 result = m.collect((), now, m.Polite(throttled, quiet))
-ok(all('paused' in entry for entry in result.values()) and not asked, 'paused sources are not even requested')
+ok(all('paused' in entry for entry in result.values()) and not asked, 'a source not accepted is not even requested')
+rights.OWNER_ACCEPTS = accepted
 for name in ('daily-content.yml', 'en-news-daily.yml'):
     flow = (ROOT.parent / '.github' / 'workflows' / name)
     if flow.exists():

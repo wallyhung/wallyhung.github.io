@@ -16,7 +16,7 @@ jobs:
     env:
       SOURCE_HOSTS: ec.europa.eu data.gov.sg tablebuilder.singstat.gov.sg www.tourism.gov.hk www.stats.gov.cn data.sec.gov www.sec.gov www.meadin.com www.pinchain.com www.btiii.com hoteltechnologynews.com www.hospitalitynet.org www.ximalaya.com
       OH_FORCE_ENGLISH: '1'
-      # Exercise every reader here, where nothing is published. The step below checks the real setting.
+      # The step below runs without this, as production does.
       OH_TEST_ALL_SOURCES: '1'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -68,7 +68,7 @@ jobs:
           print('second run changed nothing')
           PY
 
-      - name: As it would run in production, unconfirmed sources are not requested
+      - name: As it would run in production, every listed source is read
         run: |
           set -euo pipefail
           work="$RUNNER_TEMP/real"; mkdir -p "$work"; git archive HEAD | tar -x -C "$work"
@@ -81,9 +81,7 @@ jobs:
           s = json.load(open(os.environ['RUNNER_TEMP'] + '/real.json', encoding='utf-8-sig'))['sources']
           for name, entry in s.items():
               print(name, entry.get('status'), str(entry.get('reason', ''))[:100], entry.get('degraded', ''))
-          paused = sorted(k for k, e in s.items() if e.get('status') == 'paused')
-          assert paused == sorted(['cn_media_meadin', 'cn_media_meadin-zl', 'cn_media_meadin-gyl', 'cn_media_meadin-report',
-                                   'cn_media_pinchain', 'cn_media_jinlv', 'hnet_original']), paused
+          assert not [k for k, e in s.items() if e.get('status') == 'paused'], 'an accepted source is paused'
           PY
 
       - name: One source unreachable
