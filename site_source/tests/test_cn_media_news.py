@@ -113,6 +113,7 @@ ok([r['id'] for r in m.extract('jinlv', feed, now)] == ['jinlv-13952'], 'Jinlv f
 ok(not m.acceptable('酒店名人堂新增3位功勋'), 'industry event notices left out')
 
 ok(not m.acceptable('君亭酒店旗下三亚朗廷上半年净利润157万'), 'subsidiary figures left out')
+ok(not m.acceptable('泉州木棉花凯悦尚选酒店揭牌'), 'ribbon-cutting notices left out')
 ok(not m.acceptable('芝麻分800以上用户在飞猪购票:1小时内免费改'), 'ticket news from a platform left out')
 ok(m.acceptable('美团跨年异地酒店预订增17%'), 'platform hotel news kept')
 for one, two in (('“同程好住”打造场景化住宿体系,优化特色住宿供给', '同程好住落地六大主题房型，存量客房轻改造切入细分赛道'),
