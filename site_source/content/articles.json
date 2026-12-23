@@ -3409,5 +3409,30 @@
     },
     "theme": "AI与酒店技术",
     "approval_basis": "automatic_cn_trade_media_headline_v1"
+  },
+  {
+    "id": "htn-2026-12-02-why-hotel-experiences-stall-at-the-booking-button",
+    "kind": "news",
+    "title": "酒店卖体验活动，为什么总卡在“预订”按钮这一步",
+    "summary": "Hotel Technology News 2026-12-02 的英文报道，原题：Why Hotel Experiences Stall at the Booking Button。中文标题为本站翻译，全文请到原网站阅读（英文）。",
+    "card_summary": "英文报道，中文标题为本站翻译。",
+    "impact": "本条只收录标题与原文链接，未做解读；是否影响您的酒店，请结合原文和本店情况判断。",
+    "source_name": "Hotel Technology News",
+    "source_url": "https://hoteltechnologynews.com/2026/12/why-hotel-experiences-stall-at-the-booking-button/",
+    "category": "销售与营销",
+    "theme": "销售与营销",
+    "published_at": "2026-12-02T00:00:00+00:00",
+    "original_date_type": "publisher_date",
+    "status": "published",
+    "public_approved": true,
+    "source_verified": true,
+    "source_id": "htn_title_zh",
+    "rights_url": "https://hoteltechnologynews.com/",
+    "approval_basis": "hand_translated_headline_v1",
+    "facts": {
+      "headline": "Why Hotel Experiences Stall at the Booking Button",
+      "publication": "2026-12-02",
+      "source": "htn"
+    }
   }
 ]
