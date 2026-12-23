@@ -228,6 +228,7 @@ a.oh-panel.oh-entry p{margin:0 0 10px;font-size:14px;line-height:1.7;color:var(-
 
 /* ---------- 第五轮：首页三个板块 ---------- */
 .ohx-biz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ohx-biz.ohx-biz4{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ohx-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px 22px 20px;position:relative;min-width:0}
 .ohx-card .ohx-n{display:block;font-size:13px;font-weight:700;color:var(--gold-dark);letter-spacing:.12em;margin-bottom:10px}
 .ohx-card h3{font-size:19px;line-height:1.45;margin:0 0 8px}
@@ -241,7 +242,7 @@ a.oh-panel.oh-entry p{margin:0 0 10px;font-size:14px;line-height:1.7;color:var(-
 .ohx-links a{font-size:15px;font-weight:700;color:var(--gold-dark);text-decoration:none}
 .ohx-links a:hover{text-decoration:underline}
 @media(max-width:900px){
-  .ohx-biz{grid-template-columns:1fr}
+  .ohx-biz,.ohx-biz.ohx-biz4{grid-template-columns:1fr}
   .ohx-stats{grid-template-columns:1fr}
   .ohx-card{padding:18px}
 }
