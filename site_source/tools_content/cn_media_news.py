@@ -2,8 +2,9 @@
 
 No article text, lead, image or translation is copied, and no model or paid service is used.
 Meadin: hotel channel list page. Pinchain: public feed; its pages ask for attribution when reused.
-Meadin also publishes companies' own releases under the company's name, so an article is taken only
-when its byline is Meadin itself. Headline wording then drops the usual promotion.
+Meadin also publishes companies' own releases and brand features, so an article is taken only when it
+is its newsdesk's: bylined Meadin with no writer, or with the newsflash writer. Headline wording then drops
+promotion, including single openings and signings.
 """
 import hashlib, html, re, time, urllib.request, urllib.robotparser, xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
@@ -29,7 +30,7 @@ SOURCES = {
         'page': 'https://www.meadin.com/jd/',
         'robots': 'https://www.meadin.com/robots.txt',
         'link': re.compile(r'https://www\.meadin\.com/jd/(\d{5,9})\.html'),
-        'editorial': '迈点网',  # byline required
+        'editorial': ('迈点网', '迈点网·小点'),  # byline required: the newsdesk only
     },
     'pinchain': {
         'name': '品橙旅游',
@@ -49,7 +50,8 @@ PROMOTION = re.compile(r'荣获|荣膺|荣登|荣耀|获评|斩获|喜获|摘得
                        r'|携手|强强联合|战略合作|共铸|共筑|共绘|助力|助推|绽放|耀世|焕启|献礼|钜献|首秀|新地标|新体验|新篇章'
                        r'|受邀|圆满|亮相|主题分享|成功举办|成功召开|盛会|峰会|论坛|年会|大会|晚宴'
                        r'|招商|招募|优惠|特惠|折扣|套餐|下午茶|礼包|抽奖|福利|限时'
-                       r'|最具|夯实|勾勒|品鉴会|发布会|创未来|共舞|稳拓|重塑|领航|领跑|深耕|短片|代言|大使')
+                       r'|最具|夯实|勾勒|品鉴会|发布会|创未来|共舞|稳拓|重塑|领航|领跑|深耕|短片|代言|大使'
+                       r'|开业|开幕|签约|落户|进驻')
 
 # Used only when the site's general keywords give no theme. First match wins.
 THEMES = [
@@ -160,9 +162,10 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def byline(raw):
-    """The author shown beside the date on a Meadin article; '' when the page has none."""
-    found = re.search(r'class="author-time">\s*<span>(.*?)</span>', raw.decode('utf-8', 'replace'), re.S)
-    return clean(re.sub(r'<[^>]+>', '', found[1])).split('·')[0].strip() if found else ''
+    """Publisher and writer shown before the date on a Meadin article; '' when the page has none."""
+    found = re.search(r'class="author-time">(.{0,600}?)\d{4}-\d\d-\d\d \d\d:\d\d', raw.decode('utf-8', 'replace'), re.S)
+    parts = clean(re.sub(r'<[^>]+>', ' ', found[1])).split('·') if found else []
+    return '·'.join(p.strip() for p in parts if p.strip())
 
 
 def editorial_only(source, records, fetch, clock=time.monotonic, sleep=time.sleep):
@@ -181,7 +184,7 @@ def editorial_only(source, records, fetch, clock=time.monotonic, sleep=time.slee
         except (OSError, ValueError):
             continue
         read += bool(author)
-        if author == wanted:
+        if author in wanted:
             kept.append(record)
     if records and not read:
         raise ValueError('No byline found on any article: page format changed')

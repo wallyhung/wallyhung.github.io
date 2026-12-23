@@ -68,8 +68,11 @@ blocked = next(iter(m.BLOCKED))
 ok(m.extract('meadin', meadin((blocked, '撤下过的酒店消息不再收录', '2026-12-23 08:00:00')), now) == [], 'taken-down article stays off')
 
 # A company's own release carries the company's name and is left out.
-def article(author):
-    return ('<div class="author-time">\n <span>%s   ·   </span><span></span>' % author).encode()
+def article(author, writer=''):
+    return ('<div class="author-time">\n <span>%s   ·   </span><span>%s</span><span>2026-12-23 08:35:04</span>' % (author, writer)).encode()
+ok([m.byline(article('迈点网', w)) for w in ('', '小点   ·   ', '王丹丹   ·   ')] == ['迈点网', '迈点网·小点', '迈点网·王丹丹'], 'publisher and writer read')
+ok(m.byline(article('迈点网', '王丹丹   ·   ')) not in m.SOURCES['meadin']['editorial'], 'a feature writer is not the newsdesk')
+ok(not any(m.acceptable(t) for t in ('岳阳某温德姆酒店开业', '某五星酒店签约陕西榆林')), 'single openings and signings left out')
 authors = {'300001': '迈点网', '300008': '某酒店集团'}
 def site(url):
     if url.endswith('robots.txt'): return b'User-agent: *\nAllow: /'
