@@ -214,6 +214,36 @@ ok(e.collect({r['source_url'] for r in once}, now, m.Polite(english_site, quiet)
 denied = lambda url: b'User-agent: *\nDisallow: /' if url.endswith('robots.txt') else htn_feed(1)
 ok('Robots deny' in e.collect((), now, m.Polite(denied, quiet))['htn']['error'], 'english source obeys robots')
 
+# ---- P04: the one door every module uses
+import io, urllib.request
+import robots_gate as g
+def rules(body=None, code=None):
+    def read(address):
+        if code:
+            raise urllib.error.HTTPError(address, code, 'x', {}, io.BytesIO())
+        return body
+    g._rules.clear()
+    g._read = read
+def refused_by_gate(address):
+    try:
+        g.require(address)
+    except urllib.error.URLError as error:
+        return str(error.reason)
+    return ''
+ok(urllib.request.OpenerDirector.open is g._checked_open, 'installed by the update script')
+rules(b'User-agent: *\nDisallow: /private/')
+ok('disallows' in refused_by_gate('https://example.org/private/a'), 'denied path is not requested')
+ok(refused_by_gate('https://example.org/public/a') == '', 'allowed path passes')
+try:
+    urllib.request.build_opener().open('https://example.org/private/a')
+    ok(False, 'the opener itself refuses')
+except urllib.error.URLError as error:
+    ok('disallows' in str(error.reason), 'the opener itself refuses')
+rules(code=404)
+ok(refused_by_gate('https://example.org/private/a') == '', 'no rules file, no rules')
+rules(code=503)
+ok('unreadable' in refused_by_gate('https://example.org/a'), 'server error: fail closed')
+
 # ---- P08: alerts
 state, alerts = {}, []
 for day in ('d1', 'd2', 'd2'):

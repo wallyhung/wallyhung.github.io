@@ -15,6 +15,8 @@ from eurostat_price_news import live as price_live, merge as price_merge
 from sec_news import merge as sec_merge
 from cn_media_news import SOURCES as CN_MEDIA, collect as cn_media_collect, merge as cn_media_merge
 import en_original_news
+import robots_gate
+robots_gate.install()  # covers every source module here; the isolated SEC process checks in sec_news.py
 from themes import assign_themes
 from autonomous_podcast import FEED, permitted, get, extract as podcast_extract
 
