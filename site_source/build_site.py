@@ -556,7 +556,7 @@ def news_page():
         # 「来自X，点开查看原文链接」这类套话不在列表里重复
         note = ''
         if intro == '英文报道，中文标题为本站翻译。':
-            intro, note = '', ' · 英文原文，标题为本站翻译'
+            intro, note = '', ' · 英文原文'
         elif _re.fullmatch(r'来自.{1,12}，点开查看原文链接。', intro):
             intro = ''
         summary = '<p class="oh-nrow-sum">%s</p>' % art(intro) if intro else ''
@@ -568,7 +568,8 @@ def news_page():
 <h2 class="oh-nrow-t">%s</h2>
 %s<p class="oh-nrow-meta">%s%s</p>
 </div>
-</a>''' % (art(theme), i, d[5:], d[:4], art(label), art(t), summary, art(src), note)
+<img class="oh-nrow-img" src="/assets/img/news/photos/%s.webp" alt="" loading="lazy">
+</a>''' % (art(theme), i, d[5:], d[:4], art(label), art(t), summary, art(src), note, NEWS_PHOTO[i])
     cats, total = theme_nav(RECORDS, 'news', NEWS_THEMES, art, 'newsCats')
     body = '''
 <main id="main" class="oh-page"><div class="wrap">
@@ -589,24 +590,42 @@ def news_page():
 # 卡片摘要：每条重新提炼成一句完整短句（不截断原文，不堆砌）
 NEWS_SUMMARY = {r['id']: r.get('card_summary', r['summary']) for r in RECORDS if r['kind']=='news'}
 
-# 按现在的主题分类配图（旧分类名对不上会让所有条目都落到同一张 AI 图）
-NEWS_COVER = {
-    'ai': ('/assets/img/news/cover-ai.webp', '酒店大堂与人工智能数据可视化主题插画'),
-    'acquire': ('/assets/img/news/cover-acquire.webp', '手机订房与直订动线主题插画'),
-    'distribution': ('/assets/img/news/cover-distribution.webp', '多渠道汇聚到酒店的分销主题插画'),
-    'pricing': ('/assets/img/news/cover-pricing.webp', '酒店价格走势与日历主题插画'),
-    'efficiency': ('/assets/img/news/cover-efficiency.webp', '酒店流程与效率主题插画'),
+# 配图用本站已有的实拍照片；按主题挑，最近几条用过的不再用
+PHOTO_ALT = {
+    'door': '刷卡打开客房门', 'sign': '酒店招牌与休息区', 'pool': '度假酒店泳池', 'balcony': '海景露台',
+    'breakfast': '酒店早餐', 'office': '玻璃隔间办公室', 'glass': '玻璃幕墙大楼', 'city': '城市楼群',
+    'hamburg': '傍晚的运河街区', 'miami': '海滨城市全景', 'maldives': '海岛与沙滩', 'sunrise': '清晨湖面小船',
+    'map': '地图、护照与相机', 'trip': '带着行李看地图的旅客', 'gear': '出行装备', 'summer': '度假随身物品',
+    'backpack': '背包徒步的旅客', 'summit': '坐在山顶远眺', 'hat': '戴草帽的游客',
 }
-THEME_COVER = {
-    'AI与酒店技术': 'ai', '销售与营销': 'acquire', 'OTA与渠道分销': 'distribution',
-    '定价与收益管理': 'pricing', '市场需求与经营数据': 'pricing',
-    '成本与经营效率': 'efficiency', '酒店品牌与供给': 'acquire',
+THEME_PHOTOS = {
+    'AI与酒店技术': ['door', 'office', 'glass', 'gear', 'sign', 'city'],
+    '定价与收益管理': ['city', 'miami', 'hamburg', 'sign', 'door'],
+    'OTA与渠道分销': ['map', 'gear', 'trip', 'summer', 'backpack'],
+    '销售与营销': ['summit', 'hat', 'sunrise', 'summer', 'balcony'],
+    '市场需求与经营数据': ['miami', 'hamburg', 'maldives', 'city', 'backpack', 'summit'],
+    '酒店品牌与供给': ['sign', 'pool', 'balcony', 'maldives', 'glass'],
+    '成本与经营效率': ['breakfast', 'office', 'door', 'pool'],
 }
 
 
-def news_visual(label):
-    src, alt = NEWS_COVER[THEME_COVER.get(label, 'acquire')]
-    return '<img class="ncover-img" src="%s" alt="%s" loading="lazy">' % (src, art(alt))
+def assign_photos():
+    used, out = {}, {}
+    for n, row in enumerate(sorted(NEWS, key=lambda x: x[1])):
+        pool = THEME_PHOTOS.get(row[8], ['sunrise', 'hamburg', 'pool', 'balcony', 'sign', 'miami'])
+        pick = min(pool, key=lambda k: used.get(k, -99))
+        if n - used.get(pick, -99) < 8:
+            pick = min(PHOTO_ALT, key=lambda k: used.get(k, -99))
+        used[pick], out[row[0]] = n, pick
+    return out
+
+
+NEWS_PHOTO = assign_photos()
+
+
+def news_visual(item_id):
+    key = NEWS_PHOTO[item_id]
+    return '<img class="ncover-img" src="/assets/img/news/photos/%s.webp" alt="%s" loading="lazy">' % (key, art(PHOTO_ALT[key]))
 
 
 # 快讯列表：一行一条、按日期从新到旧，不会出现半行空格
@@ -617,11 +636,26 @@ NEWS_LIST_STYLE = '''<style>
 .oh-nrow-date{flex:0 0 72px;font-size:19px;font-weight:700;color:#14343A;line-height:1.3}
 .oh-nrow-date small{display:block;font-size:12px;font-weight:400;color:#98A5A0}
 .oh-nrow-main{flex:1;min-width:0}
+.oh-nrow-img{flex:0 0 160px;width:160px;height:96px;object-fit:cover;border-radius:6px;align-self:center}
 .oh-nrow-t{font-size:18px;line-height:1.5;margin:6px 0 0}
 .oh-nrow-sum{font-size:14px;line-height:1.7;color:var(--muted);margin:5px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .oh-nrow-meta{font-size:12px;color:#98A5A0;margin:6px 0 0}
-@media(max-width:600px){.oh-nrow{gap:12px;padding:14px 0}.oh-nrow-date{flex-basis:46px;font-size:15px}.oh-nrow-t{font-size:16px}}
+@media(max-width:600px){.oh-nrow{gap:12px;padding:14px 0}.oh-nrow-date{flex-basis:46px;font-size:15px}.oh-nrow-t{font-size:16px}.oh-nrow-img{flex-basis:84px;width:84px;height:64px}}
 </style>'''
+
+
+def article_notes(desc, rel):
+    """只放有内容的段落；「本站只列标题、未做解读」这类套话不逐页重复。"""
+    import re as _re
+    out = ''
+    original = _re.search(r'原题：(.+?)。中文标题为本站翻译', desc)
+    if original:
+        out += '<section class="oh-article-sec"><p>英文原题：%s（中文标题为本站翻译）</p></section>\n' % art(original.group(1))
+    elif '本站只列标题与原文链接' not in desc:
+        out += '<section class="oh-article-sec"><h2>内容摘要</h2><p>%s</p></section>\n' % art(desc)
+    if '未做解读' not in rel:
+        out += '<section class="oh-article-sec oh-article-impact"><h2>对酒店经营的影响</h2><p>%s</p></section>\n' % art(rel)
+    return out
 
 
 def news_detail_pages():
@@ -638,10 +672,8 @@ def news_detail_pages():
 <p class="oh-article-date">%s · 来源：%s</p>
 </div>
 %s
-<section class="oh-article-sec"><h2>内容摘要</h2><p>%s</p></section>
-<section class="oh-article-sec oh-article-impact"><h2>对酒店经营的影响</h2><p>%s</p></section>
-<section class="oh-article-sec"><h2>原文来源</h2><p>%s　<a href="%s" target="_blank" rel="noopener">阅读原文 →</a></p></section>
-</div></main>''' % (art(label), art(t), d, art(src), news_visual(label), art(desc), art(rel), art(src), u)
+%s<section class="oh-article-sec"><h2>原文来源</h2><p>%s　<a href="%s" target="_blank" rel="noopener">阅读原文 →</a></p></section>
+</div></main>''' % (art(label), art(t), d, art(src), news_visual(i), article_notes(desc, rel), art(src), u)
         body += RESTORE_THEME_JS
         page('news/%s/index.html' % i, t + '｜行业快讯｜新视野酒店服务',
              desc[:110], body, cur='news')
