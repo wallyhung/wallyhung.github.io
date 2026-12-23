@@ -1,9 +1,10 @@
 """Checks for the domestic and English-original sources. No network: every response is given here."""
-import json, sys, time, urllib.error
+import json, os, sys, time, urllib.error
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / 'tools_content'))
+os.environ.pop('OH_FORCE_ENGLISH', None)  # the schedule itself is under test here
 import cn_media_news as m
 import en_original_news as e
 import source_health as health
