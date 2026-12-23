@@ -3442,5 +3442,30 @@
       "publication": "2026-12-02",
       "source": "htn"
     }
+  },
+  {
+    "id": "meadin-zl-305272",
+    "kind": "news",
+    "title": "黄磊：早餐单房成本从26元降到21元，满意度反而做到100%",
+    "summary": "迈点网 2026-12-02 发布的专栏文章。本站只列标题与原文链接，内容请到原网站阅读。",
+    "card_summary": "来自迈点网，点开查看原文链接。",
+    "impact": "本条只收录标题与原文链接，未做解读；是否影响您的酒店，请结合原文和本店情况判断。",
+    "source_name": "迈点网",
+    "source_url": "https://www.meadin.com/zl/305272.html",
+    "category": "成本与经营效率",
+    "published_at": "2026-12-02T19:39:17+08:00",
+    "original_date_type": "publisher_datetime",
+    "status": "published",
+    "public_approved": true,
+    "source_verified": true,
+    "source_id": "cn_media_meadin-zl",
+    "rights_url": "https://www.meadin.com/zl/",
+    "facts": {
+      "headline": "黄磊：早餐单房成本从26元降到21元，满意度反而做到100%",
+      "publication": "2026-12-02T19:39:17+08:00",
+      "source": "meadin-zl"
+    },
+    "theme": "成本与经营效率",
+    "approval_basis": "automatic_cn_trade_media_headline_v1"
   }
 ]
