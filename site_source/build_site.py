@@ -238,6 +238,9 @@ def art(s):
 # 真实酒店 AI 资讯：标题、日期、摘要、与酒店经营的关系、原文链接
 RECORDS = load_records(Path(ROOT)/'content/articles.json', preview=os.environ.get('OH_PREVIEW')=='1')
 NEWS = news_tuples(RECORDS)
+# 撤下的快讯：记录和原网址保留（旧链接不失效），但不进列表、计数、推荐和 sitemap
+WITHDRAWN = {r['id'] for r in RECORDS if r['kind']=='news' and r.get('withdrawn')}
+LISTED = [r for r in RECORDS if not (r['kind']=='news' and r.get('withdrawn'))]
 
 # 技能目录：名称 + 一句简介（详情页另存）
 SKILLS = [
@@ -546,7 +549,7 @@ CAT_COLORS = {'酒店 AI': 'a', '营销获客': 'b', '酒店分销': 'c', '智�
 
 def news_page():
     items = ''
-    for i, d, t, desc, rel, u, s, cat, theme in sorted(NEWS, key=lambda x: x[1], reverse=True):
+    for i, d, t, desc, rel, u, s, cat, theme in sorted((n for n in NEWS if n[0] not in WITHDRAWN), key=lambda x: x[1], reverse=True):
         # 摘要取人工提炼的完整短句，不再从原文截断
         intro = NEWS_SUMMARY.get(i, desc.split('。')[0] + '。')
         src = s.split('（')[0].strip()
@@ -555,7 +558,7 @@ def news_page():
         label = theme or cat
         # 「来自X，点开查看原文链接」这类套话不在列表里重复
         note = ''
-        if intro == '英文报道，中文标题为本站翻译。':
+        if intro in ('英文报道，中文标题为本站翻译。', '英文原文报道。'):
             intro, note = '', ' · 英文原文'
         elif _re.fullmatch(r'来自.{1,12}，点开查看原文链接。', intro):
             intro = ''
@@ -570,7 +573,7 @@ def news_page():
 </div>
 <img class="oh-nrow-img" src="/assets/img/news/photos/%s.webp" alt="" loading="lazy">
 </a>''' % (art(theme), i, d[5:], d[:4], art(label), art(t), summary, art(src), note, NEWS_PHOTO[i])
-    cats, total = theme_nav(RECORDS, 'news', NEWS_THEMES, art, 'newsCats')
+    cats, total = theme_nav(LISTED, 'news', NEWS_THEMES, art, 'newsCats')
     body = '''
 <main id="main" class="oh-page"><div class="wrap">
 <h1>行业快讯</h1>
@@ -611,7 +614,7 @@ THEME_PHOTOS = {
 
 def assign_photos():
     used, out = {}, {}
-    for n, row in enumerate(sorted(NEWS, key=lambda x: x[1])):
+    for n, row in enumerate(NEWS):
         pool = THEME_PHOTOS.get(row[8], ['sunrise', 'hamburg', 'pool', 'balcony', 'sign', 'miami'])
         pick = min(pool, key=lambda k: used.get(k, -99))
         if n - used.get(pick, -99) < 8:
@@ -651,6 +654,8 @@ def article_notes(desc, rel):
     original = _re.search(r'原题：(.+?)。中文标题为本站翻译', desc)
     if original:
         out += '<section class="oh-article-sec"><p>英文原题：%s（中文标题为本站翻译）</p></section>\n' % art(original.group(1))
+    elif desc == '英文原文报道。':
+        out += '<section class="oh-article-sec"><p>本条为英文原文，标题照原样列出。</p></section>\n'
     elif '本站只列标题与原文链接' not in desc:
         out += '<section class="oh-article-sec"><h2>内容摘要</h2><p>%s</p></section>\n' % art(desc)
     if '未做解读' not in rel:
@@ -675,8 +680,12 @@ def news_detail_pages():
 %s<section class="oh-article-sec"><h2>原文来源</h2><p>%s　<a href="%s" target="_blank" rel="noopener">阅读原文 →</a></p></section>
 </div></main>''' % (art(label), art(t), d, art(src), news_visual(i), article_notes(desc, rel), art(src), u)
         body += RESTORE_THEME_JS
+        extra = {}
+        if i in WITHDRAWN:
+            body = body.replace('<div class="oh-article-head">', '<p class="oh-article-date">本条已从行业快讯列表撤下。</p>\n<div class="oh-article-head">')
+            extra['extra_head'] = '<meta name="robots" content="noindex">'
         page('news/%s/index.html' % i, t + '｜行业快讯｜新视野酒店服务',
-             desc[:110], body, cur='news')
+             desc[:110], body, cur='news', **extra)
 
 
 # ---------------- AI技能：目录 ----------------
@@ -1325,7 +1334,7 @@ def not_found_page():
 
 SITEMAP_URLS = list(dict.fromkeys(
     SITEMAP_URLS
-    + ['/news/'+r['id']+'/' for r in RECORDS if r['kind']=='news' and not r['id'].startswith('news-0')]
+    + ['/news/'+r['id']+'/' for r in LISTED if r['kind']=='news' and not r['id'].startswith('news-0')]
     + ['/podcast/'+r['id']+'/' for r in RECORDS if r['kind']=='insight']
 ))
 
@@ -1359,6 +1368,6 @@ contact_redirect()
 import en_site
 en_site.build(page, dict(auth_page=auth_page, auth_css=AUTH_CSS, login_js=LOGIN_JS, gw=GW, register_head=REGISTER_HEAD,
                          site_base=SITE_BASE, out_dir=OUT, frag_dir=FRAG, email=EMAIL, whatsapp=WHATSAPP,
-                         whatsapp_link=WHATSAPP_LINK, linkedin=LINKEDIN, wechat_id=WECHAT_ID, records=RECORDS))
+                         whatsapp_link=WHATSAPP_LINK, linkedin=LINKEDIN, wechat_id=WECHAT_ID, records=LISTED))
 
 print('done')

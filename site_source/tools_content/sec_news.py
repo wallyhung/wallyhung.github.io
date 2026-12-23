@@ -14,6 +14,8 @@ Run as a script, it reads one request on stdin and prints what it found: the dai
 the whole collection can be killed when its time is up.
 """
 import hashlib, html, json, re, sys, time, urllib.request
+import urllib.error, urllib.robotparser
+from urllib.parse import urlsplit
 from datetime import date, datetime, timezone, timedelta
 from pathlib import Path
 
@@ -59,7 +61,7 @@ BLOCK_TAG = re.compile(r'(?i)</?(?:p|div|br|tr|table|h[1-6]|li|ul|ol|center|body
 RECENT = 60  # newest filings looked at per company
 SUBMISSIONS = 'https://data.sec.gov/submissions/CIK%010d.json'
 ARCHIVE = 'https://www.sec.gov/Archives/edgar/data/%d/%s/'
-ALLOWED = re.compile(r'https://(data\.sec\.gov/submissions/CIK\d{10}\.json|www\.sec\.gov/Archives/edgar/data/\d+/\d{18}/[A-Za-z0-9_.\-]+)\Z')
+ALLOWED = re.compile(r'https://((?:data|www)\.sec\.gov/robots\.txt|data\.sec\.gov/submissions/CIK\d{10}\.json|www\.sec\.gov/Archives/edgar/data/\d+/\d{18}/[A-Za-z0-9_.\-]+)\Z')
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -198,13 +200,35 @@ def exhibit_name(index):
     return None
 
 
+def polite(fetch):
+    """Check each site's robots rules before asking for a page; refuse when they cannot be read."""
+    rules = {}
+
+    def read(url):
+        host = urlsplit(url).netloc
+        if host not in rules:
+            parser = urllib.robotparser.RobotFileParser()
+            try:
+                parser.parse(fetch('https://%s/robots.txt' % host).decode('utf-8', 'replace').splitlines())
+            except urllib.error.HTTPError as error:
+                if error.code not in (404, 410):
+                    raise
+                parser = None  # the site publishes no rules
+            rules[host] = parser
+        if rules[host] is not None and not rules[host].can_fetch(AGENT, url):
+            raise ValueError('Robots deny')
+        return fetch(url)
+
+    return read
+
+
 def live(existing, now=None, fetch=None, budget=BUDGET, clock=time.monotonic):
     now = now or datetime.now(timezone.utc)
     urls = {r.get('source_url') for r in existing}
     records, failed, digest = [], [], hashlib.sha256()
     deadline = clock() + budget
     if fetch is None:
-        fetch = lambda url: get(url, timeout=max(1, min(20, deadline - clock())))
+        fetch = polite(lambda url: get(url, timeout=max(1, min(20, deadline - clock()))))
 
     def read(url):  # no request is started once the time is used
         if clock() >= deadline:

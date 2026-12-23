@@ -12,7 +12,7 @@ The file is rewritten only when the list of items changes, so its date is the da
 Exit code 1 with the archive left untouched when: no source returns a valid feed, the existing archive
 cannot be read, or the result would be empty.
 """
-import json, re, sys, html, urllib.parse, urllib.request, email.utils, datetime as dt
+import json, re, sys, html, urllib.parse, urllib.request, urllib.robotparser, email.utils, datetime as dt
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -93,6 +93,16 @@ def get(url):
     return data
 
 
+def may_fetch(url, rules):
+    """The site's robots rules, read once per run. Rules that cannot be read mean no fetch."""
+    host = urllib.parse.urlsplit(url).netloc
+    if host not in rules:
+        parser = urllib.robotparser.RobotFileParser()
+        parser.parse(get('https://%s/robots.txt' % host).decode('utf-8', 'replace').splitlines())
+        rules[host] = parser
+    return rules[host].can_fetch(UA, url)
+
+
 def parse(data):
     """Items of an RSS 2.0 document. Raises when the response is not RSS, so a blank or HTML page never counts as a success."""
     if b'<!DOCTYPE' in data[:2000] and b'<rss' not in data[:2000]:
@@ -157,11 +167,13 @@ def merge(fresh, old, now):
 
 def main():
     now = dt.datetime.now(dt.timezone.utc)
-    fresh, good = [], 0
+    fresh, good, rules = [], 0, {}
     for name, (_host, feeds) in SOURCES.items():
         got = 0
         for url in feeds:
             try:
+                if not may_fetch(url, rules):
+                    raise ValueError('robots deny')
                 for x in parse(get(url)):
                     if not safe_url(x['url'], name):
                         continue

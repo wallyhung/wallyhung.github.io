@@ -62,7 +62,7 @@ jobs:
             echo "no change"
             # an earlier push may have reached main without its Pages build: ask again
             built="$(gh api "repos/${GITHUB_REPOSITORY}/pages/builds/latest" --jq 'select(.status != "errored") | .commit')"
-            if [ "$built" != "$(git rev-parse HEAD)" ]; then echo "main is ahead of the published site"; request_build; fi
+            if [ "$GITHUB_REF_NAME" = main ] && [ "$built" != "$(git rev-parse HEAD)" ]; then echo "main is ahead of the published site"; request_build; fi
             exit 0
           fi
           # either file may change alone; anything else is refused
@@ -72,5 +72,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Update English hotel-AI headlines"
-          git push origin HEAD:refs/heads/main
-          if [ -n "$page_changed" ]; then request_build; fi
+          git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+          if [ -n "$page_changed" ] && [ "$GITHUB_REF_NAME" = main ]; then request_build; fi

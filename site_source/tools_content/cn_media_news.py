@@ -1,17 +1,24 @@
-"""Chinese hotel-industry trade media: headline, date and link only.
+"""Chinese hotel-industry trade media: headline, date, source and link only.
 
-No article text, lead, image or translation is copied, and no model or paid service is used.
-Meadin: hotel channel list page. Pinchain and Jinlv (劲旅网): public feeds; Pinchain asks for attribution.
-Meadin also publishes companies' own releases and brand features, so an article is taken only when it
-is its newsdesk's: bylined Meadin with no writer, or with the newsflash writer. Headline wording then drops
-promotion, including single openings and signings.
+No article text, lead, image or translation is stored, and no model or paid service is used.
+Meadin: hotel channel, columns, supplier channel (AI only) and reports. Pinchain and Jinlv (劲旅网): feeds.
 
-Only what helps run a hotel is taken, in this order: hotel AI; operating know-how (columns, hotel
-reports); market trends and booking-channel news. Personnel, equity and filing items are left out.
+A headline is taken only when all of these hold (nothing later can rescue an item an earlier one refused):
+1. it is not personnel, equity/finance, promotion, a product pitch, an event or an award, or campus news;
+2. it is about running a hotel (or a booking channel's dealings with hotels), in this order of priority:
+   hotel AI; operating know-how and cases; market data and booking-channel news;
+3. the article itself does not read as a company's own release or a soft article;
+4. it is not a story already listed, from this or another source.
+Every address fetched is checked against that site's robots rules; if the rules cannot be read, nothing is fetched.
 """
-import hashlib, html, re, time, urllib.request, urllib.robotparser, xml.etree.ElementTree as ET
+import hashlib, html, re, sys, time, unicodedata, urllib.error, urllib.request, urllib.robotparser, xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
+from difflib import SequenceMatcher
 from email.utils import parsedate_to_datetime
+from pathlib import Path
+from urllib.parse import urlsplit
+if __package__ in (None, ''):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from content_support import validate, fingerprint, title_key
 from themes import classify_news_text
 
@@ -22,9 +29,11 @@ PER_DAY = 8  # per source and publication day
 # Taken down by an editorial decision: never listed again.
 BLOCKED = {'https://www.meadin.com/jd/305889.html',  # brand features praising one hotel company
            'https://www.btiii.com/article/13961'}
-BYLINE_SECONDS = 60  # total time for reading bylines in one run
-BYLINE_READS = 12    # articles opened in one run, at most
-BYLINE_PAUSE = 2     # seconds between two of them: the site blocks rapid requests
+READS = 24           # articles opened per source in one run, at most
+PAUSE = 2            # seconds between two requests: one site blocks rapid ones
+TIMEOUT = 20         # seconds for one request
+SOURCE_SECONDS = 90  # one source, per run
+TOTAL_SECONDS = 300  # all Chinese sources together, per run
 APPROVAL = 'automatic_cn_trade_media_headline_v1'
 IMPACT = '本条只收录标题与原文链接，未做解读；是否影响您的酒店，请结合原文和本店情况判断。'
 
@@ -70,47 +79,181 @@ SOURCES = {
         'page': 'https://www.btiii.com/rss.xml',
         'robots': 'https://www.btiii.com/robots.txt',
         'link': re.compile(r'https://www\.btiii\.com/article/(\d{4,9})'),
+        'categories': ('酒店民宿', '文旅数字化和人工智能', '劲旅智库'),  # the publisher's own sections
     },
 }
 
-# About hotels, or about a company or channel that sells their rooms.
-HOTEL = re.compile(r'酒店|酒管|住宿|饭店业|民宿|宾馆|客房|订房|华住|锦江|首旅|如家|汉庭|亚朵|东呈|尚美|君亭|金陵|开元'
-                   r'|万豪|希尔顿|洲际|雅高|凯悦|香格里拉|温德姆|OYO|携程|美团|飞猪|同程|爱彼迎|Airbnb|Booking|Agoda'
-                   r'|入住率|RevPAR', re.I)
-# Headlines that read as a company promoting itself or selling something.
-PROMOTION = re.compile(r'荣获|荣膺|荣登|荣耀|获评|斩获|喜获|摘得|大奖|榜单|评选|颁奖'
-                       r'|启幕|盛启|启航|焕新|重磅|盛大|璀璨|匠心|臻|奢享|美学|传奇|标杆|赋能|诠释|邂逅|礼遇|之旅|旅居|生活哲学|恰如其分'
-                       r'|携手|强强联合|战略合作|共铸|共筑|共绘|助力|助推|绽放|耀世|焕启|献礼|钜献|首秀|新地标|新体验|新篇章'
-                       r'|受邀|圆满|聚首|共议|名人堂|亮相|主题分享|成功举办|成功召开|盛会|峰会|论坛|年会|大会|晚宴'
-                       r'|招商|招募|优惠|特惠|折扣|套餐|下午茶|礼包|抽奖|福利|限时'
-                       r'|最具|夯实|勾勒|品鉴会|发布会|创未来|共舞|稳拓|重塑|领航|领跑|深耕|短片|代言|大使'
-                       r'|开业|开幕|揭牌|揭幕|签约|落户|进驻')
-
-# What a hotel operator can use. AI comes first, then know-how, then trends and channels.
-AI = re.compile(r'(?<![A-Za-z])AI(?![A-Za-z])|AIGC|人工智能|大模型|智能体|机器人|ChatGPT|DeepSeek|豆包|千问')
-TRAVEL = re.compile(HOTEL.pattern + r'|缤客|途家|酒旅|旅宿|文旅|旅游|旅行', re.I)
-# Trends and know-how must be about hotels or the channels that sell them, not travel in general.
-CORE = re.compile(HOTEL.pattern + r'|缤客|途家|酒旅|旅宿', re.I)
-LODGING = re.compile(r'酒店|住宿|民宿|客房|房型|订房|入住')
-TOPIC = re.compile(r'收益|定价|房价|价格|涨价|降价|入住率|RevPAR|预订|订单|需求|客源|客流|OTA|渠道|佣金|直订|会员|营销|流量'
-                   r'|点评|口碑|服务|体验|成本|能耗|用工|人效|效率|运营|经营|管理|监管|政策|新规|处罚|罚单|立案|趋势|报告|数据'
-                   r'|调查|淡季|旺季|节假日|元旦|春节|跨年|假期|入境|增长|下滑|复苏|内卷|安全|系统|数字化', re.I)
-# Company paperwork and personnel: no use to someone running a hotel.
-CORPORATE = re.compile(r'任命|履新|卸任|高管|总裁|董事|股权|股份|控制权|停牌|复牌|担保|贷款|拍卖|起拍|挂牌|破产|IPO|上市|募资|融资'
-                       r'|ABS|中报|财报|季报|营收|净利|亏损|财务|拿地|招标|中标|收购|并购|认购|回购|现金支取|精装|内装')
-
-# A listed company's subsidiary figures: too small to matter to a hotel.
+# 1. Refused whatever else the headline says (an AI keyword never rescues it).
+EXCLUDE = [
+    ('人事任命', re.compile(r'任命|履新|卸任|辞任|离任|接任|出任|上任|掌舵|高管|总裁|副总|总经理|董事|CEO|CFO|COO|CTO|新帅|换帅|加盟.{0,6}(任|担任)')),
+    ('股权财务', re.compile(r'股权|股份|股价|控制权|停牌|复牌|担保|贷款|拍卖|起拍|挂牌|破产|清算|IPO|上市|港股|A股|募资|募集|融资|天使轮|[A-E]轮|入股|增资|减持|增持|质押|回购|分红|收购|并购|认购|ABS|REIT|中报|财报|季报|年报|营收|净利|净亏|亏损|盈利预|财务|估值|债务|现金支取|拿地|招标|中标|投资额')),
+    ('开业签约宣传', re.compile(r'开业|开幕|开工|封顶|启幕|盛启|启航|揭牌|揭幕|签约|签署|落户|进驻|落子|首秀|首店|首入|亮相|焕新|焕启|盛大|璀璨|重磅|匠心|臻|奢享|传奇|标杆|诠释|邂逅|礼遇|新地标|新体验|新篇章|钜献|献礼|携手|强强联合|战略合作|共铸|共筑|共绘|助力|助推|赋能|绽放|耀世|布局.{0,6}版图|版图')),
+    ('促销招商', re.compile(r'招商|招募|加盟热线|优惠|特惠|折扣价|套餐|下午茶|礼包|抽奖|福利|限时|抢购|值得购买|值得买|种草|测评|代言|大使|短片|品鉴')),
+    ('活动获奖', re.compile(r'荣获|荣膺|荣登|荣耀|获评|斩获|喜获|摘得|大奖|榜单|评选|颁奖|盛典|盛会|峰会|论坛|年会|大会|晚宴|发布会|圆桌|沙龙|聚首|共议|名人堂|受邀|成功举办|成功召开|主题分享')),
+    ('院校教育', re.compile(r'学院|大学|高校|职业学校|学生|校企|实训|招生|毕业生')),
+]
+# A company announcing its own product; reports, data, rules and policies are not that.
+LAUNCH = re.compile(r'发布|推出|上线|问世|面市|正式启用')
+LAUNCH_OK = re.compile(r'报告|数据|指数|白皮书|调查|政策|办法|规定|标准|规则|通知|指南|公告|新规')
 SUBSIDIARY = re.compile(r'旗下.{2,30}(上半年|半年|前三季度|季度)')
-# A booking platform's ticket or transport news is not about lodging.
-PLATFORM = re.compile(r'携程|美团|飞猪|同程|爱彼迎|缤客|途家|Airbnb|Booking|Agoda', re.I)
-TRANSPORT = re.compile(r'机票|购票|火车|高铁|航班|机场|民航|租车|打车|自驾|门票')
 
-# Companies and channels, to tell whether two headlines are about the same one.
-NAMES = re.compile(r'华住|锦江|首旅|如家|汉庭|亚朵|东呈|尚美|君亭|金陵|开元|万豪|希尔顿|洲际|雅高|凯悦|香格里拉|温德姆|雅阁'
-                   r'|OYO|携程|美团|飞猪|同程|途家|去哪儿|缤客|爱彼迎|Airbnb|Booking|Agoda', re.I)
-# Too common to show that two headlines tell one story.
-COMMON = frozenset('酒店 住宿 中国 公司 集团 旅行 旅游 上线 发布 推出 预订 订单 热度 增长 同比 报告 数据 全国 联合 用户 民宿 元旦 跨年'.split())
-SAME_STORY_DAYS = 2
+# 2. About running a hotel.
+BRANDS = '华住|锦江|首旅|如家|汉庭|亚朵|东呈|尚美|君亭|开元|万豪|希尔顿|洲际|雅高|凯悦|香格里拉|温德姆|OYO'
+LODGING = re.compile('酒店|酒管|住宿|饭店业|民宿|宾馆|客房|房型|房价|订房|入住|旅宿|酒旅|RevPAR|' + BRANDS, re.I)
+PLATFORM = re.compile(r'携程|美团|飞猪|同程|爱彼迎|缤客|途家|去哪儿|Airbnb|Booking|Agoda|OTA', re.I)
+MERCHANT = re.compile(r'商家|商户|佣金|抽成|扣点|流量|排名|规则|监管|处罚|罚单|反垄断|立案|约谈|二选一|价格管控|展示|下架|上架|房源|退改|取消政策')
+TRANSPORT = re.compile(r'机票|购票|火车|高铁|航班|机场|民航|租车|打车|自驾|门票|景区|景点')
+AI = re.compile(r'(?<![A-Za-z])AI(?![A-Za-z])|AIGC|人工智能|大模型|智能体|机器人|ChatGPT|DeepSeek|豆包|千问')
+KNOWHOW = re.compile(r'如何|怎么|怎样|为什么|案例|解析|复盘|实践|经营|运营|收益|定价|营销|服务|体验|点评|口碑|成本|能耗|用工|人效|效率|管理|场景|方法|逻辑|模型')
+TOPIC = re.compile(r'房价|价格|涨价|降价|入住率|RevPAR|预订|订单|需求|客源|客流|渠道|直订|会员|趋势|报告|数据|调查|淡季|旺季|节假日|元旦|春节|跨年|五一|国庆|暑期|寒假|假期|入境|增长|下滑|复苏|内卷|安全|系统|数字化|政策|新规|综述|分化|供给', re.I)
+
+
+def refused(title):
+    """Why a headline may never be listed; '' when nothing forbids it."""
+    for reason, words in EXCLUDE:
+        if words.search(title):
+            return reason
+    if LAUNCH.search(title) and not LAUNCH_OK.search(title):
+        return '企业产品发布'
+    if SUBSIDIARY.search(title):
+        return '股权财务'
+    return ''
+
+
+def level(title):
+    """1 hotel AI, 2 know-how and cases, 3 market and booking-channel news; 0 not wanted."""
+    if refused(title):
+        return 0
+    hotel = bool(LODGING.search(title))
+    if not hotel and not (PLATFORM.search(title) and MERCHANT.search(title)):
+        return 0
+    if PLATFORM.search(title) and TRANSPORT.search(title) and not re.search('酒店|住宿|民宿|客房|房', title):
+        return 0
+    if AI.search(title):
+        return 1 if hotel else 0
+    if KNOWHOW.search(title):
+        return 2
+    return 3 if TOPIC.search(title) or MERCHANT.search(title) else 0
+
+
+def acceptable(title, source=None):
+    spec = SOURCES.get(source, {})
+    if not 8 <= len(title) <= 70 or re.search(r'[<>]|[\x00-\x1f]|https?://', title):
+        return False
+    found = level(title)
+    if spec.get('column') and not re.match(r'[\u4e00-\u9fff]{2,4}[：:]', title):
+        return False
+    if spec.get('report') and not re.search('酒店|住宿|民宿', title):
+        return False
+    if spec.get('ai_only'):
+        return found == 1
+    return found > 0
+
+
+# 3. The article itself. Read to decide, never stored.
+BODY = [('www.meadin.com', r'class="article js-article[^"]*"[^>]*>', r'随时GET|下载迈点APP|分享到|相关推荐'),
+        ('www.pinchain.com', r'class="article-content"[^>]*>', r'class="article-(?:footer|tags|nav)|转载请注明'),
+        ('www.btiii.com', r'class="article-content[^"]*"[^>]*>', r'相关文章|</article>|<footer')]
+DISCLOSURE = re.compile(r'(本文|本稿|本内容)(为|系).{0,10}(广告|推广|供稿|投稿|企业)|【广告】|（广告）|商业推广|企业供稿|本文由[^。]{2,20}供稿|品牌供稿')
+SELLING = re.compile(r'(招商|加盟|订购|合作|服务|咨询)热线|扫码(咨询|下单|领取|报名|购买)|联系电话|欢迎(来电|垂询|洽谈)|立即(咨询|购买|预约|下单)|限时(优惠|特惠)')
+PUFFERY = re.compile(r'赋能|匠心|打造|携手|重磅|一站式|全链路|行业领先|领先的|引领|标杆|首创|开创|深度融合|生态圈|焕新|臻选|解决方案|服务商')
+SELF = re.compile(r'该公司|公司表示|本公司|创始人[^。]{0,6}表示|负责人表示|公司相关人士')
+# operating figures: what a real case study or market piece has and an advertisement lacks
+FIGURES = re.compile(r'(出租率|入住率|房价|RevPAR|GOP|营收|收入|坪效|人房比|间夜)[^。；]{0,12}?\d')
+COMPANY = re.compile(BRANDS + '|' + r'[\u4e00-\u9fff]{2,4}(?=酒管|酒店集团|科技公司|系统服务商)')
+
+
+def body_text(url, raw):
+    host = urlsplit(url).hostname
+    for name, start, end in BODY:
+        if name != host:
+            continue
+        page = raw.decode('utf-8', 'replace')
+        found = re.search(start, page)
+        if not found:
+            return ''
+        part = page[found.end():]
+        stop = re.search(end, part)
+        part = part[:stop.start()] if stop else part[:30000]
+        part = re.sub(r'<(script|style)\b.*?</\1>', ' ', part, flags=re.S)
+        return clean(re.sub(r'<[^>]+>', ' ', part))
+    return ''
+
+
+def soft(text):
+    """Why an article reads as advertising; '' when nothing shows it."""
+    if len(text) < 200:
+        return '正文读不到'
+    if DISCLOSURE.search(text):
+        return '标明是供稿或推广'
+    if SELLING.search(text):
+        return '带招揽联系方式'
+    per = 1000 / len(text)
+    puff = len(PUFFERY.findall(text))
+    if puff >= 6 and puff * per >= 2 and len(FIGURES.findall(text)) < 5:
+        return '宣传用语密集'
+    if len(SELF.findall(text)) >= 4 and len(SELF.findall(text)) * per >= 1:
+        return '以一家公司自述为主'
+    names = [n for n in COMPANY.findall(text)]
+    if names:
+        top = max(set(names), key=names.count)
+        if names.count(top) >= 8 and names.count(top) * per >= 3 and puff >= 3:
+            return '围绕一家公司的宣传'
+    return ''
+
+
+# 4. The same story twice.
+NAMES = re.compile(BRANDS + r'|雅阁|携程|美团|飞猪|同程|途家|去哪儿|缤客|爱彼迎|Airbnb|Booking|Agoda', re.I)
+FACTS = {
+    '数字': re.compile(r'\d+(?:\.\d+)?\s*(?:%|％|亿|万|元|成|家|间|倍|个百分点)?'),
+    '时间': re.compile(r'春节|元旦|清明|五一|端午|中秋|国庆|暑期|寒假|跨年|双十一|周末|\d{1,2}月|\d{4}年|[一二三四]季度|Q[1-4]|上半年|下半年|全年'),
+    '指标': re.compile(r'入住率|房价|RevPAR|预订|订单|营收|收入|利润|客流|客源|搜索|价格|佣金|成本|供给|门店', re.I),
+    '地区': re.compile(r'全国|中国|美国|日本|泰国|欧洲|欧盟|中东|东南亚|香港|澳门|台湾|新加坡|北京|上海|广州|深圳|成都|重庆|杭州|南京|西安|苏州|三亚|海南|云南|大理|丽江|新疆|西藏|江苏|浙江|福建|广东|山东|河南|河北|四川|陕西|湖南|湖北'),
+    '分篇': re.compile(r'[（(][上中下一二三四五\d]+[)）]|第[一二三四五六七八九十\d]+[期篇部讲]|[上下]篇'),
+    '方向': re.compile(r'增长|上涨|上升|提升|下降|下滑|下跌|回落|减少|增加|涨|跌'),
+}
+DOWN = ('下降', '下滑', '下跌', '回落', '减少', '跌')
+FILLER = re.compile(r'[约近超逾的了将已超过正式]|今日|最新|消息')
+SAME_STORY_DAYS = 7
+
+
+def facts(title):
+    title = unicodedata.normalize('NFKC', title)
+    found = {k: frozenset(x.replace(' ', '') for x in rx.findall(title)) for k, rx in FACTS.items()}
+    found['方向'] = frozenset('down' if x in DOWN else 'up' for x in found['方向'])
+    found['公司'] = frozenset(x.lower() for x in NAMES.findall(title))
+    return found
+
+
+def plain(title):
+    return FILLER.sub('', title_key(title))
+
+
+def pairs(text):
+    return {text[i:i + 2] for i in range(len(text) - 1)}
+
+
+def same_story(one, two):
+    """Only when nothing factual differs: company, number, period, measure, place and direction."""
+    a, b = facts(one), facts(two)
+    if any(a[k] and b[k] and a[k] != b[k] for k in a):
+        return False
+    x, y = plain(one), plain(two)
+    if x == y or SequenceMatcher(None, x, y).ratio() >= 0.85 and all(a[k] == b[k] for k in ('数字', '时间', '指标', '地区')):
+        return True
+    # another outlet's wording: needs the same company or figure to stand on, and half the words
+    anchored = (a['公司'] and a['公司'] == b['公司']) and (a['数字'] == b['数字']) and a['指标'] == b['指标'] and (a['数字'] or a['指标'])
+    px, py = pairs(x), pairs(y)
+    return bool(anchored and px and py and len(px & py) / min(len(px), len(py)) >= 0.45)
+
+
+def reported(record, rows):
+    """A story already listed, whichever source it came from."""
+    day = datetime.fromisoformat(record['published_at']).date()
+    return any(r['kind'] == 'news'
+               and abs((datetime.fromisoformat(r['published_at']).date() - day).days) <= SAME_STORY_DAYS
+               and same_story(r['title'], record['title']) for r in rows)
+
 
 # Used only when the site's general keywords give no theme. First match wins.
 THEMES = [
@@ -129,64 +272,6 @@ def theme_of(title):
 
 def clean(text):
     return re.sub(r'\s+', ' ', html.unescape(text)).strip().rstrip('，,、')
-
-
-def level(title):
-    """1 hotel AI, 2 know-how, 3 trends and channels; 0 not useful to a hotel."""
-    if AI.search(title) and TRAVEL.search(title):
-        return 1
-    if CORPORATE.search(title) or SUBSIDIARY.search(title):
-        return 0
-    if PLATFORM.search(title) and TRANSPORT.search(title) and not HOTEL.search(PLATFORM.sub('', title)):
-        return 0
-    if PLATFORM.search(title) and LODGING.search(title):
-        return 3
-    return 3 if CORE.search(title) and TOPIC.search(title) else 0
-
-
-def acceptable(title, source=None):
-    spec = SOURCES.get(source, {})
-    if not 8 <= len(title) <= 70 or re.search(r'[<>]|[\x00-\x1f]|https?://', title):
-        return False
-    if spec.get('column'):  # "author：headline"; a column's wording is its author's, not an advertisement
-        return bool(re.match(r'[\u4e00-\u9fff]{2,4}[：:]', title) and (CORE.search(title) or level(title) == 1)
-                    and not CORPORATE.search(title) and not re.search('招商|招募|优惠|发布会', title))
-    if PROMOTION.search(title):
-        return False
-    if spec.get('report'):
-        return bool(re.search('酒店|住宿|民宿', title)) and not CORPORATE.search(title)
-    if spec.get('ai_only'):
-        return level(title) == 1
-    return level(title) > 0
-
-
-def pieces(title):
-    """Two-character pieces of the Chinese runs, plus longer latin words and numbers."""
-    out = set()
-    for run in re.findall(r'[\u4e00-\u9fff]+|[A-Za-z]{3,}|\d{2,}', title):
-        if re.match(r'[\u4e00-\u9fff]', run):
-            out.update(run[i:i + 2] for i in range(len(run) - 1))
-        else:
-            out.add(run.lower())
-    return out
-
-
-def same_story(one, two):
-    """Both name the same company and share two telling pieces, or are mostly the same words."""
-    a, b = pieces(one), pieces(two)
-    if not a or not b:
-        return False
-    names = {n.lower() for n in NAMES.findall(one)} & {n.lower() for n in NAMES.findall(two)}
-    telling = (a & b) - COMMON - {p for n in names for p in pieces(n)}
-    return bool(names and len(telling) >= 2) or len(a & b) / min(len(a), len(b)) >= 0.6
-
-
-def reported(record, rows):
-    """Another source already has this story."""
-    day = datetime.fromisoformat(record['published_at']).date()
-    return any(r.get('approval_basis') == APPROVAL and r['source_id'] != record['source_id']
-               and abs((datetime.fromisoformat(r['published_at']).date() - day).days) <= SAME_STORY_DAYS
-               and same_story(r['title'], record['title']) for r in rows)
 
 
 def candidate(source, url, title, published):
@@ -244,7 +329,8 @@ def feed_rows(raw):
             continue
         if date.tzinfo is None:
             continue
-        rows.append(((item.findtext('link') or '').strip(), clean(item.findtext('title') or ''), date.astimezone(BEIJING)))
+        rows.append(((item.findtext('link') or '').strip(), clean(item.findtext('title') or ''), date.astimezone(BEIJING),
+                     tuple(clean(c.text or '') for c in item.findall('category'))))
     return rows
 
 
@@ -252,22 +338,29 @@ PARSERS = {'meadin': meadin_rows, 'meadin-zl': meadin_rows, 'meadin-gyl': meadin
            'pinchain': feed_rows, 'jinlv': feed_rows}
 
 
-def extract(source, raw, now):
+def extract(source, raw, now, rejected=None):
+    """Headlines that pass the headline gates, best first."""
     if len(raw) > 4_000_000:
         raise ValueError('Response too large')
-    out, seen = [], set()
-    for url, title, date in PARSERS[source](raw):
-        if url in seen or url in BLOCKED or date > now or now - date > SOURCES[source].get('max_age', MAX_AGE):
+    spec, out, seen = SOURCES[source], [], set()
+    for row in PARSERS[source](raw):
+        url, title, date = row[:3]
+        if url in seen or url in BLOCKED or date > now or now - date > spec.get('max_age', MAX_AGE):
             continue
         seen.add(url)
+        allowed = spec.get('categories')
+        if allowed and not set(row[3] if len(row) > 3 else ()) & set(allowed):
+            continue
         try:
             record = candidate(source, url, title, date.isoformat())
             validate(record, now)
         except (ValueError, TypeError):
+            if rejected is not None:
+                rejected.append((title, refused(title) or '与酒店经营无关'))
             continue
         out.append(record)
     out.sort(key=lambda r: r['published_at'], reverse=True)
-    return sorted(out, key=lambda r: level(r['title']) or 2)  # AI first, so limits never cut it
+    return sorted(out, key=lambda r: level(r['title']))  # AI first, so limits never cut it
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -282,60 +375,121 @@ def byline(raw):
     return '·'.join(p.strip() for p in parts if p.strip())
 
 
-def editorial_only(source, records, fetch, clock=time.monotonic, sleep=time.sleep):
-    """Keep the source's own articles. Anything unread or unrecognised is left out."""
-    wanted, prefix = SOURCES[source].get('editorial'), SOURCES[source].get('editorial_prefix')
-    if not wanted and not prefix:
-        return records
-    deadline, kept, read = clock() + BYLINE_SECONDS, [], 0
-    for number, record in enumerate(records[:BYLINE_READS]):
-        if number:
-            sleep(BYLINE_PAUSE)
-        if clock() >= deadline:
-            break
+def approved_url(url):
+    pages = {s[k] for s in SOURCES.values() for k in ('page', 'robots')}
+    pages.update(u for s in SOURCES.values() for u in s.get('more', ()))
+    return url in pages or any(s['link'].fullmatch(url) for s in SOURCES.values())
+
+
+def get(url, limit=4_000_000, timeout=TIMEOUT):
+    """One request to an approved address, without redirects; a network hiccup is retried once."""
+    if not approved_url(url):
+        raise ValueError('Unapproved fetch URL')
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
+    for attempt in (1, 2):
         try:
-            author = byline(fetch(record['source_url']))
-        except (OSError, ValueError):
+            with opener.open(urllib.request.Request(url, headers={'User-Agent': AGENT}), timeout=timeout) as response:
+                raw = response.read(limit + 1)
+                if response.status != 200 or len(raw) > limit:
+                    raise ValueError('Response cap or status')
+                return raw
+        except urllib.error.HTTPError:
+            raise  # refused or missing: not retried
+        except OSError:
+            if attempt == 2:
+                raise
+            time.sleep(PAUSE)
+
+
+class Polite:
+    """Every address is checked against its site's robots rules before it is asked for."""
+
+    def __init__(self, fetch=get, sleep=time.sleep, clock=time.monotonic, seconds=TOTAL_SECONDS):
+        self.fetch, self.sleep, self.clock = fetch, sleep, clock
+        self.deadline = clock() + seconds
+        self.rules, self.asked = {}, False
+
+    def request(self, url):
+        if self.clock() >= self.deadline:
+            raise TimeoutError('time budget used up')
+        if self.asked:
+            self.sleep(PAUSE)
+        self.asked = True
+        return self.fetch(url)
+
+    def __call__(self, url):
+        host = urlsplit(url).hostname
+        if host not in self.rules:
+            parser = urllib.robotparser.RobotFileParser()
+            parser.parse(self.request('https://%s/robots.txt' % host).decode('utf-8', 'replace').splitlines())
+            self.rules[host] = parser
+        if not self.rules[host].can_fetch(AGENT, url):
+            raise ValueError('Robots deny: ' + urlsplit(url).path)
+        return self.request(url)
+
+
+def vetted(source, records, web, rejected=None):
+    """Open each article: publisher's own desk where that is required, and no advertising."""
+    spec = SOURCES[source]
+    wanted, prefix = spec.get('editorial'), spec.get('editorial_prefix')
+    kept, read, failed, unreadable = [], 0, 0, 0
+    for record in records[:READS]:
+        try:
+            raw = web(record['source_url'])
+        except TimeoutError:
+            break
+        except (OSError, ValueError) as error:
+            failed += 1
+            if rejected is not None:
+                rejected.append((record['title'], '打不开或 robots 不允许：%s' % str(error)[:60]))
             continue
-        read += bool(author)
-        if author.startswith(prefix) if prefix else author in wanted:
+        why = ''
+        if wanted or prefix:
+            author = byline(raw)
+            read += bool(author)
+            if not (author.startswith(prefix) if prefix else author in wanted):
+                why = '不是本站编辑部稿件'
+        why = why or soft(body_text(record['source_url'], raw))
+        unreadable += why == '正文读不到'
+        if why:
+            if rejected is not None:
+                rejected.append((record['title'], why))
+        else:
             kept.append(record)
-    if records and not read:
+    if (wanted or prefix) and records and failed < len(records[:READS]) and not read:
         raise ValueError('No byline found on any article: page format changed')
+    if unreadable >= 3 and unreadable == len(records[:READS]) - failed:
+        raise ValueError('No article text found: page format changed')
     return kept
 
 
-def get(url, limit=4_000_000):
-    pages = {s[k] for s in SOURCES.values() for k in ('page', 'robots')}
-    pages.update(u for s in SOURCES.values() for u in s.get('more', ()))
-    if url not in pages and not any(SOURCES[s]['link'].fullmatch(url) for s in ('meadin', 'meadin-gyl')):
-        raise ValueError('Unapproved fetch URL')
-    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
-    with opener.open(urllib.request.Request(url, headers={'User-Agent': AGENT}), timeout=20) as response:
-        raw = response.read(limit + 1)
-        if response.status != 200 or len(raw) > limit:
-            raise ValueError('Response cap or status')
-        return raw
-
-
-def live(source, known=(), now=None, fetch=get, sleep=time.sleep):
+def live(source, known=(), now=None, web=None, rejected=None):
     now = now or datetime.now(timezone.utc)
-    spec = SOURCES[source]
-    robots = urllib.robotparser.RobotFileParser()
-    robots.parse(fetch(spec['robots']).decode('utf-8', 'replace').splitlines())
-    if not robots.can_fetch(AGENT, spec['page']):
-        raise ValueError('Robots deny')
-    sleep(BYLINE_PAUSE)  # several sections of one site are read in a row
-    raw = fetch(spec['page'])
-    found = extract(source, raw, now)
+    spec, web = SOURCES[source], web or Polite()
+    raw = web(spec['page'])
+    found = extract(source, raw, now, rejected)
     for url in spec.get('more', ()):
-        sleep(BYLINE_PAUSE)
         try:
-            found += [r for r in extract(source, fetch(url), now) if r['id'] not in {f['id'] for f in found}]
+            found += [r for r in extract(source, web(url), now, rejected) if r['id'] not in {f['id'] for f in found}]
         except (OSError, ValueError, ET.ParseError):
             break  # keep what the first page gave
     fresh = [r for r in found if r['source_url'] not in known]  # stored ones are not reopened
-    return editorial_only(source, fresh, fetch, sleep=sleep), hashlib.sha256(raw).hexdigest()
+    return vetted(source, fresh, web, rejected), hashlib.sha256(raw).hexdigest()
+
+
+def collect(known=(), now=None, web=None):
+    """All sources in turn; one that fails or is slow never stops the others."""
+    web = web or Polite()
+    end, out = web.clock() + TOTAL_SECONDS, {}
+    for source in SOURCES:
+        rejected = []
+        web.deadline = min(end, web.clock() + SOURCE_SECONDS)
+        try:
+            records, sha = live(source, known, now, web, rejected)
+            out[source] = {'records': records, 'sha': sha, 'rejected': rejected}
+        except Exception as error:
+            out[source] = {'error': type(error).__name__ + ': ' + str(error)[:150], 'rejected': rejected}
+    return out
 
 
 def merge(existing, incoming, now=None):
