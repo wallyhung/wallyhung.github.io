@@ -81,14 +81,14 @@ for one, two in (('某OTA春节酒店预订同比增长20%', '某OTA元旦酒店
                  ('美团跨年异地酒店预订增17%', '美团民宿报告：特色民宿搜索增33%'),
                  ('张润钢：存量内卷与行业微光——2026年酒店行业综述（上）', '张润钢：存量内卷与行业微光——2026年酒店行业综述（下）')):
     ok(not m.same_story(one, two), 'different stories: %s / %s' % (one, two))
-for one, two in (('某OTA春节酒店预订同比增长20%', '某OTA春节酒店预订同比增长约20%'),
-                 ('美团元旦酒店订单同比增长31%，年轻人占七成', '美团：元旦酒店订单增长31% 年轻客群占比超七成'),
-                 ('途家元旦民宿报告：00后订单占六成', '途家元旦民宿报告:00后订单已占六成')):
+for one, two in (('某OTA春节酒店预订同比增长20%', '某OTA：春节酒店预订同比上涨20%'),
+                 ('美团元旦酒店订单同比增长31%，年轻人占七成', '美团：元旦酒店订单同比上升31% 年轻人占七成'),
+                 ('途家元旦民宿报告：00后订单占六成', '途家元旦民宿报告:00后订单占了六成')):
     ok(m.same_story(one, two), 'same story: %s / %s' % (one, two))
 
 stamp = lambda hours: (now - timedelta(hours=hours)).isoformat()
 first = m.candidate('jinlv', 'https://www.btiii.com/article/20001', '某OTA春节酒店预订同比增长20%', stamp(3))
-again = m.candidate('jinlv', 'https://www.btiii.com/article/20002', '某OTA春节酒店预订同比增长约20%', stamp(2))
+again = m.candidate('jinlv', 'https://www.btiii.com/article/20002', '某OTA：春节酒店预订同比上涨20%', stamp(2))
 other = m.candidate('pinchain', 'https://www.pinchain.com/article/20003', '某OTA元旦酒店预订同比增长30%', stamp(2))
 rows, mode = m.merge([], [first, again, other], now)
 ok([r['id'] for r in rows] == ['jinlv-20001', 'pinchain-20003'], 'near-copy from the same source dropped, the other period kept')

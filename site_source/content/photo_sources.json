@@ -1,0 +1,63 @@
+{
+ "licence": "Pixabay Content License",
+ "licence_url": "https://pixabay.com/service/license-summary/",
+ "checked": "2026-12-23",
+ "how": "Page opened by the number in the original file name; its title matches the picture subject. Images were not compared pixel by pixel.",
+ "photos": {
+  "sign": {
+   "page": "https://pixabay.com/photos/id-2572715/",
+   "title": "Vintage hotel sign in lobby",
+   "contributor": "StockSnap"
+  },
+  "door": {
+   "page": "https://pixabay.com/photos/id-1330850/",
+   "title": "Opening hotel room door",
+   "contributor": "davidlee770924"
+  },
+  "pool": {
+   "page": "https://pixabay.com/photos/id-1369259/",
+   "title": "Resort pool with palm trees in Bahrain",
+   "contributor": "Nawalescape"
+  },
+  "balcony": {
+   "page": "https://pixabay.com/photos/id-3612030/",
+   "title": "Coastal interior with bay view",
+   "contributor": "Quangpraha"
+  },
+  "breakfast": {
+   "page": "https://pixabay.com/photos/id-1921530/",
+   "title": "Continental hotel breakfast top view",
+   "contributor": "AS_Photography"
+  },
+  "hamburg": {
+   "page": "https://pixabay.com/photos/id-3846525/",
+   "title": "Hamburg Speicherstadt at sunset",
+   "contributor": "liggraphy"
+  },
+  "sunrise": {
+   "page": "https://pixabay.com/photos/id-1014712/",
+   "title": "Fishing boat at dawn on the sea",
+   "contributor": "quangle"
+  },
+  "map": {
+   "page": "https://pixabay.com/photos/id-2714675/",
+   "title": "Passport and vintage camera on world map",
+   "contributor": "Pamjpat"
+  },
+  "trip": {
+   "page": "https://pixabay.com/photos/id-1828079/",
+   "title": "Young woman with map on rural road",
+   "contributor": ""
+  },
+  "backpack": {
+   "page": "https://pixabay.com/photos/id-1850181/",
+   "title": "Hiker with backpack between mountain cliffs",
+   "contributor": "Pexels"
+  },
+  "summit": {
+   "page": "https://pixabay.com/photos/id-2591874/",
+   "title": "Woman on mountain cliff at sunrise",
+   "contributor": "StockSnap"
+  }
+ }
+}

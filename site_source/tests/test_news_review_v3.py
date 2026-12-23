@@ -53,8 +53,8 @@ for one, two in (('华住武汉酒店入住率同比增长10%', '华住长沙酒
                  ('某酒店集团将上调房价', '某酒店集团已上调房价'),
                  ('华住酒店RevPAR同比增长10%', '华住酒店RevPAR环比增长10%')):
     ok(not m.same_story(one, two), 'two stories: %s / %s' % (one, two))
-for one, two in (('华住三季度酒店RevPAR同比增长10%', '华住Q3酒店RevPAR上升10%'),
-                 ('元旦酒店预订下滑20%', '元旦酒店预订下降约20%'),
+for one, two in (('华住三季度酒店RevPAR同比增长10%', '华住Q3酒店RevPAR同比上升10%'),
+                 ('元旦酒店预订下滑约20%', '元旦酒店预订下降约20%'),
                  ('Hotel occupancy rose 10% in London', 'Hotel Occupancy Rises 10 Percent in London')):
     ok(m.same_story(one, two), 'one story: %s / %s' % (one, two))
 stamp = lambda days: (now - timedelta(days=days)).isoformat()
@@ -62,7 +62,7 @@ cn = lambda n, title, days=0: m.candidate('jinlv', 'https://www.btiii.com/articl
 rows, _ = m.merge([], [cn(30001, '华住武汉酒店入住率同比增长10%'), cn(30002, '华住长沙酒店入住率同比增长10%'),
                        cn(30003, '华住酒店客房收入同比增长10%'), cn(30004, '华住酒店餐饮收入同比增长10%')], now)
 ok(len(rows) == 4, 'merge keeps all four different records')
-rows, _ = m.merge([], [cn(30005, '华住三季度酒店RevPAR同比增长10%'), cn(30006, '华住Q3酒店RevPAR上升10%')], now)
+rows, _ = m.merge([], [cn(30005, '华住三季度酒店RevPAR同比增长10%'), cn(30006, '华住Q3酒店RevPAR同比上升10%')], now)
 ok(len(rows) == 1, 'merge drops a true copy')
 weekly = '全国酒店房价周度数据观察'
 rows, _ = m.merge([], [cn(30007, weekly, 6), cn(30008, weekly, 0)], now)
@@ -71,6 +71,25 @@ en = lambda n, title: e.candidate('htn', 'https://hoteltechnologynews.com/2026/1
 rows, _ = e.merge([], [en(1, 'Hotel occupancy rose 10% in London'), en(2, 'Hotel occupancy rose 10% in Berlin'),
                        en(3, 'Hotel Occupancy Rises 10 Percent in London')], now)
 ok([r['id'] for r in rows] == ['htn-2026-12-23-story-1', 'htn-2026-12-23-story-2'], 'English places kept apart, copy dropped')
+
+# v4 review, R02-1: comparisons, hedges, currencies and status are facts
+pairs_cn = (('全国酒店入住率超过90%', '全国酒店入住率约90%'), ('酒店房价上涨100美元', '酒店房价上涨100欧元'),
+            ('酒店房价上涨超过100元', '酒店房价上涨近100元'), ('某酒店预订增长20%', '某酒店预订已增长20%'))
+pairs_en = (('Hotel occupancy rose over 90%', 'Hotel occupancy rose nearly 90%'), ('Hotel ADR rose $100', 'Hotel ADR rose €100'),
+            ('Hotel ADR rose £100', 'Hotel ADR rose ¥100'), ('Hotel RevPAR moved -5% in May', 'Hotel RevPAR moved 5% in May'))
+for one, two in pairs_cn + pairs_en:
+    ok(not m.same_story(one, two), 'two stories: %s / %s' % (one, two))
+for one, two in (('全国酒店入住率超过90%', '全国酒店入住率超过90％'), ('Hotel ADR rose $100', 'Hotel ADR increased $100'),
+                 ('快讯：酒店房价上涨超过100元', '酒店房价增长超过100元')):
+    ok(m.same_story(one, two), 'one story: %s / %s' % (one, two))
+for n, (one, two) in enumerate(pairs_cn):
+    batch = [cn(31000 + 2 * n, one), cn(31001 + 2 * n, two)]
+    rows, _ = m.merge([], batch, now)
+    ok(len(rows) == 2 and m.merge(rows, batch, now) == (rows, 'unchanged'), 'merge keeps both, adds nothing again: ' + one)
+for n, (one, two) in enumerate(pairs_en):
+    batch = [en(100 + 2 * n, one), en(101 + 2 * n, two)]
+    rows, _ = e.merge([], batch, now)
+    ok(len(rows) == 2 and e.merge(rows, batch, now) == (rows, 'unchanged'), 'merge keeps both, adds nothing again: ' + one)
 
 # ---- R03: a list that answers while its articles do not is not "nothing new"
 listing = b'<?xml version="1.0"?><rss><channel>' + b''.join(
@@ -220,6 +239,13 @@ del asked[:]
 result = m.collect((), now, m.Polite(throttled, quiet))
 ok(all('paused' in entry for entry in result.values()) and not asked, 'a source not accepted is not even requested')
 rights.OWNER_ACCEPTS = accepted
+# pictures: every one shown has a recorded source and licence, and nothing else is in the folder
+import build_site
+listed = set(json.loads((ROOT / 'content' / 'photo_sources.json').read_text(encoding='utf-8'))['photos'])
+shipped = {f.stem for f in (ROOT / 'assets' / 'img' / 'news' / 'photos').glob('*.webp')}
+ok(set(build_site.PHOTO_ALT) == listed == shipped, 'pictures, their record and the files agree')
+ok(set(build_site.NEWS_PHOTO.values()) <= listed, 'no page uses an unrecorded picture')
+
 for name in ('daily-content.yml', 'en-news-daily.yml'):
     flow = (ROOT.parent / '.github' / 'workflows' / name)
     if flow.exists():

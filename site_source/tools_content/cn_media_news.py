@@ -202,18 +202,21 @@ def soft(text):
     return ''
 
 
-# 4. The same story twice. Deliberately conservative: two headlines are one story only when nothing is left
-# over after removing hedging words and matching plain synonyms. Any other difference (a city, a business
-# line, a period, a company, a figure, a verb) keeps both: listing a story twice is better than losing one.
+# 4. The same story twice. Deliberately conservative: two headlines are one story only when they say the same
+# thing token for token, apart from spelling-level variants. Comparisons and hedges (超过, 约, over, nearly),
+# currencies, 同比/环比 and status (已, 将, 正式) are facts and are kept: listing a story twice is better
+# than losing one.
 SYNONYMS = (
     (r'上涨|上升|提升|攀升|增加', '增长'), (r'下滑|下跌|回落|减少', '下降'), (r'预定', '预订'),
-    (r'占比', '占'), (r'客群|人群', '人'),
     (r'q1|第?一季度', '一季度'), (r'q2|第?二季度', '二季度'), (r'q3|第?三季度', '三季度'), (r'q4|第?四季度', '四季度'),
     (r'\b(rose|rises|rise|grew|grows|climbed|climbs|increased|increases)\b', 'up'),
     (r'\b(fell|falls|dropped|drops|declined|declines|decreased|decreases)\b', 'down'),
     (r'\b(per ?cent|pct)\b', '%'),
 )
-HEDGES = re.compile(r'同比|超过|超|约|近|逾|已经|已|正式|的|了|今日|最新|消息|快讯|\b(a|an|the|by|about|nearly|over)\b')
+FILLER = re.compile(r'^(快讯|最新)[:|｜丨]|的|了|\b(a|an|the)\b')  # carries no fact
+# figures, Chinese characters, words of any alphabet, and the signs that change what a figure means
+TOKEN = re.compile(r'\d+(?:\.\d+)?|[\u4e00-\u9fff]|[^\W\d_\u4e00-\u9fff]+|[%‰$€£¥₩₹฿₫₱₽₺₪<>≥≤≈~±+]'
+                   r'|(?<![^\W\d_])[-−](?=\d)')
 SAME_STORY_DAYS = 5  # shorter than a week, so a weekly column with a fixed headline is not swallowed
 
 
@@ -221,7 +224,7 @@ def plain(title):
     text = unicodedata.normalize('NFKC', title).casefold()
     for pattern, word in SYNONYMS:
         text = re.sub(pattern, word, text)
-    return re.findall(r'\d+(?:\.\d+)?|[a-z]+|%|[\u4e00-\u9fff]', HEDGES.sub(' ', text))
+    return TOKEN.findall(FILLER.sub(' ', text))
 
 
 def same_story(one, two):

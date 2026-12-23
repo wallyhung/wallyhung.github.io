@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /login/
+Disallow: /register/
+Disallow: /member/
+Disallow: /en/login/
+Disallow: /en/register/
+Sitemap: https://orientalhorizon.com.cn/sitemap.xml
