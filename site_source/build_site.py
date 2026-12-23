@@ -153,7 +153,7 @@ def i18n(lang):
         email=EMAIL, linkedin=LINKEDIN, copyright='版权所有',
         close_aria='关闭',
         join_title='免费加入会员',
-        benefits='<li>已开放的酒店 AI 技能包下载</li><li>会员课程观看（第二课及后续会员内容）</li>',
+        benefits='<li>已开放的酒店 AI 技能包下载</li><li>后续会员课程观看</li>',
         qr_alt='新视野酒店服务 微信二维码',
         join_tip='手机用户可长按保存二维码，或复制微信号到微信搜索添加；添加微信后，我们会发送专属注册链接。',
         join_note='行业快讯、经营洞察与第一课公开可看，无需会员。',
@@ -249,8 +249,6 @@ SKILLS = [
      '把竞争对手在渠道上的价格整理成一张价格板：你在什么位置、比上次变了多少。'),
     ('skill-02', '酒店点评分析',
      '把多个平台的点评合并成一份报告：结论和优先动作在前，差评逐条列出。'),
-    ('skill-03', 'OTA 渠道诊断',
-     '经酒店同意后读取本店各渠道后台，把数字放进一张对比表，再写 1–2 页诊断。'),
 ]
 
 # 技能详情：解决什么问题 / 需要什么资料 / 产出什么 / 示例
@@ -303,30 +301,6 @@ SKILL_DETAIL = {
         'device': ['一台能运行 Python 和浏览器的电脑；美团、飞猪等平台需你本人登录并授权，技能不接触密码与验证码。'],
         'free_survey': False,
     },
-    'skill-03': {
-        'kw': ['跨渠道对比', '收入诊断', '问题定位', '行动建议'],
-        'problem': [
-            '七个后台来回开，每个平台的口径都不一样，得手工换算。',
-            '收入或份额掉了，说不清是哪个渠道、哪一环出的问题。',
-            '想做跨渠道对比，最后总是变成几张截图拼在一起。',
-        ],
-        'input': [
-            '酒店名称、城市、在哪几个平台上卖。',
-            '酒店明确同意由 AI 读取自己的后台（技能会先问，不同意就不做）。',
-            '你本人登录各平台后台；技能只读，不改价格、不开促销。',
-            '一个放数据的文件夹（放在项目之外）。',
-        ],
-        'output': [
-            '一本跨渠道对比工作簿：上周、上月、当前三段，每个渠道一列。',
-            '一份 1–2 页诊断：结论、收入与份额变化的原因、先做什么。',
-            '一份证据报告，把读到的页面和数字标清来源。',
-        ],
-        'example': '技能包内附示例数据与工作簿格式，可先看输出长什么样；真实酒店的后台数据不出酒店、不上网页。',
-        'note': '只分析本店，不评价竞争对手；读不到的数字标为缺失，不估算。示例报告中的酒店名称与数据均为虚构示例，仅用于展示结果形式。',
-        'audience': ['需要梳理跨渠道经营表现的酒店管理者与收益、渠道从业者。'],
-        'device': ['一台可运行技能包的电脑；读取后台需你本人登录并明确授权，技能只读数据做分析，不修改价格、不开促销。'],
-        'free_survey': False,
-    },
 }
 
 LESSON_01 = {
@@ -338,7 +312,9 @@ LESSON_01 = {
 
 VIDEO = {
     'id': 'course-02', 'title': 'AI 技能安装', 'dur': '4 分 34 秒',
-    'slug': 'lesson-02', 'public': False, 'access': '会员观看',
+    'slug': 'lesson-02', 'public': True, 'access': '免费公开',
+    # 公开课放在官网仓库里直接播放（会员服务器上的 course-02 仍需登录）
+    'src': '/training/lesson-02/lesson-02.mp4',
     'desc': '从零安装一个 AI 技能，装完就能在你自己的电脑上跑起来。',
     'cover': '/assets/img/cover-course-02.jpg',
 }
@@ -377,9 +353,6 @@ PRODUCT_GROUPS = [
         ('biz', '酒店生意诊断',
          '为什么收入没有达到预期？未来有哪些风险及增长机会？',
          '结合酒店经营报表识别收入变化原因、未来经营风险与增长机会。', 'soon', None),
-        ('ota', 'OTA渠道诊断',
-         'OTA 生意不好，问题到底出在哪里？',
-         '综合分析不同 OTA 平台经营表现，定位渠道问题及改善重点。', 'open', '/skills/skill-03/'),
         ('competitor', '竞对价格调查',
          '我的房价在竞争酒店中处于什么位置？',
          '调查竞争酒店价格，分析价格竞争位置与价格变化趋势。', 'open', '/skills/skill-01/'),
@@ -436,7 +409,7 @@ def home():
             '<div class="oh-prod-group"><h3 class="oh-prod-group-name">%s</h3>'
             '<div class="oh-prod-grid">%s</div></div>' % (art(gname), prod_cards))
 
-    # 首页培训区：两节已确认录播课程；第一课免费公开，第二课会员观看
+    # 首页培训区：两节已确认录播课程；第一、二课免费公开
     course_rows = ''
     for c in COURSES:
         badge = '<span class="oh-course-k">%s</span>' % art(c['access'])
@@ -706,7 +679,7 @@ def skills_page():
 <div class="oh-skills">''' + items + '''</div>
 </div></main>'''
     page('skills/index.html', 'AI技能｜新视野酒店服务',
-         '竞对价格调查、酒店点评分析、OTA 渠道诊断：用于酒店经营的人工智能技能，详细介绍公开浏览，技能包对会员开放下载。', body, cur='skills')
+         '竞对价格调查、酒店点评分析：用于酒店经营的人工智能技能，详细介绍公开浏览，技能包对会员开放下载。', body, cur='skills')
 
 
 # 技能成果展示（基于技能包内附样例项目的真实输出，制作中文展示副本；数字与结论未改写）
@@ -728,15 +701,6 @@ SHOTS = {
         ],
         'sample': ('查看中文示例报告', '/skills/skill-02/sample/report.html'),
         'note': '160 条点评、2 个平台的虚构样例，仅演示报告结构。',
-    },
-    'skill-03': {
-        'items': [
-            ('中文跨渠道对比表', 'ota-channel-table.jpg', '同期多渠道经营数据放在一张表对比。'),
-            ('中文诊断报告', 'ota-channel-report.jpg', '结论在前，逐渠道说明收入变化来源。'),
-            ('中文行动建议', 'ota-channel-actions.jpg', '下一步动作与竞争证据。'),
-        ],
-        'sample': ('查看中文示例诊断', '/skills/skill-03/sample/briefing.html'),
-        'note': '一家样例酒店的虚构后台数据，金额单位为人民币；读不到的指标标注缺失，不估算。',
     },
 }
 
@@ -846,7 +810,7 @@ def training_page():
 </div>
 </div></main>'''
     page('training/index.html', 'AI培训｜新视野酒店服务',
-         '酒店 AI 培训课程：免费入门、经营场景实操、完整系列与企业定制；第一课免费公开观看，会员可观看第二课及后续会员内容。',
+         '酒店 AI 培训课程：免费入门、经营场景实操、完整系列与企业定制；第一、二课免费公开观看，会员可观看后续会员内容。',
          body, cur='training')
 
 
@@ -884,11 +848,11 @@ def lesson_page():
 <p class="oh-lead" style="margin-bottom:18px">''' + c['dur'] + '''　''' + art(c['desc']) + '''</p>
 
 <div class="oh-player">
-<video id="vid" controls playsinline preload="metadata" poster="''' + c['cover'] + '''" controlslist="nodownload" src="''' + GW + '/stream?id=' + c['id'] + '''"></video>
+<video id="vid" controls playsinline preload="metadata" poster="''' + c['cover'] + '''" controlslist="nodownload" src="''' + (c.get('src') or GW + '/stream?id=' + c['id']) + '''"></video>
 </div>
-<p class="oh-memberbar">第一课免费公开：无需注册或登录即可完整播放、暂停与拖动进度。</p>
+<p class="oh-memberbar">本课免费公开：无需注册或登录即可完整播放、暂停与拖动进度。</p>
 <div class="oh-report-box">
-<p>想下载 AI 技能、观看第二课？</p>
+<p>想下载 AI 技能？</p>
 <div class="oh-dl-bar">
 <a class="oh-dl oh-dl-primary" href="/claim/" data-join>免费加入会员</a>
 <a class="oh-dl oh-dl-secondary" href="/login/">已有账号？直接登录</a>
@@ -896,7 +860,7 @@ def lesson_page():
 </div>
 </div></main>
 ''')
-            desc = '酒店 AI 实操课《%s》：第一课免费公开，访客无需注册登录即可在线播放、暂停与拖动进度；下载 AI 技能、观看第二课需开通免费会员。' % c['title']
+            desc = '酒店 AI 实操课《%s》：免费公开，访客无需注册登录即可在线播放、暂停与拖动进度；下载 AI 技能需开通免费会员。' % c['title']
         else:
             body = ('''
 <main id="main" class="oh-page"><div class="wrap">
@@ -939,8 +903,8 @@ def member_page():
 <p class="oh-lead">免费会员可下载已开放的酒店 AI 技能包、观看会员课程；行业快讯、经营洞察与第一课公开可看，无需会员。</p>
 <div class="oh-member">
 <div class="oh-camp">
-<article class="oh-camp-card"><h3>AI 技能下载</h3><p>已开放三款技能包：竞对价格调查、酒店点评分析、OTA 渠道诊断，登录后下载使用。</p><p class="oh-skill-more"><a href="/skills/">浏览 AI 技能 →</a></p></article>
-<article class="oh-camp-card"><h3>会员课程</h3><p>第二课及后续会员内容，登录后观看；第一课免费公开，无需会员。</p><p class="oh-skill-more"><a href="/training/">浏览课程 →</a></p></article>
+<article class="oh-camp-card"><h3>AI 技能下载</h3><p>已开放两款技能包：竞对价格调查、酒店点评分析，登录后下载使用。</p><p class="oh-skill-more"><a href="/skills/">浏览 AI 技能 →</a></p></article>
+<article class="oh-camp-card"><h3>会员课程</h3><p>后续会员内容登录后观看；第一、二课免费公开，无需会员。</p><p class="oh-skill-more"><a href="/training/">浏览课程 →</a></p></article>
 </div>
 <aside class="oh-join-card-aside">
 <h2>开通会员 / 登录</h2>
@@ -968,7 +932,7 @@ __WX__
 <p class="oh-note">添加微信后，我们会发送专属注册链接（一次性邀请），凭链接完成注册；已有账号可直接登录。</p>
 </div>
 <div class="oh-svc" style="margin-top:26px">
-<a href="/training/"><h3>AI培训课程</h3><p>第一课免费公开，第二课会员观看。</p></a>
+<a href="/training/"><h3>AI培训课程</h3><p>第一、二课免费公开。</p></a>
 <a href="/skills/"><h3>AI技能</h3><p>看技能详情，会员可下载技能包。</p></a>
 <a href="/news/"><h3>行业快讯</h3><p>与酒店经营有关的 AI 新动态。</p></a>
 </div>
@@ -1300,7 +1264,7 @@ def podcast_page():
 # ---------------- 404 / robots / sitemap / 结构化数据 ----------------
 SITE_BASE = 'https://orientalhorizon.com.cn'
 SITEMAP_URLS = [
-    '/', '/skills/', '/skills/skill-01/', '/skills/skill-02/', '/skills/skill-03/',
+    '/', '/skills/', '/skills/skill-01/', '/skills/skill-02/',
     '/training/', '/training/lesson-01/', '/training/lesson-02/',
     '/claim/', '/consult/', '/about/', '/news/', '/podcast/',
     '/privacy/', '/terms/', '/en/privacy/',
