@@ -84,6 +84,47 @@ jobs:
           assert s['cn_media_pinchain']['status'] != 'skipped' or s['cn_media_jinlv']['status'] != 'skipped'
           PY
 
+      - name: A source that accepts and never answers
+        run: |
+          set -euo pipefail
+          sudo nohup python3 -c 'import socket,time
+          s=socket.socket(); s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1); s.bind(("127.0.0.1", 443)); s.listen(64); held=[]
+          while True: held.append(s.accept())' >/dev/null 2>&1 &
+          sleep 1
+          echo "127.0.0.1 www.meadin.com" | sudo tee -a /etc/hosts >/dev/null
+          work="$RUNNER_TEMP/hang"; mkdir -p "$work"; git archive HEAD | tar -x -C "$work"
+          start=$(date +%s)
+          python3 "$work/site_source/tools_content/stage_release.py" --source "$work/site_source" --current "$work" \
+            --output "$RUNNER_TEMP/patch-hang" --enable-news --enable-podcast > "$RUNNER_TEMP/hang.json"
+          export TOOK=$(( $(date +%s) - start ))
+          sudo cp "$RUNNER_TEMP/hosts.orig" /etc/hosts
+          python3 - <<'PY'
+          import json, os
+          s = json.load(open(os.environ['RUNNER_TEMP'] + '/hang.json', encoding='utf-8-sig'))['sources']
+          for name, entry in s.items():
+              print(name, entry.get('status'), str(entry.get('reason', ''))[:100])
+          took = int(os.environ['TOOK'])
+          print('whole run took', took, 'seconds')
+          assert took < 720
+          assert all(s[k]['status'] == 'skipped' for k in s if k.startswith('cn_media_meadin'))
+          assert s['cn_media_pinchain']['status'] != 'skipped' or s['cn_media_jinlv']['status'] != 'skipped'
+          PY
+
+      - name: Killed half way through
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/kill"; mkdir -p "$work"; git archive HEAD | tar -x -C "$work"
+          before="$(cd "$work" && find . -type f -not -path '*/__pycache__/*' -exec sha256sum {} + | sort | sha256sum)"
+          code=0
+          timeout -s KILL 6 python3 "$work/site_source/tools_content/stage_release.py" --source "$work/site_source" --current "$work" \
+            --output "$RUNNER_TEMP/patch-kill" --enable-news --enable-podcast > "$RUNNER_TEMP/kill.json" || code=$?
+          echo "exit code $code"
+          test "$code" = 137
+          after="$(cd "$work" && find . -type f -not -path '*/__pycache__/*' -exec sha256sum {} + | sort | sha256sum)"
+          test "$before" = "$after"
+          test ! -e "$RUNNER_TEMP/patch-kill"
+          echo "killed mid-run: published files untouched, no patch left behind"
+
       - name: Every source unreachable
         run: |
           set -euo pipefail
@@ -116,4 +157,5 @@ jobs:
             ${{ runner.temp }}/run2.json
             ${{ runner.temp }}/one.json
             ${{ runner.temp }}/all.json
+            ${{ runner.temp }}/hang.json
           retention-days: 30
