@@ -5,6 +5,9 @@ Meadin: hotel channel list page. Pinchain and Jinlv (劲旅网): public feeds; P
 Meadin also publishes companies' own releases and brand features, so an article is taken only when it
 is its newsdesk's: bylined Meadin with no writer, or with the newsflash writer. Headline wording then drops
 promotion, including single openings and signings.
+
+Only what helps run a hotel is taken, in this order: hotel AI; operating know-how (columns, hotel
+reports); market trends and booking-channel news. Personnel, equity and filing items are left out.
 """
 import hashlib, html, re, time, urllib.request, urllib.robotparser, xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
@@ -32,6 +35,27 @@ SOURCES = {
         'robots': 'https://www.meadin.com/robots.txt',
         'link': re.compile(r'https://www\.meadin\.com/jd/(\d{5,9})\.html'),
         'editorial': ('迈点网', '迈点网·小点'),  # byline required: the newsdesk only
+    },
+    'meadin-zl': {  # columns by named people: know-how, which stays useful for longer
+        'name': '迈点网',
+        'page': 'https://www.meadin.com/zl/',
+        'robots': 'https://www.meadin.com/robots.txt',
+        'link': re.compile(r'https://www\.meadin\.com/zl/(\d{5,9})\.html'),
+        'what': '专栏文章', 'column': True, 'max_age': timedelta(days=30),
+    },
+    'meadin-gyl': {  # suppliers' channel: only its AI items, and only Meadin's own
+        'name': '迈点网',
+        'page': 'https://www.meadin.com/gyl/',
+        'robots': 'https://www.meadin.com/robots.txt',
+        'link': re.compile(r'https://www\.meadin\.com/gyl/(\d{5,9})\.html'),
+        'ai_only': True, 'editorial_prefix': '迈点网',
+    },
+    'meadin-report': {
+        'name': '迈点网',
+        'page': 'https://www.meadin.com/report/',
+        'robots': 'https://www.meadin.com/robots.txt',
+        'link': re.compile(r'https://www\.meadin\.com/report/(\d{5,9})\.html'),
+        'what': '研究报告', 'report': True, 'max_age': timedelta(days=30),
     },
     'pinchain': {
         'name': '品橙旅游',
@@ -62,11 +86,24 @@ PROMOTION = re.compile(r'荣获|荣膺|荣登|荣耀|获评|斩获|喜获|摘得
                        r'|最具|夯实|勾勒|品鉴会|发布会|创未来|共舞|稳拓|重塑|领航|领跑|深耕|短片|代言|大使'
                        r'|开业|开幕|揭牌|揭幕|签约|落户|进驻')
 
+# What a hotel operator can use. AI comes first, then know-how, then trends and channels.
+AI = re.compile(r'(?<![A-Za-z])AI(?![A-Za-z])|AIGC|人工智能|大模型|智能体|机器人|ChatGPT|DeepSeek|豆包|千问')
+TRAVEL = re.compile(HOTEL.pattern + r'|缤客|途家|酒旅|旅宿|文旅|旅游|旅行', re.I)
+# Trends and know-how must be about hotels or the channels that sell them, not travel in general.
+CORE = re.compile(HOTEL.pattern + r'|缤客|途家|酒旅|旅宿', re.I)
+LODGING = re.compile(r'酒店|住宿|民宿|客房|房型|订房|入住')
+TOPIC = re.compile(r'收益|定价|房价|价格|涨价|降价|入住率|RevPAR|预订|订单|需求|客源|客流|OTA|渠道|佣金|直订|会员|营销|流量'
+                   r'|点评|口碑|服务|体验|成本|能耗|用工|人效|效率|运营|经营|管理|监管|政策|新规|处罚|罚单|立案|趋势|报告|数据'
+                   r'|调查|淡季|旺季|节假日|元旦|春节|跨年|假期|入境|增长|下滑|复苏|内卷|安全|系统|数字化', re.I)
+# Company paperwork and personnel: no use to someone running a hotel.
+CORPORATE = re.compile(r'任命|履新|卸任|高管|总裁|董事|股权|股份|控制权|停牌|复牌|担保|贷款|拍卖|起拍|挂牌|破产|IPO|上市|募资|融资'
+                       r'|ABS|中报|财报|季报|营收|净利|亏损|财务|拿地|招标|中标|收购|并购|认购|回购|现金支取|精装|内装')
+
 # A listed company's subsidiary figures: too small to matter to a hotel.
 SUBSIDIARY = re.compile(r'旗下.{2,30}(上半年|半年|前三季度|季度)')
 # A booking platform's ticket or transport news is not about lodging.
-PLATFORM = re.compile(r'携程|美团|飞猪|同程|爱彼迎|Airbnb|Booking|Agoda', re.I)
-TRANSPORT = re.compile(r'机票|购票|火车|高铁|航班|租车|打车|自驾|门票')
+PLATFORM = re.compile(r'携程|美团|飞猪|同程|爱彼迎|缤客|途家|Airbnb|Booking|Agoda', re.I)
+TRANSPORT = re.compile(r'机票|购票|火车|高铁|航班|机场|民航|租车|打车|自驾|门票')
 
 # Companies and channels, to tell whether two headlines are about the same one.
 NAMES = re.compile(r'华住|锦江|首旅|如家|汉庭|亚朵|东呈|尚美|君亭|金陵|开元|万豪|希尔顿|洲际|雅高|凯悦|香格里拉|温德姆|雅阁'
@@ -94,12 +131,33 @@ def clean(text):
     return re.sub(r'\s+', ' ', html.unescape(text)).strip().rstrip('，,、')
 
 
-def acceptable(title):
-    if SUBSIDIARY.search(title) or (PLATFORM.search(title) and TRANSPORT.search(title)
-                                    and not HOTEL.search(PLATFORM.sub('', title))):
+def level(title):
+    """1 hotel AI, 2 know-how, 3 trends and channels; 0 not useful to a hotel."""
+    if AI.search(title) and TRAVEL.search(title):
+        return 1
+    if CORPORATE.search(title) or SUBSIDIARY.search(title):
+        return 0
+    if PLATFORM.search(title) and TRANSPORT.search(title) and not HOTEL.search(PLATFORM.sub('', title)):
+        return 0
+    if PLATFORM.search(title) and LODGING.search(title):
+        return 3
+    return 3 if CORE.search(title) and TOPIC.search(title) else 0
+
+
+def acceptable(title, source=None):
+    spec = SOURCES.get(source, {})
+    if not 8 <= len(title) <= 70 or re.search(r'[<>]|[\x00-\x1f]|https?://', title):
         return False
-    return (8 <= len(title) <= 70 and bool(HOTEL.search(title)) and not PROMOTION.search(title)
-            and not re.search(r'[<>]|[\x00-\x1f]|https?://', title))
+    if spec.get('column'):  # "author：headline"; a column's wording is its author's, not an advertisement
+        return bool(re.match(r'[\u4e00-\u9fff]{2,4}[：:]', title) and (CORE.search(title) or level(title) == 1)
+                    and not CORPORATE.search(title) and not re.search('招商|招募|优惠|发布会', title))
+    if PROMOTION.search(title):
+        return False
+    if spec.get('report'):
+        return bool(re.search('酒店|住宿|民宿', title)) and not CORPORATE.search(title)
+    if spec.get('ai_only'):
+        return level(title) == 1
+    return level(title) > 0
 
 
 def pieces(title):
@@ -136,13 +194,13 @@ def candidate(source, url, title, published):
     found = spec['link'].fullmatch(url)
     if not found:
         raise ValueError('Unapproved article URL')
-    if not acceptable(title):
+    if not acceptable(title, source):
         raise ValueError('Headline not accepted')
     day = datetime.fromisoformat(published).astimezone(BEIJING).date().isoformat()
-    theme = theme_of(title)
+    theme = 'AI与酒店技术' if AI.search(title) else theme_of(title)
     record = dict(
         id='%s-%s' % (source, found[1]), kind='news', title=title,
-        summary='%s %s 发布的行业报道。本站只列标题与原文链接，内容请到原网站阅读。' % (spec['name'], day),
+        summary='%s %s 发布的%s。本站只列标题与原文链接，内容请到原网站阅读。' % (spec['name'], day, spec.get('what', '行业报道')),
         card_summary='来自%s，点开查看原文链接。' % spec['name'],
         impact=IMPACT, source_name=spec['name'], source_url=url, category=theme or '行业动态',
         published_at=published, original_date_type='publisher_datetime', status='sample',
@@ -190,7 +248,8 @@ def feed_rows(raw):
     return rows
 
 
-PARSERS = {'meadin': meadin_rows, 'pinchain': feed_rows, 'jinlv': feed_rows}
+PARSERS = {'meadin': meadin_rows, 'meadin-zl': meadin_rows, 'meadin-gyl': meadin_rows, 'meadin-report': meadin_rows,
+           'pinchain': feed_rows, 'jinlv': feed_rows}
 
 
 def extract(source, raw, now):
@@ -198,7 +257,7 @@ def extract(source, raw, now):
         raise ValueError('Response too large')
     out, seen = [], set()
     for url, title, date in PARSERS[source](raw):
-        if url in seen or url in BLOCKED or date > now or now - date > MAX_AGE:
+        if url in seen or url in BLOCKED or date > now or now - date > SOURCES[source].get('max_age', MAX_AGE):
             continue
         seen.add(url)
         try:
@@ -207,7 +266,8 @@ def extract(source, raw, now):
         except (ValueError, TypeError):
             continue
         out.append(record)
-    return sorted(out, key=lambda r: r['published_at'], reverse=True)
+    out.sort(key=lambda r: r['published_at'], reverse=True)
+    return sorted(out, key=lambda r: level(r['title']) or 2)  # AI first, so limits never cut it
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -224,8 +284,8 @@ def byline(raw):
 
 def editorial_only(source, records, fetch, clock=time.monotonic, sleep=time.sleep):
     """Keep the source's own articles. Anything unread or unrecognised is left out."""
-    wanted = SOURCES[source].get('editorial')
-    if not wanted:
+    wanted, prefix = SOURCES[source].get('editorial'), SOURCES[source].get('editorial_prefix')
+    if not wanted and not prefix:
         return records
     deadline, kept, read = clock() + BYLINE_SECONDS, [], 0
     for number, record in enumerate(records[:BYLINE_READS]):
@@ -238,7 +298,7 @@ def editorial_only(source, records, fetch, clock=time.monotonic, sleep=time.slee
         except (OSError, ValueError):
             continue
         read += bool(author)
-        if author in wanted:
+        if author.startswith(prefix) if prefix else author in wanted:
             kept.append(record)
     if records and not read:
         raise ValueError('No byline found on any article: page format changed')
@@ -248,7 +308,7 @@ def editorial_only(source, records, fetch, clock=time.monotonic, sleep=time.slee
 def get(url, limit=4_000_000):
     pages = {s[k] for s in SOURCES.values() for k in ('page', 'robots')}
     pages.update(u for s in SOURCES.values() for u in s.get('more', ()))
-    if url not in pages and not SOURCES['meadin']['link'].fullmatch(url):
+    if url not in pages and not any(SOURCES[s]['link'].fullmatch(url) for s in ('meadin', 'meadin-gyl')):
         raise ValueError('Unapproved fetch URL')
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
     with opener.open(urllib.request.Request(url, headers={'User-Agent': AGENT}), timeout=20) as response:
@@ -265,6 +325,7 @@ def live(source, known=(), now=None, fetch=get, sleep=time.sleep):
     robots.parse(fetch(spec['robots']).decode('utf-8', 'replace').splitlines())
     if not robots.can_fetch(AGENT, spec['page']):
         raise ValueError('Robots deny')
+    sleep(BYLINE_PAUSE)  # several sections of one site are read in a row
     raw = fetch(spec['page'])
     found = extract(source, raw, now)
     for url in spec.get('more', ()):
@@ -294,7 +355,7 @@ def merge(existing, incoming, now=None):
         if r != candidate(source, r['source_url'], r['facts']['headline'], r['facts']['publication']):
             raise ValueError('Candidate mismatch')
         validate(r, now)
-        if now - datetime.fromisoformat(r['published_at']) > MAX_AGE:
+        if now - datetime.fromisoformat(r['published_at']) > SOURCES[source].get('max_age', MAX_AGE):
             continue
         if r['id'] in ids or fingerprint(r) in urls or title_key(r['title']) in titles or reported(r, rows):
             continue

@@ -28,16 +28,16 @@ page = meadin(
     ('https://www.meadin.com/jd/300005.html', '明天才发布的酒店消息不应收录', '2026-12-24 08:00:00'),
     ('https://www.meadin.com/jd/300006.html', '十天前的酒店消息不应收录', '2026-12-13 08:00:00'),
     ('https://evil.example.com/jd/300007.html', '外站链接的酒店消息不应收录', '2026-12-23 08:00:00'),
-    ('https://www.meadin.com/jd/300008.html', '酒店消息带<b>标签</b>也只留文字，', '2026-12-23 07:00:00'),
+    ('https://www.meadin.com/jd/300008.html', '酒店经营带<b>标签</b>也只留文字，', '2026-12-23 07:00:00'),
 )
 got = m.extract('meadin', page, now)
 ok([r['id'] for r in got] == ['meadin-300001', 'meadin-300008'], [r['id'] for r in got])
-ok(got[1]['title'] == '酒店消息带标签也只留文字', got[1]['title'])
+ok(got[1]['title'] == '酒店经营带标签也只留文字', got[1]['title'])
 ok(got[0]['theme'] in ('AI与酒店技术', 'OTA与渠道分销'), got[0].get('theme'))
 ok('原文链接' in got[0]['summary'] and got[0]['source_name'] == '迈点网', 'link-only wording')
 
 pc = m.extract('pinchain', feed(
-    ('华住旗下酒店全面上线手机号码保护功能', 'https://www.pinchain.com/article/353690', 'Wed, 23 Dec 2026 02:00:00 +0000'),
+    ('华住旗下酒店全面上线会员手机号码保护功能', 'https://www.pinchain.com/article/353690', 'Wed, 23 Dec 2026 02:00:00 +0000'),
     ('春秋航空新开往返万象航线', 'https://www.pinchain.com/article/354385', 'Wed, 23 Dec 2026 02:00:00 +0000')), now)
 ok([r['id'] for r in pc] == ['pinchain-353690'], 'only the hotel item')
 
@@ -52,7 +52,7 @@ ok(mode == 'added' and len(rows) == 2 and all(r['status'] == 'published' and r['
 ok(m.merge(rows, got, now) == (rows, 'unchanged'), 'second run adds nothing')
 try: m.merge([], [{**got[0], 'title': '篡改过的酒店标题内容'}], now); ok(False, 'tampered accepted')
 except ValueError: ok(True, 'tampered candidate rejected')
-many = m.extract('meadin', meadin(*[('https://www.meadin.com/jd/31%04d.html' % i, '酒店行业消息第%d条内容' % i, '2026-12-23 07:%02d:00' % i) for i in range(20)]), now)
+many = m.extract('meadin', meadin(*[('https://www.meadin.com/jd/31%04d.html' % i, '酒店行业数据第%d条内容' % i, '2026-12-23 07:%02d:00' % i) for i in range(20)]), now)
 ok(len(m.merge([], many, now)[0]) == m.PER_DAY, 'daily cap')
 
 asked = []
@@ -81,7 +81,7 @@ def site(url):
 quiet = lambda s: None
 waits = []
 ok([r['id'] for r in m.live('meadin', (), now, site, waits.append)[0]] == ['meadin-300001'], 'only the editorial byline')
-ok(waits == [m.BYLINE_PAUSE], 'pauses between article reads')
+ok(waits == [m.BYLINE_PAUSE] * 2, 'pauses before the list and between article reads')
 opened = []
 def count_site(url):
     opened.append(url); return site(url)
@@ -127,5 +127,24 @@ first = m.candidate('jinlv', 'https://www.btiii.com/article/20001', '同程好�
 second = m.candidate('pinchain', 'https://www.pinchain.com/article/20002', '“同程好住”打造场景化住宿体系', (now - timedelta(hours=2)).isoformat())
 rows, _ = m.merge([], [first], now)
 ok(len(m.merge(rows, [second], now)[0]) == 1, 'second source of one story not added')
+
+# Only what helps run a hotel: AI, then know-how, then trends and channels.
+ok([m.level(t) for t in ('酒店AI应用选对场景更重要', '跨年酒店预订增长17%', '缤客中国合作住宿仅向国际旅客展示')] == [1, 3, 3], 'useful items ranked')
+for t in ('雅高任命三位副首席执行官', '锦江酒店为香港子公司贷款担保', '烧钱百亿元折戟中国，OYO靠新故事上市了',
+          '君亭酒店终止筹划公司控制权变更事项', '扬州云鹤金陵大饭店宣告破产', '同程旅行联合10家机场上线目的地权益卡，民航客流加速'):
+    ok(m.level(t) == 0, 'not useful: ' + t)
+for t in ('全景旅游推出金兰湾寒假春节新品', '北京推出一站式文旅服务平台', '2026年三季度酒店集团财务分析报告'):
+    ok(m.level(t) == 0, 'general travel or finance: ' + t)
+ok(not m.acceptable('栗书河：别再拿数字文旅忽悠旅游专业了', 'meadin-zl'), 'column not about hotels')
+ok(m.acceptable('邢小天：酒店的人工智能应用——选对场景更重要', 'meadin-zl'), 'column on hotel AI')
+ok(m.acceptable('黄磊：早餐单房成本从26元降到21元，酒店这样做', 'meadin-zl'), 'column on operations')
+ok(not m.acceptable('北京璞瑄酒店——皇城大隐', 'meadin-zl'), 'a hotel puff piece is not a column')
+ok(not m.acceptable('入境游升温，某卫浴夯实酒店接待硬实力', 'meadin-gyl'), 'supplier channel keeps AI only')
+ok(m.acceptable('2026年11月中国酒店业发展报告', 'meadin-report') and not m.acceptable('2026年江苏省文旅景区发展报告', 'meadin-report'), 'hotel reports only')
+column = m.candidate('meadin-zl', 'https://www.meadin.com/zl/305884.html', '殷彤：“AI 原生酒店”先把品类定义清楚', (now - timedelta(days=20)).isoformat())
+ok(column['theme'] == 'AI与酒店技术' and len(m.merge([], [column], now)[0]) == 1, 'columns stay useful for 30 days')
+mixed = m.extract('meadin', meadin(('https://www.meadin.com/jd/320001.html', '酒店房价数据观察内容', '2026-12-23 09:00:00'),
+                                   ('https://www.meadin.com/jd/320002.html', '酒店机器人进场的新变量', '2026-12-22 09:00:00')), now)
+ok([r['id'] for r in mixed] == ['meadin-320002', 'meadin-320001'], 'AI first')
 
 print('PASS', count, 'checks')
