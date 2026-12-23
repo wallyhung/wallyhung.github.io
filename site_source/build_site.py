@@ -527,6 +527,10 @@ def home():
 <section class="oh-section alt"><div class="wrap">
 <div class="oh-sec-head"><h2>专业底子与经营经验</h2></div>
 <p class="oh-lead">团队成员来自国际酒店集团，也自己经营过酒店和民宿。我们接手的一家三线城市四星酒店，一年从亏损约 180 万元做到盈利约 200 万元。</p>
+<div class="ohx-stats" style="margin-bottom:18px">
+<div class="ohx-stat"><div class="n">13 <small>年</small></div><div class="d">创始人张露丹的酒店行业经验</div></div>
+<div class="ohx-stat"><div class="n">30+ <small>家</small></div><div class="d">创始人服务过的酒店</div></div>
+</div>
 <ul class="ohx-kw oh-cap-list">''' + cap_chips + '''</ul>
 <div class="ohx-links">
 <a href="/consult/#case">查看这家酒店的案例 →</a>
