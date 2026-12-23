@@ -553,16 +553,22 @@ def news_page():
         import re as _re
         src = _re.sub(r'\s*20\d\d-\d\d-\d\d', '', src)  # 日期已在卡片单独显示，来源里不再重复
         label = theme or cat
+        # 「来自X，点开查看原文链接」这类套话不在列表里重复
+        note = ''
+        if intro == '英文报道，中文标题为本站翻译。':
+            intro, note = '', ' · 英文原文，标题为本站翻译'
+        elif _re.fullmatch(r'来自.{1,12}，点开查看原文链接。', intro):
+            intro = ''
+        summary = '<p class="oh-nrow-sum">%s</p>' % art(intro) if intro else ''
         items += '''
-<a class="oh-ncard" data-theme="%s" href="/news/%s/">
-<div class="oh-ncard-img">%s</div>
-<div class="oh-ncard-body">
+<a class="oh-nrow" data-theme="%s" href="/news/%s/">
+<span class="oh-nrow-date">%s<small>%s</small></span>
+<div class="oh-nrow-main">
 <span class="oh-ncard-cat">%s</span>
-<h2 class="oh-ncard-t">%s</h2>
-<p class="oh-ncard-sum">%s</p>
-<p class="oh-ncard-meta">%s · %s</p>
+<h2 class="oh-nrow-t">%s</h2>
+%s<p class="oh-nrow-meta">%s%s</p>
 </div>
-</a>''' % (art(theme), i, news_visual(cat), art(label), art(t), art(intro), d, art(src))
+</a>''' % (art(theme), i, d[5:], d[:4], art(label), art(t), summary, art(src), note)
     cats, total = theme_nav(RECORDS, 'news', NEWS_THEMES, art, 'newsCats')
     body = '''
 <main id="main" class="oh-page"><div class="wrap">
@@ -570,31 +576,52 @@ def news_page():
 %s
 <p class="oh-lead">按主题查看酒店经营相关的市场数据、品牌供给、定价、渠道、营销、AI 技术与经营效率动态；每条附来源与原文链接。</p>
 <h2 class="oh-shots-h" id="newsListHead">全部快讯（%d 条）</h2>
-<div class="oh-news-grid" id="newsList">%s</div>
+<div class="oh-nlist" id="newsList">%s</div>
 <p class="oh-empty oh-hide" id="newsEmpty">该主题暂无快讯，先看看「全部」。</p>
 <div class="oh-more-wrap"><button type="button" class="oh-more oh-hide" id="newsMore">加载更多</button></div>
 </div></main>
-%s''' % (cats, total, items, filter_js('newsList', 'newsCats', 'newsMore', 'newsEmpty', 'newsListHead', '全部快讯'))
+%s''' % (cats, total, items, filter_js('newsList', 'newsCats', 'newsMore', 'newsEmpty', 'newsListHead', '全部快讯', page_size=100000))
     page('news/index.html', '行业快讯｜新视野酒店服务',
          '酒店经营相关行业快讯：市场数据、品牌供给、定价收益、渠道分销、营销、AI 技术与经营效率。',
-         body, cur='news', extra_head=THEME_STYLE)
+         body, cur='news', extra_head=THEME_STYLE + NEWS_LIST_STYLE)
 
 
 # 卡片摘要：每条重新提炼成一句完整短句（不截断原文，不堆砌）
 NEWS_SUMMARY = {r['id']: r.get('card_summary', r['summary']) for r in RECORDS if r['kind']=='news'}
 
+# 按现在的主题分类配图（旧分类名对不上会让所有条目都落到同一张 AI 图）
 NEWS_COVER = {
-    '酒店 AI': ('/assets/img/news/cover-ai.webp', '酒店大堂与人工智能数据可视化主题插画'),
-    '营销获客': ('/assets/img/news/cover-acquire.webp', '手机订房与直订动线主题插画'),
-    '酒店分销': ('/assets/img/news/cover-distribution.webp', '多渠道汇聚到酒店的分销主题插画'),
-    '智能定价': ('/assets/img/news/cover-pricing.webp', '酒店价格走势与日历主题插画'),
-    '经营效率': ('/assets/img/news/cover-efficiency.webp', '酒店流程与效率主题插画'),
+    'ai': ('/assets/img/news/cover-ai.webp', '酒店大堂与人工智能数据可视化主题插画'),
+    'acquire': ('/assets/img/news/cover-acquire.webp', '手机订房与直订动线主题插画'),
+    'distribution': ('/assets/img/news/cover-distribution.webp', '多渠道汇聚到酒店的分销主题插画'),
+    'pricing': ('/assets/img/news/cover-pricing.webp', '酒店价格走势与日历主题插画'),
+    'efficiency': ('/assets/img/news/cover-efficiency.webp', '酒店流程与效率主题插画'),
+}
+THEME_COVER = {
+    'AI与酒店技术': 'ai', '销售与营销': 'acquire', 'OTA与渠道分销': 'distribution',
+    '定价与收益管理': 'pricing', '市场需求与经营数据': 'pricing',
+    '成本与经营效率': 'efficiency', '酒店品牌与供给': 'acquire',
 }
 
 
-def news_visual(cat):
-    src, alt = NEWS_COVER.get(cat, NEWS_COVER['酒店 AI'])
+def news_visual(label):
+    src, alt = NEWS_COVER[THEME_COVER.get(label, 'acquire')]
     return '<img class="ncover-img" src="%s" alt="%s" loading="lazy">' % (src, art(alt))
+
+
+# 快讯列表：一行一条、按日期从新到旧，不会出现半行空格
+NEWS_LIST_STYLE = '''<style>
+.oh-nlist{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.oh-nrow{display:flex;gap:22px;padding:18px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.oh-nrow:hover .oh-nrow-t{color:#8A631C}
+.oh-nrow-date{flex:0 0 72px;font-size:19px;font-weight:700;color:#14343A;line-height:1.3}
+.oh-nrow-date small{display:block;font-size:12px;font-weight:400;color:#98A5A0}
+.oh-nrow-main{flex:1;min-width:0}
+.oh-nrow-t{font-size:18px;line-height:1.5;margin:6px 0 0}
+.oh-nrow-sum{font-size:14px;line-height:1.7;color:var(--muted);margin:5px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.oh-nrow-meta{font-size:12px;color:#98A5A0;margin:6px 0 0}
+@media(max-width:600px){.oh-nrow{gap:12px;padding:14px 0}.oh-nrow-date{flex-basis:46px;font-size:15px}.oh-nrow-t{font-size:16px}}
+</style>'''
 
 
 def news_detail_pages():
@@ -614,7 +641,7 @@ def news_detail_pages():
 <section class="oh-article-sec"><h2>内容摘要</h2><p>%s</p></section>
 <section class="oh-article-sec oh-article-impact"><h2>对酒店经营的影响</h2><p>%s</p></section>
 <section class="oh-article-sec"><h2>原文来源</h2><p>%s　<a href="%s" target="_blank" rel="noopener">阅读原文 →</a></p></section>
-</div></main>''' % (art(label), art(t), d, art(src), news_visual(cat), art(desc), art(rel), art(src), u)
+</div></main>''' % (art(label), art(t), d, art(src), news_visual(label), art(desc), art(rel), art(src), u)
         body += RESTORE_THEME_JS
         page('news/%s/index.html' % i, t + '｜行业快讯｜新视野酒店服务',
              desc[:110], body, cur='news')
