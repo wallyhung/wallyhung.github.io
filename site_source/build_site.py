@@ -153,7 +153,7 @@ def i18n(lang):
         email=EMAIL, linkedin=LINKEDIN, copyright='版权所有',
         close_aria='关闭',
         join_title='免费加入会员',
-        benefits='<li>已开放的酒店 AI 技能包下载</li><li>会员课程观看（第二课及后续会员内容）</li>',
+        benefits='<li>已开放的酒店 AI 技能包下载</li><li>后续会员课程观看</li>',
         qr_alt='新视野酒店服务 微信二维码',
         join_tip='手机用户可长按保存二维码，或复制微信号到微信搜索添加；添加微信后，我们会发送专属注册链接。',
         join_note='行业快讯、经营洞察与第一课公开可看，无需会员。',
@@ -335,7 +335,9 @@ LESSON_01 = {
 
 VIDEO = {
     'id': 'course-02', 'title': 'AI 技能安装', 'dur': '4 分 34 秒',
-    'slug': 'lesson-02', 'public': False, 'access': '会员观看',
+    'slug': 'lesson-02', 'public': True, 'access': '免费公开',
+    # 公开课放在官网仓库里直接播放（会员服务器上的 course-02 仍需登录）
+    'src': '/training/lesson-02/lesson-02.mp4',
     'desc': '从零安装一个 AI 技能，装完就能在你自己的电脑上跑起来。',
     'cover': '/assets/img/cover-course-02.jpg',
 }
@@ -433,7 +435,7 @@ def home():
             '<div class="oh-prod-group"><h3 class="oh-prod-group-name">%s</h3>'
             '<div class="oh-prod-grid">%s</div></div>' % (art(gname), prod_cards))
 
-    # 首页培训区：两节已确认录播课程；第一课免费公开，第二课会员观看
+    # 首页培训区：两节已确认录播课程；第一、二课免费公开
     course_rows = ''
     for c in COURSES:
         badge = '<span class="oh-course-k">%s</span>' % art(c['access'])
@@ -805,7 +807,7 @@ def training_page():
 </div>
 </div></main>'''
     page('training/index.html', 'AI培训｜新视野酒店服务',
-         '酒店 AI 培训课程：免费入门、经营场景实操、完整系列与企业定制；第一课免费公开观看，会员可观看第二课及后续会员内容。',
+         '酒店 AI 培训课程：免费入门、经营场景实操、完整系列与企业定制；第一、二课免费公开观看，会员可观看后续会员内容。',
          body, cur='training')
 
 
@@ -843,11 +845,11 @@ def lesson_page():
 <p class="oh-lead" style="margin-bottom:18px">''' + c['dur'] + '''　''' + art(c['desc']) + '''</p>
 
 <div class="oh-player">
-<video id="vid" controls playsinline preload="metadata" poster="''' + c['cover'] + '''" controlslist="nodownload" src="''' + GW + '/stream?id=' + c['id'] + '''"></video>
+<video id="vid" controls playsinline preload="metadata" poster="''' + c['cover'] + '''" controlslist="nodownload" src="''' + (c.get('src') or GW + '/stream?id=' + c['id']) + '''"></video>
 </div>
-<p class="oh-memberbar">第一课免费公开：无需注册或登录即可完整播放、暂停与拖动进度。</p>
+<p class="oh-memberbar">本课免费公开：无需注册或登录即可完整播放、暂停与拖动进度。</p>
 <div class="oh-report-box">
-<p>想下载 AI 技能、观看第二课？</p>
+<p>想下载 AI 技能？</p>
 <div class="oh-dl-bar">
 <a class="oh-dl oh-dl-primary" href="/claim/" data-join>免费加入会员</a>
 <a class="oh-dl oh-dl-secondary" href="/login/">已有账号？直接登录</a>
@@ -855,7 +857,7 @@ def lesson_page():
 </div>
 </div></main>
 ''')
-            desc = '酒店 AI 实操课《%s》：第一课免费公开，访客无需注册登录即可在线播放、暂停与拖动进度；下载 AI 技能、观看第二课需开通免费会员。' % c['title']
+            desc = '酒店 AI 实操课《%s》：免费公开，访客无需注册登录即可在线播放、暂停与拖动进度；下载 AI 技能需开通免费会员。' % c['title']
         else:
             body = ('''
 <main id="main" class="oh-page"><div class="wrap">
@@ -899,7 +901,7 @@ def member_page():
 <div class="oh-member">
 <div class="oh-camp">
 <article class="oh-camp-card"><h3>AI 技能下载</h3><p>已开放三款技能包：竞对价格调查、酒店点评分析、OTA 渠道诊断，登录后下载使用。</p><p class="oh-skill-more"><a href="/skills/">浏览 AI 技能 →</a></p></article>
-<article class="oh-camp-card"><h3>会员课程</h3><p>第二课及后续会员内容，登录后观看；第一课免费公开，无需会员。</p><p class="oh-skill-more"><a href="/training/">浏览课程 →</a></p></article>
+<article class="oh-camp-card"><h3>会员课程</h3><p>后续会员内容登录后观看；第一、二课免费公开，无需会员。</p><p class="oh-skill-more"><a href="/training/">浏览课程 →</a></p></article>
 </div>
 <aside class="oh-join-card-aside">
 <h2>开通会员 / 登录</h2>
@@ -927,7 +929,7 @@ __WX__
 <p class="oh-note">添加微信后，我们会发送专属注册链接（一次性邀请），凭链接完成注册；已有账号可直接登录。</p>
 </div>
 <div class="oh-svc" style="margin-top:26px">
-<a href="/training/"><h3>AI培训课程</h3><p>第一课免费公开，第二课会员观看。</p></a>
+<a href="/training/"><h3>AI培训课程</h3><p>第一、二课免费公开。</p></a>
 <a href="/skills/"><h3>AI技能</h3><p>看技能详情，会员可下载技能包。</p></a>
 <a href="/news/"><h3>行业快讯</h3><p>与酒店经营有关的 AI 新动态。</p></a>
 </div>
