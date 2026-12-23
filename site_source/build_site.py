@@ -131,7 +131,7 @@ def i18n(lang):
             logo_aria='Oriental Horizon home', home_href='/en/', lang_href='/', lang_switch='zh',
             lang_text='中文（Chinese）', join_btn='Subscribe',
             login_btn='Log in', account_btn='My Account', login_href='/en/login/', burger_aria='Menu',
-            footer_company='Beijing Oriental Horizon Hotel Service Co., Ltd.',
+            footer_company='Oriental Horizon Hospitality',
             footer_join='Subscribe', wechat='WeChat', whatsapp=WHATSAPP, whatsapp_label='WhatsApp',
             email=EMAIL, linkedin=LINKEDIN, copyright='All rights reserved',
             close_aria='Close',
@@ -425,14 +425,17 @@ PRODUCT_STATUS = {'open': '会员可下载', 'soon': '暂未开放', 'rd': '研�
 # ---------------- 首页（公司定位） ----------------
 def home():
     biz_detail = [
-        ('01', '酒店经营 AI 解决方案', ['定价、获客与销售', '渠道运营与经营分析', 'AI 技能与工具研发', 'AI 实操培训与企业定制'],
-         '/skills/', '看 AI 技能'),
-        ('02', '酒店经营咨询', ['酒店经营诊断', '销售拓展', 'OTA 渠道运营', '长期经营陪跑'],
+        ('01', 'AI 工具', ['让 AI 助手推荐你的酒店（GEO）', '找公司客户和定期会议', '提前看到市场需求', '餐厅菜单设计、酒店文案优化',
+                         '渠道、竞争酒店和收入诊断', '智能定价系统（开发中）'],
+         '/skills/', '看可下载的 AI 技能'),
+        ('02', 'AI 培训', ['实操课，用自己酒店的问题来练', '教团队把 AI 用进定价、点评、销售和内容', '线上线下都可以'],
+         '/training/', '看 AI 培训'),
+        ('03', '陪跑', ['和老板、团队一起做，按月推进', '定价、渠道、销售、内容运营都可以陪', '定期复盘，直到改动真正见效'],
+         '/consult/', '看怎么合作'),
+        ('04', '经营咨询', ['诊断定价、渠道、分销和收入', '把结论变成具体的行动清单', '销售拓展、OTA 渠道运营'],
          '/consult/', '看咨询服务'),
-        ('03', '酒店智能定价系统（RMS）', ['市场需求分析', '竞争酒店价格监测', '房价分析', '智能定价建议'],
-         None, ''),
     ]
-    # RMS 暂无独立产品介绍页，先不放下一步入口，避免把客户引到咨询案例页；不设购买、订阅或价格入口
+    # 四项服务与 LinkedIn 公司页一致；智能定价系统是 AI 工具之一，不单列
     cards = ''.join(
         '<article class="ohx-card"><span class="ohx-n">%s</span>'
         '<h3>%s</h3><ul class="ohx-kw">%s</ul>%s</article>'
@@ -481,8 +484,8 @@ def home():
 <main id="main">
 <section class="oh-hero"><div class="wrap"><div class="oh-hero-in">
 <h1>用 AI 做好酒店生意</h1>
-<p class="oh-sub">围绕房价、客源、渠道、点评与利润，帮助酒店把经营问题查清楚、把改善动作做下去。面向酒店业主、管理者及酒店从业者。</p>
-<ul class="oh-hero-kw"><li>把房价卖准</li><li>找到更多客人</li><li>改善渠道经营</li><li>提升客户体验</li><li>做好酒店利润</li></ul>
+<p class="oh-sub">我们用 AI 帮酒店拿到更多生意，提供四项服务：</p>
+<ul class="oh-hero-kw"><li>AI 工具</li><li>AI 培训</li><li>陪跑</li><li>经营咨询</li></ul>
 <div class="oh-hero-cta">
 <a class="primary-action" href="/claim/" data-join>免费加入</a>
 <a class="outline-action" href="/consult/">咨询合作</a>
@@ -491,13 +494,14 @@ def home():
 </section>
 
 <section class="oh-section"><div class="wrap">
-<div class="oh-sec-head"><h2>核心业务</h2></div>
-<div class="ohx-biz">''' + cards + '''</div>
+<div class="oh-sec-head"><h2>我们做什么</h2></div>
+<p class="oh-lead">很多酒店没有收益经理，没有销售团队，也没有市场团队。我们做的 AI 工具就是来补这些工作的，同时教酒店团队把 AI 用到手上的工作里。</p>
+<div class="ohx-biz ohx-biz4">''' + cards + '''</div>
 </div></section>
 
 <section class="oh-section alt"><div class="wrap">
 <div class="oh-sec-head"><h2>酒店AI经营工具</h2></div>
-<p class="oh-lead">围绕酒店定价、获客、渠道、点评与营销，逐步把经营问题做成可用的 AI 产品。已开放的可在会员专区下载，其余按实际进度开放。</p>
+<p class="oh-lead">围绕获客、销售、渠道、点评、营销与定价，逐步把经营问题做成可用的 AI 工具。已开放的可在会员专区下载，其余会陆续做到官网上，不懂 AI 也能直接用。</p>
 ''' + prod_groups + '''
 </div></section>
 
@@ -525,10 +529,10 @@ def home():
 
 <section class="oh-section alt"><div class="wrap">
 <div class="oh-sec-head"><h2>专业底子与经营经验</h2></div>
-<p class="oh-lead">团队成员来自国际酒店集团，也在独立酒店和民宿有实际经营经验；专业积累落在定价、渠道、销售、点评与利润上，而不只是介绍 AI 工具或技术。</p>
+<p class="oh-lead">团队成员来自国际酒店集团，也自己经营过酒店和民宿。我们接手的一家三线城市四星酒店，一年从亏损约 180 万元做到盈利约 200 万元。</p>
 <ul class="ohx-kw oh-cap-list">''' + cap_chips + '''</ul>
 <div class="ohx-links">
-<a href="/consult/#case">查看过往经营管理案例 →</a>
+<a href="/consult/#case">查看这家酒店的案例 →</a>
 <a href="/about/#team">了解团队 →</a>
 </div>
 </div></section>
@@ -552,7 +556,7 @@ def home():
 <section class="oh-section"><div class="wrap">
 <div class="oh-cta">
 <h2>想聊聊你的酒店生意？</h2>
-<p>无论是定价、客源、渠道、点评还是利润，都可以先把现状和目标聊清楚。</p>
+<p>想用 AI 工具、给团队做培训，还是需要陪跑或咨询，都可以先聊聊你的酒店。</p>
 <div class="oh-cta-btns">
 <a class="primary-action" href="/claim/" data-join>免费加入</a>
 <a class="outline-action" href="/consult/">咨询合作</a>
@@ -561,8 +565,8 @@ def home():
 </div>
 </div></section>
 </main>'''
-    page('index.html', '新视野酒店服务｜用 AI 做好酒店生意',
-         '北京新视野酒店服务有限责任公司：帮助酒店把房价卖准、找到更多客人、改善渠道经营、提升客户体验、做好酒店利润，提供 AI 技能、培训、经营咨询与智能定价。',
+    page('index.html', '新视野酒店服务｜酒店 AI 工具、培训、陪跑与经营咨询',
+         '新视野酒店服务（Oriental Horizon Hospitality）用 AI 帮酒店做好生意，提供四项服务：AI 工具、AI 培训、陪跑、经营咨询。面向各种规模的单体酒店、民宿和酒店集团。',
          body, cur='home', extra_head=ORG_LD)
 
 
@@ -1333,11 +1337,11 @@ SITEMAP_URLS = [
 ORG_LD = (
     '<script type="application/ld+json">{'
     '"@context":"https://schema.org","@type":"Organization",'
-    '"name":"北京新视野酒店服务有限责任公司","alternateName":"Oriental Horizon",'
+    '"name":"北京新视野酒店服务有限责任公司","alternateName":"Oriental Horizon Hospitality",'
     '"url":"' + SITE_BASE + '/",'
-    '"description":"帮助酒店把房价卖准、找到更多客人、改善渠道经营、提升客户体验、做好酒店利润，提供 AI 技能、培训、经营咨询与智能定价。",'
+    '"description":"新视野酒店服务（Oriental Horizon Hospitality）用 AI 帮酒店做好生意，提供四项服务：AI 工具、AI 培训、陪跑、经营咨询。面向各种规模的单体酒店、民宿和酒店集团。",'
     '"contactPoint":{"@type":"ContactPoint","contactType":"customer service","wechat":"' + WECHAT_ID + '"},'
-    '"sameAs":["' + LINKEDIN + '"]'
+    '"sameAs":["https://www.linkedin.com/company/oriental-horizon-hospitality/","' + LINKEDIN + '"]'
     '}</script>'
 )
 
@@ -1385,9 +1389,9 @@ home(); news_page(); news_detail_pages(); skills_page(); skill_pages(); training
 auth_pages(); legal_pages(); not_found_page(); static_files()
 
 frag_page('about', '关于我们｜新视野酒店服务',
-          '北京新视野酒店服务有限责任公司（Oriental Horizon）：创始团队、专业优势与联系方式。', cur='about')
+          '新视野酒店服务（Oriental Horizon Hospitality）用 AI 帮酒店做好生意：AI 工具、AI 培训、陪跑、经营咨询。创始团队、案例与联系方式。', cur='about')
 frag_page('consult', '咨询服务｜新视野酒店服务',
-          '酒店经营诊断、AI 赋能培训、长期陪跑与 AI 经营报告服务；附创始人带领团队的过往酒店经营管理案例。', cur='consult')
+          '酒店经营诊断、AI 赋能培训、长期陪跑与 AI 经营报告服务；附我们接手的四星酒店一年扭亏为盈的案例。', cur='consult')
 contact_redirect()
 import en_site
 en_site.build(page, dict(auth_page=auth_page, auth_css=AUTH_CSS, login_js=LOGIN_JS, gw=GW, register_head=REGISTER_HEAD,
