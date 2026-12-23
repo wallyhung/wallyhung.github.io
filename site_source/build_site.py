@@ -568,7 +568,7 @@ def news_page():
 <main id="main" class="oh-page"><div class="wrap">
 <h1>行业快讯</h1>
 %s
-<p class="oh-lead">按主题查看酒店经营相关的市场数据、品牌供给、定价、渠道、营销、AI 技术与经营效率动态；每条核对原文，附来源与链接。</p>
+<p class="oh-lead">按主题查看酒店经营相关的市场数据、品牌供给、定价、渠道、营销、AI 技术与经营效率动态；每条附来源与原文链接。</p>
 <h2 class="oh-shots-h" id="newsListHead">全部快讯（%d 条）</h2>
 <div class="oh-news-grid" id="newsList">%s</div>
 <p class="oh-empty oh-hide" id="newsEmpty">该主题暂无快讯，先看看「全部」。</p>

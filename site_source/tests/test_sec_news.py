@@ -180,7 +180,7 @@ def fail(*a):
 
 
 baseline = json.loads((Path(__file__).resolve().parents[1] / 'content/articles.json').read_text(encoding='utf-8-sig'))
-others = dict(news_provider=fail, regional_provider=fail, nbs_provider=fail, trip_provider=fail, prnasia_provider=fail, price_provider=fail)
+others = dict(news_provider=fail, regional_provider=fail, nbs_provider=fail, trip_provider=fail, prnasia_provider=fail, price_provider=fail, cn_media_provider=fail)
 # The daily update refuses old items by the real clock, so these fixtures are dated yesterday.
 from datetime import datetime, timedelta, timezone
 today = datetime.now(timezone.utc)

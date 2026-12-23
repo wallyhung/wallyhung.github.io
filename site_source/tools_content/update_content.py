@@ -14,6 +14,7 @@ from trip_news import live as trip_live, merge as trip_merge
 from prnasia_news import live as prnasia_live, merge as prnasia_merge
 from eurostat_price_news import live as price_live, merge as price_merge
 from sec_news import merge as sec_merge
+from cn_media_news import SOURCES as CN_MEDIA, live as cn_media_live, merge as cn_media_merge
 from themes import assign_themes
 from autonomous_podcast import FEED, permitted, get, extract as podcast_extract
 
@@ -89,7 +90,7 @@ def sec_isolated(existing,seconds,command=None):
     out=json.loads(done.stdout)
     return out['records'],out['sha'],out['report']
 
-def transaction(existing,enable_news,enable_podcast,news_provider=read_source,podcast_provider=None,regional_provider=regional_live,nbs_provider=nbs_live,trip_provider=trip_live,prnasia_provider=prnasia_live,price_provider=price_live,price_merge_fn=price_merge,sec_provider=sec_isolated,started=None,clock=time.time):
+def transaction(existing,enable_news,enable_podcast,news_provider=read_source,podcast_provider=None,regional_provider=regional_live,nbs_provider=nbs_live,trip_provider=trip_live,prnasia_provider=prnasia_live,price_provider=price_live,price_merge_fn=price_merge,sec_provider=sec_isolated,started=None,clock=time.time,cn_media_provider=cn_media_live):
     rows=list(existing); log={}
     for x in rows: validate(x)
     if len({(x['kind'],x['id']) for x in rows})!=len(rows): raise ValueError('Baseline duplicate IDs')
@@ -116,6 +117,12 @@ def transaction(existing,enable_news,enable_podcast,news_provider=read_source,po
             log['prnasia_hotel']={'status':mode,'source_sha256':sha}
         except Exception as e:
             log['prnasia_hotel']={'status':'skipped','reason':type(e).__name__+': '+str(e)[:150]}
+        for source in CN_MEDIA:
+            try:
+                candidates,sha=cn_media_provider(source); rows,mode=cn_media_merge(rows,candidates)
+                log['cn_media_'+source]={'status':mode,'source_sha256':sha}
+            except Exception as e:
+                log['cn_media_'+source]={'status':'skipped','reason':type(e).__name__+': '+str(e)[:150]}
         try:
             r,sha=price_provider(); rows,mode=price_merge_fn(rows,r)
             log['eurostat_hotel_price']={'status':mode,'source_sha256':sha}

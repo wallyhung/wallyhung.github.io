@@ -1,0 +1,80 @@
+import json, sys
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / 'tools_content'))
+import cn_media_news as m
+from update_content import transaction
+
+count = 0
+def ok(value, label):
+    global count
+    assert value, label
+    count += 1
+
+now = datetime(2026, 12, 23, 4, 0, tzinfo=timezone.utc)
+
+def meadin(*items):
+    return ''.join('<div class="news-box fixed"><h3><a target="_blank" href="%s">%s</a></h3><span class="rf-news" data-ymd="">%s</span></div>' % i for i in items).encode()
+
+def feed(*items):
+    return ('<rss><channel>' + ''.join('<item><title>%s</title><link>%s</link><pubDate>%s</pubDate></item>' % i for i in items) + '</channel></rss>').encode()
+
+page = meadin(
+    ('https://www.meadin.com/jd/300001.html', '富豪酒店预订系统遭未授权存取', '2026-12-23 08:35:04'),
+    ('https://www.meadin.com/jd/300002.html', '某酒店荣获年度优选酒店', '2026-12-23 08:00:00'),
+    ('https://www.meadin.com/jd/300003.html', '某品牌酒店焕新启幕', '2026-12-23 08:00:00'),
+    ('https://www.meadin.com/jd/300004.html', '某地发布乡村旅游案例', '2026-12-23 08:00:00'),
+    ('https://www.meadin.com/jd/300005.html', '明天才发布的酒店消息不应收录', '2026-12-24 08:00:00'),
+    ('https://www.meadin.com/jd/300006.html', '十天前的酒店消息不应收录', '2026-12-13 08:00:00'),
+    ('https://evil.example.com/jd/300007.html', '外站链接的酒店消息不应收录', '2026-12-23 08:00:00'),
+    ('https://www.meadin.com/jd/300008.html', '酒店消息带<b>标签</b>也只留文字，', '2026-12-23 07:00:00'),
+)
+got = m.extract('meadin', page, now)
+ok([r['id'] for r in got] == ['meadin-300001', 'meadin-300008'], [r['id'] for r in got])
+ok(got[1]['title'] == '酒店消息带标签也只留文字', got[1]['title'])
+ok(got[0]['theme'] in ('AI与酒店技术', 'OTA与渠道分销'), got[0].get('theme'))
+ok('原文链接' in got[0]['summary'] and got[0]['source_name'] == '迈点网', 'link-only wording')
+
+pc = m.extract('pinchain', feed(
+    ('华住旗下酒店全面上线手机号码保护功能', 'https://www.pinchain.com/article/353690', 'Wed, 23 Dec 2026 02:00:00 +0000'),
+    ('春秋航空新开往返万象航线', 'https://www.pinchain.com/article/354385', 'Wed, 23 Dec 2026 02:00:00 +0000')), now)
+ok([r['id'] for r in pc] == ['pinchain-353690'], 'only the hotel item')
+
+for bad in (b'<html></html>', b'<!DOCTYPE x [<!ENTITY a "b">]><rss/>', b'<rss><channel></channel></rss>'):
+    try: m.extract('pinchain', bad, now); ok(False, 'bad feed accepted')
+    except Exception as e: ok(not isinstance(e, AssertionError), 'bad feed rejected')
+try: m.extract('meadin', b'<html>verify you are human</html>', now); ok(False, 'bad page accepted')
+except ValueError: ok(True, 'changed page rejected')
+
+rows, mode = m.merge([], got, now)
+ok(mode == 'added' and len(rows) == 2 and all(r['status'] == 'published' and r['public_approved'] for r in rows), 'published')
+ok(m.merge(rows, got, now) == (rows, 'unchanged'), 'second run adds nothing')
+try: m.merge([], [{**got[0], 'title': '篡改过的酒店标题内容'}], now); ok(False, 'tampered accepted')
+except ValueError: ok(True, 'tampered candidate rejected')
+many = m.extract('meadin', meadin(*[('https://www.meadin.com/jd/31%04d.html' % i, '酒店行业消息第%d条内容' % i, '2026-12-23 07:%02d:00' % i) for i in range(20)]), now)
+ok(len(m.merge([], many, now)[0]) == m.PER_DAY, 'daily cap')
+
+asked = []
+def fetch(url):
+    asked.append(url)
+    return b'User-agent: *\nDisallow: /' if url.endswith('robots.txt') else page
+try: m.live('meadin', now, fetch); ok(False, 'robots ignored')
+except ValueError: ok(asked == [m.SOURCES['meadin']['robots']], 'robots deny stops the read')
+try: m.get('https://www.meadin.com/other'); ok(False, 'unapproved url')
+except ValueError: ok(True, 'unapproved url refused')
+
+# In the daily transaction one source failing leaves the other and the existing records untouched.
+def boom(*a, **k): raise OSError('down')
+others = dict(news_provider=boom, regional_provider=boom, nbs_provider=boom, trip_provider=boom,
+              prnasia_provider=boom, price_provider=boom, sec_provider=boom)
+baseline = json.loads((ROOT / 'content' / 'articles.json').read_text(encoding='utf-8'))
+def provider(source):
+    if source == 'pinchain': raise OSError('down')
+    stamp = (datetime.now(timezone.utc) - timedelta(hours=2)).astimezone(m.BEIJING)
+    return [m.candidate('meadin', 'https://www.meadin.com/jd/399999.html', '测试用酒店入住率数据消息', stamp.isoformat(timespec='seconds'))], 'x'
+new, log = transaction(baseline, True, False, cn_media_provider=provider, **others)
+ok(len(new) == len(baseline) + 1 and new[:len(baseline)] == baseline, 'old records kept')
+ok(log['cn_media_meadin']['status'] == 'added' and log['cn_media_pinchain']['status'] == 'skipped', str(log))
+ok(transaction(new, True, False, cn_media_provider=provider, **others)[0] == new, 'repeat adds nothing')
+print('PASS', count, 'checks')
