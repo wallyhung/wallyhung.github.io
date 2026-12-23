@@ -58,10 +58,12 @@ def _hero(h1, lead, ctas=True):
 
 def _cards(items):
     """items: list of (number, title, [bullets])"""
-    out = ['<div class="ohx-biz">']
+    out = ['<div class="ohx-biz%s">' % (' ohx-biz4' if len(items) == 4 else '')]
     for n, t, bullets in items:
-        lis = ''.join('<li>%s</li>' % b for b in bullets)
-        out.append('<article class="ohx-card"><span class="ohx-n">%s</span><h3>%s</h3><ul class="ohx-kw">%s</ul></article>' % (n, t, lis))
+        # one sentence reads better as a paragraph than as a half-width bullet
+        text = '<p>%s</p>' % bullets[0] if len(bullets) == 1 else '<ul class="ohx-kw">%s</ul>' % ''.join('<li>%s</li>' % b for b in bullets)
+        num = '<span class="ohx-n">%s</span>' % n if n else ''
+        out.append('<article class="ohx-card">%s<h3>%s</h3>%s</article>' % (num, t, text))
     out.append('</div>')
     return ''.join(out)
 
@@ -79,7 +81,7 @@ def _talk_strip(ctx):
         '<a class="primary-action" style="background:#0D1D21;color:#fff;border-color:#0D1D21" href="mailto:%s">Email us</a>'
         '<a class="outline-action" href="%s" target="_blank" rel="noopener">WhatsApp</a>'
         '<a class="outline-action" href="%s" target="_blank" rel="noopener">LinkedIn</a></div>'
-        % (ctx['email'], ctx['whatsapp_link'], ctx['linkedin'])), alt=True)
+        % (ctx['email'], ctx['whatsapp_link'], ctx['linkedin'])), alt=True, sid='contact')
 
 
 # ---------------------------------------------------------------- pages
@@ -98,13 +100,19 @@ def _consulting(ctx):
                                            'With an action list']),
             ('04', 'AI business reports and custom builds', ['Give us the data; we run the right AI tools and check the results',
                                                               'Or we build something specific to your hotel']),
-        ])) \
+        ]) + '<p class="ohx-note">Take one, or combine them.</p>') \
+        + _section('AI tools we have built', _cards([
+            ('', 'Rate monitoring', ['Your rates against nearby competitors every day: which dates you sold too cheap, which dates they took from you']),
+            ('', 'OTA back-office diagnosis', ['Performance, traffic, promotion and advertising data from each platform in one table, compared across platforms']),
+            ('', 'Review analysis', ['Reviews from every platform in one report: what guests praise, what they complain about, how to handle bad reviews']),
+        ])
+            + '<p class="ohx-note">We also take on sales development, short video and social media, marketing materials and hotel photography: if it helps the business, ask us.</p>', alt=True) \
         + _section('How we start', _cards([
             ('1', 'Understand your hotel', ['Location, current performance, the problem you most want to solve']),
             ('2', 'Agree the scope', ['Which channels and data to look at, and what to focus on']),
             ('3', 'Agree the plan', ['What we deliver, in what form, and the follow-up']),
             ('4', 'Deliver', ['Reports, diagnostics or hands-on support, as agreed']),
-        ]) + '<p class="ohx-note">Scope and fees are agreed after a first conversation.</p>', alt=True, sid='how') \
+        ]) + '<p class="ohx-note">Scope and fees are agreed after a first conversation.</p>', sid='how') \
         + _section('What we have done', (
             '<div class="ohx-biz">'
             '<article class="ohx-card"><span class="ohx-n">Case</span><h3>A four-star hotel in a third-tier Chinese city: from loss to profit in one year</h3>'
@@ -115,7 +123,7 @@ def _consulting(ctx):
             '<p class="ohx-note">Our company took over this hotel, with our founder leading the team. The result came from work on online channels, clients and costs, '
             'not from our AI tools. The hotel is not named, to protect its confidentiality. '
             'Our point: a hotel losing money often does not lack guests; price, channels and costs were not being managed.</p>'),
-            alt=False, sid='case') \
+            alt=True, sid='case') \
         + _talk_strip(ctx) + '</main>'
     return ('Consulting for Hotels | Oriental Horizon',
             'Practical hotel consulting on pricing, channels, sales and profit: diagnostics, team training and ongoing support.', body, 'consult')
@@ -381,7 +389,7 @@ def _news(ctx):
         + _section('Podcast: The Hotel Business', '<p class="oh-lead">The Hotel Business breaks down why hotels make money and why they '
                    'don&#39;t. Hosted by hotel revenue strategist Ludan Zhang. In English.</p>'
                    '<ul style="list-style:none;padding:0;margin:0 0 18px;display:block;max-width:760px">%s</ul>'
-                   '<div class="ohx-links"><a href="%s" target="_blank" rel="noopener">Listen on RSS.com \u2192</a><a href="%s" target="_blank" rel="noopener">Apple Podcasts \u2192</a><a href="https://open.spotify.com/show/033zWKVZhVlcG2zmbOBrEU" target="_blank" rel="noopener">Spotify \u2192</a><a href="https://www.youtube.com/playlist?list=PLBYmQ1sd90hM" target="_blank" rel="noopener">YouTube \u2192</a></div>' % (eps, PODCAST_URL, PODCAST_APPLE)) \
+                   '<div class="ohx-links"><a href="%s" target="_blank" rel="noopener">Listen on RSS.com \u2192</a><a href="%s" target="_blank" rel="noopener">Apple Podcasts \u2192</a><a href="https://open.spotify.com/show/033zWKVZhVlcG2zmbOBrEU" target="_blank" rel="noopener">Spotify \u2192</a><a href="https://www.youtube.com/playlist?list=PLBYmQ1sd90hM" target="_blank" rel="noopener">YouTube \u2192</a></div>' % (eps, PODCAST_URL, PODCAST_APPLE), sid='podcast') \
         + _talk_strip(ctx) + '</main>'
     return ('Hotel News and Podcast | Oriental Horizon',
             'Hotel business news and The Hotel Business, an English podcast on why hotels make money and why they do not.', body, 'news')
@@ -393,6 +401,11 @@ def _about(ctx):
         'Oriental Horizon Hospitality helps hotels win more business with AI, through four services: AI tools, AI training, hands-on coaching and consulting. '
         'Many hotels have no revenue manager, no sales team and no marketing team. Our AI tools are built to take on that work, and we train hotel teams to use AI themselves. '
         'We work with independent hotels, guesthouses and hotel groups of any size.', ctas=False) \
+        + _section('Why work with us', _cards([
+            ('', 'Hotel professionals', ['From international hotel groups: pre-openings, pricing, channels and sales']),
+            ('', 'We have run hotels ourselves', ['An island guesthouse and hotel management: we know where an owner&#39;s money comes from and where it leaks']),
+            ('', 'Work that gets done', ['Findings become daily actions and AI tools, not a plan on paper']),
+        ]), alt=True) \
         + _section('Our founder', '<div class="oh-team-grid"><article class="oh-person oh-person-photo">'
                    '<img class="oh-person-img" src="/assets/img/team/zhang-ludan.webp" alt="Portrait of Ludan Zhang, founder of Oriental Horizon" width="360" height="450" loading="lazy">'
                    '<div class="oh-person-info"><div class="oh-person-hd"><span class="oh-person-role">Founder &middot; CEO</span><h3>Ludan Zhang</h3></div>'
@@ -405,6 +418,8 @@ def _about(ctx):
                    '<span>Has worked with 30+ hotels, from first-tier to third-tier cities in China and in Southeast Asia</span>'
                    '</div><p class="oh-person-focus"><b>Focus: </b>Revenue management, pricing, channels and sales, business diagnosis</p></div>'
                    '</article></div>') \
+        + _section('Our vision', '<p class="oh-lead"><b>Make running a hotel business easier, everywhere.</b> Professional tools that small and mid-size hotels and guesthouses can afford, '
+                   'so a hotel without a revenue manager, a sales team or a marketing team can still do good business.</p>', alt=True) \
         + _section('What we have done', '<p class="oh-lead">We took over a four-star hotel in a tier-3 city in China, with our founder leading the team, and turned an annual loss of about '
                    'RMB 1.8 million into a profit of about RMB 2 million the following year. <a href="/en/consulting/#case">See the case</a></p>') \
         + '<section class="oh-section alt" id="contact"><div class="wrap"><div class="oh-sec-head"><h2>Contact</h2></div>' \
