@@ -165,7 +165,8 @@ def i18n(lang):
 
 ZH_TO_EN = {'index.html': ('/', '/en/'), 'consult/index.html': ('/consult/', '/en/consulting/'),
             'skills/index.html': ('/skills/', '/en/skills/'), 'training/index.html': ('/training/', '/en/training/'),
-            'news/index.html': ('/news/', '/en/news/'), 'about/index.html': ('/about/', '/en/about/')}
+            'news/index.html': ('/news/', '/en/news/'), 'about/index.html': ('/about/', '/en/about/'),
+            'training/lesson-01/index.html': ('/training/lesson-01/', '/en/training/lesson-01/')}
 
 
 def page(path, title, desc, body, cur='', extra_head='', lang='zh', alt_href=None, alt_text=None):
@@ -1303,7 +1304,7 @@ SITEMAP_URLS = [
     '/training/', '/training/lesson-01/', '/training/lesson-02/',
     '/claim/', '/consult/', '/about/', '/news/', '/podcast/',
     '/privacy/', '/terms/', '/en/privacy/',
-    '/en/', '/en/consulting/', '/en/skills/', '/en/tools/', '/en/training/', '/en/news/', '/en/about/',
+    '/en/', '/en/consulting/', '/en/skills/', '/en/tools/', '/en/training/', '/en/training/lesson-01/', '/en/news/', '/en/about/',
 ]
 
 ORG_LD = (

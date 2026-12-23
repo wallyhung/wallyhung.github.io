@@ -18,6 +18,7 @@ EN_TO_ZH = {
     '/en/skills/': '/skills/',
     '/en/tools/': None,
     '/en/training/': '/training/',
+    '/en/training/lesson-01/': '/training/lesson-01/',
     '/en/news/': '/news/',
     '/en/about/': '/about/',
 }
@@ -181,23 +182,38 @@ def _tools(ctx):
             'Online AI tools for hotel teams, in development. Tell us what you would like them to solve.', body, 'tools')
 
 
+def _lesson_01(ctx):
+    body = '<main id="main">' + _hero(
+        'Lesson 1: What is an AI skill?',
+        'What an AI skill is and what repetitive hotel work it can take over. 5 min 15 s, free, no login.', ctas=False) \
+        + _section('Watch the lesson', '<video controls playsinline preload="metadata" controlslist="nodownload" '
+                   'poster="/en/training/lesson-01/poster.jpg" src="/en/training/lesson-01/lesson-01.mp4" '
+                   'style="display:block;width:100%;max-width:960px;aspect-ratio:16/9;background:#000;border-radius:10px"></video>') \
+        + _section('Try it after the lesson', '<p class="oh-lead">Find one job you often repeat. Note how you do it, what you '
+                   'hand over and how you check it. Is it worth turning into an AI skill?</p>'
+                   '<p class="oh-lead"><a href="/en/skills/">See the free skills</a> &middot; <a href="/en/training/">Back to AI Training</a></p>', alt=True) \
+        + _talk_strip(ctx) + '</main>'
+    return ('Lesson 1: What Is an AI Skill? | Oriental Horizon',
+            'Free five-minute lesson for hotel teams: what an AI skill is and which repetitive work it can take over.', body, 'training')
+
+
 def _training(ctx):
     body = '<main id="main">' + _hero(
         'AI training for hotel teams',
         'Courses built around real hotel work: pricing, channels, reviews and guest acquisition.', ctas=False) \
         + _section('Course path', _cards([
             ('01', 'Free introductory lesson', ['What an AI skill is and what repetitive hotel work it can take over',
-                                                '4 min 32 s, free, no login. <a href="/training/lesson-01/">Watch it (in Chinese)</a>']),
+                                                '5 min 15 s, free, no login. <a href="/en/training/lesson-01/">Watch lesson 1</a>']),
             ('02', 'Hands-on lessons', ['Pricing, channels, reviews and guest acquisition, step by step']),
             ('03', 'Full series', ['A learning path from first steps to daily use, being completed']),
             ('04', 'Team training', ['Content arranged around your team&#39;s roles and your hotel&#39;s needs']),
-        ]) + '<p class="ohx-note">Our courses are currently recorded in Chinese. We are looking at English subtitles, '
-             'starting with the free introductory lesson. We will list English courses here once they exist.</p>') \
+        ]) + '<p class="ohx-note">Lesson 1 is available in English. The other courses are currently recorded in Chinese; '
+             'we will list more English lessons here once they are ready.</p>') \
         + _section('Training for your team', '<p class="oh-lead">We also teach hotel teams in person or online. '
                    'Tell us your team and what it needs to do better.</p>', alt=True) \
         + _talk_strip(ctx) + '</main>'
     return ('AI Training for Hotels | Oriental Horizon',
-            'AI training for hotel teams: pricing, channels, reviews and guest acquisition. Courses are currently in Chinese.', body, 'training')
+            'AI training for hotel teams: pricing, channels, reviews and guest acquisition. Watch lesson 1 free in English.', body, 'training')
 
 
 
@@ -403,6 +419,7 @@ _PAGES = {
     '/en/skills/': _skills,
     '/en/tools/': _tools,
     '/en/training/': _training,
+    '/en/training/lesson-01/': _lesson_01,
     '/en/news/': _news,
     '/en/about/': _about,
 }
