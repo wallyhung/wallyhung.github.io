@@ -29,7 +29,7 @@ HEAD = '''<!DOCTYPE html>
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="{og_image}">
-<link rel="stylesheet" href="/assets/css/oh.css"><link rel="stylesheet" href="/assets/css/public.css"><link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/oh.css"><link rel="stylesheet" href="/assets/css/public.css"><link rel="stylesheet" href="/assets/css/site.css"><link rel="stylesheet" href="/assets/css/theme.css?v=2">
 {extra_head}</head><body>
 <header class="public-header"><div class="wrap public-nav"><a class="public-logo" href="{home_href}" aria-label="{logo_aria}"><b>新视野</b><span>ORIENTAL HORIZON</span></a><div class="nav-top"><a class="lang-switch lang-switch-mobile" href="{lang_href}" lang="{lang_switch}">{lang_text}</a><button class="nav-burger" id="navBurger" type="button" aria-expanded="false" aria-controls="navPanel" aria-label="{burger_aria}"><span></span><span></span><span></span></button></div><div class="nav-panel" id="navPanel">{nav}<div class="nav-actions"><a class="lang-switch lang-switch-desktop" href="{lang_href}" lang="{lang_switch}">{lang_text}</a><a id="authLogin" class="text-link auth-login" href="{login_href}">{login_btn}</a><a id="authAccount" class="text-link auth-account" href="{gw}/account" hidden>{account_btn}</a><a class="primary-action" href="/claim/" data-join>{join_btn}</a></div></div></div>{quick_nav}<div class="nav-actions-mobile"><a id="authLoginM" class="text-link auth-login" href="{login_href}">{login_btn}</a><a id="authAccountM" class="text-link auth-account" href="{gw}/account" hidden>{account_btn}</a><a class="primary-action" href="/claim/" data-join>{join_btn}</a></div></header>
 '''
@@ -326,29 +326,32 @@ PAIN = ['品牌有标准也有系统，为什么自己投资的酒店利润还�
         '课本里的酒店经营知识，到了真实酒店到底怎么用？']
 
 # ---------------- 首页（公司定位） ----------------
-HOME_CSS = '<link rel="stylesheet" href="/assets/css/home.css?v=20261224f">'
+HOME_CSS = '<link rel="stylesheet" href="/assets/css/home.css?v=20261224h">'
 HOME_JS = '''<script>
 (function(){var h=document.getElementById('film'),v=h.querySelector('video'),b=h.querySelector('.hm-play');
-b.addEventListener('click',function(e){e.preventDefault();h.classList.add('on');v.controls=true;v.removeAttribute('tabindex');v.play();v.focus();});
+b.addEventListener('click',function(e){e.preventDefault();h.parentNode.style.setProperty('--film-h',(h.offsetHeight+14)+'px');h.classList.add('on');v.controls=true;v.removeAttribute('tabindex');v.play();v.focus();});
 v.addEventListener('ended',function(){if(document.fullscreenElement&&document.exitFullscreen){document.exitFullscreen();}h.classList.remove('on');v.controls=false;v.setAttribute('tabindex','-1');v.load();});
 })();
 </script>'''
 
 
 def home():
-    # 首页只放一句话、两个按钮和宣传片。服务、案例、课程、播客、快讯都在各自页面，不在这里重复
+    # 首页只放一句话、两个按钮、一份报告样例和宣传片。服务、案例、课程、播客、快讯都在各自页面，不在这里重复
     body = '''
 <main id="main" class="hm">
 <section class="hm-hero"><div class="wrap">
 <div class="hm-grid">
 <div class="hm-say">
-<h1>用 AI 做好酒店生意</h1>
-<p class="hm-sub"><span class="nb">没有收益经理，没有销售和营销团队？</span><br>我们的 AI 工具来补上。</p>
+<div><h1>用 AI 做好<br>酒店生意</h1>
+<p class="hm-sub"><span class="nb">没有收益经理，没有销售和营销团队？</span><br>我们的 AI 工具来补上。</p></div>
 <div class="hm-btns"><a class="primary-action" href="/claim/" data-join>免费加入</a><a class="outline-action" href="/consult/">咨询合作</a></div>
 </div>
+<div class="hm-stage">
 <div class="hm-film" id="film">
-<video class="hm-video" playsinline preload="none" tabindex="-1" controlslist="nodownload" poster="/film/poster.jpg" src="/film/xinshiye.mp4" aria-label="新视野酒店服务宣传片，1 分 06 秒，有中文字幕"></video>
-<a class="hm-play" href="/film/xinshiye.mp4" aria-label="播放视频：我们能帮酒店做什么，1 分 06 秒"><i aria-hidden="true"></i><span class="hm-cap">1 分钟，看我们能帮酒店做什么<small>1:06</small></span></a>
+<video class="hm-video" playsinline preload="none" tabindex="-1" controlslist="nodownload" poster="/film/founder.jpg" src="/film/xinshiye.mp4" aria-label="新视野酒店服务宣传片，1 分 06 秒，有中文字幕"></video>
+<a class="hm-play" href="/film/xinshiye.mp4" aria-label="播放视频：我们能帮酒店做什么，1 分 06 秒"><i aria-hidden="true"></i><span class="hm-cap">看我们能做什么<small>1:06</small></span></a>
+</div>
+<div class="hm-rep"><div><p class="src">AI 工具示例：点评分析</p><p class="ttl">读完 160 条点评，<br>告诉你先改什么</p></div><ul><li><b>噪音</b><span>11 条抱怨</span></li><li><b>维修</b><span>9 条抱怨</span></li></ul></div>
 </div>
 </div>
 </div></section>
@@ -450,8 +453,8 @@ def news_visual(item_id):
 NEWS_LIST_STYLE = '''<style>
 .oh-nlist{display:flex;flex-direction:column;border-top:1px solid var(--line)}
 .oh-nrow{display:flex;gap:22px;padding:18px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
-.oh-nrow:hover .oh-nrow-t{color:#8A631C}
-.oh-nrow-date{flex:0 0 72px;font-size:19px;font-weight:700;color:#14343A;line-height:1.3}
+.oh-nrow:hover .oh-nrow-t{color:#24509E}
+.oh-nrow-date{flex:0 0 72px;font-size:19px;font-weight:700;color:#14304F;line-height:1.3}
 .oh-nrow-date small{display:block;font-size:12px;font-weight:400;color:#98A5A0}
 .oh-nrow-main{flex:1;min-width:0}
 .oh-nrow-img{flex:0 0 160px;width:160px;height:96px;object-fit:cover;border-radius:6px;align-self:center}
