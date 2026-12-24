@@ -2,417 +2,384 @@
  "updated": "2026-12-24",
  "items": [
   {
-   "title": "Yanolja Go Global Rolls Out AI Pricing to Help Hotels and Travel Suppliers Grow International Sales",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/12/yanolja-go-global-rolls-out-ai-pricing-to-help-hotels-and-travel-suppliers-grow-international-sales/?utm_source=rss&utm_medium=rss&utm_campaign=yanolja-go-global-rolls-out-ai-pricing-to-help-hotels-and-travel-suppliers-grow-international-sales&utm_source=rss&utm_medium=rss&utm_campaign=yanolja-go-global-rolls-out-ai-pricing-to-help-hotels-and-travel-suppliers-grow-international-sales",
-   "date": "2026-12-23",
-   "tier": 1
-  },
-  {
-   "title": "Daspalla Hotels Completes 200 Upsells in 30 Days With Orderly AI",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/12/daspalla-hotels-completes-200-upsells-in-30-days-with-orderly-ai/?utm_source=rss&utm_medium=rss&utm_campaign=daspalla-hotels-completes-200-upsells-in-30-days-with-orderly-ai&utm_source=rss&utm_medium=rss&utm_campaign=daspalla-hotels-completes-200-upsells-in-30-days-with-orderly-ai",
-   "date": "2026-12-22",
-   "tier": 1
-  },
-  {
-   "title": "Directful and Mosaic Hospitality Join Forces to Grow Hotel Direct Bookings",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/12/directful-and-mosaic-hospitality-join-forces-to-grow-hotel-direct-bookings/?utm_source=rss&utm_medium=rss&utm_campaign=directful-and-mosaic-hospitality-join-forces-to-grow-hotel-direct-bookings&utm_source=rss&utm_medium=rss&utm_campaign=directful-and-mosaic-hospitality-join-forces-to-grow-hotel-direct-bookings",
-   "date": "2026-12-21",
-   "tier": 3
-  },
-  {
    "title": "Research: 58% of Hotel Operators Using or Testing Guest Technology Still Follow Up on Task Status Daily",
    "source": "Hotel Technology News",
    "url": "https://hoteltechnologynews.com/2026/12/research-58-of-hotel-operators-using-or-testing-guest-technology-still-follow-up-on-task-status-daily/?utm_source=rss&utm_medium=rss&utm_campaign=research-58-of-hotel-operators-using-or-testing-guest-technology-still-follow-up-on-task-status-daily&utm_source=rss&utm_medium=rss&utm_campaign=research-58-of-hotel-operators-using-or-testing-guest-technology-still-follow-up-on-task-status-daily",
    "date": "2026-12-15",
-   "tier": 4
-  },
-  {
-   "title": "Hospitality Technology’s Latest Acquisition Wave Spans Payments, Pricing and POS",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/12/hospitality-technologys-latest-acquisition-wave-spans-payments-pricing-and-pos/?utm_source=rss&utm_medium=rss&utm_campaign=hospitality-technologys-latest-acquisition-wave-spans-payments-pricing-and-pos&utm_source=rss&utm_medium=rss&utm_campaign=hospitality-technologys-latest-acquisition-wave-spans-payments-pricing-and-pos",
-   "date": "2026-12-14",
-   "tier": 3
-  },
-  {
-   "title": "Accor Brings Hotel Discovery and Direct Booking to Meta’s Muse",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/12/accor-brings-hotel-discovery-and-direct-booking-to-metas-muse/?utm_source=rss&utm_medium=rss&utm_campaign=accor-brings-hotel-discovery-and-direct-booking-to-metas-muse&utm_source=rss&utm_medium=rss&utm_campaign=accor-brings-hotel-discovery-and-direct-booking-to-metas-muse",
-   "date": "2026-12-13",
-   "tier": 3
+   "tier": 4,
+   "checked": "nvidia/nemotron-3.5-super-vl:free"
   },
   {
    "title": "What Hotel Technology Leaders Need to Know Before Scaling AI Across Multiple Properties",
    "source": "Hotel Technology News",
    "url": "https://hoteltechnologynews.com/2026/12/what-hotel-technology-leaders-need-to-know-before-scaling-ai-across-multiple-properties/?utm_source=rss&utm_medium=rss&utm_campaign=what-hotel-technology-leaders-need-to-know-before-scaling-ai-across-multiple-properties&utm_source=rss&utm_medium=rss&utm_campaign=what-hotel-technology-leaders-need-to-know-before-scaling-ai-across-multiple-properties",
    "date": "2026-12-13",
-   "tier": 2
-  },
-  {
-   "title": "How Hotels and Casinos Can Build the Technology Infrastructure to Scale Autonomous Robotics",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/12/how-hotels-and-casinos-can-build-the-technology-infrastructure-to-scale-autonomous-robotics/?utm_source=rss&utm_medium=rss&utm_campaign=how-hotels-and-casinos-can-build-the-technology-infrastructure-to-scale-autonomous-robotics&utm_source=rss&utm_medium=rss&utm_campaign=how-hotels-and-casinos-can-build-the-technology-infrastructure-to-scale-autonomous-robotics",
-   "date": "2026-12-13",
-   "tier": 4
-  },
-  {
-   "title": "Is Your Hotel’s Booking Stack Ready to Take a Reservation From an AI Agent?",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/12/is-your-hotels-booking-stack-ready-to-take-a-reservation-from-an-ai-agent/?utm_source=rss&utm_medium=rss&utm_campaign=is-your-hotels-booking-stack-ready-to-take-a-reservation-from-an-ai-agent&utm_source=rss&utm_medium=rss&utm_campaign=is-your-hotels-booking-stack-ready-to-take-a-reservation-from-an-ai-agent",
-   "date": "2026-12-13",
-   "tier": 1
+   "tier": 2,
+   "checked": "nvidia/nemotron-3.5-super-vl:free"
   },
   {
    "title": "Research: Only 43% of Hotel Operators Using or Testing Revenue Tools Track Profit per Room",
    "source": "Hotel Technology News",
    "url": "https://hoteltechnologynews.com/2026/12/research-only-43-of-hotel-operators-using-or-testing-revenue-tools-track-profit-per-room/?utm_source=rss&utm_medium=rss&utm_campaign=research-only-43-of-hotel-operators-using-or-testing-revenue-tools-track-profit-per-room&utm_source=rss&utm_medium=rss&utm_campaign=research-only-43-of-hotel-operators-using-or-testing-revenue-tools-track-profit-per-room",
    "date": "2026-12-12",
-   "tier": 3
+   "tier": 3,
+   "checked": "nvidia/nemotron-3.5-super-vl:free"
   },
   {
    "title": "Research: 53% of Hotel Operators Who Recently Upgraded Their PMS Report Major Performance Gains",
    "source": "Hotel Technology News",
    "url": "https://hoteltechnologynews.com/2026/12/research-53-of-hotel-operators-who-recently-upgraded-their-pms-report-major-performance-gains/?utm_source=rss&utm_medium=rss&utm_campaign=research-53-of-hotel-operators-who-recently-upgraded-their-pms-report-major-performance-gains&utm_source=rss&utm_medium=rss&utm_campaign=research-53-of-hotel-operators-who-recently-upgraded-their-pms-report-major-performance-gains",
    "date": "2026-12-11",
-   "tier": 4
+   "tier": 4,
+   "checked": "nvidia/nemotron-3.5-super-vl:free"
   },
   {
    "title": "Research: Only 42% of Hotel Operators Using or Testing Direct Booking Tools Track Net Contribution",
    "source": "Hotel Technology News",
    "url": "https://hoteltechnologynews.com/2026/12/research-only-42-of-hotel-operators-using-or-testing-direct-booking-tools-track-net-contribution/?utm_source=rss&utm_medium=rss&utm_campaign=research-only-42-of-hotel-operators-using-or-testing-direct-booking-tools-track-net-contribution&utm_source=rss&utm_medium=rss&utm_campaign=research-only-42-of-hotel-operators-using-or-testing-direct-booking-tools-track-net-contribution",
    "date": "2026-12-10",
-   "tier": 3
-  },
-  {
-   "title": "Ramsi Launches Rate Explanations, Length-of-Stay Restrictions and an AI Chatbot for Independent and Boutique Hotels",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/12/ramsi-launches-rate-explanations-length-of-stay-restrictions-and-an-ai-chatbot-for-independent-and-boutique-hotels/?utm_source=rss&utm_medium=rss&utm_campaign=ramsi-launches-rate-explanations-length-of-stay-restrictions-and-an-ai-chatbot-for-independent-and-boutique-hotels&utm_source=rss&utm_medium=rss&utm_campaign=ramsi-launches-rate-explanations-length-of-stay-restrictions-and-an-ai-chatbot-for-independent-and-boutique-hotels",
-   "date": "2026-12-08",
-   "tier": 1
-  },
-  {
-   "title": "STW Helps Hotel Guests Stay Charged on the Go With Self-Service Power Bank Rentals",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/12/stw-helps-hotel-guests-stay-charged-on-the-go-with-self-service-power-bank-rentals/?utm_source=rss&utm_medium=rss&utm_campaign=stw-helps-hotel-guests-stay-charged-on-the-go-with-self-service-power-bank-rentals&utm_source=rss&utm_medium=rss&utm_campaign=stw-helps-hotel-guests-stay-charged-on-the-go-with-self-service-power-bank-rentals",
-   "date": "2026-12-04",
-   "tier": 4
-  },
-  {
-   "title": "What a Decade of Operational Records Says Hotels Actually Do All Day",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/12/what-a-decade-of-operational-records-says-hotels-actually-do-all-day/?utm_source=rss&utm_medium=rss&utm_campaign=what-a-decade-of-operational-records-says-hotels-actually-do-all-day&utm_source=rss&utm_medium=rss&utm_campaign=what-a-decade-of-operational-records-says-hotels-actually-do-all-day",
-   "date": "2026-12-03",
-   "tier": 4
-  },
-  {
-   "title": "Travel Outlook Expands Annette Voice AI for Hotel Reservations and Guest Service",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/12/travel-outlook-expands-annette-voice-ai-for-hotel-reservations-and-guest-service/?utm_source=rss&utm_medium=rss&utm_campaign=travel-outlook-expands-annette-voice-ai-for-hotel-reservations-and-guest-service&utm_source=rss&utm_medium=rss&utm_campaign=travel-outlook-expands-annette-voice-ai-for-hotel-reservations-and-guest-service",
-   "date": "2026-12-03",
-   "tier": 1
-  },
-  {
-   "title": "Groove Technology Solutions Launches Enhanced Hotel Digital Signage Powered by Della OS",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/12/groove-technology-solutions-launches-enhanced-hotel-digital-signage-powered-by-della-os/?utm_source=rss&utm_medium=rss&utm_campaign=groove-technology-solutions-launches-enhanced-hotel-digital-signage-powered-by-della-os&utm_source=rss&utm_medium=rss&utm_campaign=groove-technology-solutions-launches-enhanced-hotel-digital-signage-powered-by-della-os",
-   "date": "2026-12-02",
-   "tier": 4
-  },
-  {
-   "title": "Why Hotel Experiences Stall at the Booking Button",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/12/why-hotel-experiences-stall-at-the-booking-button/?utm_source=rss&utm_medium=rss&utm_campaign=why-hotel-experiences-stall-at-the-booking-button&utm_source=rss&utm_medium=rss&utm_campaign=why-hotel-experiences-stall-at-the-booking-button",
-   "date": "2026-12-02",
-   "tier": 3
-  },
-  {
-   "title": "Heritage Hospitality Partners Selects Travera to Improve Hotel Shift Handoffs and Guest Follow-Up",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/12/heritage-hospitality-partners-selects-travera-to-improve-hotel-shift-handoffs-and-guest-follow-up/?utm_source=rss&utm_medium=rss&utm_campaign=heritage-hospitality-partners-selects-travera-to-improve-hotel-shift-handoffs-and-guest-follow-up&utm_source=rss&utm_medium=rss&utm_campaign=heritage-hospitality-partners-selects-travera-to-improve-hotel-shift-handoffs-and-guest-follow-up",
-   "date": "2026-12-02",
-   "tier": 4
-  },
-  {
-   "title": "Yanolja Launches API and AI Tools to Help Hotels Connect POS, Payments and Other Systems",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/12/yanolja-launches-api-and-ai-tools-to-help-hotels-connect-pos-payments-and-other-systems/?utm_source=rss&utm_medium=rss&utm_campaign=yanolja-launches-api-and-ai-tools-to-help-hotels-connect-pos-payments-and-other-systems&utm_source=rss&utm_medium=rss&utm_campaign=yanolja-launches-api-and-ai-tools-to-help-hotels-connect-pos-payments-and-other-systems",
-   "date": "2026-12-01",
-   "tier": 2
-  },
-  {
-   "title": "How Hotel Groups Can Improve Guest Service and Grow Revenue With a Unified Mobile Ordering Platform",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/11/how-hotel-groups-can-improve-guest-service-and-grow-revenue-with-a-unified-mobile-ordering-platform/?utm_source=rss&utm_medium=rss&utm_campaign=how-hotel-groups-can-improve-guest-service-and-grow-revenue-with-a-unified-mobile-ordering-platform&utm_source=rss&utm_medium=rss&utm_campaign=how-hotel-groups-can-improve-guest-service-and-grow-revenue-with-a-unified-mobile-ordering-platform",
-   "date": "2026-11-30",
-   "tier": 3
-  },
-  {
-   "title": "IHG Makes Connected Group Sales and Event Management a Global Hotel Technology Standard",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/11/ihg-makes-connected-group-sales-and-event-management-a-global-hotel-technology-standard/?utm_source=rss&utm_medium=rss&utm_campaign=ihg-makes-connected-group-sales-and-event-management-a-global-hotel-technology-standard&utm_source=rss&utm_medium=rss&utm_campaign=ihg-makes-connected-group-sales-and-event-management-a-global-hotel-technology-standard",
-   "date": "2026-11-29",
-   "tier": 3
-  },
-  {
-   "title": "Why Faster Guest Data Capture Is the Key to Unlocking AI’s Value in Hotels",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/11/why-faster-guest-data-capture-is-the-key-to-unlocking-ais-value-in-hotels/?utm_source=rss&utm_medium=rss&utm_campaign=why-faster-guest-data-capture-is-the-key-to-unlocking-ais-value-in-hotels&utm_source=rss&utm_medium=rss&utm_campaign=why-faster-guest-data-capture-is-the-key-to-unlocking-ais-value-in-hotels",
-   "date": "2026-11-29",
-   "tier": 2
-  },
-  {
-   "title": "How Many Wi-Fi Access Points Does Your Hotel Really Need? Find Out December 3",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/11/how-many-wi-fi-access-points-does-your-hotel-really-need-find-out-december-3/?utm_source=rss&utm_medium=rss&utm_campaign=how-many-wi-fi-access-points-does-your-hotel-really-need-find-out-december-3&utm_source=rss&utm_medium=rss&utm_campaign=how-many-wi-fi-access-points-does-your-hotel-really-need-find-out-december-3",
-   "date": "2026-11-27",
-   "tier": 4
+   "tier": 3,
+   "checked": "nvidia/nemotron-3.5-super-vl:free"
   },
   {
    "title": "Resorts World Sentosa Tests AI and Robotics Across Its Hotels and Attractions",
    "source": "Hotel Technology News",
    "url": "https://hoteltechnologynews.com/2026/11/resorts-world-sentosa-tests-ai-and-robotics-across-its-hotels-and-attractions/?utm_source=rss&utm_medium=rss&utm_campaign=resorts-world-sentosa-tests-ai-and-robotics-across-its-hotels-and-attractions&utm_source=rss&utm_medium=rss&utm_campaign=resorts-world-sentosa-tests-ai-and-robotics-across-its-hotels-and-attractions",
    "date": "2026-11-27",
-   "tier": 2
+   "tier": 2,
+   "checked": "nvidia/nemotron-3.5-super-vl:free"
   },
   {
    "title": "How Small Hotel Teams Can Make Technology Work on Every Shift",
    "source": "Hotel Technology News",
    "url": "https://hoteltechnologynews.com/2026/11/how-small-hotel-teams-can-make-technology-work-on-every-shift/?utm_source=rss&utm_medium=rss&utm_campaign=how-small-hotel-teams-can-make-technology-work-on-every-shift&utm_source=rss&utm_medium=rss&utm_campaign=how-small-hotel-teams-can-make-technology-work-on-every-shift",
    "date": "2026-11-25",
-   "tier": 4
-  },
-  {
-   "title": "What Hotels Should Test Before an AI Assistant Confirms a Guest Request",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/11/what-hotels-should-test-before-an-ai-assistant-confirms-a-guest-request/?utm_source=rss&utm_medium=rss&utm_campaign=what-hotels-should-test-before-an-ai-assistant-confirms-a-guest-request&utm_source=rss&utm_medium=rss&utm_campaign=what-hotels-should-test-before-an-ai-assistant-confirms-a-guest-request",
-   "date": "2026-11-25",
-   "tier": 2
-  },
-  {
-   "title": "RUCKUS Networks to Reveal Live Hotel Wi-Fi Test Results That Challenge the One-Access-Point-Per-Room Rule",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/11/ruckus-networks-to-reveal-live-hotel-wi-fi-test-results-that-challenge-the-one-access-point-per-room-rule/?utm_source=rss&utm_medium=rss&utm_campaign=ruckus-networks-to-reveal-live-hotel-wi-fi-test-results-that-challenge-the-one-access-point-per-room-rule&utm_source=rss&utm_medium=rss&utm_campaign=ruckus-networks-to-reveal-live-hotel-wi-fi-test-results-that-challenge-the-one-access-point-per-room-rule",
-   "date": "2026-11-20",
-   "tier": 4
-  },
-  {
-   "title": "Altoreva Adds Housekeeping to Hotel Operations Platform and Launches Two-Way Oracle OPERA Cloud Integration",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/11/altoreva-adds-housekeeping-to-hotel-operations-platform-and-launches-two-way-oracle-opera-cloud-integration/?utm_source=rss&utm_medium=rss&utm_campaign=altoreva-adds-housekeeping-to-hotel-operations-platform-and-launches-two-way-oracle-opera-cloud-integration&utm_source=rss&utm_medium=rss&utm_campaign=altoreva-adds-housekeeping-to-hotel-operations-platform-and-launches-two-way-oracle-opera-cloud-integration",
-   "date": "2026-11-17",
-   "tier": 4
-  },
-  {
-   "title": "Travera Launches Nationwide to Connect Hotel Front Desks With Housekeeping and Maintenance",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/11/travera-launches-nationwide-to-connect-hotel-front-desks-with-housekeeping-and-maintenance/?utm_source=rss&utm_medium=rss&utm_campaign=travera-launches-nationwide-to-connect-hotel-front-desks-with-housekeeping-and-maintenance&utm_source=rss&utm_medium=rss&utm_campaign=travera-launches-nationwide-to-connect-hotel-front-desks-with-housekeeping-and-maintenance",
-   "date": "2026-11-12",
-   "tier": 4
-  },
-  {
-   "title": "What a Hotel Kitchen Brigade Really Costs and What Changes When the Cooking Leaves the Building",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/11/what-a-hotel-kitchen-brigade-really-costs-and-what-changes-when-the-cooking-leaves-the-building/?utm_source=rss&utm_medium=rss&utm_campaign=what-a-hotel-kitchen-brigade-really-costs-and-what-changes-when-the-cooking-leaves-the-building&utm_source=rss&utm_medium=rss&utm_campaign=what-a-hotel-kitchen-brigade-really-costs-and-what-changes-when-the-cooking-leaves-the-building",
-   "date": "2026-11-12",
-   "tier": 4
-  },
-  {
-   "title": "Hard Rock Turns to Accor’s Booking Technology to Reach 125 Million Loyalty Members",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/11/hard-rock-turns-to-accors-booking-technology-to-reach-125-million-loyalty-members/?utm_source=rss&utm_medium=rss&utm_campaign=hard-rock-turns-to-accors-booking-technology-to-reach-125-million-loyalty-members&utm_source=rss&utm_medium=rss&utm_campaign=hard-rock-turns-to-accors-booking-technology-to-reach-125-million-loyalty-members",
-   "date": "2026-11-11",
-   "tier": 3
-  },
-  {
-   "title": "Hyatt Unifies Digital and IT as It Reports More Than $100 Million in Booking Revenue From Personalization",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/11/hyatt-unifies-digital-and-it-as-it-reports-more-than-100-million-in-booking-revenue-from-personalization/?utm_source=rss&utm_medium=rss&utm_campaign=hyatt-unifies-digital-and-it-as-it-reports-more-than-100-million-in-booking-revenue-from-personalization&utm_source=rss&utm_medium=rss&utm_campaign=hyatt-unifies-digital-and-it-as-it-reports-more-than-100-million-in-booking-revenue-from-personalization",
-   "date": "2026-11-11",
-   "tier": 3
+   "tier": 4,
+   "checked": "nvidia/nemotron-3.5-super-vl:free"
   },
   {
    "title": "Marriott’s Technology Overhaul Reaches Full-Service Hotels as Bonvoy Tests a Room Upgrade Waitlist",
    "source": "Hotel Technology News",
    "url": "https://hoteltechnologynews.com/2026/11/marriotts-technology-overhaul-reaches-full-service-hotels-as-bonvoy-tests-a-room-upgrade-waitlist/?utm_source=rss&utm_medium=rss&utm_campaign=marriotts-technology-overhaul-reaches-full-service-hotels-as-bonvoy-tests-a-room-upgrade-waitlist&utm_source=rss&utm_medium=rss&utm_campaign=marriotts-technology-overhaul-reaches-full-service-hotels-as-bonvoy-tests-a-room-upgrade-waitlist",
    "date": "2026-11-11",
-   "tier": 4
-  },
-  {
-   "title": "Uptown Network Expands Artuzan With Event Tools to Build Hotel Guest Loyalty and Unlock New Revenue Opportunities",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/11/uptown-network-expands-artuzan-with-event-tools-to-build-hotel-guest-loyalty-and-unlock-new-revenue-opportunities/?utm_source=rss&utm_medium=rss&utm_campaign=uptown-network-expands-artuzan-with-event-tools-to-build-hotel-guest-loyalty-and-unlock-new-revenue-opportunities&utm_source=rss&utm_medium=rss&utm_campaign=uptown-network-expands-artuzan-with-event-tools-to-build-hotel-guest-loyalty-and-unlock-new-revenue-opportunities",
-   "date": "2026-11-10",
-   "tier": 3
-  },
-  {
-   "title": "RMS Integrates With TrustYou to Unify Hotel Guest Data and Support More Personalized Stays",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/11/rms-integrates-with-trustyou-to-unify-hotel-guest-data-and-support-more-personalized-stays/?utm_source=rss&utm_medium=rss&utm_campaign=rms-integrates-with-trustyou-to-unify-hotel-guest-data-and-support-more-personalized-stays&utm_source=rss&utm_medium=rss&utm_campaign=rms-integrates-with-trustyou-to-unify-hotel-guest-data-and-support-more-personalized-stays",
-   "date": "2026-11-05",
-   "tier": 4
-  },
-  {
-   "title": "Codelocks Launches ConnectShare Smart Locks to Simplify Hotel Access, Mobile Entry and Remote Management",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/11/codelocks-launches-connectshare-smart-locks-to-simplify-hotel-access-mobile-entry-and-remote-management/?utm_source=rss&utm_medium=rss&utm_campaign=codelocks-launches-connectshare-smart-locks-to-simplify-hotel-access-mobile-entry-and-remote-management&utm_source=rss&utm_medium=rss&utm_campaign=codelocks-launches-connectshare-smart-locks-to-simplify-hotel-access-mobile-entry-and-remote-management",
-   "date": "2026-11-05",
-   "tier": 4
-  },
-  {
-   "title": "Hyatt’s Inclusive Collection Modernizes Travel Advisor Loyalty With Antavo-Powered Confidant Rewards",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/10/hyatts-inclusive-collection-modernizes-travel-advisor-loyalty-with-antavo-powered-confidant-rewards/?utm_source=rss&utm_medium=rss&utm_campaign=hyatts-inclusive-collection-modernizes-travel-advisor-loyalty-with-antavo-powered-confidant-rewards&utm_source=rss&utm_medium=rss&utm_campaign=hyatts-inclusive-collection-modernizes-travel-advisor-loyalty-with-antavo-powered-confidant-rewards",
-   "date": "2026-10-30",
-   "tier": 3
-  },
-  {
-   "title": "How Hotels Can Earn Better Reviews by Identifying and Addressing Guest Frustrations Before Checkout",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/10/how-hotels-can-earn-better-reviews-by-identifying-and-addressing-guest-frustrations-before-checkout/?utm_source=rss&utm_medium=rss&utm_campaign=how-hotels-can-earn-better-reviews-by-identifying-and-addressing-guest-frustrations-before-checkout&utm_source=rss&utm_medium=rss&utm_campaign=how-hotels-can-earn-better-reviews-by-identifying-and-addressing-guest-frustrations-before-checkout",
-   "date": "2026-10-29",
-   "tier": 4
-  },
-  {
-   "title": "How Hotel Booking Engines Are Evolving Into Platforms that Cover the Entire Guest Journey",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/10/how-hotel-booking-engines-are-evolving-into-platforms-that-cover-the-entire-guest-journey/?utm_source=rss&utm_medium=rss&utm_campaign=how-hotel-booking-engines-are-evolving-into-platforms-that-cover-the-entire-guest-journey&utm_source=rss&utm_medium=rss&utm_campaign=how-hotel-booking-engines-are-evolving-into-platforms-that-cover-the-entire-guest-journey",
-   "date": "2026-10-25",
-   "tier": 3
-  },
-  {
-   "title": "What Hotels Should Test Before Guestroom TVs Go Live: Seven Essential Acceptance Checks",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/10/what-hotels-should-test-before-guestroom-tvs-go-live-seven-essential-acceptance-checks/?utm_source=rss&utm_medium=rss&utm_campaign=what-hotels-should-test-before-guestroom-tvs-go-live-seven-essential-acceptance-checks&utm_source=rss&utm_medium=rss&utm_campaign=what-hotels-should-test-before-guestroom-tvs-go-live-seven-essential-acceptance-checks",
-   "date": "2026-10-25",
-   "tier": 4
-  },
-  {
-   "title": "Booking Holdings Launches Vayo With Planned $100 Million Investment as AI Reshapes Hotel Distribution",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/10/booking-holdings-launches-vayo-with-planned-100-million-investment-as-ai-reshapes-hotel-distribution/?utm_source=rss&utm_medium=rss&utm_campaign=booking-holdings-launches-vayo-with-planned-100-million-investment-as-ai-reshapes-hotel-distribution&utm_source=rss&utm_medium=rss&utm_campaign=booking-holdings-launches-vayo-with-planned-100-million-investment-as-ai-reshapes-hotel-distribution",
-   "date": "2026-10-19",
-   "tier": 1
+   "tier": 4,
+   "checked": "nvidia/nemotron-3.5-super-vl:free"
   },
   {
    "title": "Spotlight Interview: Patrick Ahler, Senior Vice President at Castle Resorts & Hotels",
    "source": "Hotel Technology News",
    "url": "https://hoteltechnologynews.com/2026/10/spotlight-interview-patrick-ahler-senior-vice-president-at-castle-resorts-hotels/?utm_source=rss&utm_medium=rss&utm_campaign=spotlight-interview-patrick-ahler-senior-vice-president-at-castle-resorts-hotels&utm_source=rss&utm_medium=rss&utm_campaign=spotlight-interview-patrick-ahler-senior-vice-president-at-castle-resorts-hotels",
    "date": "2026-10-19",
-   "tier": 4
-  },
-  {
-   "title": "How Hotels Can Use Unified Guest Profiles to Deliver Personalized Service Across Every Guest Touchpoint",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/10/how-hotels-can-use-unified-guest-profiles-to-deliver-personalized-service-across-every-guest-touchpoint/?utm_source=rss&utm_medium=rss&utm_campaign=how-hotels-can-use-unified-guest-profiles-to-deliver-personalized-service-across-every-guest-touchpoint&utm_source=rss&utm_medium=rss&utm_campaign=how-hotels-can-use-unified-guest-profiles-to-deliver-personalized-service-across-every-guest-touchpoint",
-   "date": "2026-10-19",
-   "tier": 4
-  },
-  {
-   "title": "Travel Outlook Launches BLACK MARIGOLD to Bring CRM Intelligence Into Live Hotel Reservation Conversations",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/10/travel-outlook-launches-black-marigold-to-bring-crm-intelligence-into-live-hotel-reservation-conversations/?utm_source=rss&utm_medium=rss&utm_campaign=travel-outlook-launches-black-marigold-to-bring-crm-intelligence-into-live-hotel-reservation-conversations&utm_source=rss&utm_medium=rss&utm_campaign=travel-outlook-launches-black-marigold-to-bring-crm-intelligence-into-live-hotel-reservation-conversations",
-   "date": "2026-10-16",
-   "tier": 3
-  },
-  {
-   "title": "Revinate Launches Pathways and Vault to Turn Hotel Guest Data Into Automated Marketing and Personalized Service",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/10/revinate-launches-pathways-and-vault-to-turn-hotel-guest-data-into-automated-marketing-and-personalized-service/?utm_source=rss&utm_medium=rss&utm_campaign=revinate-launches-pathways-and-vault-to-turn-hotel-guest-data-into-automated-marketing-and-personalized-service&utm_source=rss&utm_medium=rss&utm_campaign=revinate-launches-pathways-and-vault-to-turn-hotel-guest-data-into-automated-marketing-and-personalized-service",
-   "date": "2026-10-14",
-   "tier": 3
-  },
-  {
-   "title": "How Disconnected Hotel Operations Create Hidden Labor Costs and Limit Staff Productivity",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/10/how-disconnected-hotel-operations-create-hidden-labor-costs-and-limit-staff-productivity/?utm_source=rss&utm_medium=rss&utm_campaign=how-disconnected-hotel-operations-create-hidden-labor-costs-and-limit-staff-productivity&utm_source=rss&utm_medium=rss&utm_campaign=how-disconnected-hotel-operations-create-hidden-labor-costs-and-limit-staff-productivity",
-   "date": "2026-10-13",
-   "tier": 4
+   "tier": 4,
+   "checked": "nvidia/nemotron-3.5-super-vl:free"
   },
   {
    "title": "Why Back-of-House Security Deserves a Bigger Share of Hotel Tech Budgets",
    "source": "Hotel Technology News",
    "url": "https://hoteltechnologynews.com/2026/10/why-back-of-house-security-deserves-a-bigger-share-of-hotel-tech-budgets/?utm_source=rss&utm_medium=rss&utm_campaign=why-back-of-house-security-deserves-a-bigger-share-of-hotel-tech-budgets&utm_source=rss&utm_medium=rss&utm_campaign=why-back-of-house-security-deserves-a-bigger-share-of-hotel-tech-budgets",
    "date": "2026-10-13",
-   "tier": 4
-  },
-  {
-   "title": "How to Choose a Kiosk Manufacturing Partner for Your Hotel Check-in Project",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/10/how-to-choose-a-kiosk-manufacturing-partner-for-your-hotel-check-in-project/?utm_source=rss&utm_medium=rss&utm_campaign=how-to-choose-a-kiosk-manufacturing-partner-for-your-hotel-check-in-project&utm_source=rss&utm_medium=rss&utm_campaign=how-to-choose-a-kiosk-manufacturing-partner-for-your-hotel-check-in-project",
-   "date": "2026-10-13",
-   "tier": 4
+   "tier": 4,
+   "checked": "nvidia/nemotron-3.5-super-vl:free"
   },
   {
    "title": "How Hotels Can Prevent Password Attacks and Protect Guest Information",
    "source": "Hotel Technology News",
    "url": "https://hoteltechnologynews.com/2026/10/how-hotels-can-prevent-password-attacks-and-protect-guest-information/?utm_source=rss&utm_medium=rss&utm_campaign=how-hotels-can-prevent-password-attacks-and-protect-guest-information&utm_source=rss&utm_medium=rss&utm_campaign=how-hotels-can-prevent-password-attacks-and-protect-guest-information",
    "date": "2026-10-01",
-   "tier": 4
-  },
-  {
-   "title": "Ocean Edge Resort Expands Travel Outlook Partnership to Personalize Guest Reservations From the First Phone Call",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/09/ocean-edge-resort-expands-travel-outlook-partnership-to-personalize-guest-reservations-from-the-first-phone-call/?utm_source=rss&utm_medium=rss&utm_campaign=ocean-edge-resort-expands-travel-outlook-partnership-to-personalize-guest-reservations-from-the-first-phone-call&utm_source=rss&utm_medium=rss&utm_campaign=ocean-edge-resort-expands-travel-outlook-partnership-to-personalize-guest-reservations-from-the-first-phone-call",
-   "date": "2026-09-30",
-   "tier": 3
-  },
-  {
-   "title": "Westin Kierland Moves More Than 60% of Room Service Orders Online With IRIS Mobile Dining",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/09/westin-kierland-moves-more-than-60-of-room-service-orders-online-with-iris-mobile-dining/?utm_source=rss&utm_medium=rss&utm_campaign=westin-kierland-moves-more-than-60-of-room-service-orders-online-with-iris-mobile-dining&utm_source=rss&utm_medium=rss&utm_campaign=westin-kierland-moves-more-than-60-of-room-service-orders-online-with-iris-mobile-dining",
-   "date": "2026-09-30",
-   "tier": 4
-  },
-  {
-   "title": "Why Hotels Need More Than Another Dashboard to Turn Operational Data Into Timely Action",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/09/why-hotels-need-more-than-another-dashboard-to-turn-operational-data-into-timely-action/?utm_source=rss&utm_medium=rss&utm_campaign=why-hotels-need-more-than-another-dashboard-to-turn-operational-data-into-timely-action&utm_source=rss&utm_medium=rss&utm_campaign=why-hotels-need-more-than-another-dashboard-to-turn-operational-data-into-timely-action",
-   "date": "2026-09-29",
-   "tier": 4
-  },
-  {
-   "title": "BNO Travel Launches BNO Service to Connect Housekeeping and Maintenance Directly to Hotel Profitability",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/09/bno-travel-launches-bno-service-to-connect-housekeeping-and-maintenance-directly-to-hotel-profitability/?utm_source=rss&utm_medium=rss&utm_campaign=bno-travel-launches-bno-service-to-connect-housekeeping-and-maintenance-directly-to-hotel-profitability&utm_source=rss&utm_medium=rss&utm_campaign=bno-travel-launches-bno-service-to-connect-housekeeping-and-maintenance-directly-to-hotel-profitability",
-   "date": "2026-09-28",
-   "tier": 4
-  },
-  {
-   "title": "CADD Emirates Partners with Hotelworld.ai to Expand AI Hotel Technology Across the Middle East",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/09/cadd-emirates-partners-with-hotelworld-ai-to-expand-ai-hotel-technology-across-the-middle-east/?utm_source=rss&utm_medium=rss&utm_campaign=cadd-emirates-partners-with-hotelworld-ai-to-expand-ai-hotel-technology-across-the-middle-east&utm_source=rss&utm_medium=rss&utm_campaign=cadd-emirates-partners-with-hotelworld-ai-to-expand-ai-hotel-technology-across-the-middle-east",
-   "date": "2026-09-27",
-   "tier": 2
-  },
-  {
-   "title": "How Hotels Can Turn Beverage Data Into Better Operational Decisions",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/09/how-hotels-can-turn-beverage-data-into-better-operational-decisions/?utm_source=rss&utm_medium=rss&utm_campaign=how-hotels-can-turn-beverage-data-into-better-operational-decisions&utm_source=rss&utm_medium=rss&utm_campaign=how-hotels-can-turn-beverage-data-into-better-operational-decisions",
-   "date": "2026-09-27",
-   "tier": 4
+   "tier": 4,
+   "checked": "nvidia/nemotron-3.5-super-vl:free"
   },
   {
    "title": "What Top-Performing Hotels Do Differently With Their POS Systems",
    "source": "Hotel Technology News",
    "url": "https://hoteltechnologynews.com/2026/09/what-top-performing-hotels-do-differently-with-their-pos-systems/?utm_source=rss&utm_medium=rss&utm_campaign=what-top-performing-hotels-do-differently-with-their-pos-systems&utm_source=rss&utm_medium=rss&utm_campaign=what-top-performing-hotels-do-differently-with-their-pos-systems",
    "date": "2026-09-27",
-   "tier": 4
+   "tier": 4,
+   "checked": "nvidia/nemotron-3.5-super-vl:free"
+  }
+ ],
+ "turned_down": [
+  {
+   "title": "Yanolja Go Global Rolls Out AI Pricing to Help Hotels and Travel Suppliers Grow International Sales",
+   "url": "https://hoteltechnologynews.com/2026/12/yanolja-go-global-rolls-out-ai-pricing-to-help-hotels-and-travel-suppliers-grow-international-sales/?utm_source=rss&utm_medium=rss&utm_campaign=yanolja-go-global-rolls-out-ai-pricing-to-help-hotels-and-travel-suppliers-grow-international-sales&utm_source=rss&utm_medium=rss&utm_campaign=yanolja-go-global-rolls-out-ai-pricing-to-help-hotels-and-travel-suppliers-grow-international-sales",
+   "date": "2026-12-23",
+   "reason": "rule: vendor announcement"
+  },
+  {
+   "title": "Daspalla Hotels Completes 200 Upsells in 30 Days With Orderly AI",
+   "url": "https://hoteltechnologynews.com/2026/12/daspalla-hotels-completes-200-upsells-in-30-days-with-orderly-ai/?utm_source=rss&utm_medium=rss&utm_campaign=daspalla-hotels-completes-200-upsells-in-30-days-with-orderly-ai&utm_source=rss&utm_medium=rss&utm_campaign=daspalla-hotels-completes-200-upsells-in-30-days-with-orderly-ai",
+   "date": "2026-12-22",
+   "reason": "rule: vendor announcement"
+  },
+  {
+   "title": "Directful and Mosaic Hospitality Join Forces to Grow Hotel Direct Bookings",
+   "url": "https://hoteltechnologynews.com/2026/12/directful-and-mosaic-hospitality-join-forces-to-grow-hotel-direct-bookings/?utm_source=rss&utm_medium=rss&utm_campaign=directful-and-mosaic-hospitality-join-forces-to-grow-hotel-direct-bookings&utm_source=rss&utm_medium=rss&utm_campaign=directful-and-mosaic-hospitality-join-forces-to-grow-hotel-direct-bookings",
+   "date": "2026-12-21",
+   "reason": "rule: vendor announcement"
+  },
+  {
+   "title": "Hospitality Technology’s Latest Acquisition Wave Spans Payments, Pricing and POS",
+   "url": "https://hoteltechnologynews.com/2026/12/hospitality-technologys-latest-acquisition-wave-spans-payments-pricing-and-pos/?utm_source=rss&utm_medium=rss&utm_campaign=hospitality-technologys-latest-acquisition-wave-spans-payments-pricing-and-pos&utm_source=rss&utm_medium=rss&utm_campaign=hospitality-technologys-latest-acquisition-wave-spans-payments-pricing-and-pos",
+   "date": "2026-12-14",
+   "reason": "rule: vendor announcement"
+  },
+  {
+   "title": "Accor Brings Hotel Discovery and Direct Booking to Meta’s Muse",
+   "url": "https://hoteltechnologynews.com/2026/12/accor-brings-hotel-discovery-and-direct-booking-to-metas-muse/?utm_source=rss&utm_medium=rss&utm_campaign=accor-brings-hotel-discovery-and-direct-booking-to-metas-muse&utm_source=rss&utm_medium=rss&utm_campaign=accor-brings-hotel-discovery-and-direct-booking-to-metas-muse",
+   "date": "2026-12-13",
+   "reason": "rule: about one company, without figures to check"
+  },
+  {
+   "title": "How Hotels and Casinos Can Build the Technology Infrastructure to Scale Autonomous Robotics",
+   "url": "https://hoteltechnologynews.com/2026/12/how-hotels-and-casinos-can-build-the-technology-infrastructure-to-scale-autonomous-robotics/?utm_source=rss&utm_medium=rss&utm_campaign=how-hotels-and-casinos-can-build-the-technology-infrastructure-to-scale-autonomous-robotics&utm_source=rss&utm_medium=rss&utm_campaign=how-hotels-and-casinos-can-build-the-technology-infrastructure-to-scale-autonomous-robotics",
+   "date": "2026-12-13",
+   "reason": "withdrawn from the Chinese list: 供应商署名稿"
+  },
+  {
+   "title": "Is Your Hotel’s Booking Stack Ready to Take a Reservation From an AI Agent?",
+   "url": "https://hoteltechnologynews.com/2026/12/is-your-hotels-booking-stack-ready-to-take-a-reservation-from-an-ai-agent/?utm_source=rss&utm_medium=rss&utm_campaign=is-your-hotels-booking-stack-ready-to-take-a-reservation-from-an-ai-agent&utm_source=rss&utm_medium=rss&utm_campaign=is-your-hotels-booking-stack-ready-to-take-a-reservation-from-an-ai-agent",
+   "date": "2026-12-13",
+   "reason": "withdrawn from the Chinese list: 供应商署名稿"
+  },
+  {
+   "title": "Ramsi Launches Rate Explanations, Length-of-Stay Restrictions and an AI Chatbot for Independent and Boutique Hotels",
+   "url": "https://hoteltechnologynews.com/2026/12/ramsi-launches-rate-explanations-length-of-stay-restrictions-and-an-ai-chatbot-for-independent-and-boutique-hotels/?utm_source=rss&utm_medium=rss&utm_campaign=ramsi-launches-rate-explanations-length-of-stay-restrictions-and-an-ai-chatbot-for-independent-and-boutique-hotels&utm_source=rss&utm_medium=rss&utm_campaign=ramsi-launches-rate-explanations-length-of-stay-restrictions-and-an-ai-chatbot-for-independent-and-boutique-hotels",
+   "date": "2026-12-08",
+   "reason": "rule: vendor announcement"
+  },
+  {
+   "title": "STW Helps Hotel Guests Stay Charged on the Go With Self-Service Power Bank Rentals",
+   "url": "https://hoteltechnologynews.com/2026/12/stw-helps-hotel-guests-stay-charged-on-the-go-with-self-service-power-bank-rentals/?utm_source=rss&utm_medium=rss&utm_campaign=stw-helps-hotel-guests-stay-charged-on-the-go-with-self-service-power-bank-rentals&utm_source=rss&utm_medium=rss&utm_campaign=stw-helps-hotel-guests-stay-charged-on-the-go-with-self-service-power-bank-rentals",
+   "date": "2026-12-04",
+   "reason": "rule: vendor announcement"
+  },
+  {
+   "title": "What a Decade of Operational Records Says Hotels Actually Do All Day",
+   "url": "https://hoteltechnologynews.com/2026/12/what-a-decade-of-operational-records-says-hotels-actually-do-all-day/?utm_source=rss&utm_medium=rss&utm_campaign=what-a-decade-of-operational-records-says-hotels-actually-do-all-day&utm_source=rss&utm_medium=rss&utm_campaign=what-a-decade-of-operational-records-says-hotels-actually-do-all-day",
+   "date": "2026-12-03",
+   "reason": "withdrawn from the Chinese list: 供应商署名稿"
+  },
+  {
+   "title": "Travel Outlook Expands Annette Voice AI for Hotel Reservations and Guest Service",
+   "url": "https://hoteltechnologynews.com/2026/12/travel-outlook-expands-annette-voice-ai-for-hotel-reservations-and-guest-service/?utm_source=rss&utm_medium=rss&utm_campaign=travel-outlook-expands-annette-voice-ai-for-hotel-reservations-and-guest-service&utm_source=rss&utm_medium=rss&utm_campaign=travel-outlook-expands-annette-voice-ai-for-hotel-reservations-and-guest-service",
+   "date": "2026-12-03",
+   "reason": "rule: vendor announcement"
+  },
+  {
+   "title": "Groove Technology Solutions Launches Enhanced Hotel Digital Signage Powered by Della OS",
+   "url": "https://hoteltechnologynews.com/2026/12/groove-technology-solutions-launches-enhanced-hotel-digital-signage-powered-by-della-os/?utm_source=rss&utm_medium=rss&utm_campaign=groove-technology-solutions-launches-enhanced-hotel-digital-signage-powered-by-della-os&utm_source=rss&utm_medium=rss&utm_campaign=groove-technology-solutions-launches-enhanced-hotel-digital-signage-powered-by-della-os",
+   "date": "2026-12-02",
+   "reason": "rule: vendor announcement"
+  },
+  {
+   "title": "Why Hotel Experiences Stall at the Booking Button",
+   "url": "https://hoteltechnologynews.com/2026/12/why-hotel-experiences-stall-at-the-booking-button/?utm_source=rss&utm_medium=rss&utm_campaign=why-hotel-experiences-stall-at-the-booking-button&utm_source=rss&utm_medium=rss&utm_campaign=why-hotel-experiences-stall-at-the-booking-button",
+   "date": "2026-12-02",
+   "reason": "withdrawn from the Chinese list: 供应商署名稿"
+  },
+  {
+   "title": "Heritage Hospitality Partners Selects Travera to Improve Hotel Shift Handoffs and Guest Follow-Up",
+   "url": "https://hoteltechnologynews.com/2026/12/heritage-hospitality-partners-selects-travera-to-improve-hotel-shift-handoffs-and-guest-follow-up/?utm_source=rss&utm_medium=rss&utm_campaign=heritage-hospitality-partners-selects-travera-to-improve-hotel-shift-handoffs-and-guest-follow-up&utm_source=rss&utm_medium=rss&utm_campaign=heritage-hospitality-partners-selects-travera-to-improve-hotel-shift-handoffs-and-guest-follow-up",
+   "date": "2026-12-02",
+   "reason": "rule: not an editorial section"
+  },
+  {
+   "title": "Yanolja Launches API and AI Tools to Help Hotels Connect POS, Payments and Other Systems",
+   "url": "https://hoteltechnologynews.com/2026/12/yanolja-launches-api-and-ai-tools-to-help-hotels-connect-pos-payments-and-other-systems/?utm_source=rss&utm_medium=rss&utm_campaign=yanolja-launches-api-and-ai-tools-to-help-hotels-connect-pos-payments-and-other-systems&utm_source=rss&utm_medium=rss&utm_campaign=yanolja-launches-api-and-ai-tools-to-help-hotels-connect-pos-payments-and-other-systems",
+   "date": "2026-12-01",
+   "reason": "rule: vendor announcement"
+  },
+  {
+   "title": "How Hotel Groups Can Improve Guest Service and Grow Revenue With a Unified Mobile Ordering Platform",
+   "url": "https://hoteltechnologynews.com/2026/11/how-hotel-groups-can-improve-guest-service-and-grow-revenue-with-a-unified-mobile-ordering-platform/?utm_source=rss&utm_medium=rss&utm_campaign=how-hotel-groups-can-improve-guest-service-and-grow-revenue-with-a-unified-mobile-ordering-platform&utm_source=rss&utm_medium=rss&utm_campaign=how-hotel-groups-can-improve-guest-service-and-grow-revenue-with-a-unified-mobile-ordering-platform",
+   "date": "2026-11-30",
+   "reason": "nvidia/nemotron-3.5-super-vl:free：供应商高管署名，文中替自家平台背书并推广产品"
+  },
+  {
+   "title": "IHG Makes Connected Group Sales and Event Management a Global Hotel Technology Standard",
+   "url": "https://hoteltechnologynews.com/2026/11/ihg-makes-connected-group-sales-and-event-management-a-global-hotel-technology-standard/?utm_source=rss&utm_medium=rss&utm_campaign=ihg-makes-connected-group-sales-and-event-management-a-global-hotel-technology-standard&utm_source=rss&utm_medium=rss&utm_campaign=ihg-makes-connected-group-sales-and-event-management-a-global-hotel-technology-standard",
+   "date": "2026-11-29",
+   "reason": "rule: about one company, without figures to check"
+  },
+  {
+   "title": "Why Faster Guest Data Capture Is the Key to Unlocking AI’s Value in Hotels",
+   "url": "https://hoteltechnologynews.com/2026/11/why-faster-guest-data-capture-is-the-key-to-unlocking-ais-value-in-hotels/?utm_source=rss&utm_medium=rss&utm_campaign=why-faster-guest-data-capture-is-the-key-to-unlocking-ais-value-in-hotels&utm_source=rss&utm_medium=rss&utm_campaign=why-faster-guest-data-capture-is-the-key-to-unlocking-ais-value-in-hotels",
+   "date": "2026-11-29",
+   "reason": "nvidia/nemotron-3.5-super-vl:free：酒店咨询顾问撰写的AI数据运营知识类文章。"
+  },
+  {
+   "title": "How Many Wi-Fi Access Points Does Your Hotel Really Need? Find Out December 3",
+   "url": "https://hoteltechnologynews.com/2026/11/how-many-wi-fi-access-points-does-your-hotel-really-need-find-out-december-3/?utm_source=rss&utm_medium=rss&utm_campaign=how-many-wi-fi-access-points-does-your-hotel-really-need-find-out-december-3&utm_source=rss&utm_medium=rss&utm_campaign=how-many-wi-fi-access-points-does-your-hotel-really-need-find-out-december-3",
+   "date": "2026-11-27",
+   "reason": "rule: vendor announcement"
+  },
+  {
+   "title": "What Hotels Should Test Before an AI Assistant Confirms a Guest Request",
+   "url": "https://hoteltechnologynews.com/2026/11/what-hotels-should-test-before-an-ai-assistant-confirms-a-guest-request/?utm_source=rss&utm_medium=rss&utm_campaign=what-hotels-should-test-before-an-ai-assistant-confirms-a-guest-request&utm_source=rss&utm_medium=rss&utm_campaign=what-hotels-should-test-before-an-ai-assistant-confirms-a-guest-request",
+   "date": "2026-11-25",
+   "reason": "rule: supplier article or sales pitch"
+  },
+  {
+   "title": "RUCKUS Networks to Reveal Live Hotel Wi-Fi Test Results That Challenge the One-Access-Point-Per-Room Rule",
+   "url": "https://hoteltechnologynews.com/2026/11/ruckus-networks-to-reveal-live-hotel-wi-fi-test-results-that-challenge-the-one-access-point-per-room-rule/?utm_source=rss&utm_medium=rss&utm_campaign=ruckus-networks-to-reveal-live-hotel-wi-fi-test-results-that-challenge-the-one-access-point-per-room-rule&utm_source=rss&utm_medium=rss&utm_campaign=ruckus-networks-to-reveal-live-hotel-wi-fi-test-results-that-challenge-the-one-access-point-per-room-rule",
+   "date": "2026-11-20",
+   "reason": "rule: vendor announcement"
+  },
+  {
+   "title": "Altoreva Adds Housekeeping to Hotel Operations Platform and Launches Two-Way Oracle OPERA Cloud Integration",
+   "url": "https://hoteltechnologynews.com/2026/11/altoreva-adds-housekeeping-to-hotel-operations-platform-and-launches-two-way-oracle-opera-cloud-integration/?utm_source=rss&utm_medium=rss&utm_campaign=altoreva-adds-housekeeping-to-hotel-operations-platform-and-launches-two-way-oracle-opera-cloud-integration&utm_source=rss&utm_medium=rss&utm_campaign=altoreva-adds-housekeeping-to-hotel-operations-platform-and-launches-two-way-oracle-opera-cloud-integration",
+   "date": "2026-11-17",
+   "reason": "personnel, deal, award, launch or promotion"
+  },
+  {
+   "title": "Travera Launches Nationwide to Connect Hotel Front Desks With Housekeeping and Maintenance",
+   "url": "https://hoteltechnologynews.com/2026/11/travera-launches-nationwide-to-connect-hotel-front-desks-with-housekeeping-and-maintenance/?utm_source=rss&utm_medium=rss&utm_campaign=travera-launches-nationwide-to-connect-hotel-front-desks-with-housekeeping-and-maintenance&utm_source=rss&utm_medium=rss&utm_campaign=travera-launches-nationwide-to-connect-hotel-front-desks-with-housekeeping-and-maintenance",
+   "date": "2026-11-12",
+   "reason": "personnel, deal, award, launch or promotion"
+  },
+  {
+   "title": "What a Hotel Kitchen Brigade Really Costs and What Changes When the Cooking Leaves the Building",
+   "url": "https://hoteltechnologynews.com/2026/11/what-a-hotel-kitchen-brigade-really-costs-and-what-changes-when-the-cooking-leaves-the-building/?utm_source=rss&utm_medium=rss&utm_campaign=what-a-hotel-kitchen-brigade-really-costs-and-what-changes-when-the-cooking-leaves-the-building&utm_source=rss&utm_medium=rss&utm_campaign=what-a-hotel-kitchen-brigade-really-costs-and-what-changes-when-the-cooking-leaves-the-building",
+   "date": "2026-11-12",
+   "reason": "rule: supplier article or sales pitch"
+  },
+  {
+   "title": "Hard Rock Turns to Accor’s Booking Technology to Reach 125 Million Loyalty Members",
+   "url": "https://hoteltechnologynews.com/2026/11/hard-rock-turns-to-accors-booking-technology-to-reach-125-million-loyalty-members/?utm_source=rss&utm_medium=rss&utm_campaign=hard-rock-turns-to-accors-booking-technology-to-reach-125-million-loyalty-members&utm_source=rss&utm_medium=rss&utm_campaign=hard-rock-turns-to-accors-booking-technology-to-reach-125-million-loyalty-members",
+   "date": "2026-11-11",
+   "reason": "nvidia/nemotron-3.5-super-vl:free：Hard Rock与Accor签约合作，属公司合作新闻。"
+  },
+  {
+   "title": "Hyatt Unifies Digital and IT as It Reports More Than $100 Million in Booking Revenue From Personalization",
+   "url": "https://hoteltechnologynews.com/2026/11/hyatt-unifies-digital-and-it-as-it-reports-more-than-100-million-in-booking-revenue-from-personalization/?utm_source=rss&utm_medium=rss&utm_campaign=hyatt-unifies-digital-and-it-as-it-reports-more-than-100-million-in-booking-revenue-from-personalization&utm_source=rss&utm_medium=rss&utm_campaign=hyatt-unifies-digital-and-it-as-it-reports-more-than-100-million-in-booking-revenue-from-personalization",
+   "date": "2026-11-11",
+   "reason": "nvidia/nemotron-3.5-super-vl:free：报道酒店集团高管任命与企业技术整合，属公司新闻。"
+  },
+  {
+   "title": "Uptown Network Expands Artuzan With Event Tools to Build Hotel Guest Loyalty and Unlock New Revenue Opportunities",
+   "url": "https://hoteltechnologynews.com/2026/11/uptown-network-expands-artuzan-with-event-tools-to-build-hotel-guest-loyalty-and-unlock-new-revenue-opportunities/?utm_source=rss&utm_medium=rss&utm_campaign=uptown-network-expands-artuzan-with-event-tools-to-build-hotel-guest-loyalty-and-unlock-new-revenue-opportunities&utm_source=rss&utm_medium=rss&utm_campaign=uptown-network-expands-artuzan-with-event-tools-to-build-hotel-guest-loyalty-and-unlock-new-revenue-opportunities",
+   "date": "2026-11-10",
+   "reason": "nvidia/nemotron-3.5-super-vl:free：酒店科技公司发布自家平台新功能，属产品上线宣传"
+  },
+  {
+   "title": "RMS Integrates With TrustYou to Unify Hotel Guest Data and Support More Personalized Stays",
+   "url": "https://hoteltechnologynews.com/2026/11/rms-integrates-with-trustyou-to-unify-hotel-guest-data-and-support-more-personalized-stays/?utm_source=rss&utm_medium=rss&utm_campaign=rms-integrates-with-trustyou-to-unify-hotel-guest-data-and-support-more-personalized-stays&utm_source=rss&utm_medium=rss&utm_campaign=rms-integrates-with-trustyou-to-unify-hotel-guest-data-and-support-more-personalized-stays",
+   "date": "2026-11-05",
+   "reason": "nvidia/nemotron-3.5-super-vl:free：酒店科技厂商联合发布的系统集成合作公关稿"
+  },
+  {
+   "title": "Codelocks Launches ConnectShare Smart Locks to Simplify Hotel Access, Mobile Entry and Remote Management",
+   "url": "https://hoteltechnologynews.com/2026/11/codelocks-launches-connectshare-smart-locks-to-simplify-hotel-access-mobile-entry-and-remote-management/?utm_source=rss&utm_medium=rss&utm_campaign=codelocks-launches-connectshare-smart-locks-to-simplify-hotel-access-mobile-entry-and-remote-management&utm_source=rss&utm_medium=rss&utm_campaign=codelocks-launches-connectshare-smart-locks-to-simplify-hotel-access-mobile-entry-and-remote-management",
+   "date": "2026-11-05",
+   "reason": "personnel, deal, award, launch or promotion"
+  },
+  {
+   "title": "Hyatt’s Inclusive Collection Modernizes Travel Advisor Loyalty With Antavo-Powered Confidant Rewards",
+   "url": "https://hoteltechnologynews.com/2026/10/hyatts-inclusive-collection-modernizes-travel-advisor-loyalty-with-antavo-powered-confidant-rewards/?utm_source=rss&utm_medium=rss&utm_campaign=hyatts-inclusive-collection-modernizes-travel-advisor-loyalty-with-antavo-powered-confidant-rewards&utm_source=rss&utm_medium=rss&utm_campaign=hyatts-inclusive-collection-modernizes-travel-advisor-loyalty-with-antavo-powered-confidant-rewards",
+   "date": "2026-10-30",
+   "reason": "rule: not about hotels"
+  },
+  {
+   "title": "How Hotels Can Earn Better Reviews by Identifying and Addressing Guest Frustrations Before Checkout",
+   "url": "https://hoteltechnologynews.com/2026/10/how-hotels-can-earn-better-reviews-by-identifying-and-addressing-guest-frustrations-before-checkout/?utm_source=rss&utm_medium=rss&utm_campaign=how-hotels-can-earn-better-reviews-by-identifying-and-addressing-guest-frustrations-before-checkout&utm_source=rss&utm_medium=rss&utm_campaign=how-hotels-can-earn-better-reviews-by-identifying-and-addressing-guest-frustrations-before-checkout",
+   "date": "2026-10-29",
+   "reason": "rule: supplier article or sales pitch"
+  },
+  {
+   "title": "How Hotel Booking Engines Are Evolving Into Platforms that Cover the Entire Guest Journey",
+   "url": "https://hoteltechnologynews.com/2026/10/how-hotel-booking-engines-are-evolving-into-platforms-that-cover-the-entire-guest-journey/?utm_source=rss&utm_medium=rss&utm_campaign=how-hotel-booking-engines-are-evolving-into-platforms-that-cover-the-entire-guest-journey&utm_source=rss&utm_medium=rss&utm_campaign=how-hotel-booking-engines-are-evolving-into-platforms-that-cover-the-entire-guest-journey",
+   "date": "2026-10-25",
+   "reason": "nvidia/nemotron-3.5-super-vl:free：咨询公司合伙人撰写的酒店预订引擎运营技术文章，无单一公司宣传。"
+  },
+  {
+   "title": "What Hotels Should Test Before Guestroom TVs Go Live: Seven Essential Acceptance Checks",
+   "url": "https://hoteltechnologynews.com/2026/10/what-hotels-should-test-before-guestroom-tvs-go-live-seven-essential-acceptance-checks/?utm_source=rss&utm_medium=rss&utm_campaign=what-hotels-should-test-before-guestroom-tvs-go-live-seven-essential-acceptance-checks&utm_source=rss&utm_medium=rss&utm_campaign=what-hotels-should-test-before-guestroom-tvs-go-live-seven-essential-acceptance-checks",
+   "date": "2026-10-25",
+   "reason": "nvidia/nemotron-3.5-super-vl:free：酒店客房电视验收测试指南，作者为电视厂商市场人员"
+  },
+  {
+   "title": "Booking Holdings Launches Vayo With Planned $100 Million Investment as AI Reshapes Hotel Distribution",
+   "url": "https://hoteltechnologynews.com/2026/10/booking-holdings-launches-vayo-with-planned-100-million-investment-as-ai-reshapes-hotel-distribution/?utm_source=rss&utm_medium=rss&utm_campaign=booking-holdings-launches-vayo-with-planned-100-million-investment-as-ai-reshapes-hotel-distribution&utm_source=rss&utm_medium=rss&utm_campaign=booking-holdings-launches-vayo-with-planned-100-million-investment-as-ai-reshapes-hotel-distribution",
+   "date": "2026-10-19",
+   "reason": "rule: vendor announcement"
+  },
+  {
+   "title": "How Hotels Can Use Unified Guest Profiles to Deliver Personalized Service Across Every Guest Touchpoint",
+   "url": "https://hoteltechnologynews.com/2026/10/how-hotels-can-use-unified-guest-profiles-to-deliver-personalized-service-across-every-guest-touchpoint/?utm_source=rss&utm_medium=rss&utm_campaign=how-hotels-can-use-unified-guest-profiles-to-deliver-personalized-service-across-every-guest-touchpoint&utm_source=rss&utm_medium=rss&utm_campaign=how-hotels-can-use-unified-guest-profiles-to-deliver-personalized-service-across-every-guest-touchpoint",
+   "date": "2026-10-19",
+   "reason": "nvidia/nemotron-3.5-super-vl:free：酒店经营类知识文章，作者为技术咨询公司高管"
+  },
+  {
+   "title": "Travel Outlook Launches BLACK MARIGOLD to Bring CRM Intelligence Into Live Hotel Reservation Conversations",
+   "url": "https://hoteltechnologynews.com/2026/10/travel-outlook-launches-black-marigold-to-bring-crm-intelligence-into-live-hotel-reservation-conversations/?utm_source=rss&utm_medium=rss&utm_campaign=travel-outlook-launches-black-marigold-to-bring-crm-intelligence-into-live-hotel-reservation-conversations&utm_source=rss&utm_medium=rss&utm_campaign=travel-outlook-launches-black-marigold-to-bring-crm-intelligence-into-live-hotel-reservation-conversations",
+   "date": "2026-10-16",
+   "reason": "personnel, deal, award, launch or promotion"
+  },
+  {
+   "title": "Revinate Launches Pathways and Vault to Turn Hotel Guest Data Into Automated Marketing and Personalized Service",
+   "url": "https://hoteltechnologynews.com/2026/10/revinate-launches-pathways-and-vault-to-turn-hotel-guest-data-into-automated-marketing-and-personalized-service/?utm_source=rss&utm_medium=rss&utm_campaign=revinate-launches-pathways-and-vault-to-turn-hotel-guest-data-into-automated-marketing-and-personalized-service&utm_source=rss&utm_medium=rss&utm_campaign=revinate-launches-pathways-and-vault-to-turn-hotel-guest-data-into-automated-marketing-and-personalized-service",
+   "date": "2026-10-14",
+   "reason": "personnel, deal, award, launch or promotion"
+  },
+  {
+   "title": "How Disconnected Hotel Operations Create Hidden Labor Costs and Limit Staff Productivity",
+   "url": "https://hoteltechnologynews.com/2026/10/how-disconnected-hotel-operations-create-hidden-labor-costs-and-limit-staff-productivity/?utm_source=rss&utm_medium=rss&utm_campaign=how-disconnected-hotel-operations-create-hidden-labor-costs-and-limit-staff-productivity&utm_source=rss&utm_medium=rss&utm_campaign=how-disconnected-hotel-operations-create-hidden-labor-costs-and-limit-staff-productivity",
+   "date": "2026-10-13",
+   "reason": "nvidia/nemotron-3.5-super-vl:free：文中重点推介FCS Solutions及其FCS1平台，替厂商背书。"
+  },
+  {
+   "title": "How to Choose a Kiosk Manufacturing Partner for Your Hotel Check-in Project",
+   "url": "https://hoteltechnologynews.com/2026/10/how-to-choose-a-kiosk-manufacturing-partner-for-your-hotel-check-in-project/?utm_source=rss&utm_medium=rss&utm_campaign=how-to-choose-a-kiosk-manufacturing-partner-for-your-hotel-check-in-project&utm_source=rss&utm_medium=rss&utm_campaign=how-to-choose-a-kiosk-manufacturing-partner-for-your-hotel-check-in-project",
+   "date": "2026-10-13",
+   "reason": "nvidia/nemotron-3.5-super-vl:free：厂商撰写的合作伙伴内容，大量背书并引导联系该厂商"
+  },
+  {
+   "title": "Ocean Edge Resort Expands Travel Outlook Partnership to Personalize Guest Reservations From the First Phone Call",
+   "url": "https://hoteltechnologynews.com/2026/09/ocean-edge-resort-expands-travel-outlook-partnership-to-personalize-guest-reservations-from-the-first-phone-call/?utm_source=rss&utm_medium=rss&utm_campaign=ocean-edge-resort-expands-travel-outlook-partnership-to-personalize-guest-reservations-from-the-first-phone-call&utm_source=rss&utm_medium=rss&utm_campaign=ocean-edge-resort-expands-travel-outlook-partnership-to-personalize-guest-reservations-from-the-first-phone-call",
+   "date": "2026-09-30",
+   "reason": "personnel, deal, award, launch or promotion"
+  },
+  {
+   "title": "Westin Kierland Moves More Than 60% of Room Service Orders Online With IRIS Mobile Dining",
+   "url": "https://hoteltechnologynews.com/2026/09/westin-kierland-moves-more-than-60-of-room-service-orders-online-with-iris-mobile-dining/?utm_source=rss&utm_medium=rss&utm_campaign=westin-kierland-moves-more-than-60-of-room-service-orders-online-with-iris-mobile-dining&utm_source=rss&utm_medium=rss&utm_campaign=westin-kierland-moves-more-than-60-of-room-service-orders-online-with-iris-mobile-dining",
+   "date": "2026-09-30",
+   "reason": "nvidia/nemotron-3.5-super-vl:free：供应商成功案例，替 IRIS 产品背书宣传"
+  },
+  {
+   "title": "Why Hotels Need More Than Another Dashboard to Turn Operational Data Into Timely Action",
+   "url": "https://hoteltechnologynews.com/2026/09/why-hotels-need-more-than-another-dashboard-to-turn-operational-data-into-timely-action/?utm_source=rss&utm_medium=rss&utm_campaign=why-hotels-need-more-than-another-dashboard-to-turn-operational-data-into-timely-action&utm_source=rss&utm_medium=rss&utm_campaign=why-hotels-need-more-than-another-dashboard-to-turn-operational-data-into-timely-action",
+   "date": "2026-09-29",
+   "reason": "rule: supplier article or sales pitch"
+  },
+  {
+   "title": "BNO Travel Launches BNO Service to Connect Housekeeping and Maintenance Directly to Hotel Profitability",
+   "url": "https://hoteltechnologynews.com/2026/09/bno-travel-launches-bno-service-to-connect-housekeeping-and-maintenance-directly-to-hotel-profitability/?utm_source=rss&utm_medium=rss&utm_campaign=bno-travel-launches-bno-service-to-connect-housekeeping-and-maintenance-directly-to-hotel-profitability&utm_source=rss&utm_medium=rss&utm_campaign=bno-travel-launches-bno-service-to-connect-housekeeping-and-maintenance-directly-to-hotel-profitability",
+   "date": "2026-09-28",
+   "reason": "personnel, deal, award, launch or promotion"
+  },
+  {
+   "title": "CADD Emirates Partners with Hotelworld.ai to Expand AI Hotel Technology Across the Middle East",
+   "url": "https://hoteltechnologynews.com/2026/09/cadd-emirates-partners-with-hotelworld-ai-to-expand-ai-hotel-technology-across-the-middle-east/?utm_source=rss&utm_medium=rss&utm_campaign=cadd-emirates-partners-with-hotelworld-ai-to-expand-ai-hotel-technology-across-the-middle-east&utm_source=rss&utm_medium=rss&utm_campaign=cadd-emirates-partners-with-hotelworld-ai-to-expand-ai-hotel-technology-across-the-middle-east",
+   "date": "2026-09-27",
+   "reason": "personnel, deal, award, launch or promotion"
+  },
+  {
+   "title": "How Hotels Can Turn Beverage Data Into Better Operational Decisions",
+   "url": "https://hoteltechnologynews.com/2026/09/how-hotels-can-turn-beverage-data-into-better-operational-decisions/?utm_source=rss&utm_medium=rss&utm_campaign=how-hotels-can-turn-beverage-data-into-better-operational-decisions&utm_source=rss&utm_medium=rss&utm_campaign=how-hotels-can-turn-beverage-data-into-better-operational-decisions",
+   "date": "2026-09-27",
+   "reason": "rule: supplier article or sales pitch"
   },
   {
    "title": "Why AI-Powered Translation and Sentiment Analysis Can Misread Hotel Reviews Across Languages and Cultures",
-   "source": "Hotel Technology News",
    "url": "https://hoteltechnologynews.com/2026/09/why-ai-powered-translation-and-sentiment-analysis-can-misread-hotel-reviews-across-languages-and-cultures/?utm_source=rss&utm_medium=rss&utm_campaign=why-ai-powered-translation-and-sentiment-analysis-can-misread-hotel-reviews-across-languages-and-cultures&utm_source=rss&utm_medium=rss&utm_campaign=why-ai-powered-translation-and-sentiment-analysis-can-misread-hotel-reviews-across-languages-and-cultures",
    "date": "2026-09-26",
-   "tier": 2
+   "reason": "rule: supplier article or sales pitch"
   },
   {
    "title": "How Independent Hotels Can Turn Soft Dates Into Focused Sales and Marketing Action",
-   "source": "Hotel Technology News",
    "url": "https://hoteltechnologynews.com/2026/09/how-independent-hotels-can-turn-soft-dates-into-focused-sales-and-marketing-action/?utm_source=rss&utm_medium=rss&utm_campaign=how-independent-hotels-can-turn-soft-dates-into-focused-sales-and-marketing-action&utm_source=rss&utm_medium=rss&utm_campaign=how-independent-hotels-can-turn-soft-dates-into-focused-sales-and-marketing-action",
    "date": "2026-09-25",
-   "tier": 3
+   "reason": "rule: supplier article or sales pitch"
   }
  ]
 }
