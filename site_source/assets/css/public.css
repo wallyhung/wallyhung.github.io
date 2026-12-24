@@ -53,3 +53,9 @@ html[lang^="en"] .public-logo span{display:none}
 html[lang^="en"] .public-logo b{letter-spacing:0;white-space:nowrap}
 html[lang^="en"] .public-logo b:not(:last-child){font-size:0}
 html[lang^="en"] .public-logo b:not(:last-child)::after{content:"Oriental Horizon";font-size:22px}
+/* logo（名片上的图案，make_logo.py 生成） */
+.public-logo{display:grid!important;grid-template-columns:auto auto;align-items:center;column-gap:10px;max-width:none!important}
+.public-logo::before{content:"";width:86px;height:36px;background:url(/assets/img/brand/mark-s.svg) center/contain no-repeat;grid-row:1}
+.public-logo b{font-size:21px;white-space:nowrap}
+@media(max-width:700px){.public-logo::before{width:67px;height:28px}.public-logo b{font-size:18px!important}}
+html[lang^="en"] .public-logo b:not(:last-child){font-size:0!important}

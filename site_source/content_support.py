@@ -177,6 +177,8 @@ def theme_nav(records, kind, themes, art, nav_id):
     out = ['<nav class="oh-cats" id="%s" aria-label="主题分类">' % nav_id]
     out.append('<button type="button" class="oh-cat is-on" data-theme="all" aria-pressed="true">全部<span class="oh-cat-n">%d</span></button>' % total)
     for t in themes:
+        if not counts[t]:
+            continue  # 还没有内容的分类不显示
         out.append('<button type="button" class="oh-cat" data-theme="%s" aria-pressed="false">%s<span class="oh-cat-n">%d</span></button>' % (art(t), art(t), counts[t]))
     out.append('</nav>')
     return ''.join(out), total
