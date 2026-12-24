@@ -326,7 +326,7 @@ PAIN = ['品牌有标准也有系统，为什么自己投资的酒店利润还�
         '课本里的酒店经营知识，到了真实酒店到底怎么用？']
 
 # ---------------- 首页（公司定位） ----------------
-HOME_CSS = '<link rel="stylesheet" href="/assets/css/home.css">'
+HOME_CSS = '<link rel="stylesheet" href="/assets/css/home.css?v=20261224d">'
 HOME_JS = '''<script>
 (function(){var h=document.getElementById('film'),v=h.querySelector('video'),b=h.querySelector('.hm-play');
 b.addEventListener('click',function(e){e.preventDefault();h.classList.add('on');v.controls=true;v.removeAttribute('tabindex');v.play();v.focus();});
