@@ -2,7 +2,8 @@ name: Daily content check
 
 on:
   schedule:
-    - cron: '15 0 * * *'
+    # 02:15 Beijing. GitHub has been starting scheduled runs about six hours late, so this lands in the morning.
+    - cron: '15 18 * * *'
   workflow_dispatch:
 
 # Runs on any branch except main commit back to that same branch and never ask for a Pages build.
