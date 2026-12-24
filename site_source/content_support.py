@@ -79,7 +79,7 @@ def news_tuples(records):
     from themes import news_theme
     return [(r['id'],r['published_at'][:10],r['title'],r['summary'],r['impact'],r['source_url'],r['source_name'],r['category'],news_theme(r) or '') for r in records if r['kind']=='news']
 
-INSIGHT_STYLE='<style>.oh-insight-article .wrap{max-width:860px}.oh-insight-article h1{font-size:36px;line-height:1.35}.oh-insight-article h2{font-size:24px;line-height:1.45;margin:32px 0 12px}.oh-insight-article p{line-height:1.85}.oh-insight-cover{display:block;width:100%;max-width:360px;height:auto;margin:18px 0;border-radius:10px}.oh-pod-list .oh-pod-sum{color:#5b6b6a;font-size:14px}@media(max-width:600px){.oh-insight-article h1{font-size:28px}.oh-insight-article h2{font-size:22px}}</style>'
+INSIGHT_STYLE='<style>.oh-insight-article h2{font-size:24px;line-height:1.45;margin:32px 0 12px}.oh-insight-article p{line-height:1.85}.oh-insight-cover{display:block;width:100%;max-width:360px;height:auto;margin:18px 0;border-radius:10px}.oh-pod-list .oh-pod-sum{color:#5b6b6a;font-size:14px}</style>'
 
 # 主题分类按钮、精选区块、每次 10 条与「加载更多」。样式内联在页面头部，
 # 不改动公共 CSS 资源，避免影响会员系统、AI 技能与课程页面。
@@ -224,6 +224,15 @@ def _pod_card(r,art,featured=False,feat_of=''):
             '<a class="oh-pod-go" href="/podcast/'+r['id']+'/">查看详情 →</a></article>')
 
 
+def section_body(head,text,art):
+    """时间轴一行一条；其他段落照原样。"""
+    if '时间轴' in head:
+        parts=re.split(r'(?<!\d)(\d{1,2}:\d{2}(?::\d{2})?)(?!\d)',text)
+        if not parts[0].strip() and len(parts)>=7:
+            return '<ul class="oh-times">'+''.join('<li><b>'+k+'</b><span>'+art(v.strip())+'</span></li>' for k,v in zip(parts[1::2],parts[2::2]))+'</ul>'
+    return '<p>'+art(text)+'</p>'
+
+
 def render_insights(records,page,art,show,apple):
     """Generate a detail page per approved insight and the 经营洞察 index:
     theme buttons with counts under the title, all episodes newest first,
@@ -234,7 +243,7 @@ def render_insights(records,page,art,show,apple):
     indexed.sort(key=lambda x:(x[1]['published_at'],x[0]),reverse=True)
     rows=[r for _,r in indexed]
     for r in rows:
-        sections=''.join('<h2>'+art(h)+'</h2><p>'+art(t)+'</p>' for h,t in r.get('sections',[]))
+        sections=''.join('<h2>'+art(h)+'</h2>'+section_body(h,t,art) for h,t in r.get('sections',[]))
         cover=r.get('cover','')
         cover_html=('<img class="oh-insight-cover" src="'+html.escape(cover,quote=True)+'" alt="'+art(r['title'])+'节目封面" loading="lazy">' if cover.startswith('https://') else '')
         meta=(art(r['theme'])+' · ' if r.get('theme') else '')+art(r['published_at'][:10])

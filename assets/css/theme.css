@@ -155,3 +155,29 @@ a:focus-visible{outline-color:var(--blue)}.public-footer a:focus-visible{outline
 .sk .sk-cols section{padding:0;margin:0}
 .sk-top .sk-shot img{aspect-ratio:auto;height:auto}
 @media(max-width:600px){.sk-shot img{aspect-ratio:auto;height:auto}}
+
+/* ===== 详情内页：旧样式给每个 section 上下各加 96 像素，这里归零；文字贴同一条左边线 ===== */
+.oh-page section{padding:0}
+.oh-page .article-wrap{max-width:1120px}
+.oh-article-sec{margin-top:32px}
+.oh-article-sec h2,.oh-insight-article h2{font-size:22px;line-height:1.45;margin:0 0 10px;padding:0;border:0;font-weight:700}
+.oh-article-sec p,.oh-insight-article p{max-width:760px;font-size:17px;line-height:1.85;color:#2E3F58}
+.oh-article-date{font-size:15px;margin:12px 0 0}
+.oh-article-head{margin-bottom:28px}
+.oh-page .oh-article-head h1{font-size:clamp(28px,3.2vw,40px);line-height:1.35;margin:14px 0 0;max-width:900px;text-wrap:balance}
+.oh-article .wrap>.ncover-img{max-width:760px;margin:0;border-radius:12px}
+.oh-page.oh-insight-article h1{font-size:clamp(28px,3.2vw,40px);line-height:1.35;margin:6px 0 0;max-width:900px}
+.oh-insight-article .wrap>p:first-child{margin:0 0 14px}.oh-insight-article .wrap>p:first-child a{font-size:14px;font-weight:700}
+.oh-insight-article .wrap>p:nth-child(2){margin:0;font-size:15px;color:var(--muted)}
+.oh-insight-article .oh-lead{margin:20px 0 0}
+.oh-insight-article h2{margin-top:36px}
+.oh-insight-article p a{color:var(--blue);font-weight:700}
+.oh-times{list-style:none;margin:0;padding:0;max-width:760px}
+.oh-times li{display:flex;gap:18px;padding:10px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.65;color:#2E3F58}
+.oh-times b{flex:0 0 52px;color:var(--blue);font-variant-numeric:tabular-nums}
+.oh-report-box{background:var(--soft)!important;border-color:transparent!important;border-radius:12px!important}
+.oh-contact-card .oh-wx-copy{margin-left:10px}
+.oh-page .oh-article-impact{padding:22px 24px;max-width:760px;box-sizing:border-box;border-color:transparent;border-radius:12px}
+.oh-join-card-aside .oh-wx-hint,.oh-join-card-aside .oh-wx-note,.oh-join-card-aside .oh-wx-alt{text-align:left}
+/* 手机上只留菜单按钮，栏目不再重复摊开 */
+.public-header .quick-nav{display:none}
