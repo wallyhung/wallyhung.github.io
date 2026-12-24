@@ -203,6 +203,14 @@ def load_featured():
     return data
 
 
+def _first_line(text):
+    """List pages show only the opening sentence; the full summary is on the detail page."""
+    skip=('建议','本期建议','本期涉及','这期节目已公开发布')
+    for line in re.findall(r'[^。？！?!]{5,}[。？！?!]+',text):
+        if not line.strip().startswith(skip): return line.strip()
+    return ''
+
+
 def _pod_card(r,art,featured=False,feat_of=''):
     theme=r.get('theme') or ''
     meta=(art(theme)+' · ' if theme else '')+art(r['published_at'][:10])
@@ -211,8 +219,8 @@ def _pod_card(r,art,featured=False,feat_of=''):
     mark=(' data-feat-of="'+art(feat_of)+'"') if feat_of else ''
     return ('<article class="oh-pod-card" data-theme="'+art(theme)+'"'+mark+'><div class="oh-pod-card-bd">'
             '<p class="oh-pod-meta">'+tag+meta+'</p>'
-            '<h3><a href="/podcast/'+r['id']+'/">'+art(r['title'])+'</a></h3>'
-            '<p class="oh-pod-sum">'+art(r['summary'])+'</p></div>'
+            '<h3><a href="/podcast/'+r['id']+'/">'+art(r['title'])+'</a></h3>'+
+            ('<p class="oh-pod-sum">'+art(_first_line(r['summary']))+'</p>' if _first_line(r['summary']) else '')+'</div>'
             '<a class="oh-pod-go" href="/podcast/'+r['id']+'/">查看详情 →</a></article>')
 
 
@@ -257,12 +265,12 @@ def render_insights(records,page,art,show,apple):
 <img class="oh-pod-cover" src="/assets/img/podcast-cover.jpg" alt="《张小姐看酒店生意》节目封面">
 <div class="oh-pod-info">
 <p class="oh-pod-name">《张小姐看酒店生意》</p>
-<p class="oh-lead">这里分享公司原创的酒店经营知识、专业观点与经营案例，围绕定价、渠道、销售、成本与 AI 应用，结合真实场景讲清楚酒店生意怎么做。收听将跳转外部平台，无需登录会员。</p>
+<p class="oh-lead">聊酒店的定价、渠道、销售、成本和 AI。</p>
 <div class="oh-pod-platforms">
 <a class="oh-dl oh-dl-primary" href="%s" target="_blank" rel="noopener">小宇宙收听</a>
 <a class="oh-dl oh-dl-secondary" href="%s" target="_blank" rel="noopener">Apple Podcasts 收听</a>
 </div>
-<p class="oh-pod-tip">在微信内打开时，请选择“在浏览器中打开”后再跳转收听。</p>
+<p class="oh-pod-tip">微信内请选“在浏览器中打开”。</p>
 </div>
 </div>
 </div></main>

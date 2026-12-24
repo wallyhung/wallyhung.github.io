@@ -76,8 +76,7 @@ def _section(h2, inner, alt=False, sid=''):
 
 def _talk_strip(ctx):
     return _section('Talk to us', (
-        '<p class="oh-lead">Tell us about your hotel and the problem you most want to solve. '
-        'We will reply by email or WhatsApp.</p>'
+        '<p class="oh-lead">Tell us about your hotel.</p>'
         '<div class="oh-hero-cta" style="margin-top:0">'
         '<a class="primary-action" style="background:#0D1D21;color:#fff;border-color:#0D1D21" href="mailto:%s">Email us</a>'
         '<a class="outline-action" href="%s" target="_blank" rel="noopener">WhatsApp</a>'
@@ -89,41 +88,34 @@ def _talk_strip(ctx):
 
 def _consulting(ctx):
     body = '<main id="main">' + _hero(
-        'Consulting for independent hotel owners and general managers',
-        'Practical help with pricing, channels, sales and profit. We start from the problem you have, not from a tool.') \
+        'Hotel consulting',
+        'Pricing, channels, sales and profit, for owners and general managers.') \
         + _section('Four ways to work with us', _cards([
-            ('01', 'AI training for your team', ['Using AI in pricing, reviews, sales and content',
-                                                 'Hands-on, so your team can use it the same day',
-                                                 'Online or on site']),
-            ('02', 'Ongoing support', ['Pricing, channel, sales and content operations',
-                                       'Regular reviews with your team']),
-            ('03', 'Business diagnostic', ['A clear report: what works, what does not, what to do next',
-                                           'With an action list']),
-            ('04', 'AI business reports and custom builds', ['Give us the data; we run the right AI tools and check the results',
-                                                              'Or we build something specific to your hotel']),
-        ]) + '<p class="ohx-note">Take one, or combine them.</p>') \
+            ('01', 'AI training for your team', ['Hands-on, online or on site']),
+            ('02', 'Ongoing support', ['Alongside your team, with regular reviews']),
+            ('03', 'Business diagnostic', ['A clear report with an action list']),
+            ('04', 'AI reports and custom builds', ['You send the data, we deliver the report. Or we build a tool for your hotel']),
+        ])) \
         + _section('AI tools we have built', _cards([
-            ('', 'Rate monitoring', ['Your rates against nearby competitors every day: which dates you sold too cheap, which dates they took from you']),
-            ('', 'OTA back-office diagnosis', ['Performance, traffic, promotion and advertising data from each platform in one table, compared across platforms']),
-            ('', 'Review analysis', ['Reviews from every platform in one report: what guests praise, what they complain about, how to handle bad reviews']),
+            ('', 'Rate monitoring', ['Your rates against competitors, every day']),
+            ('', 'OTA diagnosis', ['Revenue, traffic and ad data from each platform in one table']),
+            ('', 'Review analysis', ['What guests praise and what they complain about']),
         ])
-            + '<p class="ohx-note">We also take on sales development, short video and social media, marketing materials and hotel photography: if it helps the business, ask us.</p>', alt=True) \
+            + '<p class="ohx-note">We also do sales development, social media and video, marketing materials and hotel photography.</p>', alt=True) \
         + _section('How we start', _cards([
-            ('1', 'Understand your hotel', ['Location, current performance, the problem you most want to solve']),
-            ('2', 'Agree the scope', ['Which channels and data to look at, and what to focus on']),
-            ('3', 'Agree the plan', ['What we deliver, in what form, and the follow-up']),
-            ('4', 'Deliver', ['Reports, diagnostics or hands-on support, as agreed']),
-        ]) + '<p class="ohx-note">Scope and fees are agreed after a first conversation.</p>', sid='how') \
+            ('1', 'Understand your hotel', ['Where it stands and what you want to solve']),
+            ('2', 'Agree the scope', ['Which channels and which data']),
+            ('3', 'Agree the plan', ['What we deliver, and the fee']),
+            ('4', 'Deliver', ['Report, diagnosis or ongoing support']),
+        ]), sid='how') \
         + _section('What we have done', (
-            '<div class="ohx-biz">'
-            '<article class="ohx-card"><span class="ohx-n">Case</span><h3>A four-star hotel in a third-tier Chinese city: from loss to profit in one year</h3>'
-            '<ul class="ohx-kw"><li>Annual profit: about RMB &minus;1.8 million before, about RMB +2.0 million after (a swing of about RMB 3.8 million)</li>'
-            '<li>Online: OTA ranking went from behind its competitive set to among the top</li>'
-            '<li>Offline: corporate and meeting clients, many unattended for years, were won back one by one with added sales staff</li>'
-            '<li>Cost: fewer roles and merged departments (staff down by half), and even small purchases compared item by item</li></ul></article></div>'
-            '<p class="ohx-note">We have turned loss-making hotels profitable, and this is one of them. Our company took over the hotel, with our founder leading the team. The result came from work on online channels, clients and costs, '
-            'not from our AI tools. The hotel is not named, to protect its confidentiality. '
-            'Our point: a hotel losing money often does not lack guests; price, channels and costs were not being managed.</p>'),
+            '<div class="ohx-biz" style="grid-template-columns:minmax(0,1fr)">'
+            '<article class="ohx-card"><span class="ohx-n">Case</span><h3>A four-star hotel in a tier-3 Chinese city</h3>'
+            '<ul class="ohx-kw"><li>From losing about RMB 1.8 million to earning about RMB 2 million, in one year</li>'
+            '<li>Online: OTA ranking rose from behind its competitors to among the top</li>'
+            '<li>Sales: corporate and meeting clients won back one by one</li>'
+            '<li>Cost: departments merged, staff cut by half, every purchase compared</li></ul></article></div>'
+            '<p class="ohx-note">We ran the hotel ourselves, led by our founder. The result did not come from our AI tools. The hotel is not named, for confidentiality.</p>'),
             alt=True, sid='case') \
         + _talk_strip(ctx) + '</main>'
     return ('Consulting for Hotels | Oriental Horizon',
@@ -143,17 +135,17 @@ def _zip_size(slug):
 def _skills(ctx):
     skills = [
         ('Competitor rate check', 'hotel-competitor-price-survey',
-         'Puts competitor prices on one board: where you stand today, what changed since the last run, a trend chart and a calendar. It shows data only; it does not write conclusions for you.',
-         ['Works from your own price CSV, or the Ctrip collector included in the package (the sample board is fictional and in USD; live Ctrip prices come in the channel&#39;s currency)', 'Built around Ctrip, the channel many mainland-China guests use to book hotels abroad']),
+         'See where your price stands and what your competitors changed.',
+         ['Uses Ctrip prices or your own CSV file']),
         ('Guest review analysis', 'hotel-review-analysis',
-         'Combines reviews from several platforms into one report: the conclusion and what to do first at the top, then charts, complaint themes, low-score reviews one by one and recent change.',
-         ['Platforms: Ctrip/Trip.com, Meituan, Fliggy, Booking.com, Agoda; Expedia scores only', 'Report, Excel and charts are in English; review text stays in its original language']),
+         'Reviews from several platforms in one report, with what to fix first.',
+         ['Ctrip/Trip.com, Meituan, Fliggy, Booking.com, Agoda; Expedia scores only']),
         ('Sales prospecting for corporate accounts', 'hotel-sales-prospecting-intl',
-         'Give it your hotel&#39;s name. The AI searches public sources for nearby companies and other potential customers, ranks them A, B or C, and delivers an Excel prospect list and a Word visit guide.',
-         ['For hotels outside mainland China, including Hong Kong, Macau and Taiwan, with source guidance for 18 markets', 'The results are leads to check and visit, not expected bookings']),
+         'Enter your hotel&#39;s name and get a ranked list of nearby companies and a visit guide.',
+         ['For hotels outside mainland China']),
         ('Xiaohongshu (RED) post pack', 'hotel-xiaohongshu-content-pack',
-         'Turns a hotel or guesthouse brief into a note for Xiaohongshu (RED), a Chinese social app where travellers look for places to stay: title, text, tags, a banned-word check and a cover image.',
-         ['It never publishes for you: you paste and post it yourself', 'The files it saves have Chinese names, ready for the app']),
+         'A ready-to-post note and cover image for Xiaohongshu (RED), the Chinese travel and lifestyle app.',
+         ['You post it yourself']),
     ]
     cards = ''.join(
         '<article class="ohx-card"><h3>%s</h3><p>%s</p><ul style="margin:10px 0 0;padding-left:18px;line-height:1.6;font-size:15px">%s</ul>'
@@ -163,17 +155,15 @@ def _skills(ctx):
            if slug in READY_SKILLS else '<p class="ohx-note" style="margin-top:14px">Coming soon. We are still reviewing this one.</p>')
         for title, slug, desc, notes in skills)
     how = _cards([
-        ('1', 'Download', ['Free. No sign-up and no login']),
-        ('2', 'Install', ['Extract the ZIP and give your AI tool the whole folder, following SKILL.md. The README inside explains it step by step']),
-        ('3', 'Try the sample', ['Each package includes an example with invented data, so you can see what to expect before using your own hotel&#39;s data']),
+        ('1', 'Download', ['Free, no sign-up']),
+        ('2', 'Install', ['Unzip it and give the folder to your AI assistant. The README has the steps']),
+        ('3', 'Try the sample', ['Each one includes an example with invented data']),
     ])
     body = '<main id="main">' + _hero(
         'AI skills for everyday hotel work',
-        'Free, open-source skills for hotel teams: check competitor rates, read guest reviews, find corporate accounts and draft posts.', ctas=False) \
+        'Free and open source.', ctas=False) \
         + _section('Free to download', '<div class="ohx-biz">%s</div>' % cards
-                   + '<p class="ohx-note">Open source under the MIT licence. Several of these skills were built around Chinese channels, so check each README for what it covers. '
-                     'They run inside an AI assistant that can run skills and Python, they need your own data or accounts (you log in yourself), and some use platforms whose rules you must follow. '
-                     'Want one set up for your hotel, or a different skill? Talk to us.</p>') \
+                   + '<p class="ohx-note">MIT licence. You need an AI assistant that can run skills and Python. Use your own data and logins, and follow each platform&#39;s rules.</p>') \
         + _section('How to use them', how, alt=True) \
         + _talk_strip(ctx) + '</main>'
     return ('Free AI Skills for Hotels | Oriental Horizon',
@@ -183,9 +173,8 @@ def _skills(ctx):
 def _tools(ctx):
     body = '<main id="main">' + _hero(
         'Online AI tools for hotels',
-        'We are building online tools that run in the browser. None is open to the public yet.', ctas=False) \
-        + _section('What to expect', '<p class="oh-lead">The first tool will help hotel teams design a menu. '
-                   'More will follow. Tell us which hotel problem you would most like a tool for - it helps us choose what to build next.</p>') \
+        'In development, not open yet.', ctas=False) \
+        + _section('Coming first: menu design', '<p class="oh-lead">What should we build next? Tell us.</p>') \
         + _talk_strip(ctx) + '</main>'
     return ('AI Tools for Hotels | Oriental Horizon',
             'Online AI tools for hotel teams, in development. Tell us what you would like them to solve.', body, 'tools')
@@ -194,12 +183,11 @@ def _tools(ctx):
 def _lesson_01(ctx):
     body = '<main id="main">' + _hero(
         'Lesson 1: What is an AI skill?',
-        'What an AI skill is and what repetitive hotel work it can take over. 5 min 15 s, free, no login.', ctas=False) \
+        '5 min 15 s, free, no login', ctas=False) \
         + _section('Watch the lesson', '<video controls playsinline preload="metadata" controlslist="nodownload" '
                    'poster="/en/training/lesson-01/poster.jpg" src="/en/training/lesson-01/lesson-01.mp4" '
                    'style="display:block;width:100%;max-width:960px;aspect-ratio:16/9;background:#000;border-radius:10px"></video>') \
-        + _section('Try it after the lesson', '<p class="oh-lead">Find one job you often repeat. Note how you do it, what you '
-                   'hand over and how you check it. Is it worth turning into an AI skill?</p>'
+        + _section('Try it after the lesson', '<p class="oh-lead">Pick one job you repeat often. Could an AI skill do it?</p>'
                    '<p class="oh-lead"><a href="/en/training/lesson-02/">Next: lesson 2, how to install an AI skill</a> &middot; <a href="/en/skills/">See the free skills</a> &middot; <a href="/en/training/">Back to AI Training</a></p>', alt=True) \
         + _talk_strip(ctx) + '</main>'
     return ('Lesson 1: What Is an AI Skill? | Oriental Horizon',
@@ -209,12 +197,11 @@ def _lesson_01(ctx):
 def _lesson_02(ctx):
     body = '<main id="main">' + _hero(
         'Lesson 2: How to install an AI skill',
-        'Install an AI skill from zero, run it on your own computer, change it, and let it work on a schedule. 6 min 11 s, free, no login.', ctas=False) \
+        '6 min 11 s, free, no login', ctas=False) \
         + _section('Watch the lesson', '<video controls playsinline preload="metadata" controlslist="nodownload" '
                    'poster="/en/training/lesson-02/poster.jpg" src="/en/training/lesson-02/lesson-02.mp4" '
                    'style="display:block;width:100%;max-width:960px;aspect-ratio:16/9;background:#000;border-radius:10px"></video>') \
-        + _section('Try it after the lesson', '<p class="oh-lead">Find an AI skill that suits your hotel, install it, run it once, '
-                   'and check whether the result meets your needs.</p>'
+        + _section('Try it after the lesson', '<p class="oh-lead">Install one skill and run it once.</p>'
                    '<p class="oh-lead"><a href="/en/skills/">See the free skills</a> &middot; <a href="/en/training/lesson-01/">Lesson 1</a> &middot; <a href="/en/training/">Back to AI Training</a></p>', alt=True) \
         + _talk_strip(ctx) + '</main>'
     return ('Lesson 2: How to Install an AI Skill | Oriental Horizon',
@@ -224,18 +211,14 @@ def _lesson_02(ctx):
 def _training(ctx):
     body = '<main id="main">' + _hero(
         'AI training for hotel teams',
-        'Courses built around real hotel work: pricing, channels, reviews and guest acquisition.', ctas=False) \
+        'Practice on real hotel questions.', ctas=False) \
         + _section('Course path', _cards([
-            ('01', 'Free introductory lessons', ['What an AI skill is and what repetitive hotel work it can take over',
-                                                '<a href="/en/training/lesson-01/">Lesson 1: What is an AI skill?</a> 5 min 15 s, free, no login',
-                                                '<a href="/en/training/lesson-02/">Lesson 2: How to install an AI skill</a> 6 min 11 s, free, no login']),
-            ('02', 'Hands-on lessons', ['Pricing, channels, reviews and guest acquisition, step by step']),
-            ('03', 'Full series', ['A learning path from first steps to daily use, being completed']),
-            ('04', 'Team training', ['Content arranged around your team&#39;s roles and your hotel&#39;s needs']),
-        ]) + '<p class="ohx-note">Lessons 1 and 2 are available in English. The other courses are currently recorded in Chinese; '
-             'we will list more English lessons here once they are ready.</p>') \
-        + _section('Training for your team', '<p class="oh-lead">We also teach hotel teams in person or online. '
-                   'Tell us your team and what it needs to do better.</p>', alt=True) \
+            ('01', 'Free introductory lessons', ['<a href="/en/training/lesson-01/">Lesson 1: What is an AI skill?</a> 5 min 15 s',
+                                                '<a href="/en/training/lesson-02/">Lesson 2: How to install an AI skill</a> 6 min 11 s']),
+            ('02', 'Hands-on lessons', ['Pricing, channels, reviews and finding guests']),
+            ('03', 'Full series', ['From first steps to daily use, in progress']),
+            ('04', 'Team training', ['Built around your team, in person or online']),
+        ]) + '<p class="ohx-note">Lessons 1 and 2 are in English. The other courses are in Chinese for now.</p>') \
         + _talk_strip(ctx) + '</main>'
     return ('AI Training for Hotels | Oriental Horizon',
             'AI training for hotel teams: pricing, channels, reviews and guest acquisition. Watch lessons 1 and 2 free in English.', body, 'training')
@@ -415,13 +398,11 @@ def _news(ctx):
 def _about(ctx):
     body = '<main id="main">' + _hero(
         'About Oriental Horizon Hospitality',
-        'Oriental Horizon Hospitality helps hotels win more business with AI, through four services: AI tools, AI training, hands-on coaching and consulting. '
-        'Many hotels have no revenue manager, no sales team and no marketing team. Our AI tools are built to take on that work, and we train hotel teams to use AI themselves. '
-        'We work with independent hotels, guesthouses and hotel groups of any size.', ctas=False) \
+        'AI tools, AI training, hands-on coaching and consulting, for independent hotels, guesthouses and hotel groups.', ctas=False) \
         + _section('Why work with us', _cards([
-            ('', 'Hotel professionals', ['From international hotel groups: pre-openings, pricing, channels and sales']),
-            ('', 'We have run hotels ourselves', ['An island guesthouse and hotel management: we know where an owner&#39;s money comes from and where it leaks']),
-            ('', 'Work that gets done', ['Findings become daily actions and AI tools, not a plan on paper']),
+            ('', 'Hotel professionals', ['Our team comes from international hotel groups']),
+            ('', 'We have run hotels ourselves', ['An island guesthouse and hotel management']),
+            ('', 'Work that gets done', ['Findings become concrete actions']),
         ]), alt=True) \
         + _section('Our founder', '<div class="oh-team-grid"><article class="oh-person oh-person-photo">'
                    '<img class="oh-person-img" src="/assets/img/team/zhang-ludan.webp" alt="Portrait of Ludan Zhang, founder of Oriental Horizon" width="360" height="450" loading="lazy">'
@@ -432,21 +413,20 @@ def _about(ctx):
                    '<span>Director of Revenue: Niccolo Suzhou (2020&ndash;2021)</span>'
                    '<span>Hilton: Cluster Revenue Manager (2017&ndash;2020), including Conrad Singapore and Conrad Maldives; Revenue Manager, Hilton Yantai Golden Coast (2016&ndash;2017); Assistant Revenue Manager and Revenue Analyst, Hilton Beijing Wangfujing (2013&ndash;2016)</span>'
                    '<span>Bachelor&#39;s in hotel management, Stenden University, the Netherlands; MBA, NUS Business School, Singapore</span>'
-                   '<span>Has worked with 30+ hotels, from first-tier to third-tier cities in China and in Southeast Asia</span>'
-                   '</div><p class="oh-person-focus"><b>Focus: </b>Revenue management, pricing, channels and sales, business diagnosis</p></div>'
+                   '<span>Has worked with 30+ hotels in China and Southeast Asia</span>'
+                   '</div></div>'
                    '</article></div>') \
-        + _section('Our vision', '<p class="oh-lead"><b>Make running a hotel business easier, everywhere.</b> Professional tools that small and mid-size hotels and guesthouses can afford, '
-                   'so a hotel without a revenue manager, a sales team or a marketing team can still do good business.</p>', alt=True) \
-        + _section('What we have done', '<p class="oh-lead">We have turned loss-making hotels profitable. One of them is a four-star hotel in a tier-3 city in China: we took it over, with our founder leading the team, and turned an annual loss of about '
-                   'RMB 1.8 million into a profit of about RMB 2 million the following year. <a href="/en/consulting/#case">See the case</a></p>'
+        + _section('Our vision', '<p class="oh-lead"><b>Make running a hotel business easier, everywhere.</b> Even without a revenue manager, a sales team or a marketing team.'
+                   '</p>', alt=True) \
+        + _section('What we have done', '<p class="oh-lead">We have made several loss-making hotels profitable. One four-star hotel in a tier-3 Chinese city went from losing about '
+                   'RMB 1.8 million to earning about RMB 2 million in one year. <a href="/en/consulting/#case">See the case</a></p>'
                    '<h3 style="margin:28px 0 8px">Our founder&#39;s track record</h3>'
-                   '<p class="oh-case-note">Results from Ludan Zhang&#39;s time working at these hotels, or running a guesthouse. A revenue index (RGI) above 100 means a hotel earns more per available room than the average of its competitors.</p>'
+                   '<p class="oh-case-note">A revenue index (RGI) above 100 means a hotel earns more per available room than its competitors on average.</p>'
                    '<div class="oh-case-line" style="margin-top:12px"><b>InterContinental Beijing Sanlitun</b><span>2021: RGI above 100 for the first time since opening</span><span>2022: RGI above 103, the highest since opening</span></div>'
                    '<div class="oh-case-line" style="margin-top:12px"><b>Sofitel Singapore Sentosa</b><span>RGI above 100 in both November and December 2023</span><span>Brand.com and OTA index up 20 points on January&ndash;October 2023</span></div>'
                    '<div class="oh-case-line" style="margin-top:12px"><b>The Standard, Singapore</b><span>Led pre-opening revenue and systems set-up</span><span>Above-market share on major OTAs from the second month of operations</span></div>'
                    '<div class="oh-case-line" style="margin-top:12px"><b>A seaside guesthouse she ran</b><span>Market leader in its local market for five years running</span></div>') \
         + '<section class="oh-section alt" id="contact"><div class="wrap"><div class="oh-sec-head"><h2>Contact</h2></div>' \
-          '<p class="oh-lead">Tell us about your hotel. Use any of these.</p>' \
           '<div class="ohx-biz">' \
           '<article class="ohx-card"><h3>Email</h3><p><a href="mailto:%(email)s">%(email)s</a></p></article>' \
           '<article class="ohx-card"><h3>WhatsApp</h3><p><a href="%(whatsapp_link)s" target="_blank" rel="noopener">%(whatsapp)s</a></p></article>' \
