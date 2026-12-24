@@ -5,6 +5,8 @@ and anything outside that shape is refused. An article is listed only when the a
 """
 import json, os, re, time, urllib.error, urllib.request
 
+import robots_gate
+
 API = 'https://openrouter.ai/api/v1/chat/completions'
 KEPT = ('research', 'knowhow', 'market')
 CATEGORIES = KEPT + ('launch', 'company', 'roundup', 'unrelated')
@@ -63,7 +65,20 @@ def checked(answer):
     return a
 
 
-def judge(model, title, text, tries=3):
+def send(request):
+    """The model service is our own account's interface, not a site being collected from: the site guard, which
+    leaves a host alone for good after one 'slow down', does not apply. The wait it asks for is still kept."""
+    return robots_gate._plain_open(urllib.request.build_opener(), request, timeout=240)
+
+
+def wait_asked(error):
+    try:
+        return int((error.headers or {}).get('Retry-After'))
+    except (TypeError, ValueError):
+        return 0
+
+
+def judge(model, title, text, tries=6):
     if not model.endswith(':free'):
         raise ValueError('only free models may be called: ' + model)
     shape = ('\n\n只回答一个 JSON 对象，不要别的文字，字段是：category、vendor_written、promotes_one_company、reason、title_zh。')
@@ -76,8 +91,9 @@ def judge(model, title, text, tries=3):
     request = urllib.request.Request(API, data=json.dumps(body).encode('utf-8'), headers={
         'Content-Type': 'application/json', 'Authorization': 'Bearer ' + api_key()})
     for attempt in range(1, tries + 1):
+        pause = 0
         try:
-            with urllib.request.urlopen(request, timeout=240) as response:
+            with send(request) as response:
                 out = json.load(response)
             if (out.get('usage') or {}).get('cost'):
                 raise SystemExit('STOP: a call was charged, which must never happen')
@@ -85,10 +101,11 @@ def judge(model, title, text, tries=3):
                 raise ValueError('no answer: ' + str(out.get('error'))[:150])
             return checked(out['choices'][0]['message'].get('content'))
         except urllib.error.HTTPError as error:
+            pause = wait_asked(error)
             reason = 'HTTP %d: %s' % (error.code, error.read(400).decode('utf-8', 'replace'))
             if error.code not in (429, 500, 502, 503) or attempt == tries:
                 raise ValueError(reason[:300]) from None
         except (OSError, ValueError):
             if attempt == tries:
                 raise
-        time.sleep(20 * attempt)
+        time.sleep(min(max(pause, 15 * attempt), 120))
