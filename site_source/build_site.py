@@ -22,9 +22,11 @@ LINKEDIN = 'https://www.linkedin.com/in/ludan-zhang54/'
 SHARE_IMG = '/assets/img/podcast-cover.jpg'
 
 def zh_logo(head):
-    """中文页左上角只写“新视野酒店服务”，英文页保留原样。"""
+    """中文页左上角只写“新视野酒店服务”，英文页只写英文名。"""
     if '<html lang="zh' in head:
         head = head.replace('<b>新视野</b><span>ORIENTAL HORIZON</span>', '<b>新视野酒店服务</b>')
+    else:
+        head = head.replace('<b>新视野</b><span>ORIENTAL HORIZON</span>', '<b>Oriental Horizon</b>')
     return head
 
 
@@ -36,7 +38,7 @@ HEAD = '''<!DOCTYPE html>
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="{og_image}">
-<link rel="stylesheet" href="/assets/css/oh.css"><link rel="stylesheet" href="/assets/css/public.css"><link rel="stylesheet" href="/assets/css/site.css"><link rel="stylesheet" href="/assets/css/theme.css?v=3">
+<link rel="stylesheet" href="/assets/css/oh.css"><link rel="stylesheet" href="/assets/css/public.css"><link rel="stylesheet" href="/assets/css/site.css"><link rel="stylesheet" href="/assets/css/theme.css?v=4">
 {extra_head}</head><body>
 <header class="public-header"><div class="wrap public-nav"><a class="public-logo" href="{home_href}" aria-label="{logo_aria}"><b>新视野</b><span>ORIENTAL HORIZON</span></a><div class="nav-top"><a class="lang-switch lang-switch-mobile" href="{lang_href}" lang="{lang_switch}">{lang_text}</a><button class="nav-burger" id="navBurger" type="button" aria-expanded="false" aria-controls="navPanel" aria-label="{burger_aria}"><span></span><span></span><span></span></button></div><div class="nav-panel" id="navPanel">{nav}<div class="nav-actions"><a class="lang-switch lang-switch-desktop" href="{lang_href}" lang="{lang_switch}">{lang_text}</a><a id="authLogin" class="text-link auth-login" href="{login_href}">{login_btn}</a><a id="authAccount" class="text-link auth-account" href="{gw}/account" hidden>{account_btn}</a><a class="primary-action" href="/claim/" data-join>{join_btn}</a></div></div></div>{quick_nav}<div class="nav-actions-mobile"><a id="authLoginM" class="text-link auth-login" href="{login_href}">{login_btn}</a><a id="authAccountM" class="text-link auth-account" href="{gw}/account" hidden>{account_btn}</a><a class="primary-action" href="/claim/" data-join>{join_btn}</a></div></header>
 '''
@@ -503,12 +505,12 @@ NEWS_LIST_STYLE = '''<style>
 .oh-nrow{display:flex;gap:22px;padding:18px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
 .oh-nrow:hover .oh-nrow-t{color:#24509E}
 .oh-nrow-date{flex:0 0 72px;font-size:19px;font-weight:700;color:#14304F;line-height:1.3}
-.oh-nrow-date small{display:block;font-size:12px;font-weight:400;color:#98A5A0}
+.oh-nrow-date small{display:block;font-size:12px;font-weight:400;color:#5B6B7F}
 .oh-nrow-main{flex:1;min-width:0}
 .oh-nrow-img{flex:0 0 160px;width:160px;height:96px;object-fit:cover;border-radius:6px;align-self:center}
 .oh-nrow-t{font-size:18px;line-height:1.5;margin:6px 0 0}
 .oh-nrow-sum{font-size:14px;line-height:1.7;color:var(--muted);margin:5px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.oh-nrow-meta{font-size:12px;color:#98A5A0;margin:6px 0 0}
+.oh-nrow-meta{font-size:12px;color:#5B6B7F;margin:6px 0 0}
 @media(max-width:600px){.oh-nrow{gap:12px;padding:14px 0}.oh-nrow-date{flex-basis:46px;font-size:15px}.oh-nrow-t{font-size:16px}.oh-nrow-img{flex-basis:84px;width:84px;height:64px}}
 </style>'''
 
@@ -1125,7 +1127,7 @@ def frag_page(name, title, desc, cur='', lang='zh'):
 # ---------------- /contact/ 兼容跳转页 ----------------
 def contact_redirect():
     body = '''
-<main id="main" class="oh-page"><div class="wrap" style="text-align:center;padding:60px 0">
+<main id="main" class="oh-page"><div class="wrap">
 <h1>联系我们</h1>
 <p class="oh-lead" style="margin:0 auto">联系方式已合并到「关于我们」页面，正在为你跳转…</p>
 <p><a href="/about/#contact" style="color:var(--gold-dark);font-weight:700">没跳转？点这里查看联系方式 →</a></p>
@@ -1168,10 +1170,10 @@ ORG_LD = (
 
 def not_found_page():
     body = '''
-<main id="main" class="oh-page"><div class="wrap" style="text-align:center;padding:60px 0">
+<main id="main" class="oh-page"><div class="wrap">
 <h1>页面找不到了</h1>
-<p class="oh-lead" style="margin:0 auto 24px">你访问的页面可能已被移动或删除。可以从下面入口继续浏览。</p>
-<div class="oh-dl-bar" style="justify-content:center">
+<p class="oh-lead">你访问的页面可能已被移动或删除。可以从下面入口继续浏览。</p>
+<div class="oh-dl-bar">
 <a class="oh-dl oh-dl-primary" href="/">返回首页</a>
 <a class="oh-dl oh-dl-secondary" href="/skills/">浏览 AI 技能</a>
 <a class="oh-dl oh-dl-secondary" href="/claim/">免费加入</a>

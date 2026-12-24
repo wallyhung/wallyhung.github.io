@@ -48,3 +48,8 @@ body>footer.auth-footer{background:#fff;color:var(--muted)}
 /* 中文注册页（文件不改）左上角与其他中文页一致 */
 html[lang^="zh"] .public-logo b:not(:last-child)::after{content:"酒店服务"}
 html[lang^="zh"] .public-logo span{display:none}
+body:has(>.auth-header){background:#F3F5F8}
+html[lang^="en"] .public-logo span{display:none}
+html[lang^="en"] .public-logo b{letter-spacing:0;white-space:nowrap}
+html[lang^="en"] .public-logo b:not(:last-child){font-size:0}
+html[lang^="en"] .public-logo b:not(:last-child)::after{content:"Oriental Horizon";font-size:22px}

@@ -254,7 +254,7 @@ a.oh-panel.oh-entry p{margin:0 0 10px;font-size:14px;line-height:1.7;color:var(-
 .oh-shot{margin:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 12px 14px}
 .oh-shot .oh-zoom{display:block;cursor:zoom-in}
 .oh-shot img{display:block;width:100%;height:auto;border:1px solid #E7EAE4;border-radius:4px;background:#fff}
-.oh-zoom-tip{display:block;margin-top:5px;font-size:12px;font-style:normal;color:#98A5A0}
+.oh-zoom-tip{display:block;margin-top:5px;font-size:12px;font-style:normal;color:#5B6B7F}
 .oh-shot figcaption{margin-top:10px}
 .oh-shot figcaption b{display:block;font-size:15px;line-height:1.5;margin-bottom:3px}
 .oh-shot figcaption span{display:block;font-size:13px;line-height:1.7;color:var(--muted)}
@@ -302,7 +302,7 @@ h1,h2,h3,h4,b,strong{font-family:inherit}
 .oh-ncard-cat{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;color:var(--gold-dark);background:#EDF2FA;border:1px solid #C9D6EA;border-radius:3px;padding:2px 8px}
 .oh-ncard-t{font-size:18px;line-height:1.45;margin:10px 0 0;padding:0 16px}
 .oh-ncard-sum{font-size:14px;line-height:1.65;color:var(--muted);margin:8px 0 0;padding:0 16px;flex:1}
-.oh-ncard-meta{font-size:12px;color:#98A5A0;margin:12px 0 0;padding:0 16px 16px}
+.oh-ncard-meta{font-size:12px;color:#5B6B7F;margin:12px 0 0;padding:0 16px 16px}
 /* 行业快讯详情页 */
 .oh-article-head{margin-bottom:18px}
 .oh-article-head h1{font-size:clamp(24px,2.8vw,34px);line-height:1.4;margin:12px 0 8px}
@@ -347,7 +347,7 @@ h1,h2,h3,h4,b,strong{font-family:inherit}
 .oh-timeline span::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:#24509E}
 .oh-person-focus{font-size:14px;margin:14px 0 0;color:var(--muted)}
 .oh-person-focus b{color:var(--ink)}
-.oh-person-note{font-size:13px;color:#98A5A0;margin:8px 0 0}
+.oh-person-note{font-size:13px;color:#5B6B7F;margin:8px 0 0}
 .oh-team-more{margin-top:18px;font-size:14px;line-height:1.8}
 .oh-team-more h3{font-size:16px;margin:0 0 4px}
 .oh-team-more p{margin:0}
