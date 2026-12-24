@@ -223,14 +223,15 @@ transaction(baseline, True, False, sec_provider=lambda rows, seconds: seen.appen
             **{**others, 'regional_provider': early})
 ok(seen[-1] == 'sec' and len(seen) > 1, 'it runs after the earlier sources')
 
-# Time: 15 minutes for the job, 5 kept back, at most 180 seconds for this source.
+# Time: the job's limit, 5 minutes kept back, at most 180 seconds for this source.
+spare = update_content.JOB_SECONDS - update_content.CLOSING_SECONDS
 start = time.time()
 del given[:]
 transaction(baseline, True, False, sec_provider=provider, started=start, clock=lambda: start + 60, **others)
-transaction(baseline, True, False, sec_provider=provider, started=start, clock=lambda: start + 500, **others)
+transaction(baseline, True, False, sec_provider=provider, started=start, clock=lambda: start + spare - 100, **others)
 ok(given == [180, 100], 'gets its own limit, or less when the job has less to spare')
 del given[:]
-kept, log = transaction(baseline, True, False, sec_provider=provider, started=start, clock=lambda: start + 580, **others)
+kept, log = transaction(baseline, True, False, sec_provider=provider, started=start, clock=lambda: start + spare - 20, **others)
 ok(not given and kept == baseline and log['sec_results']['reason'] == 'not enough time left in the job', 'too little left: not started')
 ok(job_started({'OH_JOB_STARTED': str(update_content.LOADED - 300)}) == update_content.LOADED - 300, 'the recorded job start is used')
 for env in ({}, {'OH_JOB_STARTED': ''}, {'OH_JOB_STARTED': 'nan'}):

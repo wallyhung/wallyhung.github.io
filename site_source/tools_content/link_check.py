@@ -36,7 +36,7 @@ def check(rows, seconds, probe=closed, sleep=time.sleep, clock=time.monotonic):
     found, last = {}, {}
     for r in rows:
         url = r.get('source_url') or ''
-        if r['kind'] != 'news' or r.get('withdrawn') or not url.startswith('http') or url in found:
+        if r['kind'] != 'news' or r.get('withdrawn') or r.get('status') == 'rejected' or not url.startswith('http') or url in found:
             continue
         if clock() >= end:
             break
