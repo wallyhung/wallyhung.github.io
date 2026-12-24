@@ -1,9 +1,10 @@
 name: English hotel-AI headlines
 
 # Refreshes the headline list on /en/news/ on the 1st, 4th, 7th … of the Beijing month, the same days
-# the Chinese news is collected. No AI model and no paid service:
-# a small script reads public news RSS feeds and the English news page is rebuilt from it.
-# It changes only site_source/content/en_ai_news.json and en/news/index.html.
+# the Chinese news is collected. No paid service: a small script reads public news RSS feeds, each new
+# article is read by the site's rules and a free model, and only those that pass are shown.
+# It changes site_source/content/en_ai_news.json and en/news/index.html, and, when something listed there
+# is now turned down, the Chinese list (articles.json, news/).
 
 on:
   schedule:
@@ -21,7 +22,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 45
     permissions:
       contents: write
       pages: write
@@ -43,6 +44,12 @@ jobs:
       - name: Collect headlines
         if: github.event_name != 'schedule' || steps.turn.outputs.day == '1'
         run: python3 site_source/tools_content/en_ai_news_fetch.py
+
+      - name: Read each new article before it may be shown
+        if: github.event_name != 'schedule' || steps.turn.outputs.day == '1'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python3 site_source/tools_content/en_review.py
 
       - name: Rebuild the English news page only
         if: github.event_name != 'schedule' || steps.turn.outputs.day == '1'
@@ -66,7 +73,7 @@ jobs:
             done
             return 1
           }
-          git add -- site_source/content/en_ai_news.json en/news/index.html
+          git add -- site_source/content/en_ai_news.json en/news/index.html site_source/content/articles.json news sitemap.xml
           if git diff --cached --quiet; then
             echo "no change"
             # an earlier push may have reached main without its Pages build: ask again
@@ -75,9 +82,9 @@ jobs:
             exit 0
           fi
           # either file may change alone; anything else is refused
-          others="$(git diff --cached --name-only | grep -v -x -e 'en/news/index.html' -e 'site_source/content/en_ai_news.json' || true)"
+          others="$(git diff --cached --name-only | grep -v -x -e 'en/news/index.html' -e 'site_source/content/en_ai_news.json' -e 'site_source/content/articles.json' -e 'sitemap.xml' -e 'news/.*index.html' || true)"
           test -z "$others" || { echo "unexpected files: $others"; exit 1; }
-          page_changed="$(git diff --cached --name-only -- en/news/index.html)"
+          page_changed="$(git diff --cached --name-only -- en/news/index.html news)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Update English hotel-AI headlines"

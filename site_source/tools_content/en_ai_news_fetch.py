@@ -8,6 +8,8 @@ No aggregator feeds (their terms limit them to personal use). Before adding a pu
 Boutique Hotel News and Asian Hospitality (no display without permission), eHotelier (commercial use needs permission),
 Industry Dive / Hotel Dive (no automated access), Lodging Magazine (all rights reserved, rights changing hands).
 
+An item is shown on the page only after en_review.py has read it and marked it 'checked'.
+
 The file is rewritten only when the list of items changes, so its date is the date of the last real change.
 Exit code 1 with the archive left untouched when: no source returns a valid feed, the existing archive
 cannot be read, or the result would be empty.
@@ -144,10 +146,11 @@ def same_story(row, rows):
                and abs((dt.date.fromisoformat(r['date']) - day).days) <= 7 for r in rows)
 
 
-def merge(fresh, old, now):
+def merge(fresh, old, now, turned_down=()):
     cutoff = (now - dt.timedelta(days=MAX_AGE_DAYS)).strftime('%Y-%m-%d')
     latest = (now + dt.timedelta(days=1)).strftime('%Y-%m-%d')
-    seen_t, seen_u, rows = set(), set(), []
+    seen_t, seen_u, rows = set(), {x.get('url') for x in turned_down}, []
+    checked = {x.get('url'): x['checked'] for x in old if x.get('checked')}
     for x in sorted(fresh + old, key=lambda x: x.get('date', ''), reverse=True):
         title, url, date = x.get('title'), x.get('url'), x.get('date', '')
         if not (isinstance(title, str) and title and safe_url(url, x.get('source')) and re.fullmatch(r'\d{4}-\d{2}-\d{2}', date)):
@@ -159,6 +162,8 @@ def merge(fresh, old, now):
         row = {'title': title, 'source': x.get('source') or '', 'url': url, 'date': date, 'tier': tier(title, x.get('ai_cat'))}
         if x.get('ai_cat'):
             row['ai_cat'] = True
+        if url in checked:
+            row['checked'] = checked[url]
         if same_story(row, rows):
             continue
         rows.append(row)
@@ -185,22 +190,26 @@ def main():
     if good < MIN_GOOD_SOURCES:
         print('only %d sources returned a valid feed; archive left as it is' % good, file=sys.stderr)
         return 1
-    old = []
+    old, turned_down = [], []
     if OUT.exists():
         try:
-            old = json.loads(OUT.read_text(encoding='utf-8'))['items']
+            data = json.loads(OUT.read_text(encoding='utf-8'))
+            old, turned_down = data['items'], data.get('turned_down', [])
             assert isinstance(old, list) and all(isinstance(x, dict) for x in old)
         except Exception as e:
             print('existing archive cannot be read; left as it is:', e, file=sys.stderr)
             return 1
-    rows = merge(fresh, old, now)
+    rows = merge(fresh, old, now, turned_down)
     if not rows:
         print('nothing to show; archive left as it is', file=sys.stderr)
         return 1
     if rows == old:
         print('no new or expired items; archive not rewritten')
         return 0
-    OUT.write_text(json.dumps({'updated': now.strftime('%Y-%m-%d'), 'items': rows}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
+    cutoff = (now - dt.timedelta(days=MAX_AGE_DAYS)).strftime('%Y-%m-%d')
+    turned_down = [x for x in turned_down if x.get('date', '') >= cutoff]
+    OUT.write_text(json.dumps({'updated': now.strftime('%Y-%m-%d'), 'items': rows, 'turned_down': turned_down},
+                              ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
     print('%d sources ok; %d items in the archive (by tier 1-4: %s)'
           % (good, len(rows), '/'.join(str(sum(r['tier'] == n for r in rows)) for n in (1, 2, 3, 4))))
     return 0
