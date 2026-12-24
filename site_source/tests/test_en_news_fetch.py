@@ -112,6 +112,10 @@ check('read and passed: marked', data['items'][0].get('checked') == 'm')
 check('launch refused without asking the model', [t for t, _ in down] == ['Acme Launches Hotel Tool'] and model.asked == 1)
 check('cannot be read: kept off the page, tried again',
       [t for t, _ in left] == ['How to Choose a Hotel Partner'] and not data['items'][1].get('checked'))
+check("a founder's own column refused by the author card",
+      rv.en.refused('hnet', 'Hotel art that guests remember', (), TEXT + ' A B Hospitality Net Contributor A B is founder of Acme.', False))
+check('a hotelier author is not refused for the card',
+      not rv.en.refused('hnet', 'Hotel check-in advice', (), TEXT + ' A B Hospitality Net Contributor A B has led hotels for years.', False))
 check('bought-in guest post refused by the rules',
       rv.en.refused('htn', 'How Hotels Can Prevent Attacks', ('Viewpoints',), 'By A B, HTN guest contributor - 1.1.2026 ' + TEXT))
 data = {'items': [item('How Hyatt Unifies Its Teams', read['url'])]}

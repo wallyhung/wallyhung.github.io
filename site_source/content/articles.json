@@ -3588,7 +3588,8 @@
     },
     "theme_unclassified": true,
     "theme_unclassified_reason": "英文标题里没有可靠的主题关键词；保留在「全部」。",
-    "approval_basis": "automatic_english_original_headline_v1"
+    "approval_basis": "automatic_english_original_headline_v1",
+    "withdrawn": "公司宣传或供应商稿"
   },
   {
     "id": "meadin-306054",

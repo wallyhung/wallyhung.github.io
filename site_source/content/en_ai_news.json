@@ -2,14 +2,6 @@
  "updated": "2026-12-24",
  "items": [
   {
-   "title": "A hotel collection that changes from one floor to another",
-   "source": "Hospitality Net",
-   "url": "https://www.hospitalitynet.org/opinion/4136220/a-hotel-collection-that-changes-from-one-floor-to-another",
-   "date": "2026-12-24",
-   "tier": 4,
-   "checked": "nvidia/nemotron-3.5-super-vl:free"
-  },
-  {
    "title": "Guests Often Arrive Already Upset. Most Front Desks Misread Why.",
    "source": "Hospitality Net",
    "url": "https://www.hospitalitynet.org/opinion/4136229/guests-often-arrive-already-upset-most-front-desks-misread-why",
@@ -434,6 +426,12 @@
    "url": "https://www.hospitalitynet.org/opinion/4136228/the-rm-couch-expert-putting-on-speedos-doesnt-make-you-michael-phelps",
    "date": "2026-12-23",
    "reason": "supplier article or sales pitch"
+  },
+  {
+   "title": "A hotel collection that changes from one floor to another",
+   "url": "https://www.hospitalitynet.org/opinion/4136220/a-hotel-collection-that-changes-from-one-floor-to-another",
+   "date": "2026-12-24",
+   "reason": "rule: supplier article or sales pitch"
   }
  ]
 }
