@@ -29,8 +29,9 @@ def main(models):
     secret = os.environ.get('OPENROUTER_API_KEY', '')
     print('stored key: %d characters, begins like an OpenRouter key: %s, has spaces or line breaks inside: %s' % (
         len(secret.strip()), secret.strip().startswith('sk-or-'), len(secret.strip().split()) > 1), flush=True)
+    print('key found inside it at position %d' % secret.find('sk-or-'), flush=True)
     request = urllib.request.Request('https://openrouter.ai/api/v1/key', headers={
-        'Authorization': 'Bearer ' + os.environ['OPENROUTER_API_KEY'].strip()})
+        'Authorization': 'Bearer ' + news_judge.api_key()})
     with urllib.request.urlopen(request, timeout=30) as r:
         info = json.load(r)['data']
     print('key: spending limit %s, free tier %s' % (info.get('limit'), info.get('is_free_tier')), flush=True)

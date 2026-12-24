@@ -39,6 +39,14 @@ SHAPE = {
 }
 
 
+def api_key():
+    """The stored key without stray characters that a paste into a hidden prompt can leave around it."""
+    found = re.search(r'sk-or-[A-Za-z0-9_-]{20,}', os.environ.get('OPENROUTER_API_KEY', ''))
+    if not found:
+        raise SystemExit('STOP: the stored OPENROUTER_API_KEY does not contain an OpenRouter key')
+    return found[0]
+
+
 def excerpt(text):
     return text if len(text) <= HEAD + TAIL else text[:HEAD] + '\n……（中间略）……\n' + text[-TAIL:]
 
@@ -66,7 +74,7 @@ def judge(model, title, text, tries=3):
             'messages': [{'role': 'system', 'content': PROMPT + shape},
                          {'role': 'user', 'content': '标题：%s\n\n正文：\n%s' % (title, excerpt(text))}]}
     request = urllib.request.Request(API, data=json.dumps(body).encode('utf-8'), headers={
-        'Content-Type': 'application/json', 'Authorization': 'Bearer ' + os.environ['OPENROUTER_API_KEY'].strip()})
+        'Content-Type': 'application/json', 'Authorization': 'Bearer ' + api_key()})
     for attempt in range(1, tries + 1):
         try:
             with urllib.request.urlopen(request, timeout=240) as response:
