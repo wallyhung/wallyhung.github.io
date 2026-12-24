@@ -1,5 +1,5 @@
 """Regressions for the four findings of the v3 review (R01-R04). Run: python3 tests/test_news_review_v3.py"""
-import json, sys, urllib.error
+import json, re, sys, urllib.error
 from datetime import datetime, timedelta, timezone
 from email.message import Message
 from pathlib import Path
@@ -96,6 +96,17 @@ ok(e.refused('hnet', 'IHG Buys Homestay Platform Plum Guide', (), 'hotel ' * 10,
 ok(not e.refused('hnet', 'Guests Often Arrive Already Upset', (), 'hotel ' * 10, full=False), 'an ordinary headline passes')
 ok(e.DIGEST.search(b'<title>HN Brief: Three stories - Hospitality Net</title>'), 'round-up page recognised')
 ok(not e.DIGEST.search(b'<title>Guests Often Arrive Already Upset - Hospitality Net</title>'), 'article page is not a round-up')
+
+# vendor pieces and untranslated headlines do not reach the Chinese page
+filler = '酒店客房服务流程与预订效率的说明。' * 30
+ok(m.soft('某公司发布新一代通用服务机器人。' + filler) == '企业产品发布', 'a product launch with a harmless headline')
+ok(m.soft('研究院发布《酒店数字化报告》。' + filler) == '', 'publishing a report is not a launch')
+ok(e.vendor_written('Opinion Article Sales December 4 By Jane Doe , Founder & CEO , Acme Hotels keep guest data.'), 'vendor byline')
+ok(e.vendor_written('x' * 700 + ' Jane Doe is Chief Executive Officer of Acme AI. ' + e.GUEST_PIECE), 'guest piece by a vendor chief')
+ok(not e.vendor_written('x' * 700 + ' Jane Doe is a Senior Manager at a hotel group. ' + e.GUEST_PIECE), 'guest piece by a hotel manager')
+ok(e.SUPPLIER_CARD.search(b'<div class="section-name section-name--article"><a href="/supplier/1/acme">Acme</a>'), 'supplier card')
+page = (ROOT.parent / 'news' / 'index.html').read_text(encoding='utf-8')
+ok(all(re.search('[\u4e00-\u9fff]', t) for t in re.findall(r'<h3[^>]*>(.*?)</h3>', page, re.S)), 'every listed headline is in Chinese')
 
 # ---- R03: a list that answers while its articles do not is not "nothing new"
 listing = b'<?xml version="1.0"?><rss><channel>' + b''.join(
