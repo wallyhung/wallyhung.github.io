@@ -242,8 +242,8 @@ def art(s):
 RECORDS = load_records(Path(ROOT)/'content/articles.json', preview=os.environ.get('OH_PREVIEW')=='1')
 NEWS = news_tuples(RECORDS)
 # 撤下的快讯：记录和原网址保留（旧链接不失效），但不进列表、计数、推荐和 sitemap
-WITHDRAWN = {r['id'] for r in RECORDS if r['kind']=='news' and r.get('withdrawn')}
-LISTED = [r for r in RECORDS if not (r['kind']=='news' and r.get('withdrawn'))]
+WITHDRAWN = {r['id'] for r in RECORDS if r['kind']=='news' and (r.get('withdrawn') or r.get('unreadable'))}
+LISTED = [r for r in RECORDS if not (r['kind']=='news' and (r.get('withdrawn') or r.get('unreadable')))]
 # 中文页面只列有中文标题的；英文原题的稿子留在记录里，翻好标题才上（英文站照常列）。
 CN_LISTED = [r for r in LISTED if r['kind']!='news' or re.search('[\u4e00-\u9fff]', r['title'])]
 CN_NEWS_IDS = {r['id'] for r in CN_LISTED if r['kind']=='news'}

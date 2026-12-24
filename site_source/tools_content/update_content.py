@@ -97,6 +97,7 @@ SOURCE_SECONDS=45
 CN_SECONDS=320
 ENGLISH_SECONDS=100
 PODCAST_SECONDS=60
+LINK_SECONDS=150
 MINIMUM_SECONDS=10
 
 def bounded(call,seconds):
@@ -110,7 +111,7 @@ def bounded(call,seconds):
     if 'error' in box: raise box['error']
     return box['value']
 
-def transaction(existing,enable_news,enable_podcast,news_provider=read_source,podcast_provider=None,regional_provider=regional_live,nbs_provider=nbs_live,trip_provider=trip_live,price_provider=price_live,price_merge_fn=price_merge,sec_provider=sec_isolated,started=None,clock=time.time,cn_media_provider=cn_media_collect,english_provider=en_original_news.collect,timeout=None):
+def transaction(existing,enable_news,enable_podcast,news_provider=read_source,podcast_provider=None,regional_provider=regional_live,nbs_provider=nbs_live,trip_provider=trip_live,price_provider=price_live,price_merge_fn=price_merge,sec_provider=sec_isolated,started=None,clock=time.time,cn_media_provider=cn_media_collect,english_provider=en_original_news.collect,timeout=None,link_provider=None):
     rows=list(existing); log={}
     def within(cap,call):
         left=(job_started() if started is None else started)+JOB_SECONDS-CLOSING_SECONDS-clock()
@@ -205,6 +206,13 @@ def transaction(existing,enable_news,enable_podcast,news_provider=read_source,po
                 log['sec_results']={'status':mode,'source_sha256':sha,**report}
             except Exception as e:
                 log['sec_results']={'status':'skipped','reason':type(e).__name__+': '+str(e)[:150]}
+    # Every listed original is opened again; one that cannot be is taken off the list.
+    if enable_news and link_provider:
+        left=(job_started() if started is None else started)+JOB_SECONDS-CLOSING_SECONDS-clock()
+        try:
+            rows,log['original_links']=within(LINK_SECONDS,lambda: link_provider(rows,max(5,min(LINK_SECONDS,left)-30)))
+        except Exception as e:
+            log['original_links']={'status':'skipped','reason':type(e).__name__+': '+str(e)[:150]}
     rows=assign_themes(rows)
     unclassified=[r for r in rows if r.get('theme_unclassified')]
     if unclassified:
