@@ -44,15 +44,11 @@ def feed_texts():
     return texts
 
 
-def numbers(text):
-    return set(re.findall(r'\d+(?:\.\d+)?', text.replace(',', '')))
-
-
 def usable_title(title, source):
     """A plain Chinese headline whose figures all stand in the original."""
     title = title.strip()
     return bool(6 <= len(title) <= 60 and re.search(r'[\u4e00-\u9fff]', title)
-                and not re.search(r'[<>\x00-\x1f]|https?://', title) and numbers(title) <= numbers(source))
+                and not re.search(r'[<>\x00-\x1f]|https?://', title) and news_judge.numbers(title) <= news_judge.numbers(source))
 
 
 def record(item, title):
