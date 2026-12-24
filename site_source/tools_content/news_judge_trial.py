@@ -25,6 +25,27 @@ def english_texts():
     return found
 
 
+PREFERRED = ('z-ai/glm-5.3:free', 'google/gemma-4-31b-it:free', 'nvidia/nemotron-3-ultra-550b-a55b:free',
+             'nvidia/nemotron-3.5-super-vl:free', 'google/gemma-4-26b-a4b-it:free', 'prime-intellect/intellect-4:free',
+             'particle-ai/particle-1:free', 'recursive/flint-v1.1:free', 'nvidia/nemotron-3.5-lightning:free')
+
+
+def answering():
+    """One short question to each preferred model: those that answer now, in order of preference."""
+    sample = ('携程调整酒店佣金规则', '市场监管部门发布通知，要求在线旅游平台不得强制酒店参加价格活动。' * 8)
+    found = []
+    for model in PREFERRED:
+        start = time.time()
+        try:
+            a = news_judge.judge(model, *sample, tries=1)
+            print('probe %s: answered in %ds (%s)' % (model, time.time() - start, a['category']), flush=True)
+            found.append(model)
+        except (OSError, ValueError, KeyError) as error:
+            print('probe %s: no, %s' % (model, str(error)[:170].replace('\n', ' ')), flush=True)
+        time.sleep(4)
+    return found
+
+
 def main(models):
     secret = os.environ.get('OPENROUTER_API_KEY', '')
     print('stored key: %d characters, begins like an OpenRouter key: %s, has spaces or line breaks inside: %s' % (
@@ -36,6 +57,10 @@ def main(models):
         info = json.load(r)['data']
     print('key: spending limit %s, free tier %s' % (info.get('limit'), info.get('is_free_tier')), flush=True)
     robots_gate.install()
+    models = models or answering()[:3]
+    print('models to try: %s' % ', '.join(models), flush=True)
+    if not models:
+        raise SystemExit('STOP: no free model answered')
     cases = json.loads((HERE / 'news_judge_cases.json').read_text(encoding='utf-8'))
     feed = english_texts()
     web = cn.Polite(seconds=36000)
@@ -62,7 +87,7 @@ def main(models):
         for case, title, text in ready:
             start = time.time()
             try:
-                a = news_judge.judge(model, title, text)
+                a = news_judge.judge(model, title, text, tries=4)
             except (OSError, ValueError, KeyError) as error:
                 broken += 1
                 lines.append('| 出错 | %s | %s |  | %s |' % ('收' if case['keep'] else '撤', title[:40], str(error)[:120].replace('|', '/').replace('\n', ' ')))
