@@ -326,7 +326,7 @@ PAIN = ['品牌有标准也有系统，为什么自己投资的酒店利润还�
         '课本里的酒店经营知识，到了真实酒店到底怎么用？']
 
 # ---------------- 首页（公司定位） ----------------
-HOME_CSS = '<link rel="stylesheet" href="/assets/css/home.css?v=20261224d">'
+HOME_CSS = '<link rel="stylesheet" href="/assets/css/home.css?v=20261224e">'
 HOME_JS = '''<script>
 (function(){var h=document.getElementById('film'),v=h.querySelector('video'),b=h.querySelector('.hm-play');
 b.addEventListener('click',function(e){e.preventDefault();h.classList.add('on');v.controls=true;v.removeAttribute('tabindex');v.play();v.focus();});
@@ -343,35 +343,30 @@ def home():
         ('陪跑', '和你的团队一起做', '/consult/'),
         ('经营咨询', '诊断定价、渠道和收入', '/consult/'),
     ]
-    serv = ''.join('<a href="%s"><h3>%s</h3><p>%s</p></a>' % (href, art(n), art(d)) for n, d, href in services)
+    serv = ''.join('<a href="%s"><h2>%s</h2><p>%s</p></a>' % (href, art(n), art(d)) for n, d, href in services)
 
     # 首页只放：我们做什么、宣传片、四项服务、一个案例。工具清单、课程、播客、快讯都在各自页面，不在这里重复
     body = '''
 <main id="main" class="hm">
 <section class="hm-hero"><div class="wrap">
+<div class="hm-grid">
+<div class="hm-say">
 <h1>用 AI 做好酒店生意</h1>
-<p class="hm-sub"><span class="nb">没有收益经理，没有销售和营销团队？</span><wbr><span class="nb">我们的 AI 工具来补上。</span></p>
+<p class="hm-sub"><span class="nb">没有收益经理，没有销售和营销团队？</span><br>我们的 AI 工具来补上。</p>
 <div class="hm-btns"><a class="primary-action" href="/claim/" data-join>免费加入</a><a class="outline-action" href="/consult/">咨询合作</a></div>
-</div></section>
-
-<section class="hm-sec"><div class="wrap">
-<h2><span class="nb">1 分钟，看看我们</span><wbr><span class="nb">能帮酒店做什么</span></h2>
-<p class="hm-line"><span class="nb">创始人张露丹介绍：</span><wbr><span class="nb">AI 工具能查什么，</span><wbr><span class="nb">怎么帮团队用起来。</span></p>
+</div>
 <div class="hm-film" id="film">
 <video class="hm-video" playsinline preload="none" tabindex="-1" controlslist="nodownload" poster="/film/poster.jpg" src="/film/xinshiye.mp4" aria-label="新视野酒店服务宣传片，1 分 06 秒，有中文字幕"></video>
-<a class="hm-play" href="/film/xinshiye.mp4" aria-label="播放视频，1 分 06 秒"><i aria-hidden="true"></i><small>1:06</small></a>
+<a class="hm-play" href="/film/xinshiye.mp4" aria-label="播放视频：我们能帮酒店做什么，1 分 06 秒"><i aria-hidden="true"></i><span class="hm-cap">1 分钟，看我们能帮酒店做什么<small>1:06</small></span></a>
 </div>
+</div>
+<nav class="hm-serv hm-grid" aria-label="四项服务">''' + serv + '''</nav>
 </div></section>
 
-<section class="hm-sec hm-tint"><div class="wrap">
-<h2>四项服务</h2>
-<nav class="hm-serv" aria-label="四项服务">''' + serv + '''</nav>
-</div></section>
-
-<section class="hm-sec hm-case"><div class="wrap">
-<h2><span class="nb">一年，从亏损约 180 万元</span><wbr><span class="nb">做到盈利约 200 万元</span></h2>
-<p class="hm-line"><span class="nb">三线城市的一家四星酒店，</span><wbr><span class="nb">由创始人带队经营。</span></p>
-<div class="hm-btns"><a class="outline-action" href="/consult/#case">查看案例</a></div>
+<section class="hm-case"><div class="wrap hm-grid">
+<div><h2><span class="nb">一家四星酒店，一年</span><wbr><span class="nb">从亏损约 180 万元</span><wbr><span class="nb">做到盈利约 200 万元</span></h2>
+<p>创始人张露丹带队经营。14 年酒店经验，服务过 30+ 家酒店。</p></div>
+<a class="outline-action" href="/consult/#case">查看案例</a>
 </div></section>
 </main>''' + HOME_JS
     page('index.html', '新视野酒店服务｜酒店 AI 工具、培训、陪跑与经营咨询',
