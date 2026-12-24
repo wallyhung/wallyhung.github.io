@@ -73,4 +73,45 @@ with tempfile.TemporaryDirectory() as d:
     f.OUT.write_bytes(b'{broken')
     check('unreadable archive: error, untouched', run(lambda u: new) == 1 and f.OUT.read_bytes() == b'{broken')
 
+# Only what has been read is shown, and the reading survives the next fetch.
+today = NOW.strftime('%Y-%m-%d')
+read = {'title': 'AI pricing study', 'source': HTN, 'url': 'https://hoteltechnologynews.com/r', 'date': today, 'checked': 'model'}
+gone = {'title': 'AI tool news', 'url': 'https://hoteltechnologynews.com/g', 'date': today}
+rows = f.merge([dict(x, ai_cat=False) for x in (read, dict(gone, source=HTN))], [read], NOW, [gone])
+check('mark kept, turned-down item not brought back',
+      [(r['url'], r.get('checked')) for r in rows] == [(read['url'], 'model')])
+
+import en_review as rv
+
+
+class Says:
+    def __init__(self, keep):
+        self.keep, self.asked = keep, 0
+
+    def verdict(self, title, text, usable=None):
+        self.asked += 1
+        return {'keep': self.keep, 'model': 'm', 'reason': 'why'}
+
+
+def item(title, url):
+    return {'title': title, 'source': HTN, 'url': url, 'date': today}
+
+
+TEXT = 'Hotels can plan rates for quiet dates by watching booking pace. ' * 10
+feed = {rv.zh.key(u): (('Viewpoints',), TEXT) for u in (read['url'], gone['url'])}
+no_page = lambda u: (_ for _ in ()).throw(OSError('down'))
+data = {'items': [item('How Hotels Can Plan Rates', read['url']), item('Acme Launches Hotel Tool', gone['url']),
+                  item('How to Choose a Hotel Partner', 'https://hoteltechnologynews.com/n')]}
+model = Says(True)
+shown, down, left, withdrawn = rv.review(data, [], feed, model, no_page)
+check('read and passed: marked', data['items'][0].get('checked') == 'm')
+check('launch refused without asking the model', [t for t, _ in down] == ['Acme Launches Hotel Tool'] and model.asked == 1)
+check('cannot be read: kept off the page, tried again',
+      [t for t, _ in left] == ['How to Choose a Hotel Partner'] and not data['items'][1].get('checked'))
+row = {'source_url': read['url'], 'status': 'published'}
+data = {'items': [item('How Hotels Can Plan Rates', read['url'])]}
+rv.review(data, [row], feed, Says(False), no_page)
+check('model refusal: gone from the archive, withdrawn from the Chinese list',
+      data['items'] == [] and len(data['turned_down']) == 1 and row.get('withdrawn'))
+
 sys.exit(1 if failed else 0)

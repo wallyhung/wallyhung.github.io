@@ -28,7 +28,7 @@ def key(url):
 def waiting_items(rows, items, today):
     """Headlines of the last three weeks that the Chinese list has neither listed nor turned down."""
     have = {key(r.get('source_url', '')) for r in rows}
-    return [x for x in items if key(x['url']) not in have and date.fromisoformat(x['date']) >= today - WINDOW]
+    return [x for x in items if x.get('checked') and key(x['url']) not in have and date.fromisoformat(x['date']) >= today - WINDOW]
 
 
 def feed_texts():

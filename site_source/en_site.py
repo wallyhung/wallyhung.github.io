@@ -336,7 +336,7 @@ def _headline_list():
         return 'Hotel technology'
     days = {}
     for r in data.get('items', []):
-        if not safe_url(r.get('url'), r.get('source')):
+        if not (r.get('checked') and safe_url(r.get('url'), r.get('source'))):  # only what has been read
             continue
         days.setdefault(r['date'], []).append(r)
     shown = []

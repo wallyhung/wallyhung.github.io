@@ -54,6 +54,8 @@ REFUSED = re.compile(
     r"|acqui\w+|buys|bought|takes? over|takeover|snaps up|merger|merges|ipo|stake|awards?|wins?|winner|finalist|partners?|partners?hips?|join(?:s|ing)? forces|teams? up|collaborat\w+"
     r"|launch\w*|unveil\w*|announc\w+|introduc\w+|debuts?|selects?|chooses|deploys|implements|completes|opens?|opening|sponsored|webinar"
     r"|register|free trial|christmas)\b", re.I)
+# A headline asking how or why is advice to read, not an announcement: its words alone settle nothing.
+HOWTO = re.compile(r'(How|Why|What|When|Should|Is|Are|Can)\b', re.I)
 HOTEL = re.compile(r'hotel|hospitality|lodging|resort|guest|RevPAR|\bOTAs?\b|booking', re.I)
 SELLS = re.compile(r'book a demo|request a demo|schedule a demo|contact us (?:at|today)|for more information,? (?:visit|contact)'
                    r'|sign up for (?:a )?(?:demo|trial)|\bour (?:platform|solution|product|software|customers|clients)\b', re.I)
@@ -114,7 +116,7 @@ def refused(source, title, categories=(), text='', full=True):
         return 'vendor announcement'
     if spec.get('sections') and categories and not set(categories) & spec['sections']:
         return 'not an editorial section'
-    if REFUSED.search(title):
+    if REFUSED.search(title) and not HOWTO.match(title):
         return 'personnel, deal, award, launch or promotion'
     if not HOTEL.search(title + ' ' + text[:600]):
         return 'not about hotels'
