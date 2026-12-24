@@ -96,6 +96,12 @@ EXCLUDE = [
 LAUNCH = re.compile(r'发布|推出|上线|问世|面市|正式启用')
 LAUNCH_OK = re.compile(r'报告|数据|指数|白皮书|调查|政策|办法|规定|标准|规则|通知|指南|公告|新规')
 SUBSIDIARY = re.compile(r'旗下.{2,30}(上半年|半年|前三季度|季度)')
+# A "how / why" headline asks something about the trade. Words that only suggest a promotion or a company's
+# money do not decide it: the article is read (news_judge). Events in VAGUE's absence still decide.
+HOWTO = re.compile(r'如何|怎么|怎样|为什么|为何')
+VAGUE = re.compile(r'打造|助力|助推|赋能|绽放|标杆|诠释|匠心|重磅|版图|传奇|携手|营收|财务|估值|上市|挂牌|收购|并购|融资')
+# travel demand told without the word hotel
+DEMAND = re.compile(r'预订量|预订热度|订单量|入境游|出游|旅游市场')
 
 # 2. About running a hotel.
 BRANDS = '华住|锦江|首旅|如家|汉庭|亚朵|东呈|尚美|君亭|开元|万豪|希尔顿|洲际|雅高|凯悦|香格里拉|温德姆|OYO'
@@ -105,13 +111,13 @@ MERCHANT = re.compile(r'商家|商户|佣金|抽成|扣点|流量|排名|规则|
 TRANSPORT = re.compile(r'机票|购票|火车|高铁|航班|机场|民航|租车|打车|自驾|门票|景区|景点')
 AI = re.compile(r'(?<![A-Za-z])AI(?![A-Za-z])|AIGC|人工智能|大模型|智能体|机器人|ChatGPT|DeepSeek|豆包|千问')
 KNOWHOW = re.compile(r'如何|怎么|怎样|为什么|案例|解析|复盘|实践|经营|运营|收益|定价|营销|服务|体验|点评|口碑|成本|能耗|用工|人效|效率|管理|场景|方法|逻辑|模型')
-TOPIC = re.compile(r'房价|价格|涨价|降价|入住率|RevPAR|预订|订单|需求|客源|客流|渠道|直订|会员|趋势|报告|数据|调查|淡季|旺季|节假日|元旦|春节|跨年|五一|国庆|暑期|寒假|假期|入境|增长|下滑|复苏|内卷|安全|系统|数字化|政策|新规|综述|分化|供给', re.I)
 
 
 def refused(title):
     """Why a headline may never be listed; '' when nothing forbids it."""
+    said = VAGUE.sub('', title) if HOWTO.search(title) else title
     for reason, words in EXCLUDE:
-        if words.search(title):
+        if words.search(said):
             return reason
     if LAUNCH.search(title) and not LAUNCH_OK.search(title):
         return '企业产品发布'
@@ -121,11 +127,13 @@ def refused(title):
 
 
 def level(title):
-    """1 hotel AI, 2 know-how and cases, 3 market and booking-channel news; 0 not wanted."""
+    """1 hotel AI, 2 know-how and cases, 3 other hotel and market news; 0 not worth reading.
+
+    This is only the first sieve: whatever it lets through is read in full by a model before it is listed."""
     if refused(title):
         return 0
     hotel = bool(LODGING.search(title))
-    if not hotel and not (PLATFORM.search(title) and MERCHANT.search(title)):
+    if not hotel and not (PLATFORM.search(title) and MERCHANT.search(title)) and not DEMAND.search(title):
         return 0
     if PLATFORM.search(title) and TRANSPORT.search(title) and not re.search('酒店|住宿|民宿|客房|房', title):
         return 0
@@ -133,7 +141,7 @@ def level(title):
         return 1 if hotel else 0
     if KNOWHOW.search(title):
         return 2
-    return 3 if TOPIC.search(title) or MERCHANT.search(title) else 0
+    return 3
 
 
 def acceptable(title, source=None):
