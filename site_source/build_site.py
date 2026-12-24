@@ -428,155 +428,115 @@ PRODUCT_STATUS = {'open': '会员可下载', 'soon': '暂未开放', 'rd': '研�
 
 
 # ---------------- 首页（公司定位） ----------------
+HOME_CSS = '<link rel="stylesheet" href="/assets/css/home.css">'
+HOME_JS = '''<script>
+(function(){var h=document.getElementById('film'),v=h.querySelector('video'),b=h.querySelector('.hm-play');
+b.addEventListener('click',function(e){e.preventDefault();h.classList.add('on');v.controls=true;v.removeAttribute('tabindex');v.play();v.focus();});
+v.addEventListener('ended',function(){if(document.fullscreenElement&&document.exitFullscreen){document.exitFullscreen();}h.classList.remove('on');v.controls=false;v.setAttribute('tabindex','-1');v.load();});
+})();
+</script>'''
+
+
 def home():
-    biz_detail = [
-        ('01', 'AI 工具', ['让 AI 助手推荐你的酒店（GEO）', '找公司客户和定期会议', '提前看到市场需求', '餐厅菜单设计、酒店文案优化',
-                         '渠道、竞争酒店和收入诊断', '智能定价系统（开发中）'],
+    # 四项服务与 LinkedIn 公司页一致；智能定价系统是 AI 工具之一，不单列
+    services = [
+        ('AI 工具', '让 AI 助手推荐你的酒店，找公司客户和定期会议，提前看到市场需求，诊断渠道、竞争酒店和收入，也能设计餐厅菜单、优化酒店文案。智能定价系统正在开发。',
          '/skills/', '看可下载的 AI 技能'),
-        ('02', 'AI 培训', ['实操课，用自己酒店的问题来练', '教团队把 AI 用进定价、点评、销售和内容', '线上线下都可以'],
+        ('AI 培训', '实操课，用自己酒店的问题来练，教团队把 AI 用进定价、点评、销售和内容。线上线下都可以。',
          '/training/', '看 AI 培训'),
-        ('03', '陪跑', ['和老板、团队一起做，按月推进', '定价、渠道、销售、内容运营都可以陪', '定期复盘，直到改动真正见效'],
+        ('陪跑', '和老板、团队一起做，按月推进。定价、渠道、销售、内容运营都可以陪，定期复盘，直到改动真正见效。',
          '/consult/', '看怎么合作'),
-        ('04', '经营咨询', ['诊断定价、渠道、分销和收入', '把结论变成具体的行动清单', '销售拓展、OTA 渠道运营'],
+        ('经营咨询', '诊断定价、渠道、分销和收入，把结论变成具体的行动清单。也做销售拓展和 OTA 渠道运营。',
          '/consult/', '看咨询服务'),
     ]
-    # 四项服务与 LinkedIn 公司页一致；智能定价系统是 AI 工具之一，不单列
-    cards = ''.join(
-        '<article class="ohx-card"><span class="ohx-n">%s</span>'
-        '<h3>%s</h3><ul class="ohx-kw">%s</ul>%s</article>'
-        % (n, art(t), ''.join('<li>%s</li>' % art(k) for k in kw),
-           ('<a class="ohx-go" href="%s">%s →</a>' % (href, art(go))) if href else '')
-        for n, t, kw, href, go in biz_detail)
+    rows = ''.join('<div><h3>%s</h3><div><p>%s</p><a class="hm-link" href="%s">%s</a></div></div>'
+                   % (art(n), art(d), href, art(go)) for n, d, href, go in services)
 
-    # 九类酒店 AI 经营产品，按三组展示；开放状态以既有会员配置为准
-    prod_groups = ''
+    # 酒店 AI 经营工具，按三组、以酒店会问的问题排；开放状态以既有会员配置为准
+    cols = ''
     for gname, items in PRODUCT_GROUPS:
-        prod_cards = ''
-        for _key, name, question, desc, status, href in items:
-            tag = PRODUCT_STATUS[status]
-            action = '<a class="oh-prod-go" href="%s">查看详情 →</a>' % href if status == 'open' and href else ''
-            if _key == 'competitor':
-                action += '<button class="oh-prod-go oh-prod-free" type="button" data-join>申请免费价格调查</button>'
-            prod_cards += (
-                '<article class="oh-prod-card">'
-                '<div class="oh-prod-top"><h3>%s</h3><span class="oh-prod-tag oh-prod-%s">%s</span></div>'
-                '<p class="oh-prod-q">%s</p><p>%s</p>%s</article>'
-                % (art(name), status, art(tag), art(question), art(desc), action))
-        prod_groups += (
-            '<div class="oh-prod-group"><h3 class="oh-prod-group-name">%s</h3>'
-            '<div class="oh-prod-grid">%s</div></div>' % (art(gname), prod_cards))
+        tools = ''
+        for key, name, question, desc, status, href in items:
+            action = '<a class="hm-link" href="%s">查看详情</a>' % href if status == 'open' and href else ''
+            if key == 'competitor':
+                action += '<button class="hm-link" type="button" data-join>申请免费价格调查</button>'
+            tools += ('<article class="hm-tool"><h4>%s</h4><p>%s</p><div class="hm-st"><b>%s</b><span>%s</span>%s</div></article>'
+                      % (art(question), art(desc), art(name), art(PRODUCT_STATUS[status]), action))
+        cols += '<div><h3>%s</h3>%s</div>' % (art(gname), tools)
 
-    # 首页培训区：两节已确认录播课程；第一、二课免费公开
-    course_rows = ''
-    for c in COURSES:
-        badge = '<span class="oh-course-k">%s</span>' % art(c['access'])
-        course_rows += '''
-<article class="oh-course">
-<a class="oh-course-thumb" href="/training/%(slug)s/" tabindex="-1" aria-hidden="true"><img src="%(cover)s" alt=""></a>
-<div class="oh-course-t"><h2><a href="/training/%(slug)s/">%(title)s</a></h2><p class="oh-course-desc">%(desc)s</p></div>
-<div class="oh-course-meta">%(badge)s<span class="oh-course-d">%(dur)s</span><a class="oh-course-go" href="/training/%(slug)s/">观看 →</a></div>
-</article>''' % dict(c, badge=badge)
-
-    track_cards = ''.join(
-        '<article class="oh-track-card"><h3>%s</h3><p>%s</p></article>' % (art(t), art(d))
-        for t, d in CURRICULUM)
-
-    capabilities = ['国际酒店集团 · 独立酒店及民宿经营', '酒店商业运营', '定价及渠道管理',
-                    '销售拓展', '市场营销', 'AI 应用及研发']
-    cap_chips = ''.join('<li>%s</li>' % art(x) for x in capabilities)
+    tracks = ''.join('<li><b>%s</b>%s</li>' % (art(t), art(d)) for t, d in CURRICULUM)
+    lessons = ''.join(
+        '<a href="/training/%(slug)s/"><img src="%(cover)s" alt="" loading="lazy"><h3>%(title)s</h3><p>%(desc)s</p>'
+        '<p class="hm-dur">%(access)s，%(dur)s</p></a>' % c for c in COURSES)
 
     body = '''
-<main id="main">
-<section class="oh-hero"><div class="wrap"><div class="oh-hero-in">
+<main id="main" class="hm">
+<section class="hm-hero" id="film">
+<video class="hm-video" playsinline preload="none" tabindex="-1" controlslist="nodownload" poster="/film/poster.jpg" src="/film/xinshiye.mp4" aria-label="新视野酒店服务宣传片，1 分 06 秒，有中文字幕"></video>
+<div class="hm-veil"><div class="wrap">
 <h1>用 AI 做好酒店生意</h1>
-<p class="oh-sub">我们用 AI 帮酒店拿到更多生意，提供四项服务：</p>
-<ul class="oh-hero-kw"><li>AI 工具</li><li>AI 培训</li><li>陪跑</li><li>经营咨询</li></ul>
-<div class="oh-hero-cta">
+<p class="hm-sub">我们用 AI 帮酒店拿到更多生意，提供 AI 工具、AI 培训、<span class="nb">陪跑和经营咨询。</span></p>
+<div class="hm-acts">
 <a class="primary-action" href="/claim/" data-join>免费加入</a>
-<a class="outline-action" href="/consult/">咨询合作</a>
+<a class="hm-play" href="/film/xinshiye.mp4"><i aria-hidden="true"></i><span>看宣传片<small>1 分 06 秒</small></span></a>
 </div>
 </div></div>
 </section>
 
-<section class="oh-section"><div class="wrap">
-<div class="oh-sec-head"><h2>我们做什么</h2></div>
-<p class="oh-lead">很多酒店没有收益经理，没有销售团队，也没有市场团队。我们做的 AI 工具就是来补这些工作的，同时教酒店团队把 AI 用到手上的工作里。</p>
-<div class="ohx-biz ohx-biz4">''' + cards + '''</div>
+<section class="hm-sec"><div class="wrap hm-split">
+<div><h2>我们做什么</h2>
+<p class="hm-intro">很多酒店没有收益经理，没有销售团队，也没有营销团队。我们做的 AI 工具就是来补这些工作的，同时教酒店团队把 AI 用到手上的工作里。</p></div>
+<div class="hm-rows">''' + rows + '''</div>
 </div></section>
 
-<section class="oh-section alt"><div class="wrap">
-<div class="oh-sec-head"><h2>酒店AI经营工具</h2></div>
-<p class="oh-lead">围绕获客、销售、渠道、点评、营销与定价，逐步把经营问题做成可用的 AI 工具。已开放的可在会员专区下载，其余会陆续做到官网上，不懂 AI 也能直接用。</p>
-''' + prod_groups + '''
+<section class="hm-sec tint"><div class="wrap">
+<h2>这些问题，交给 AI 工具来查</h2>
+<p class="hm-intro">已开放的可在会员专区下载，其余会陆续做到官网上，不懂 AI 也能直接用。</p>
+<div class="hm-cols">''' + cols + '''</div>
 </div></section>
 
-<section class="oh-section" id="report-service"><div class="wrap">
-<div class="oh-sec-head"><h2>AI 经营报告服务</h2></div>
-<p class="oh-lead">不会安装或运行 AI 软件也没关系。你可以自己使用 AI 技能，也可以把资料交给我们，由我们运行工具、核对结果并交付经营报告。</p>
-<div class="oh-svc oh-report-svc">
-<article class="oh-report-card"><h3>方式一 · 自己使用 AI 技能</h3><p>在会员专区下载已开放的技能包，按培训课程自行安装和运行；现有免费下载权益保持不变。</p></article>
-<article class="oh-report-card"><h3>方式二 · 委托我们生成经营报告</h3><p>提供必要资料后，由我们运行相应 AI 工具、核对结果，并交付这份经营报告。</p></article>
-<article class="oh-report-card"><h3>方式三 · 专业经营诊断及持续服务</h3><p>根据酒店需要，进一步提供深度经营分析、定期经营监测、专业咨询及改善建议、长期经营陪跑。</p></article>
+<section class="hm-sec" id="report-service"><div class="wrap">
+<h2>三种方式，拿到你的经营报告</h2>
+<div class="hm-ways">
+<div><h3>自己使用 AI 技能</h3><p>在会员专区下载已开放的技能包，按培训课程自行安装和运行，免费下载。</p></div>
+<div><h3>委托我们生成经营报告</h3><p>提供必要资料后，由我们运行相应 AI 工具、核对结果，并交付这份经营报告。</p></div>
+<div><h3>专业经营诊断及持续服务</h3><p>根据酒店需要，进一步提供深度经营分析、定期经营监测、改善建议和长期陪跑。</p></div>
 </div>
-<p class="oh-note">不同服务将按分析范围、服务深度、复杂程度与服务频率形成安排，具体以沟通确认为准。</p>
-<div class="oh-dl-bar">
-<a class="oh-dl oh-dl-primary" href="/claim/" data-join>申请经营报告服务</a>
-<a class="oh-dl oh-dl-secondary" href="/skills/skill-01/">查看竞对价格调查</a>
-</div>
+<div class="hm-btns"><a class="primary-action" href="/claim/" data-join>申请经营报告服务</a></div>
+<p class="hm-small">具体安排按分析范围、服务深度、复杂程度与服务频率，以沟通确认为准。</p>
 </div></section>
 
-<section class="oh-section"><div class="wrap">
-<div class="oh-sec-head"><h2>AI 培训课程</h2></div>
-<p class="oh-lead">围绕酒店定价、渠道、点评与获客等真实经营场景设计课程，学完能对应到具体工作。</p>
-<div class="oh-svc oh-track-grid">''' + track_cards + '''</div>
-<div class="oh-course-list">''' + course_rows + '''</div>
+<section class="hm-case">
+<img src="/film/founder.jpg" alt="" loading="lazy">
+<div>
+<h2><span class="nb">一年，从亏损约 180 万元</span><wbr><span class="nb">做到盈利约 200 万元</span></h2>
+<p>这是一家三线城市的四星酒店。我们把多家亏损的酒店做到了盈利，它是其中一家。</p>
+<p>创始人张露丹有 14 年酒店行业经验，服务过 30+ 家酒店。团队成员来自国际酒店集团，也自己经营过酒店和民宿，做过商业运营、定价及渠道管理、销售拓展、市场营销和 AI 应用研发。</p>
+<div class="hm-acts"><a class="hm-link" href="/consult/#case">查看这家酒店的案例</a><a class="hm-link" href="/about/#team">了解团队</a></div>
+</div>
+</section>
+
+<section class="hm-sec"><div class="wrap hm-split">
+<div><h2>AI 培训课程</h2>
+<p class="hm-intro">围绕酒店定价、渠道、点评与获客等真实经营场景设计，学完能对应到具体工作。</p></div>
+<div class="hm-lessons">''' + lessons + '''</div>
+</div>
+<div class="wrap"><ul class="hm-tracks">''' + tracks + '''</ul></div></section>
+
+<section class="hm-sec tint"><div class="wrap hm-two">
+<div><h2>经营洞察</h2><p>酒店经营知识、专业观点与经营案例。《张小姐看酒店生意》精选节目，可在小宇宙与 Apple Podcasts 收听，无需登录会员。</p><a class="hm-link" href="/podcast/">进入经营洞察</a></div>
+<div><h2>行业快讯</h2><p>与酒店经营有关的 AI 动态：获客、分销、定价、点评与经营效率，每条核对原文并附来源。</p><a class="hm-link" href="/news/">进入行业快讯</a></div>
 </div></section>
 
-<section class="oh-section alt"><div class="wrap">
-<div class="oh-sec-head"><h2>专业底子与经营经验</h2></div>
-<p class="oh-lead">团队成员来自国际酒店集团，也自己经营过酒店和民宿。我们把多家亏损的酒店做到了盈利，其中一家三线城市四星酒店，一年从亏损约 180 万元做到盈利约 200 万元。</p>
-<div class="ohx-stats" style="margin-bottom:18px">
-<div class="ohx-stat"><div class="n">14 <small>年</small></div><div class="d">创始人张露丹的酒店行业经验</div></div>
-<div class="ohx-stat"><div class="n">30+ <small>家</small></div><div class="d">创始人服务过的酒店</div></div>
-</div>
-<ul class="ohx-kw oh-cap-list">''' + cap_chips + '''</ul>
-<div class="ohx-links">
-<a href="/consult/#case">查看这家酒店的案例 →</a>
-<a href="/about/#team">了解团队 →</a>
-</div>
+<section class="hm-end"><div class="wrap">
+<div><h2>想聊聊你的酒店生意？</h2>
+<p>想用 AI 工具、给团队做培训，还是需要陪跑或咨询，都可以先聊聊你的酒店。</p></div>
+<div class="hm-btns"><a class="primary-action" href="/claim/" data-join>免费加入</a><a class="outline-action" href="/consult/">咨询合作</a><a class="outline-action" href="/about/#contact">联系我们</a></div>
 </div></section>
-
-<section class="oh-section"><div class="wrap">
-<div class="oh-sec-head"><h2>经营洞察与行业快讯</h2></div>
-<div class="oh-entry-grid">
-<a class="oh-entry-card" href="/podcast/">
-<h3>经营洞察</h3>
-<p>酒店经营知识、专业观点与经营案例分享。《张小姐看酒店生意》精选节目，跳转小宇宙与 Apple Podcasts 收听，无需登录会员。</p>
-<span class="oh-entry-go">进入经营洞察 →</span>
-</a>
-<a class="oh-entry-card" href="/news/">
-<h3>行业快讯</h3>
-<p>与酒店经营有关的 AI 动态：获客、分销、定价、点评与经营效率，每条核对原文并附来源。</p>
-<span class="oh-entry-go">进入行业快讯 →</span>
-</a>
-</div>
-</div></section>
-
-<section class="oh-section"><div class="wrap">
-<div class="oh-cta">
-<h2>想聊聊你的酒店生意？</h2>
-<p>想用 AI 工具、给团队做培训，还是需要陪跑或咨询，都可以先聊聊你的酒店。</p>
-<div class="oh-cta-btns">
-<a class="primary-action" href="/claim/" data-join>免费加入</a>
-<a class="outline-action" href="/consult/">咨询合作</a>
-<a class="outline-action" href="/about/#contact">联系我们</a>
-</div>
-</div>
-</div></section>
-</main>'''
+</main>''' + HOME_JS
     page('index.html', '新视野酒店服务｜酒店 AI 工具、培训、陪跑与经营咨询',
          '新视野酒店服务（Oriental Horizon Hospitality）用 AI 帮酒店做好生意，提供四项服务：AI 工具、AI 培训、陪跑、经营咨询。面向各种规模的单体酒店、民宿和酒店集团。',
-         body, cur='home', extra_head=ORG_LD)
+         body, cur='home', extra_head=HOME_CSS + ORG_LD)
 
 
 # ---------------- 行业快讯 ----------------
@@ -1403,7 +1363,7 @@ frag_page('consult', '咨询服务｜新视野酒店服务',
           '酒店经营诊断、AI 赋能培训、长期陪跑与 AI 经营报告服务；附我们接手的四星酒店一年扭亏为盈的案例。', cur='consult')
 contact_redirect()
 import en_site
-en_site.build(page, dict(auth_page=auth_page, auth_css=AUTH_CSS, login_js=LOGIN_JS, gw=GW, register_head=REGISTER_HEAD,
+en_site.build(page, dict(home_css=HOME_CSS, home_js=HOME_JS, auth_page=auth_page, auth_css=AUTH_CSS, login_js=LOGIN_JS, gw=GW, register_head=REGISTER_HEAD,
                          site_base=SITE_BASE, out_dir=OUT, frag_dir=FRAG, email=EMAIL, whatsapp=WHATSAPP,
                          whatsapp_link=WHATSAPP_LINK, linkedin=LINKEDIN, wechat_id=WECHAT_ID, records=LISTED))
 

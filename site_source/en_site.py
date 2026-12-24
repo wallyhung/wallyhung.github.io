@@ -472,7 +472,7 @@ def _home(ctx):
     """English home content (frag/en.html), section by section the same as the Chinese home page."""
     body = open(os.path.join(ctx['frag_dir'], 'en.html'), encoding='utf-8').read()
     return ('Oriental Horizon Hospitality | AI tools, training, coaching and consulting for hotels',
-            'Oriental Horizon Hospitality helps hotels win more business with AI: AI tools, AI training, hands-on coaching and consulting for hotels of any size.', body, 'home')
+            'Oriental Horizon Hospitality helps hotels win more business with AI: AI tools, AI training, hands-on coaching and consulting for hotels of any size.', body + ctx['home_js'], 'home')
 
 
 # ---------------------------------------------------------------- member pages (English): email + password
@@ -720,7 +720,7 @@ def build(page, ctx):
         title, desc, body, cur = fn(ctx)
         zh = EN_TO_ZH.get(en_path)
         page(en_path.strip('/') + '/index.html', title, desc, body, cur=cur,
-             extra_head=_head(site_base, en_path, title, desc), lang='en', alt_href=zh or '/', alt_text=None if zh else '\u4e2d\u6587\u9996\u9875 (Chinese homepage)')
+             extra_head=(ctx['home_css'] if en_path == '/en/' else '') + _head(site_base, en_path, title, desc), lang='en', alt_href=zh or '/', alt_text=None if zh else '\u4e2d\u6587\u9996\u9875 (Chinese homepage)')
     _member_pages(ctx)
     base = ctx.get('out_dir')
     for en_path in ['/en/'] + list(_PAGES) + ['/en/register/', '/en/privacy/', '/en/unsubscribe/']:
