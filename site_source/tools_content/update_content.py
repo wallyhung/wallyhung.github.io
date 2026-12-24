@@ -207,7 +207,7 @@ def transaction(existing,enable_news,enable_podcast,news_provider=read_source,po
             except Exception as e:
                 log['sec_results']={'status':'skipped','reason':type(e).__name__+': '+str(e)[:150]}
     # Every listed original is opened again; one that cannot be is taken off the list.
-    if enable_news and link_provider:
+    if link_provider:
         left=(job_started() if started is None else started)+JOB_SECONDS-CLOSING_SECONDS-clock()
         try:
             rows,log['original_links']=within(LINK_SECONDS,lambda: link_provider(rows,max(5,min(LINK_SECONDS,left)-30)))

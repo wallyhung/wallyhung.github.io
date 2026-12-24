@@ -2,7 +2,8 @@ name: Daily content check
 
 on:
   schedule:
-    # 02:15 Beijing. GitHub has been starting scheduled runs about six hours late, so this lands in the morning.
+    # 02:15 Beijing. Podcast every day; news on the 1st, 4th, 7th … of the Beijing month (and on every
+    # manual run). GitHub has been starting scheduled runs about six hours late, so this lands in the morning.
     - cron: '15 18 * * *'
   workflow_dispatch:
 
@@ -46,10 +47,14 @@ jobs:
       - name: Check qualified new content
         id: stage
         run: |
+          set -o pipefail
+          news=--enable-news
+          day="$(TZ=Asia/Shanghai date +%-d)"
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ $((day % 3)) -ne 1 ]; then news=; fi
           python3 site_source/tools_content/stage_release.py \
             --source site_source --current . \
             --output "$RUNNER_TEMP/oh-stage" \
-            --enable-news --enable-podcast | tee "$RUNNER_TEMP/stage-result.json"
+            $news --enable-podcast | tee "$RUNNER_TEMP/stage-result.json"
           python3 - <<'PY'
           import json, os
           from pathlib import Path
