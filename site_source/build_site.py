@@ -251,107 +251,44 @@ CN_NEWS_IDS = {r['id'] for r in CN_LISTED if r['kind']=='news'}
 # 技能目录：名称 + 一句简介（详情页另存）
 SKILLS = [
     ('skill-01', '竞对价格调查',
-     '把竞争对手在渠道上的价格整理成一张价格板：你在什么位置、比上次变了多少。'),
+     '你的房价排第几、对手变了多少，一张价格板看清。'),
     ('skill-02', '酒店点评分析',
-     '把多个平台的点评合并成一份报告：结论和优先动作在前，差评逐条列出。'),
+     '多个平台的点评合成一份报告，告诉你先改什么。'),
     ('skill-06', '酒店销售获客（国际版）',
-     '只需酒店名称，查找周边可开发的公司客户，给出分级名单和拜访指南。适用于中国内地以外的酒店。'),
+     '输入酒店名称，找出周边的公司客户。适用于中国内地以外的酒店。'),
     ('skill-07', '小红书图文生成',
-     '把酒店或民宿资料做成小红书图文：合规笔记加封面图，按酒店归档，由你自己发布。'),
+     '酒店资料变成小红书笔记和封面图，由你自己发布。'),
 ]
 
 # 技能详情：解决什么问题 / 需要什么资料 / 产出什么 / 示例
 SKILL_DETAIL = {
     'skill-01': {
-        'kw': ['竞对价格调查', '价格对比', '趋势监测', '收益参考'],
-        'problem': [
-            '调价前不知道自己在渠道上到底什么位置，只能凭感觉。',
-            '对手这周变了多少、什么时候变的，说不清。',
-            '靠人工截图记价格，记几天就断，历史没法回看。',
-        ],
-        'input': [
-            '要对比的酒店名单：本店加竞争对手；同名酒店要注明城市。',
-            '一个渠道（内置携程采集器，也可以给你自己整理的 CSV）。',
-            '每次相同的查询条件：1 间房、1 晚、1 位成人，一种货币。',
-            '本店入住率表格（可选，有了才能和价格放在一起看）。',
-        ],
-        'output': [
-            '一张价格板：每家酒店当天的最低价、当天中位数、你的价格与中位数的差距（按入住日算）。',
-            '排名、趋势图、日历、每日明细表；每家酒店被排名的天数和有效价格数。',
-            '可导出 PDF。板上只有数据，不写自动生成的结论。',
-        ],
-        'example': '技能包内附示例项目（脱敏数据），装好后可以先用它跑一遍，看价格板长什么样，再换成你酒店的名单。真实酒店的数据不在网页上公开。',
-        'note': '价格取每家酒店最低可订价；同一天才可比，售罄与无报价分开记，不用旧价格补。示例报告中的酒店名称与价格均为虚构示例，仅用于展示结果形式。',
-        'audience': ['单体酒店、民宿业主与管理者；负责定价、收益与销售的从业者。'],
-        'device': ['一台可安装运行技能包的电脑；可使用内置携程采集，也可使用你自行整理的 CSV 价格表。'],
+        'problem': ['不知道自己的价格在竞争酒店里排第几。', '说不清对手什么时候变的价、变了多少。', '人工截图记价格，记几天就断。'],
+        'input': ['要对比的酒店名单，同名酒店注明城市。', '一台电脑；价格用内置的携程采集，或你自己整理的 CSV 表。', '本店入住率表格（可选）。'],
+        'output': ['价格板：每天的最低价、中位数和你的差距。', '排名、趋势图、日历和每日明细，可导出 PDF。', '只有数据，不写自动结论。'],
+        'note': '同一天的价格才互相比较，售罄和无报价分开记。',
         'free_survey': True,
     },
     'skill-02': {
-        'kw': ['多平台点评', '口碑分析', '问题定位', '整改建议'],
-        'problem': [
-            '点评散在携程、美团、飞猪、Booking、Agoda、Expedia，口径和分值都不一样。',
-            '评分只有一个总分，说不清客人到底夸什么、抱怨什么。',
-            '差评要一条条翻，月会汇报只能讲“评分 4.6”。',
-        ],
-        'input': [
-            '酒店名称和城市。',
-            '各平台的酒店链接；没有链接就提供名称，由技能自己找。',
-            '美团、飞猪需要你本人登录（技能不碰密码和验证码）。',
-            '一台能跑 Python 和浏览器的电脑。',
-        ],
-        'output': [
-            '一份网页报告，可存为 PDF：结论和优先动作在最前，然后是合并评分、客人夸什么和抱怨什么。',
-            '客群构成、外语点评、低分点评逐条、反复出现的问题和近期变化，每项配图。',
-            '另出一份 Excel，只放数字和明细。',
-        ],
-        'example': '技能包内附示例项目，可先跑通一遍看报告结构；真实酒店的点评原文与内部数据不在网页上公开。',
-        'note': '多平台评分按各平台公开的点评数加权合并；差评只作证据引用，不参与比例和图表。示例报告中的酒店名称与点评均为虚构示例，仅用于展示结果形式。',
-        'audience': ['关注口碑与点评改善的酒店业主、管理者与市场销售从业者。'],
-        'device': ['一台能运行 Python 和浏览器的电脑；美团、飞猪等平台需你本人登录并授权，技能不接触密码与验证码。'],
+        'problem': ['点评散在各个平台，分值口径不一样。', '只有一个总分，不知道客人夸什么、抱怨什么。', '差评要一条条翻。'],
+        'input': ['酒店名称和城市，有各平台链接更好。', '一台能运行 Python 和浏览器的电脑。', '美团、飞猪需要你本人登录，技能不碰密码和验证码。'],
+        'output': ['网页报告，可存为 PDF：结论和优先动作在最前。', '客人夸什么、抱怨什么，低分点评逐条列出。', '一份 Excel 明细。'],
+        'note': '多平台评分按各平台公开的点评数加权合并。',
         'free_survey': False,
     },
     'skill-06': {
-        'kw': ['周边公司客户', '线索分级', '拜访指南', '国际版'],
-        'problem': [
-            '想开发公司客户，但不知道酒店周边到底有哪些公司。',
-            '网上抄来的名单地址过时、联系方式靠猜，跑一圈白跑。',
-            '名单很长，说不清先拜访谁、为什么。',
-        ],
-        'input': [
-            '酒店名称（通常只需要这一项）。',
-            '可以另外指定半径、客户类型或数量上限；默认直线 1 公里内。',
-        ],
-        'output': [
-            '一份英文 Excel 名单：按 A、B、C 分级，带来源、局限和排除项。',
-            '一份英文 Word 拜访指南：优先拜访对象、按楼栋分组、见面可以问什么。',
-        ],
-        'example': '技能包内附虚构示例，可离线跑一遍看成品结构。',
-        'note': '本版适用于中国内地以外的酒店（含香港、澳门、台湾），含 18 个市场的来源指引；只用公开的企业联系方式，不做自动外联。',
-        'audience': ['中国内地以外酒店的销售经理、销售总监与经营团队。'],
-        'device': ['能读取本地文件、运行 Python 并联网查公开资料的 AI 工具；基本流程不需要另外付费的接口或账号。'],
+        'problem': ['不知道酒店周边有哪些公司。', '名单过时，联系方式靠猜。', '不知道先拜访谁。'],
+        'input': ['酒店名称。默认查直线 1 公里内，也可以指定范围和客户类型。', '能运行 Python 并联网的 AI 工具，不需要另外付费的接口。'],
+        'output': ['英文 Excel 名单：按 A、B、C 分级，附来源。', '英文 Word 拜访指南：先见谁、问什么。'],
+        'note': '适用于中国内地以外的酒店（含香港、澳门、台湾）；只用公开的企业联系方式，不会自动联系对方。',
         'free_survey': False,
         'no_report': True,
     },
     'skill-07': {
-        'kw': ['小红书', '种草笔记', '封面图', '违禁词自检'],
-        'problem': [
-            '想发小红书，不知道标题和正文怎么写。',
-            '写完怕踩违禁词，账号被提醒。',
-            '照片现成，但做不出像样的封面。',
-        ],
-        'input': [
-            '酒店名称和详情：位置、房型、亮点、价格、真实评价。',
-            '自己的酒店照片（4 张即可拼封面）。',
-        ],
-        'output': [
-            '一篇面向客人的笔记：标题、正文、6 个标签和违禁词自检。',
-            '一张 1080×1440 封面图。',
-            '按酒店和日期归档到你电脑上的文件夹。',
-        ],
-        'example': '技能包内附示例内容，可先看格式。',
-        'note': '它不会替你发布：最后一步由你在小红书 App 里粘贴并点发布。房型、评分、评价不编造。',
-        'audience': ['自己运营小红书账号的酒店、民宿业主与市场人员。'],
-        'device': ['能写文件、能运行 Python 的 AI 工具。'],
+        'problem': ['不知道标题和正文怎么写。', '怕踩违禁词。', '有照片，做不出像样的封面。'],
+        'input': ['酒店资料：位置、房型、亮点、价格、真实评价。', '自己的酒店照片，4 张就够。', '能写文件、运行 Python 的 AI 工具。'],
+        'output': ['一篇笔记：标题、正文、6 个标签，违禁词已自查。', '一张 1080×1440 封面图。'],
+        'note': '不会替你发布，也不编造房型和评价。',
         'free_survey': False,
         'no_report': True,
     },
@@ -360,7 +297,7 @@ SKILL_DETAIL = {
 LESSON_01 = {
     'id': 'course-01', 'title': '什么是 AI 技能', 'dur': '4 分 32 秒',
     'slug': 'lesson-01', 'public': True, 'access': '免费公开',
-    'desc': '从认识 AI 技能（Skill）开始，理解它如何把酒店里重复性的工作，固化成可重复使用的技能。',
+    'desc': 'AI 技能是什么，能替酒店做哪些重复的工作。',
     'cover': '/assets/img/cover-course-01.jpg',
 }
 
@@ -369,7 +306,7 @@ VIDEO = {
     'slug': 'lesson-02', 'public': True, 'access': '免费公开',
     # 公开课放在官网仓库里直接播放（会员服务器上的 course-02 仍需登录）
     'src': '/training/lesson-02/lesson-02.mp4',
-    'desc': '从零安装一个 AI 技能，装完就能在你自己的电脑上跑起来。',
+    'desc': '从零装好一个 AI 技能，在自己电脑上用起来。',
     'cover': '/assets/img/cover-course-02.jpg',
 }
 
@@ -377,10 +314,10 @@ COURSES = [LESSON_01, VIDEO]
 
 # 课程体系分层（展示结构；尚未全部完成，不写课程数量、上线时间、价格或永久更新承诺）
 CURRICULUM = [
-    ('免费入门课程', '认识 AI 技能，理解它能替酒店完成哪一类重复性工作。'),
-    ('酒店经营场景实操课程', '围绕定价、渠道、点评、获客等真实场景，跟着课程一步步上手。'),
-    ('完整系列课程', '从入门到实操的系统学习路径，正在陆续完善。'),
-    ('企业定制培训', '按酒店团队岗位与实际经营需求安排的内训内容。'),
+    ('免费入门课程', '认识 AI 技能'),
+    ('酒店经营场景实操课程', '定价、渠道、点评、获客'),
+    ('完整系列课程', '从入门到实操，陆续完善'),
+    ('企业定制培训', '按你的团队和需求安排'),
 ]
 
 PAIN = ['品牌有标准也有系统，为什么自己投资的酒店利润还是不理想？',
@@ -388,47 +325,8 @@ PAIN = ['品牌有标准也有系统，为什么自己投资的酒店利润还�
         '每天做报表、回点评、跟销售进度，怎样少花时间又把工作做好？',
         '课本里的酒店经营知识，到了真实酒店到底怎么用？']
 
-# 九类酒店 AI 经营产品（首页展示用，可扩展；不在页面文案写死产品总数）
-# 每条：(内部key, 产品名, 解决的经营问题, 能力说明, status, 详情链接)
-# status: open=会员可下载（挂既有详情页）；soon=暂未开放；rd=研发方向，不开放下载或在线使用
-PRODUCT_GROUPS = [
-    ('销售与精准获客', [
-        ('geo', '酒店AI推荐诊断（GEO）',
-         '为什么客人问 AI 订酒店时，没有推荐我的酒店？',
-         '检测酒店在消费者 AI 推荐中的表现，识别竞争酒店、信息差距与改善机会。', 'rd', None),
-        ('sales', '酒店销售获客',
-         '酒店周边还有哪些潜在客户可以开发？',
-         '挖掘周边公司客户，为销售拓展提供线索。现开放国际版，适用于中国内地以外的酒店。', 'open', '/skills/skill-06/'),
-        ('corporate', '公司客户分析',
-         '哪些大客户的生意正在减少？销售应该优先拜访谁？',
-         '分析公司客户集中度、客户分群及流失风险，识别需要重点维护的客户。', 'soon', None),
-    ]),
-    ('定价与商业经营', [
-        ('biz', '酒店生意诊断',
-         '为什么收入没有达到预期？未来有哪些风险及增长机会？',
-         '结合酒店经营报表识别收入变化原因、未来经营风险与增长机会。', 'soon', None),
-        ('competitor', '竞对价格调查',
-         '我的房价在竞争酒店中处于什么位置？',
-         '调查竞争酒店价格，分析价格竞争位置与价格变化趋势。', 'open', '/skills/skill-01/'),
-    ]),
-    ('客户体验与市场营销', [
-        ('review', '酒店点评分析',
-         '客人最满意什么？哪些问题需要优先改善？',
-         '综合多平台客户点评，识别客户需求、重复投诉与经营改善重点。', 'open', '/skills/skill-02/'),
-        ('content', '酒店内容诊断',
-         '酒店介绍和房型描述有哪些改善机会？',
-         '检查并优化酒店简介、房型描述、设施信息与产品卖点。', 'soon', None),
-        ('social', '酒店社媒内容生成',
-         '如何制作符合酒店特色的营销内容？',
-         '根据真实酒店资料生成小红书图文及封面素材。', 'open', '/skills/skill-07/'),
-    ]),
-]
-
-PRODUCT_STATUS = {'open': '会员可下载', 'soon': '暂未开放', 'rd': '研发方向'}
-
-
 # ---------------- 首页（公司定位） ----------------
-HOME_CSS = '<link rel="stylesheet" href="/assets/css/home.css">'
+HOME_CSS = '<link rel="stylesheet" href="/assets/css/home.css?v=20261224d">'
 HOME_JS = '''<script>
 (function(){var h=document.getElementById('film'),v=h.querySelector('video'),b=h.querySelector('.hm-play');
 b.addEventListener('click',function(e){e.preventDefault();h.classList.add('on');v.controls=true;v.removeAttribute('tabindex');v.play();v.focus();});
@@ -440,98 +338,40 @@ v.addEventListener('ended',function(){if(document.fullscreenElement&&document.ex
 def home():
     # 四项服务与 LinkedIn 公司页一致；智能定价系统是 AI 工具之一，不单列
     services = [
-        ('AI 工具', '让 AI 助手推荐你的酒店，找公司客户和定期会议，提前看到市场需求，诊断渠道、竞争酒店和收入，也能设计餐厅菜单、优化酒店文案。智能定价系统正在开发。',
-         '/skills/', '看可下载的 AI 技能'),
-        ('AI 培训', '实操课，用自己酒店的问题来练，教团队把 AI 用进定价、点评、销售和内容。线上线下都可以。',
-         '/training/', '看 AI 培训'),
-        ('陪跑', '和老板、团队一起做，按月推进。定价、渠道、销售、内容运营都可以陪，定期复盘，直到改动真正见效。',
-         '/consult/', '看怎么合作'),
-        ('经营咨询', '诊断定价、渠道、分销和收入，把结论变成具体的行动清单。也做销售拓展和 OTA 渠道运营。',
-         '/consult/', '看咨询服务'),
+        ('AI 工具', '找客户、查竞对、看点评', '/skills/'),
+        ('AI 培训', '用自己酒店的问题来练', '/training/'),
+        ('陪跑', '和你的团队一起做', '/consult/'),
+        ('经营咨询', '诊断定价、渠道和收入', '/consult/'),
     ]
-    rows = ''.join('<div><h3>%s</h3><div><p>%s</p><a class="hm-link" href="%s">%s</a></div></div>'
-                   % (art(n), art(d), href, art(go)) for n, d, href, go in services)
+    serv = ''.join('<a href="%s"><h3>%s</h3><p>%s</p></a>' % (href, art(n), art(d)) for n, d, href in services)
 
-    # 酒店 AI 经营工具，按三组、以酒店会问的问题排；开放状态以既有会员配置为准
-    cols = ''
-    for gname, items in PRODUCT_GROUPS:
-        tools = ''
-        for key, name, question, desc, status, href in items:
-            action = '<a class="hm-link" href="%s">查看详情</a>' % href if status == 'open' and href else ''
-            if key == 'competitor':
-                action += '<button class="hm-link" type="button" data-join>申请免费价格调查</button>'
-            tools += ('<article class="hm-tool"><h4>%s</h4><p>%s</p><div class="hm-st"><b>%s</b><span>%s</span>%s</div></article>'
-                      % (art(question), art(desc), art(name), art(PRODUCT_STATUS[status]), action))
-        cols += '<div><h3>%s</h3>%s</div>' % (art(gname), tools)
-
-    tracks = ''.join('<li><b>%s</b>%s</li>' % (art(t), art(d)) for t, d in CURRICULUM)
-    lessons = ''.join(
-        '<a href="/training/%(slug)s/"><img src="%(cover)s" alt="" loading="lazy"><h3>%(title)s</h3><p>%(desc)s</p>'
-        '<p class="hm-dur">%(access)s，%(dur)s</p></a>' % c for c in COURSES)
-
+    # 首页只放：我们做什么、宣传片、四项服务、一个案例。工具清单、课程、播客、快讯都在各自页面，不在这里重复
     body = '''
 <main id="main" class="hm">
-<section class="hm-hero" id="film">
-<video class="hm-video" playsinline preload="none" tabindex="-1" controlslist="nodownload" poster="/film/poster.jpg" src="/film/xinshiye.mp4" aria-label="新视野酒店服务宣传片，1 分 06 秒，有中文字幕"></video>
-<div class="hm-veil"><div class="wrap">
+<section class="hm-hero"><div class="wrap">
 <h1>用 AI 做好酒店生意</h1>
-<p class="hm-sub">我们用 AI 帮酒店拿到更多生意，提供 AI 工具、AI 培训、<span class="nb">陪跑和经营咨询。</span></p>
-<div class="hm-acts">
-<a class="primary-action" href="/claim/" data-join>免费加入</a>
-<a class="hm-play" href="/film/xinshiye.mp4"><i aria-hidden="true"></i><span>看宣传片<small>1 分 06 秒</small></span></a>
+<p class="hm-sub"><span class="nb">没有收益经理，没有销售和营销团队？</span><wbr><span class="nb">我们的 AI 工具来补上。</span></p>
+<div class="hm-btns"><a class="primary-action" href="/claim/" data-join>免费加入</a><a class="outline-action" href="/consult/">咨询合作</a></div>
+</div></section>
+
+<section class="hm-sec"><div class="wrap">
+<h2><span class="nb">1 分钟，看看我们</span><wbr><span class="nb">能帮酒店做什么</span></h2>
+<p class="hm-line"><span class="nb">创始人张露丹介绍：</span><wbr><span class="nb">AI 工具能查什么，</span><wbr><span class="nb">怎么帮团队用起来。</span></p>
+<div class="hm-film" id="film">
+<video class="hm-video" playsinline preload="none" tabindex="-1" controlslist="nodownload" poster="/film/poster.jpg" src="/film/xinshiye.mp4" aria-label="新视野酒店服务宣传片，1 分 06 秒，有中文字幕"></video>
+<a class="hm-play" href="/film/xinshiye.mp4" aria-label="播放视频，1 分 06 秒"><i aria-hidden="true"></i><small>1:06</small></a>
 </div>
-</div></div>
-</section>
-
-<section class="hm-sec"><div class="wrap hm-split">
-<div><h2>我们做什么</h2>
-<p class="hm-intro">很多酒店没有收益经理，没有销售团队，也没有营销团队。我们做的 AI 工具就是来补这些工作的，同时教酒店团队把 AI 用到手上的工作里。</p></div>
-<div class="hm-rows">''' + rows + '''</div>
 </div></section>
 
-<section class="hm-sec tint"><div class="wrap">
-<h2>这些问题，交给 AI 工具来查</h2>
-<p class="hm-intro">已开放的可在会员专区下载，其余会陆续做到官网上，不懂 AI 也能直接用。</p>
-<div class="hm-cols">''' + cols + '''</div>
+<section class="hm-sec hm-tint"><div class="wrap">
+<h2>四项服务</h2>
+<nav class="hm-serv" aria-label="四项服务">''' + serv + '''</nav>
 </div></section>
 
-<section class="hm-sec" id="report-service"><div class="wrap">
-<h2>三种方式，拿到你的经营报告</h2>
-<div class="hm-ways">
-<div><h3>自己使用 AI 技能</h3><p>在会员专区下载已开放的技能包，按培训课程自行安装和运行，免费下载。</p></div>
-<div><h3>委托我们生成经营报告</h3><p>提供必要资料后，由我们运行相应 AI 工具、核对结果，并交付这份经营报告。</p></div>
-<div><h3>专业经营诊断及持续服务</h3><p>根据酒店需要，进一步提供深度经营分析、定期经营监测、改善建议和长期陪跑。</p></div>
-</div>
-<div class="hm-btns"><a class="primary-action" href="/claim/" data-join>申请经营报告服务</a></div>
-<p class="hm-small">具体安排按分析范围、服务深度、复杂程度与服务频率，以沟通确认为准。</p>
-</div></section>
-
-<section class="hm-case">
-<img src="/film/founder.jpg" alt="" loading="lazy">
-<div>
+<section class="hm-sec hm-case"><div class="wrap">
 <h2><span class="nb">一年，从亏损约 180 万元</span><wbr><span class="nb">做到盈利约 200 万元</span></h2>
-<p>这是一家三线城市的四星酒店。我们把多家亏损的酒店做到了盈利，它是其中一家。</p>
-<p>创始人张露丹有 14 年酒店行业经验，服务过 30+ 家酒店。团队成员来自国际酒店集团，也自己经营过酒店和民宿，做过商业运营、定价及渠道管理、销售拓展、市场营销和 AI 应用研发。</p>
-<div class="hm-acts"><a class="hm-link" href="/consult/#case">查看这家酒店的案例</a><a class="hm-link" href="/about/#team">了解团队</a></div>
-</div>
-</section>
-
-<section class="hm-sec"><div class="wrap hm-split">
-<div><h2>AI 培训课程</h2>
-<p class="hm-intro">围绕酒店定价、渠道、点评与获客等真实经营场景设计，学完能对应到具体工作。</p></div>
-<div class="hm-lessons">''' + lessons + '''</div>
-</div>
-<div class="wrap"><ul class="hm-tracks">''' + tracks + '''</ul></div></section>
-
-<section class="hm-sec tint"><div class="wrap hm-two">
-<div><h2>经营洞察</h2><p>酒店经营知识、专业观点与经营案例。《张小姐看酒店生意》精选节目，可在小宇宙与 Apple Podcasts 收听，无需登录会员。</p><a class="hm-link" href="/podcast/">进入经营洞察</a></div>
-<div><h2>行业快讯</h2><p>与酒店经营有关的 AI 动态：获客、分销、定价、点评与经营效率，每条核对原文并附来源。</p><a class="hm-link" href="/news/">进入行业快讯</a></div>
-</div></section>
-
-<section class="hm-end"><div class="wrap">
-<div><h2>想聊聊你的酒店生意？</h2>
-<p>想用 AI 工具、给团队做培训，还是需要陪跑或咨询，都可以先聊聊你的酒店。</p></div>
-<div class="hm-btns"><a class="primary-action" href="/claim/" data-join>免费加入</a><a class="outline-action" href="/consult/">咨询合作</a><a class="outline-action" href="/about/#contact">联系我们</a></div>
+<p class="hm-line"><span class="nb">三线城市的一家四星酒店，</span><wbr><span class="nb">由创始人带队经营。</span></p>
+<div class="hm-btns"><a class="outline-action" href="/consult/#case">查看案例</a></div>
 </div></section>
 </main>''' + HOME_JS
     page('index.html', '新视野酒店服务｜酒店 AI 工具、培训、陪跑与经营咨询',
@@ -697,7 +537,7 @@ def skills_page():
     body = '''
 <main id="main" class="oh-page"><div class="wrap">
 <h1>AI技能</h1>
-<p class="oh-lead">把酒店数据整理成报告的 AI 技能。点开看用途和成果，下载需会员。</p>
+<p class="oh-lead">免费会员可以下载。</p>
 <div class="oh-skills">''' + items + '''</div>
 </div></main>'''
     page('skills/index.html', 'AI技能｜新视野酒店服务',
@@ -708,27 +548,27 @@ def skills_page():
 SHOTS = {
     'skill-01': {
         'items': [
-            ('中文价格对比表', 'competitor-price-table.jpg', '5 家酒店逐日对比，含你的价格位置与中位数差距。'),
-            ('中文价格趋势图', 'competitor-price-trend.jpg', '同一窗口各家最低价走势，看清谁先抬价。'),
-            ('中文价格日历', 'competitor-price-calendar.jpg', '整月逐日价格与相对高低，活动日已标注。'),
+            ('中文价格对比表', 'competitor-price-table.jpg', '逐日对比 5 家酒店'),
+            ('中文价格趋势图', 'competitor-price-trend.jpg', '谁先抬价'),
+            ('中文价格日历', 'competitor-price-calendar.jpg', '整月价格高低，标出活动日'),
         ],
         'sample': ('查看中文示例价格板', '/skills/skill-01/sample/rate-board.html'),
-        'note': '5 家酒店、30 个入住日的虚构样例，仅演示价格板结构。',
+        'note': '酒店和价格均为虚构。',
     },
     'skill-02': {
         'items': [
-            ('中文报告首页', 'review-report.jpg', '一句话结论加四个关键数字。'),
-            ('中文平台评分与分项', 'review-rating-chart.jpg', '多平台评分加权合并与分项。'),
-            ('中文经营改善建议', 'review-actions.jpg', '按依据点评数排序的优先动作。'),
+            ('中文报告首页', 'review-report.jpg', '结论和四个关键数字'),
+            ('中文平台评分与分项', 'review-rating-chart.jpg', '各平台评分和分项'),
+            ('中文经营改善建议', 'review-actions.jpg', '先做哪几件事'),
         ],
         'sample': ('查看中文示例报告', '/skills/skill-02/sample/report.html'),
-        'note': '160 条点评、2 个平台的虚构样例，仅演示报告结构。',
+        'note': '酒店和点评均为虚构。',
     },
     'skill-06': {
-        'heading': '示例输出（英文，虚构数据）',
-        'lead': '技能包内附的离线示例，仅展示 Excel 和 Word 的样子。',
-        'items': [('示例预览', 'sales-prospecting-sample.png', '左边是 Excel 概览，右边是拜访指南。')],
-        'note': '虚构的酒店和公司，不是真实调查结果。',
+        'heading': '示例（英文）',
+        'lead': '',
+        'items': [('示例预览', 'sales-prospecting-sample.png', '左：Excel 名单，右：拜访指南')],
+        'note': '酒店和公司均为虚构。',
     },
 }
 
@@ -758,8 +598,8 @@ def shots_block(sh, figs):
         return ''
     sample = sh.get('sample')
     link = '<a href="%s" target="_blank" rel="noopener">%s →</a>\n' % (sample[1], art(sample[0])) if sample else ''
-    return ('<h2 class="oh-shots-h">%s</h2>\n<p class="oh-shots-lead">%s</p>\n<div class="oh-shots">%s</div>\n<p class="oh-sample">%s<span>%s</span></p>\n\n'
-            % (art(sh.get('heading', '中文成果展示')), art(sh.get('lead', '以下为技能包内附示例的真实输出，翻译成中文展示，数字未改动。')), figs, link, art(sh['note'])))
+    return ('<h2 class="oh-shots-h">%s</h2>\n%s<div class="oh-shots">%s</div>\n<p class="oh-sample">%s<span>%s</span></p>\n\n'
+            % (art(sh.get('heading', '报告示例')), ('<p class="oh-shots-lead">%s</p>' % art(sh['lead'])) if sh.get('lead') else '', figs, link, art(sh['note'])))
 
 
 def skill_pages():
@@ -770,7 +610,7 @@ def skill_pages():
         figs = ''.join(
             '<figure class="oh-shot"><a class="oh-zoom" href="/assets/img/skills/%s" target="_blank" rel="noopener" aria-label="查看大图：%s">'
             '<img src="/assets/img/skills/%s" alt="%s" loading="lazy"></a>'
-            '<figcaption><b>%s</b><span>%s</span><i class="oh-zoom-tip">点击图片可放大查看</i></figcaption></figure>'
+            '<figcaption><b>%s</b><span>%s</span><i class="oh-zoom-tip">点击放大</i></figcaption></figure>'
             % (f, art(t), f, art(t), art(t), art(cap)) for t, f, cap in sh['items'])
         free_btn = ''
         if d.get('free_survey'):
@@ -779,7 +619,7 @@ def skill_pages():
 <main id="main" class="oh-page"><div class="wrap">
 <p class="oh-back"><a href="/skills/">← 返回 AI技能</a></p>
 <h1>''' + art(name) + '''</h1>
-<ul class="oh-skill-kw">''' + ''.join('<li>%s</li>' % art(k) for k in d['kw']) + '''</ul>
+<p class="oh-lead">''' + art(short) + '''</p>
 <div class="oh-dl-bar oh-dl-bar-top">
 <button class="oh-dl oh-dl-primary" type="button" data-download="''' + sid + '''">下载技能</button>
 ''' + ('<a class="oh-dl oh-dl-secondary" href="%s" target="_blank" rel="noopener">查看示例报告</a>' % sample[1] if sample else '') + '''
@@ -787,31 +627,25 @@ def skill_pages():
 <span class="oh-dl-note" id="dlNote" hidden></span>
 </div>
 
-<h2 class="oh-shots-h">这个工具解决什么问题</h2>
+<h2 class="oh-shots-h">解决什么问题</h2>
 <div class="oh-scene"><ul class="oh-ul">''' + ''.join('<li>%s</li>' % art(x) for x in d['problem']) + '''</ul></div>
 
-<h2 class="oh-shots-h">适合谁</h2>
-<div class="oh-scene"><ul class="oh-ul">''' + ''.join('<li>%s</li>' % art(x) for x in d['audience']) + '''</ul></div>
+''' + shots_block(sh, figs) + '''<h2 class="oh-shots-h">你会拿到</h2>
+<div class="oh-scene"><ul class="oh-ul">''' + ''.join('<li>%s</li>' % art(x) for x in d['output']) + '''</ul></div>
 
-''' + shots_block(sh, figs) + '''<h2 class="oh-shots-h">所需资料、产出与使用条件</h2>
-<div class="oh-scene">
-<p class="oh-scene-lead">需要你提供：</p>
-<ul class="oh-ul">''' + ''.join('<li>%s</li>' % art(x) for x in d['input']) + '''</ul>
-<p class="oh-scene-lead">可以获得：</p>
-<ul class="oh-ul">''' + ''.join('<li>%s</li>' % art(x) for x in d['output']) + '''</ul>
-<p class="oh-scene-lead">自己使用的软件及设备条件：</p>
-<ul class="oh-ul">''' + ''.join('<li>%s</li>' % art(x) for x in d['device']) + '''</ul>
-<p class="oh-note">使用说明：''' + art(d['example']) + ''' ''' + art(d['note']) + ''' 下载后按 AI培训 里的《AI 技能安装》装到你的电脑上即可运行。</p>
+<h2 class="oh-shots-h">要准备什么</h2>
+<div class="oh-scene"><ul class="oh-ul">''' + ''.join('<li>%s</li>' % art(x) for x in d['input']) + '''</ul>
+<p class="oh-note">''' + art(d['note']) + ''' 安装方法看<a href="/training/lesson-02/">《AI 技能安装》</a>。</p>
 </div>
 
 ''' + ('' if d.get('no_report') else '''<div class="oh-report-box">
-<h2 class="oh-shots-h">不会自行安装运行？</h2>
-<p>可以申请 AI 经营报告服务：你提供必要资料，由我们运行相应 AI 工具、核对结果并交付经营报告。</p>
+<h2 class="oh-shots-h">不想自己动手？</h2>
+<p>你提供资料，我们核对结果并交付报告。</p>
 <div class="oh-dl-bar">
 <button class="oh-dl oh-dl-primary" type="button" data-join>申请报告服务</button>
 ''' + free_btn + '''
 </div>
-<p class="oh-note">''' + ('免费价格调查的范围（竞品数量、调查周期）由我们与你沟通后确认；本次不承诺无限次免费调查、不限数量竞争酒店或长期免费监测。' if d.get('free_survey') else '涉及 OTA 后台及经营数据的服务，均使用经你授权的资料；无需也不应通过公开表单提交后台密码。') + '''</p>
+<p class="oh-note">''' + ('免费调查的酒店数量和天数，沟通后确认。' if d.get('free_survey') else '只使用你授权的资料，请不要提交后台密码。') + '''</p>
 </div>
 ''') + '''</div></main>
 ''' + SKILL_JS % {'gw': repr(GW), 'id': repr(sid)}
@@ -836,7 +670,7 @@ def training_page():
     body = '''
 <main id="main" class="oh-page"><div class="wrap">
 <h1>AI培训课程</h1>
-<p class="oh-lead">围绕酒店定价、渠道、点评与获客等真实经营场景设计课程，学完能对应到具体工作。</p>
+<p class="oh-lead">用酒店的真实问题来练。</p>
 <div class="oh-svc oh-track-grid">''' + track_cards + '''</div>
 <div class="oh-course-list">''' + rows + '''
 </div>
@@ -882,7 +716,7 @@ def lesson_page():
 <div class="oh-player">
 <video id="vid" controls playsinline preload="metadata" poster="''' + c['cover'] + '''" controlslist="nodownload" src="''' + (c.get('src') or GW + '/stream?id=' + c['id']) + '''"></video>
 </div>
-<p class="oh-memberbar">本课免费公开：无需注册或登录即可完整播放、暂停与拖动进度。</p>
+<p class="oh-memberbar">免费公开，无需登录。</p>
 <div class="oh-report-box">
 <p>想下载 AI 技能？</p>
 <div class="oh-dl-bar">
