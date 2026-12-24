@@ -26,6 +26,14 @@ def english_texts():
 
 
 def main(models):
+    secret = os.environ.get('OPENROUTER_API_KEY', '')
+    print('stored key: %d characters, begins like an OpenRouter key: %s, has spaces or line breaks inside: %s' % (
+        len(secret.strip()), secret.strip().startswith('sk-or-'), len(secret.strip().split()) > 1), flush=True)
+    request = urllib.request.Request('https://openrouter.ai/api/v1/key', headers={
+        'Authorization': 'Bearer ' + os.environ['OPENROUTER_API_KEY'].strip()})
+    with urllib.request.urlopen(request, timeout=30) as r:
+        info = json.load(r)['data']
+    print('key: spending limit %s, free tier %s' % (info.get('limit'), info.get('is_free_tier')), flush=True)
     robots_gate.install()
     cases = json.loads((HERE / 'news_judge_cases.json').read_text(encoding='utf-8'))
     feed = english_texts()
@@ -48,11 +56,6 @@ def main(models):
         else:
             ready.append((case, title, text))
     print('articles read: %d, not readable: %d' % (len(ready), len(missing)), flush=True)
-    request = urllib.request.Request('https://openrouter.ai/api/v1/key', headers={
-        'Authorization': 'Bearer ' + os.environ['OPENROUTER_API_KEY'].strip()})
-    with urllib.request.urlopen(request, timeout=30) as r:
-        info = json.load(r)['data']
-    print('key: spending limit %s, free tier %s' % (info.get('limit'), info.get('is_free_tier')), flush=True)
     for model in models:
         lines, right, let_in, lost, broken = [], 0, 0, 0, 0
         for case, title, text in ready:
