@@ -331,7 +331,7 @@ _HEADLINE_GROUPS = [
 
 
 def _headline_list():
-    """Auto-collected headlines (content/en_ai_news.json: a 90-day archive refreshed daily by a GitHub Action).
+    """Auto-collected headlines (content/en_ai_news.json: a 90-day archive refreshed every third day by a GitHub Action).
     Newest day first; within a day, sales / distribution / revenue items come first. Only https links to the listed publishers are rendered.
     Each item carries a topic tag taken from keywords in its headline. Headline, outlet and link only."""
     import json, re, sys, html as _h
@@ -377,7 +377,7 @@ def _headline_list():
     if not head:
         return ''
     more = ('<details style="margin-top:14px"><summary style="cursor:pointer;color:#7A5514;font-weight:600">Earlier headlines</summary>%s</details>' % tail) if tail else ''
-    return (head + more + '<p class="ohx-note" style="margin-top:14px">Most headlines are collected each day from the public news feed of Hotel Technology News; any from other publishers are picked by hand. Each headline links to the publisher&#39;s own site. '
+    return (head + more + '<p class="ohx-note" style="margin-top:14px">Most headlines are collected every three days from the public news feed of Hotel Technology News; any from other publishers are picked by hand. Each headline links to the publisher&#39;s own site. '
             'We do not copy their text and have not checked their claims. Topic tags come from keywords in the headline. Updated %s.</p>'
             % _day(data.get('updated', '2026-01-01')))
 
