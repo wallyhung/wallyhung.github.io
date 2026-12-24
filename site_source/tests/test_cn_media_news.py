@@ -48,7 +48,7 @@ for title, reason in (('某酒店任命AI业务副总裁', '人事任命'), ('�
                       ('华住旗下酒店全面上线会员手机号码保护功能', '企业产品发布'), ('酒店行业AI峰会在上海举行', '活动获奖')):
     ok(m.level(title) == 0 and m.refused(title) == reason, 'refused (%s): %s -> %r' % (reason, title, m.refused(title)))
 for title in ('DeepSeek驱动旅游业升级,带来四大机遇和挑战', '全景旅游推出金兰湾寒假春节新品', '春秋航空新开往返万象航线',
-              '“同程好住”打造场景化住宿体系,优化特色住宿供给', '美团机票AI助手帮用户抢票', '某地发布乡村旅游案例', '泉州木棉花凯悦尚选酒店揭牌', '某景区酒店的冬日盛大启幕'):
+              '“同程好住”打造场景化住宿体系,优化特色住宿供给', '美团机票AI助手帮用户抢票', '某地发布乡村旅游案例', '泉州木棉花凯悦尚选酒店揭牌', '某景区酒店的冬日盛大启幕', '入境游为什么这么火？政策降门槛、文化留人心'):
     ok(m.level(title) == 0, 'not wanted: ' + title)
 for title, rank in (('邢小天：酒店的人工智能应用——选对场景更重要', 1), ('通用服务机器人进场，酒旅智能化迎来“新变量”', 1),
                     ('黄磊：早餐单房成本从26元降到21元，酒店这样做', 2), ('老酒店翻新后怎么定价', 2), ('星程酒店经营的三个问题', 2),
@@ -63,6 +63,8 @@ for title, rank in (('邢小天：酒店的人工智能应用——选对场景�
 ok(not m.acceptable('栗书河：别再拿数字文旅忽悠旅游专业了', 'meadin-zl'), 'column not about hotels')
 ok(not m.acceptable('北京璞瑄酒店——皇城大隐', 'meadin-zl'), 'a hotel puff piece is not a column')
 ok(not m.acceptable('入境游升温，某卫浴夯实酒店接待硬实力', 'meadin-gyl'), 'supplier channel keeps AI only')
+ok(m.acceptable('越来越“智能”的酒店，为什么把客人越推越远？', 'meadin-gyl'), 'smart-hotel pieces count with the AI ones')
+ok(m.acceptable('告别“空间红利”：2026，酒店业的“情绪资产”革命', 'meadin-zl'), 'an industry column without a name in front')
 ok(m.acceptable('2026年11月中国酒店业发展报告', 'meadin-report') and not m.acceptable('2026年江苏省文旅景区发展报告', 'meadin-report'), 'hotel reports only')
 
 # The article itself: advertising is refused whatever the headline says.

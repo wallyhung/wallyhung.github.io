@@ -100,8 +100,8 @@ SUBSIDIARY = re.compile(r'旗下.{2,30}(上半年|半年|前三季度|季度)')
 # money do not decide it: the article is read (news_judge). Events in VAGUE's absence still decide.
 HOWTO = re.compile(r'如何|怎么|怎样|为什么|为何')
 VAGUE = re.compile(r'打造|助力|助推|赋能|绽放|标杆|诠释|匠心|重磅|版图|传奇|携手|营收|财务|估值|上市|挂牌|收购|并购|融资')
-# travel demand told without the word hotel
-DEMAND = re.compile(r'预订量|预订热度|订单量|入境游|出游|旅游市场')
+# booking demand told without the word hotel
+DEMAND = re.compile(r'预订量|预订热度|订单量')
 
 # 2. About running a hotel.
 BRANDS = '华住|锦江|首旅|如家|汉庭|亚朵|东呈|尚美|君亭|开元|万豪|希尔顿|洲际|雅高|凯悦|香格里拉|温德姆|OYO'
@@ -149,12 +149,13 @@ def acceptable(title, source=None):
     if not 8 <= len(title) <= 70 or re.search(r'[<>]|[\x00-\x1f]|https?://', title):
         return False
     found = level(title)
-    if spec.get('column') and not re.match(r'[\u4e00-\u9fff]{2,4}[：:]', title):
+    # a column: signed by name, or plainly about the trade; a single hotel's portrait is neither
+    if spec.get('column') and not (re.match(r'[\u4e00-\u9fff]{2,4}[：:]', title) or found in (1, 2) or '酒店业' in title):
         return False
     if spec.get('report') and not re.search('酒店|住宿|民宿', title):
         return False
     if spec.get('ai_only'):
-        return found == 1
+        return found == 1 or found > 0 and '智能' in title
     return found > 0
 
 
