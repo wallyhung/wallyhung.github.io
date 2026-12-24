@@ -9,6 +9,8 @@ on:
     types: [completed]
     branches: [main]
   workflow_dispatch:
+  push:
+    branches: [feat/free-model-check]  # TRIAL ONLY, removed before merging
 
 permissions:
   contents: read
