@@ -1,7 +1,7 @@
 name: English hotel-AI headlines
 
-# Refreshes the headline list on /en/news/ every third day (Beijing calendar, the same days the Chinese
-# job reads English sources). No AI model and no paid service:
+# Refreshes the headline list on /en/news/ on the 1st, 4th, 7th … of the Beijing month, the same days
+# the Chinese news is collected. No AI model and no paid service:
 # a small script reads public news RSS feeds and the English news page is rebuilt from it.
 # It changes only site_source/content/en_ai_news.json and en/news/index.html.
 
@@ -38,14 +38,14 @@ jobs:
       - name: Scheduled runs work every third day
         id: turn
         run: |
-          echo "day=$(python3 -c 'from datetime import datetime, timedelta, timezone as z; print(datetime.now(z(timedelta(hours=8))).toordinal() % 3)')" >> "$GITHUB_OUTPUT"
+          echo "day=$(python3 -c 'from datetime import datetime, timedelta, timezone as z; print(datetime.now(z(timedelta(hours=8))).day % 3)')" >> "$GITHUB_OUTPUT"
 
       - name: Collect headlines
-        if: github.event_name != 'schedule' || steps.turn.outputs.day == '0'
+        if: github.event_name != 'schedule' || steps.turn.outputs.day == '1'
         run: python3 site_source/tools_content/en_ai_news_fetch.py
 
       - name: Rebuild the English news page only
-        if: github.event_name != 'schedule' || steps.turn.outputs.day == '0'
+        if: github.event_name != 'schedule' || steps.turn.outputs.day == '1'
         run: |
           set -euo pipefail
           OH_BUILD_OUT="$RUNNER_TEMP/site-out" python3 site_source/build_site.py > "$RUNNER_TEMP/build.log"
@@ -54,7 +54,7 @@ jobs:
           cp "$RUNNER_TEMP/site-out/en/news/index.html" en/news/index.html
 
       - name: Commit and request Pages build
-        if: github.event_name != 'schedule' || steps.turn.outputs.day == '0'
+        if: github.event_name != 'schedule' || steps.turn.outputs.day == '1'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

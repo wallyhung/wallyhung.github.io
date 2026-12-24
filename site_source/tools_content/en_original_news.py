@@ -104,7 +104,7 @@ FIGURE = re.compile(r"\d[\d,.]*\s*(?:%|percent\b|per cent\b|million\b|billion\b)
 def due(now):
     if os.environ.get('OH_FORCE_ENGLISH') == '1':  # test runs only
         return True
-    return now.astimezone(cn.BEIJING).date().toordinal() % EVERY_DAYS == 0
+    return now.astimezone(cn.BEIJING).day % EVERY_DAYS == 1  # the 1st, 4th, 7th … 31st
 
 
 def refused(source, title, categories=(), text='', full=True):
