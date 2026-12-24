@@ -54,6 +54,8 @@ REFUSED = re.compile(
     r"|acqui\w+|buys|bought|takes? over|takeover|snaps up|merger|merges|ipo|stake|awards?|wins?|winner|finalist|partners?|partners?hips?|join(?:s|ing)? forces|teams? up|collaborat\w+"
     r"|launch\w*|unveil\w*|announc\w+|introduc\w+|debuts?|selects?|chooses|deploys|implements|completes|opens?|opening|sponsored|webinar"
     r"|register|free trial|christmas)\b", re.I)
+# Hotel Technology News marks bought-in pieces this way; the ones seen carry links to vendors' product pages.
+GUEST_POST = re.compile(r'\bHTN guest contributor\b')
 # A headline asking how or why is advice to read, not an announcement: its words alone settle nothing.
 HOWTO = re.compile(r'(How|Why|What|When|Should|Is|Are|Can)\b', re.I)
 HOTEL = re.compile(r'hotel|hospitality|lodging|resort|guest|RevPAR|\bOTAs?\b|booking', re.I)
@@ -120,7 +122,7 @@ def refused(source, title, categories=(), text='', full=True):
         return 'personnel, deal, award, launch or promotion'
     if not HOTEL.search(title + ' ' + text[:600]):
         return 'not about hotels'
-    if SELLS.search(text) or SUPPLIER_AUTHOR.search(text) or vendor_written(text):
+    if SELLS.search(text) or SUPPLIER_AUTHOR.search(text) or vendor_written(text) or GUEST_POST.search(text[:900]):
         return 'supplier article or sales pitch'
     praise = len(PRAISE.findall(text))
     if PRAISE_TITLE.search(title) or praise >= PRAISE_MIN and praise * 1000 >= PRAISE_PER_THOUSAND * len(text):

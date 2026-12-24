@@ -108,6 +108,8 @@ check('read and passed: marked', data['items'][0].get('checked') == 'm')
 check('launch refused without asking the model', [t for t, _ in down] == ['Acme Launches Hotel Tool'] and model.asked == 1)
 check('cannot be read: kept off the page, tried again',
       [t for t, _ in left] == ['How to Choose a Hotel Partner'] and not data['items'][1].get('checked'))
+check('bought-in guest post refused by the rules',
+      rv.en.refused('htn', 'How Hotels Can Prevent Attacks', ('Viewpoints',), 'By A B, HTN guest contributor - 1.1.2026 ' + TEXT))
 row = {'source_url': read['url'], 'status': 'published'}
 data = {'items': [item('How Hotels Can Plan Rates', read['url'])]}
 rv.review(data, [row], feed, Says(False), no_page)
