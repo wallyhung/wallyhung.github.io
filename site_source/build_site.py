@@ -364,7 +364,7 @@ CAT_COLORS = {'酒店 AI': 'a', '营销获客': 'b', '酒店分销': 'c', '智�
 
 def news_page():
     items = ''
-    for i, d, t, desc, rel, u, s, cat, theme in sorted((n for n in NEWS if n[0] in CN_NEWS_IDS), key=lambda x: x[1], reverse=True):
+    for rank, (i, d, t, desc, rel, u, s, cat, theme) in enumerate(news_order()):
         # 摘要取人工提炼的完整短句，不再从原文截断
         intro = NEWS_SUMMARY.get(i, desc.split('。')[0] + '。')
         src = s.split('（')[0].strip()
@@ -386,8 +386,10 @@ def news_page():
 <h2 class="oh-nrow-t">%s</h2>
 %s<p class="oh-nrow-meta">%s%s</p>
 </div>
-<img class="oh-nrow-img" src="/assets/img/news/photos/%s.webp" alt="" loading="lazy">
-</a>''' % (art(theme), i, d[5:], d[:4], art(label), art(t), summary, art(src), note, NEWS_PHOTO[i])
+%s</a>''' % (art(theme), i, d[5:], d[:4], art(label), art(t), summary, art(src), note,
+       # older entries than there are pictures go without one rather than repeat one
+       '<img class="oh-nrow-img" src="/assets/img/news/photos/%s.webp" alt="" loading="lazy">\n' % NEWS_PHOTO[i]
+       if rank < len(PHOTO_ALT) else '')
     cats, total = theme_nav(CN_LISTED, 'news', NEWS_THEMES, art, 'newsCats')
     body = '''
 <main id="main" class="oh-page"><div class="wrap">
@@ -415,25 +417,65 @@ PHOTO_ALT = {
     'hamburg': '傍晚的运河街区', 'sunrise': '清晨湖面小船',
     'map': '地图、护照与相机', 'trip': '带着行李看地图的旅客', 
     'backpack': '背包徒步的旅客', 'summit': '坐在山顶远眺',
+    'atrium': '亮灯的酒店中庭',
+    'lounge': '酒店大堂休息区',
+    'tiers': '层层回廊的酒店中庭',
+    'hotelsign': '老建筑上的酒店招牌',
+    'lobby': '带壁炉的酒店大堂',
+    'dining': '挂吊灯的酒店餐厅',
+    'suite': '暖光客房',
+    'curved': '带大窗的客房',
+    'kingroom': '大床客房',
+    'twin': '明亮的双床房',
+    'palms': '黄昏的棕榈与泳池',
+    'dusk': '傍晚亮灯的度假酒店泳池',
+    'island': '海岛沙滩',
+    'villa': '海边房子的泳池',
+    'settable': '摆好餐具的长桌',
+    'terrace': '海边露台的餐桌',
+    'kitchen': '餐厅后厨',
+    'plating': '厨师摆盘',
+    'cafe': '咖啡馆吧台',
+    'report': '平板和打印出来的报表',
+    'dashboard': '平板上的数据看板',
+    'laptop': '电脑上的经营数据',
+    'desk': '办公桌上的电脑和咖啡',
+    'boardroom': '明亮的会议室',
+    'skyline': '新加坡夜景',
+    'tokyo': '黄昏的东京',
+    'dubai': '夜晚的迪拜',
+    'luggage': '一排行李箱',
+    'waiting': '机场座椅旁的行李',
+    'platform': '站台上的旅客',
+    'bell': '按响前台铃',
+    'towels': '叠好的毛巾',
 }
 THEME_PHOTOS = {
-    'AI与酒店技术': ['door', 'sign', 'map', 'trip'],
-    '定价与收益管理': ['hamburg', 'sign', 'door'],
-    'OTA与渠道分销': ['map', 'trip', 'backpack'],
-    '销售与营销': ['summit', 'sunrise', 'balcony'],
-    '市场需求与经营数据': ['hamburg', 'sunrise', 'backpack', 'summit'],
-    '酒店品牌与供给': ['sign', 'pool', 'balcony'],
-    '成本与经营效率': ['breakfast', 'door', 'pool', 'sign'],
+    'AI与酒店技术': ['door', 'laptop', 'desk', 'dashboard', 'sign', 'bell', 'atrium', 'lounge'],
+    '定价与收益管理': ['report', 'dashboard', 'laptop', 'skyline', 'kingroom', 'twin', 'hamburg', 'sign'],
+    'OTA与渠道分销': ['map', 'trip', 'backpack', 'luggage', 'waiting', 'platform', 'desk'],
+    '销售与营销': ['summit', 'sunrise', 'balcony', 'island', 'palms', 'terrace', 'cafe', 'dining'],
+    '市场需求与经营数据': ['skyline', 'tokyo', 'dubai', 'luggage', 'waiting', 'platform', 'report', 'hamburg'],
+    '酒店品牌与供给': ['hotelsign', 'lobby', 'atrium', 'tiers', 'pool', 'dusk', 'villa', 'suite'],
+    '成本与经营效率': ['towels', 'kitchen', 'plating', 'settable', 'breakfast', 'curved', 'boardroom', 'door'],
 }
+
+
+def news_order():
+    """The Chinese list, newest first: the order it is shown in."""
+    return sorted((n for n in NEWS if n[0] in CN_NEWS_IDS), key=lambda x: x[1], reverse=True)
 
 
 def assign_photos():
+    # Oldest first, so a new article does not change the pictures of the ones before it. A picture is not
+    # taken again until all the others have been, so no two of the newest len(PHOTO_ALT) entries share one.
+    listed = list(reversed(news_order()))
+    rest = [n for n in NEWS if n[0] not in CN_NEWS_IDS]
     used, out = {}, {}
-    for n, row in enumerate(NEWS):
-        pool = THEME_PHOTOS.get(row[8], ['sunrise', 'hamburg', 'pool', 'balcony', 'sign', 'summit'])
-        pick = min(pool, key=lambda k: used.get(k, -99))
-        if n - used.get(pick, -99) < 8:
-            pick = min(PHOTO_ALT, key=lambda k: used.get(k, -99))
+    for n, row in enumerate(listed + rest):
+        free = [k for k in PHOTO_ALT if n - used.get(k, -len(PHOTO_ALT)) >= len(PHOTO_ALT)]
+        themed = [k for k in THEME_PHOTOS.get(row[8], []) if k in free]
+        pick = min(themed or free or PHOTO_ALT, key=lambda k: used.get(k, -len(PHOTO_ALT)))
         used[pick], out[row[0]] = n, pick
     return out
 
