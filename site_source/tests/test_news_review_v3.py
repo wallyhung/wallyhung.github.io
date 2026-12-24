@@ -91,6 +91,12 @@ for n, (one, two) in enumerate(pairs_en):
     rows, _ = e.merge([], batch, now)
     ok(len(rows) == 2 and e.merge(rows, batch, now) == (rows, 'unchanged'), 'merge keeps both, adds nothing again: ' + one)
 
+# a deal reported with 'buys', and the publisher's daily round-up, are not listed
+ok(e.refused('hnet', 'IHG Buys Homestay Platform Plum Guide', (), 'hotel ' * 10, full=False), 'a purchase is a deal')
+ok(not e.refused('hnet', 'Guests Often Arrive Already Upset', (), 'hotel ' * 10, full=False), 'an ordinary headline passes')
+ok(e.DIGEST.search(b'<title>HN Brief: Three stories - Hospitality Net</title>'), 'round-up page recognised')
+ok(not e.DIGEST.search(b'<title>Guests Often Arrive Already Upset - Hospitality Net</title>'), 'article page is not a round-up')
+
 # ---- R03: a list that answers while its articles do not is not "nothing new"
 listing = b'<?xml version="1.0"?><rss><channel>' + b''.join(
     ('<item><title>%s</title><link>https://www.pinchain.com/article/%d</link><pubDate>Wed, 23 Dec 2026 02:00:00 GMT</pubDate></item>'

@@ -51,12 +51,14 @@ SOURCES = {
 
 REFUSED = re.compile(
     r"\b(appoint\w*|names?|named|hires?|hiring|promot(?:es|ed|ion|ions)|joins?|rais(?:es|ed)|funding|series [a-e]|invest(?:s|ed|ment|or|ors)?"
-    r"|acqui\w+|merger|merges|ipo|stake|awards?|wins?|winner|finalist|partners?|partners?hips?|join(?:s|ing)? forces|teams? up|collaborat\w+"
+    r"|acqui\w+|buys|bought|takes? over|takeover|snaps up|merger|merges|ipo|stake|awards?|wins?|winner|finalist|partners?|partners?hips?|join(?:s|ing)? forces|teams? up|collaborat\w+"
     r"|launch\w*|unveil\w*|announc\w+|introduc\w+|debuts?|selects?|chooses|deploys|implements|completes|opens?|opening|sponsored|webinar"
     r"|register|free trial|christmas)\b", re.I)
 HOTEL = re.compile(r'hotel|hospitality|lodging|resort|guest|RevPAR|\bOTAs?\b|booking', re.I)
 SELLS = re.compile(r'book a demo|request a demo|schedule a demo|contact us (?:at|today)|for more information,? (?:visit|contact)'
                    r'|sign up for (?:a )?(?:demo|trial)|\bour (?:platform|solution|product|software|customers|clients)\b', re.I)
+# The publisher's own daily round-up: several stories in one, appointments and openings among them.
+DIGEST = re.compile(rb'<title>\s*HN Brief\b', re.I)
 SUPPLIER_AUTHOR = re.compile(r'\bSupplier\b.{0,900}?Visit Website', re.S)
 THEMES = (  # first match wins
     ('AI与酒店技术', r'\b(AI|A\.I\.|artificial intelligence|agentic|agents?|ChatGPT|robot\w*|automation)\b'),
@@ -230,8 +232,11 @@ def live_one(source, known, now, web, rejected, problems=None, tally=None):
                 break
             reads += 1
             try:
-                body = article_text(web(url))
-                if len(body) < 400:
+                page = web(url)
+                body = article_text(page)
+                if DIGEST.search(page):
+                    why = 'daily round-up of several stories'
+                elif len(body) < 400:
                     why = 'article text not found'
                     problems.append(why)
                 else:
