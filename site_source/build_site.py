@@ -325,47 +325,8 @@ PAIN = ['品牌有标准也有系统，为什么自己投资的酒店利润还�
         '每天做报表、回点评、跟销售进度，怎样少花时间又把工作做好？',
         '课本里的酒店经营知识，到了真实酒店到底怎么用？']
 
-# 九类酒店 AI 经营产品（首页展示用，可扩展；不在页面文案写死产品总数）
-# 每条：(内部key, 产品名, 解决的经营问题, 能力说明, status, 详情链接)
-# status: open=会员可下载（挂既有详情页）；soon=暂未开放；rd=研发方向，不开放下载或在线使用
-PRODUCT_GROUPS = [
-    ('销售与精准获客', [
-        ('geo', '酒店AI推荐诊断（GEO）',
-         '为什么客人问 AI 订酒店时，没有推荐我的酒店？',
-         '检测酒店在消费者 AI 推荐中的表现，识别竞争酒店、信息差距与改善机会。', 'rd', None),
-        ('sales', '酒店销售获客',
-         '酒店周边还有哪些潜在客户可以开发？',
-         '挖掘周边公司客户，为销售拓展提供线索。现开放国际版，适用于中国内地以外的酒店。', 'open', '/skills/skill-06/'),
-        ('corporate', '公司客户分析',
-         '哪些大客户的生意正在减少？销售应该优先拜访谁？',
-         '分析公司客户集中度、客户分群及流失风险，识别需要重点维护的客户。', 'soon', None),
-    ]),
-    ('定价与商业经营', [
-        ('biz', '酒店生意诊断',
-         '为什么收入没有达到预期？未来有哪些风险及增长机会？',
-         '结合酒店经营报表识别收入变化原因、未来经营风险与增长机会。', 'soon', None),
-        ('competitor', '竞对价格调查',
-         '我的房价在竞争酒店中处于什么位置？',
-         '调查竞争酒店价格，分析价格竞争位置与价格变化趋势。', 'open', '/skills/skill-01/'),
-    ]),
-    ('客户体验与市场营销', [
-        ('review', '酒店点评分析',
-         '客人最满意什么？哪些问题需要优先改善？',
-         '综合多平台客户点评，识别客户需求、重复投诉与经营改善重点。', 'open', '/skills/skill-02/'),
-        ('content', '酒店内容诊断',
-         '酒店介绍和房型描述有哪些改善机会？',
-         '检查并优化酒店简介、房型描述、设施信息与产品卖点。', 'soon', None),
-        ('social', '酒店社媒内容生成',
-         '如何制作符合酒店特色的营销内容？',
-         '根据真实酒店资料生成小红书图文及封面素材。', 'open', '/skills/skill-07/'),
-    ]),
-]
-
-PRODUCT_STATUS = {'open': '会员可下载', 'soon': '暂未开放', 'rd': '研发方向'}
-
-
 # ---------------- 首页（公司定位） ----------------
-HOME_CSS = '<link rel="stylesheet" href="/assets/css/home.css">'
+HOME_CSS = '<link rel="stylesheet" href="/assets/css/home.css?v=20261224d">'
 HOME_JS = '''<script>
 (function(){var h=document.getElementById('film'),v=h.querySelector('video'),b=h.querySelector('.hm-play');
 b.addEventListener('click',function(e){e.preventDefault();h.classList.add('on');v.controls=true;v.removeAttribute('tabindex');v.play();v.focus();});
@@ -379,79 +340,38 @@ def home():
     services = [
         ('AI 工具', '找客户、查竞对、看点评', '/skills/'),
         ('AI 培训', '用自己酒店的问题来练', '/training/'),
-        ('陪跑', '和你的团队一起做，按月推进', '/consult/'),
+        ('陪跑', '和你的团队一起做', '/consult/'),
         ('经营咨询', '诊断定价、渠道和收入', '/consult/'),
     ]
-    serv = ''.join('<a href="%s"><h2>%s</h2><p>%s</p></a>' % (href, art(n), art(d)) for n, d, href in services)
+    serv = ''.join('<a href="%s"><h3>%s</h3><p>%s</p></a>' % (href, art(n), art(d)) for n, d, href in services)
 
-    # 两个有报告实样的工具配截图，其余工具列清单；开放状态以既有会员配置为准
-    shots = {'competitor': ('/assets/img/home/price-cn.jpg', '竞对价格调查的示例：整月逐日价格，以及和竞争酒店的差距'),
-             'review': ('/assets/img/home/review-cn.jpg', '酒店点评分析的示例：综合评分、抱怨最多的问题')}
-    shot_html = rest_html = ''
-    for gname, items in PRODUCT_GROUPS:
-        for key, name, question, desc, status, href in items:
-            action = '<a class="hm-link" href="%s">查看详情</a>' % href if status == 'open' and href else ''
-            if key == 'competitor':
-                action += '<button class="hm-link" type="button" data-join>申请免费价格调查</button>'
-            if key in shots:
-                shot_html += ('<article><img src="%s" width="1200" height="686" alt="%s" loading="lazy"><h3>%s</h3><div class="hm-st"><b>%s</b><span>示例报告</span>%s</div></article>'
-                              % (shots[key][0], shots[key][1], art(question), art(name), action))
-            else:
-                rest_html += '<li><b>%s</b>%s</li>' % (art(name), action or '<span>%s</span>' % art(PRODUCT_STATUS[status]))
-
-    lessons = ''.join(
-        '<a href="/training/%(slug)s/"><img src="%(cover)s" alt="" loading="lazy"><h3>%(title)s</h3>'
-        '<p class="hm-dur">%(access)s，%(dur)s</p></a>' % c for c in COURSES)
-
+    # 首页只放：我们做什么、宣传片、四项服务、一个案例。工具清单、课程、播客、快讯都在各自页面，不在这里重复
     body = '''
 <main id="main" class="hm">
 <section class="hm-hero"><div class="wrap">
-<div class="hm-top">
-<div><h1>用 AI 做好酒店生意</h1>
-<p class="hm-sub">没有收益经理，没有销售和营销团队？<br>我们的 AI 工具来补上。</p>
-<div class="hm-btns"><a class="primary-action" href="/claim/" data-join>免费加入</a><a class="outline-action" href="/consult/">咨询合作</a></div></div>
+<h1>用 AI 做好酒店生意</h1>
+<p class="hm-sub"><span class="nb">没有收益经理，没有销售和营销团队？</span><wbr><span class="nb">我们的 AI 工具来补上。</span></p>
+<div class="hm-btns"><a class="primary-action" href="/claim/" data-join>免费加入</a><a class="outline-action" href="/consult/">咨询合作</a></div>
+</div></section>
+
+<section class="hm-sec"><div class="wrap">
+<h2><span class="nb">1 分钟，看看我们</span><wbr><span class="nb">能帮酒店做什么</span></h2>
+<p class="hm-line"><span class="nb">创始人张露丹介绍：</span><wbr><span class="nb">AI 工具能查什么，</span><wbr><span class="nb">怎么帮团队用起来。</span></p>
 <div class="hm-film" id="film">
 <video class="hm-video" playsinline preload="none" tabindex="-1" controlslist="nodownload" poster="/film/poster.jpg" src="/film/xinshiye.mp4" aria-label="新视野酒店服务宣传片，1 分 06 秒，有中文字幕"></video>
 <a class="hm-play" href="/film/xinshiye.mp4" aria-label="播放视频，1 分 06 秒"><i aria-hidden="true"></i><small>1:06</small></a>
 </div>
-</div>
+</div></section>
+
+<section class="hm-sec hm-tint"><div class="wrap">
+<h2>四项服务</h2>
 <nav class="hm-serv" aria-label="四项服务">''' + serv + '''</nav>
 </div></section>
 
-<section class="hm-sec"><div class="wrap">
-<h2>这些问题，交给 AI 工具来查</h2>
-<div class="hm-shots">''' + shot_html + '''</div>
-<ul class="hm-list">''' + rest_html + '''</ul>
-</div></section>
-
-<section class="hm-sec tint hm-report" id="report-service"><div class="wrap">
-<h2><span class="nb">不想自己动手？</span><wbr><span class="nb">经营报告我们帮你做。</span></h2>
-<a class="primary-action" href="/claim/" data-join>申请经营报告服务</a>
-</div></section>
-
 <section class="hm-sec hm-case"><div class="wrap">
-<img src="/film/founder.jpg" alt="" loading="lazy">
-<div>
 <h2><span class="nb">一年，从亏损约 180 万元</span><wbr><span class="nb">做到盈利约 200 万元</span></h2>
-<p>这是三线城市的一家四星酒店。创始人张露丹有 14 年酒店经验，服务过 30+ 家酒店，把多家亏损的酒店做到了盈利。</p>
-<div class="hm-acts"><a class="hm-link" href="/consult/#case">查看这家酒店的案例</a><a class="hm-link" href="/about/#team">了解团队</a></div>
-</div>
-</div></section>
-
-<section class="hm-sec"><div class="wrap hm-split">
-<div><h2>AI 培训课程</h2>
-<a class="hm-link" href="/training/">看全部课程</a></div>
-<div class="hm-lessons">''' + lessons + '''</div>
-</div></section>
-
-<section class="hm-sec tint"><div class="wrap hm-two">
-<div class="hm-pod"><img src="/assets/img/podcast-cover.jpg" alt="《张小姐看酒店生意》播客封面" loading="lazy"><div><h2>经营洞察</h2><p>播客《张小姐看酒店生意》</p><a class="hm-link" href="/podcast/">进入经营洞察</a></div></div>
-<div><h2>行业快讯</h2><p>酒店 AI 动态，每条附来源</p><a class="hm-link" href="/news/">进入行业快讯</a></div>
-</div></section>
-
-<section class="hm-end"><div class="wrap">
-<div><h2>想聊聊你的酒店生意？</h2></div>
-<div class="hm-btns"><a class="primary-action" href="/claim/" data-join>免费加入</a><a class="outline-action" href="/about/#contact">联系我们</a></div>
+<p class="hm-line"><span class="nb">三线城市的一家四星酒店，</span><wbr><span class="nb">由创始人带队经营。</span></p>
+<div class="hm-btns"><a class="outline-action" href="/consult/#case">查看案例</a></div>
 </div></section>
 </main>''' + HOME_JS
     page('index.html', '新视野酒店服务｜酒店 AI 工具、培训、陪跑与经营咨询',
