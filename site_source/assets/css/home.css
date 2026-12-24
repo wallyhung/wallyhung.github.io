@@ -1,8 +1,8 @@
-/* 首页专用：一句话、两个按钮，右边是真实报告样例叠宣传片。按 1215×663 的窗口设计，下面不再加板块 */
+/* 首页专用：一句话、两个按钮，右边只放宣传片（摆法参考 Granola）。按 1215×663 的窗口设计，下面不再加板块 */
 .hm h1,.hm p{margin:0}
 .hm .nb{white-space:nowrap}
 .hm-hero{padding:40px 0;background:#fff}
-.hm-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px}
+.hm-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:48px}
 .hm-say{display:flex;flex-direction:column;justify-content:space-between;gap:28px}
 .hm-hero h1{font-size:clamp(44px,5.4vw,66px);line-height:1.16;margin-top:-.12em!important;font-weight:800;letter-spacing:-.03em;max-width:none;color:var(--ink)}
 .hm-hero h1:lang(en){font-size:clamp(38px,4.5vw,56px);text-wrap:balance}
@@ -10,10 +10,8 @@
 .hm-btns{display:flex;flex-wrap:wrap;gap:12px}
 .hm-btns a{min-height:50px;padding:10px 28px;font-size:16px;align-self:auto;margin:0}
 
-/* 右边两块：上面宣传片，下面工具示例；同宽，和左边文字上下对齐 */
-.hm-stage{position:relative;display:grid;gap:14px}
-.hm-film{position:relative;aspect-ratio:592/262;border-radius:12px;overflow:hidden;background:var(--navy)}
-.hm-film .hm-video{object-position:50% 28%}
+.hm-film{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--navy)}
+.hm-video{object-position:50% 28%}
 .hm-rep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;background:#E4ECF8;border-radius:12px;padding:22px 26px}
 .hm-rep .src{font-size:14px;color:var(--muted)}
 .hm-rep .ttl{margin-top:6px;font-size:21px;line-height:1.45;font-weight:700}
@@ -28,11 +26,8 @@
 .hm-cap small{font-size:14px;font-weight:400;white-space:nowrap}
 .hm-film:hover .hm-play i{transform:scale(1.06)}
 .hm-play:focus-visible i{outline:3px solid var(--blue);outline-offset:3px}
-/* 点开后盖住右边整块，播放时画面不裁切 */
-.hm-film.on{position:absolute;inset:0;aspect-ratio:auto;z-index:2}
 .hm-film.on .hm-play{display:none}
-.hm-film.on .hm-video{object-fit:contain;object-position:50% 50%;background:#000}
-.hm-film.on+.hm-rep{margin-top:var(--film-h,0)}
+.hm-film.on .hm-video{object-fit:contain;background:#000}
 
 @media(min-width:901px){
   .hm-hero{min-height:min(calc(100vh - 77px),780px);box-sizing:border-box;display:flex;align-items:center}
@@ -44,8 +39,4 @@
   .hm-hero h1{font-size:46px}
   .hm-sub{margin-top:14px!important;font-size:17px;line-height:1.7}
   .hm-say{gap:20px}
-  .hm-film{aspect-ratio:16/9}
-  .hm-film.on{position:relative;inset:auto;aspect-ratio:16/9}
-  .hm-film.on+.hm-rep{margin-top:0}
-  .hm-rep{grid-template-columns:minmax(0,1fr);gap:14px;padding:18px}
 }

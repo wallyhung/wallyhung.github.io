@@ -21,6 +21,13 @@ EMAIL = 'ludanzhang54@gmail.com'
 LINKEDIN = 'https://www.linkedin.com/in/ludan-zhang54/'
 SHARE_IMG = '/assets/img/podcast-cover.jpg'
 
+def zh_logo(head):
+    """中文页左上角只写“新视野酒店服务”，英文页保留原样。"""
+    if '<html lang="zh' in head:
+        head = head.replace('<b>新视野</b><span>ORIENTAL HORIZON</span>', '<b>新视野酒店服务</b>')
+    return head
+
+
 HEAD = '''<!DOCTYPE html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">
@@ -197,7 +204,7 @@ def page(path, title, desc, body, cur='', extra_head='', lang='zh', alt_href=Non
         email=t['email'], linkedin=t['linkedin'], copyright=t['copyright'],
         terms=t['terms'], privacy=t['privacy'], privacy_href=t['privacy_href'], wx_copy=t['wx_copy'],
         email_label='Email' if lang == 'en' else t['email'], linkedin_label='LinkedIn' if lang == 'en' else t['linkedin']) + JOIN_MODAL.replace('__CLOSE_ARIA__', t['close_aria']).replace('__TITLE__', t['join_title']).replace('__BENEFITS__', t['benefits']).replace('__WX__', wx)
-    full = head + body + footer
+    full = zh_logo(head) + body + footer
     p = os.path.join(OUT, path)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p, 'w', encoding='utf-8', newline='\n') as f:
@@ -326,10 +333,10 @@ PAIN = ['品牌有标准也有系统，为什么自己投资的酒店利润还�
         '课本里的酒店经营知识，到了真实酒店到底怎么用？']
 
 # ---------------- 首页（公司定位） ----------------
-HOME_CSS = '<link rel="stylesheet" href="/assets/css/home.css?v=20261224h">'
+HOME_CSS = '<link rel="stylesheet" href="/assets/css/home.css?v=20261224i">'
 HOME_JS = '''<script>
 (function(){var h=document.getElementById('film'),v=h.querySelector('video'),b=h.querySelector('.hm-play');
-b.addEventListener('click',function(e){e.preventDefault();h.parentNode.style.setProperty('--film-h',(h.offsetHeight+14)+'px');h.classList.add('on');v.controls=true;v.removeAttribute('tabindex');v.play();v.focus();});
+b.addEventListener('click',function(e){e.preventDefault();h.classList.add('on');v.controls=true;v.removeAttribute('tabindex');v.play();v.focus();});
 v.addEventListener('ended',function(){if(document.fullscreenElement&&document.exitFullscreen){document.exitFullscreen();}h.classList.remove('on');v.controls=false;v.setAttribute('tabindex','-1');v.load();});
 })();
 </script>'''
@@ -343,7 +350,7 @@ def home():
 <div class="hm-grid">
 <div class="hm-say">
 <div><h1>用 AI 做好<br>酒店生意</h1>
-<p class="hm-sub"><span class="nb">没有收益经理，没有销售和营销团队？</span><br>我们的 AI 工具来补上。</p></div>
+<p class="hm-sub">AI 工具、培训、经营咨询</p></div>
 <div class="hm-btns"><a class="primary-action" href="/claim/" data-join>免费加入</a><a class="outline-action" href="/consult/">咨询合作</a></div>
 </div>
 <div class="hm-stage">
@@ -351,7 +358,6 @@ def home():
 <video class="hm-video" playsinline preload="none" tabindex="-1" controlslist="nodownload" poster="/film/founder.jpg" src="/film/xinshiye.mp4" aria-label="新视野酒店服务宣传片，1 分 06 秒，有中文字幕"></video>
 <a class="hm-play" href="/film/xinshiye.mp4" aria-label="播放视频：我们能帮酒店做什么，1 分 06 秒"><i aria-hidden="true"></i><span class="hm-cap">看我们能做什么<small>1:06</small></span></a>
 </div>
-<div class="hm-rep"><div><p class="src">AI 工具示例：点评分析</p><p class="ttl">读完 160 条点评，<br>告诉你先改什么</p></div><ul><li><b>噪音</b><span>11 条抱怨</span></li><li><b>维修</b><span>9 条抱怨</span></li></ul></div>
 </div>
 </div>
 </div></section>

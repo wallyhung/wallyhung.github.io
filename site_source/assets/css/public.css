@@ -45,3 +45,6 @@ body>header.auth-header{color:var(--ink);border-bottom-color:var(--line)}
 .auth-header .public-logo span{color:var(--muted)}
 .auth-header a.auth-lang{color:#2E3F58}
 body>footer.auth-footer{background:#fff;color:var(--muted)}
+/* 中文注册页（文件不改）左上角与其他中文页一致 */
+html[lang^="zh"] .public-logo b:not(:last-child)::after{content:"酒店服务"}
+html[lang^="zh"] .public-logo span{display:none}
