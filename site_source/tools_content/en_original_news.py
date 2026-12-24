@@ -252,8 +252,10 @@ def live_one(source, known, now, web, rejected, problems=None, tally=None):
                 body = article_text(page)
                 if DIGEST.search(page):
                     why = 'daily round-up of several stories'
+                    judged += 1
                 elif SUPPLIER_CARD.search(page):
                     why = 'supplier article or sales pitch'
+                    judged += 1
                 elif len(body) < 400:
                     why = 'article text not found'
                     problems.append(why)

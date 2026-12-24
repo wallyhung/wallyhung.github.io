@@ -128,6 +128,15 @@ ok(report['hidden'] == ['a'] and report['back'] == ['c'], 'the run says what it 
 got, report = run([item(str(n), 'y') for n in range(6)], {str(n): 403 for n in range(6)})
 ok(not any('unreadable' in r for r in got) and 'degraded' in report, 'a site refusing the checker empties nothing')
 
+# a page the new rules turn away counts as read: a day of only such pages is not a failed source
+link = 'https://www.hospitalitynet.org/opinion/4000001/a-hotel-story'
+feed = ('<rss><channel><item><title>A hotel story</title><link>%s</link><pubDate>Wed, 23 Dec 2026 08:00:00 +0000</pubDate>'
+        '</item></channel></rss>' % link).encode()
+for page in (b'<title>HN Brief: stories</title>', b'<div class="section-name section-name--article"><a href="/supplier/1/a">A</a></div>'):
+    turned = []
+    got, sha = e.live_one('hnet', set(), now, lambda u, page=page: feed if u.endswith('.xml') else page, turned)
+    ok(got == [] and len(turned) == 1, 'turned away, and the source did not fail')
+
 # ---- R03: a list that answers while its articles do not is not "nothing new"
 listing = b'<?xml version="1.0"?><rss><channel>' + b''.join(
     ('<item><title>%s</title><link>https://www.pinchain.com/article/%d</link><pubDate>Wed, 23 Dec 2026 02:00:00 GMT</pubDate></item>'
