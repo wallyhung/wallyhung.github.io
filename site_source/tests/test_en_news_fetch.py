@@ -110,6 +110,9 @@ check('cannot be read: kept off the page, tried again',
       [t for t, _ in left] == ['How to Choose a Hotel Partner'] and not data['items'][1].get('checked'))
 check('bought-in guest post refused by the rules',
       rv.en.refused('htn', 'How Hotels Can Prevent Attacks', ('Viewpoints',), 'By A B, HTN guest contributor - 1.1.2026 ' + TEXT))
+data = {'items': [item('How Hyatt Unifies Its Teams', read['url'])]}
+rv.review(data, [], feed, Says(True), no_page)
+check("one hotel group's own news refused whatever the model says", data['items'] == [])
 row = {'source_url': read['url'], 'status': 'published'}
 data = {'items': [item('How Hotels Can Plan Rates', read['url'])]}
 rv.review(data, [row], feed, Says(False), no_page)

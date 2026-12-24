@@ -50,22 +50,6 @@
    "checked": "nvidia/nemotron-3.5-super-vl:free"
   },
   {
-   "title": "Hyatt Unifies Digital and IT as It Reports More Than $100 Million in Booking Revenue From Personalization",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/11/hyatt-unifies-digital-and-it-as-it-reports-more-than-100-million-in-booking-revenue-from-personalization/?utm_source=rss&utm_medium=rss&utm_campaign=hyatt-unifies-digital-and-it-as-it-reports-more-than-100-million-in-booking-revenue-from-personalization&utm_source=rss&utm_medium=rss&utm_campaign=hyatt-unifies-digital-and-it-as-it-reports-more-than-100-million-in-booking-revenue-from-personalization",
-   "date": "2026-11-11",
-   "tier": 3,
-   "checked": "nvidia/nemotron-3.5-super-vl:free"
-  },
-  {
-   "title": "Marriott’s Technology Overhaul Reaches Full-Service Hotels as Bonvoy Tests a Room Upgrade Waitlist",
-   "source": "Hotel Technology News",
-   "url": "https://hoteltechnologynews.com/2026/11/marriotts-technology-overhaul-reaches-full-service-hotels-as-bonvoy-tests-a-room-upgrade-waitlist/?utm_source=rss&utm_medium=rss&utm_campaign=marriotts-technology-overhaul-reaches-full-service-hotels-as-bonvoy-tests-a-room-upgrade-waitlist&utm_source=rss&utm_medium=rss&utm_campaign=marriotts-technology-overhaul-reaches-full-service-hotels-as-bonvoy-tests-a-room-upgrade-waitlist",
-   "date": "2026-11-11",
-   "tier": 4,
-   "checked": "nvidia/nemotron-3.5-super-vl:free"
-  },
-  {
    "title": "Spotlight Interview: Patrick Ahler, Senior Vice President at Castle Resorts & Hotels",
    "source": "Hotel Technology News",
    "url": "https://hoteltechnologynews.com/2026/10/spotlight-interview-patrick-ahler-senior-vice-president-at-castle-resorts-hotels/?utm_source=rss&utm_medium=rss&utm_campaign=spotlight-interview-patrick-ahler-senior-vice-president-at-castle-resorts-hotels&utm_source=rss&utm_medium=rss&utm_campaign=spotlight-interview-patrick-ahler-senior-vice-president-at-castle-resorts-hotels",
@@ -374,6 +358,18 @@
    "url": "https://hoteltechnologynews.com/2026/09/how-independent-hotels-can-turn-soft-dates-into-focused-sales-and-marketing-action/?utm_source=rss&utm_medium=rss&utm_campaign=how-independent-hotels-can-turn-soft-dates-into-focused-sales-and-marketing-action&utm_source=rss&utm_medium=rss&utm_campaign=how-independent-hotels-can-turn-soft-dates-into-focused-sales-and-marketing-action",
    "date": "2026-09-25",
    "reason": "rule: supplier article or sales pitch"
+  },
+  {
+   "title": "Hyatt Unifies Digital and IT as It Reports More Than $100 Million in Booking Revenue From Personalization",
+   "url": "https://hoteltechnologynews.com/2026/11/hyatt-unifies-digital-and-it-as-it-reports-more-than-100-million-in-booking-revenue-from-personalization/?utm_source=rss&utm_medium=rss&utm_campaign=hyatt-unifies-digital-and-it-as-it-reports-more-than-100-million-in-booking-revenue-from-personalization&utm_source=rss&utm_medium=rss&utm_campaign=hyatt-unifies-digital-and-it-as-it-reports-more-than-100-million-in-booking-revenue-from-personalization",
+   "date": "2026-11-11",
+   "reason": "rule: one hotel group's own news"
+  },
+  {
+   "title": "Marriott’s Technology Overhaul Reaches Full-Service Hotels as Bonvoy Tests a Room Upgrade Waitlist",
+   "url": "https://hoteltechnologynews.com/2026/11/marriotts-technology-overhaul-reaches-full-service-hotels-as-bonvoy-tests-a-room-upgrade-waitlist/?utm_source=rss&utm_medium=rss&utm_campaign=marriotts-technology-overhaul-reaches-full-service-hotels-as-bonvoy-tests-a-room-upgrade-waitlist&utm_source=rss&utm_medium=rss&utm_campaign=marriotts-technology-overhaul-reaches-full-service-hotels-as-bonvoy-tests-a-room-upgrade-waitlist",
+   "date": "2026-11-11",
+   "reason": "rule: one hotel group's own news"
   }
  ]
 }

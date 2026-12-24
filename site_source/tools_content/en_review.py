@@ -5,7 +5,7 @@ launches, praise pieces), then a free model reads the article. An item that pass
 marked items are shown. One that is turned down moves to 'turned_down' so it is not fetched or read again. One
 that cannot be read now stays unmarked, off the page, and is read in a later run. Nothing is committed here.
 """
-import json, os, sys, time
+import json, os, re, sys, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -20,6 +20,9 @@ import zh_from_english as zh
 ARCHIVE = ROOT / 'site_source' / 'content' / 'en_ai_news.json'
 ARTICLES = ROOT / 'site_source' / 'content' / 'articles.json'
 SAME_STORY = 'same story is already listed'
+# A headline naming one hotel group is that group's own news, unless something happened to it. Not left to the
+# free model: it answered the same such article differently on two runs.
+HAPPENED = re.compile(r'\b(fine[ds]?|breach\w*|hack\w*|lawsuits?|sue[ds]?|court|regulat\w+|bans?|banned|strikes?|outage)\b', re.I)
 
 
 def article_page(url, rules):
@@ -39,6 +42,8 @@ def decide(item, feed, listed, reviewer, page):
         return 'no', 'withdrawn from the Chinese list: %s' % listed['withdrawn']
     if listed and listed['status'] == 'rejected' and SAME_STORY not in listed.get('review', ''):
         return 'no', listed.get('review', 'turned down for the Chinese list')
+    if en.BRAND_TITLE.search(item['title']) and not HAPPENED.search(item['title']):
+        return 'no', "rule: one hotel group's own news"
     source = 'htn' if item['source'] == en.SOURCES['htn']['name'] else None
     categories, text = feed or ((), '')
     if source and not text:
