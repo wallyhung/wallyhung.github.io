@@ -36,7 +36,7 @@ HEAD = '''<!DOCTYPE html>
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="{og_image}">
-<link rel="stylesheet" href="/assets/css/oh.css"><link rel="stylesheet" href="/assets/css/public.css"><link rel="stylesheet" href="/assets/css/site.css"><link rel="stylesheet" href="/assets/css/theme.css?v=2">
+<link rel="stylesheet" href="/assets/css/oh.css"><link rel="stylesheet" href="/assets/css/public.css"><link rel="stylesheet" href="/assets/css/site.css"><link rel="stylesheet" href="/assets/css/theme.css?v=3">
 {extra_head}</head><body>
 <header class="public-header"><div class="wrap public-nav"><a class="public-logo" href="{home_href}" aria-label="{logo_aria}"><b>新视野</b><span>ORIENTAL HORIZON</span></a><div class="nav-top"><a class="lang-switch lang-switch-mobile" href="{lang_href}" lang="{lang_switch}">{lang_text}</a><button class="nav-burger" id="navBurger" type="button" aria-expanded="false" aria-controls="navPanel" aria-label="{burger_aria}"><span></span><span></span><span></span></button></div><div class="nav-panel" id="navPanel">{nav}<div class="nav-actions"><a class="lang-switch lang-switch-desktop" href="{lang_href}" lang="{lang_switch}">{lang_text}</a><a id="authLogin" class="text-link auth-login" href="{login_href}">{login_btn}</a><a id="authAccount" class="text-link auth-account" href="{gw}/account" hidden>{account_btn}</a><a class="primary-action" href="/claim/" data-join>{join_btn}</a></div></div></div>{quick_nav}<div class="nav-actions-mobile"><a id="authLoginM" class="text-link auth-login" href="{login_href}">{login_btn}</a><a id="authAccountM" class="text-link auth-account" href="{gw}/account" hidden>{account_btn}</a><a class="primary-action" href="/claim/" data-join>{join_btn}</a></div></header>
 '''
@@ -578,18 +578,18 @@ def skills_page():
 SHOTS = {
     'skill-01': {
         'items': [
-            ('中文价格对比表', 'competitor-price-table.jpg', '逐日对比 5 家酒店'),
-            ('中文价格趋势图', 'competitor-price-trend.jpg', '谁先抬价'),
-            ('中文价格日历', 'competitor-price-calendar.jpg', '整月价格高低，标出活动日'),
+            ('价格日历', 'competitor-price-calendar.jpg', '整月价格高低，标出活动日'),
+            ('价格对比表', 'competitor-price-table.jpg', '逐日对比 5 家酒店'),
+            ('价格趋势图', 'competitor-price-trend.jpg', '谁先抬价'),
         ],
         'sample': ('查看中文示例价格板', '/skills/skill-01/sample/rate-board.html'),
         'note': '酒店和价格均为虚构。',
     },
     'skill-02': {
         'items': [
-            ('中文报告首页', 'review-report.jpg', '结论和四个关键数字'),
-            ('中文平台评分与分项', 'review-rating-chart.jpg', '各平台评分和分项'),
-            ('中文经营改善建议', 'review-actions.jpg', '先做哪几件事'),
+            ('报告首页', 'review-report.jpg', '结论和四个关键数字'),
+            ('平台评分与分项', 'review-rating-chart.jpg?v=2', '各平台评分和分项'),
+            ('经营改善建议', 'review-actions.jpg', '先做哪几件事'),
         ],
         'sample': ('查看中文示例报告', '/skills/skill-02/sample/report.html'),
         'note': '酒店和点评均为虚构。',
@@ -623,59 +623,46 @@ SKILL_JS = '''<script>
 </script>'''
 
 
-def shots_block(sh, figs):
-    if not sh['items']:
-        return ''
-    sample = sh.get('sample')
-    link = '<a href="%s" target="_blank" rel="noopener">%s →</a>\n' % (sample[1], art(sample[0])) if sample else ''
-    return ('<h2 class="oh-shots-h">%s</h2>\n%s<div class="oh-shots">%s</div>\n<p class="oh-sample">%s<span>%s</span></p>\n\n'
-            % (art(sh.get('heading', '报告示例')), ('<p class="oh-shots-lead">%s</p>' % art(sh['lead'])) if sh.get('lead') else '', figs, link, art(sh['note'])))
+def shot(item, cls=''):
+    name, f, cap = item
+    return ('<figure class="sk-shot%s"><a href="/assets/img/skills/%s" target="_blank" rel="noopener" aria-label="查看大图：%s">'
+            '<img src="/assets/img/skills/%s" alt="%s"></a><figcaption><b>%s</b>%s</figcaption></figure>'
+            % (cls, f, art(name), f, art(name), art(name), art(cap)))
 
 
 def skill_pages():
+    """四个技能详情页同一结构：说明＋主图，三栏要点，其余示例图并排，最后一行代做服务。"""
     for sid, name, short in SKILLS:
         d = SKILL_DETAIL[sid]
         sh = SHOTS.get(sid) or {'items': []}
         sample = sh.get('sample')
-        figs = ''.join(
-            '<figure class="oh-shot"><a class="oh-zoom" href="/assets/img/skills/%s" target="_blank" rel="noopener" aria-label="查看大图：%s">'
-            '<img src="/assets/img/skills/%s" alt="%s" loading="lazy"></a>'
-            '<figcaption><b>%s</b><span>%s</span><i class="oh-zoom-tip">点击放大</i></figcaption></figure>'
-            % (f, art(t), f, art(t), art(t), art(cap)) for t, f, cap in sh['items'])
-        free_btn = ''
-        if d.get('free_survey'):
-            free_btn = '<button class="oh-dl oh-dl-free" type="button" data-join>申请免费价格调查</button>'
+        main, rest = sh['items'][:1], sh['items'][1:]
+        ul = lambda xs: '<ul>' + ''.join('<li>%s</li>' % art(x) for x in xs) + '</ul>'
+        free_btn = '<button class="outline-action" type="button" data-join>申请免费价格调查</button>' if d.get('free_survey') else ''
         body = '''
-<main id="main" class="oh-page"><div class="wrap">
+<main id="main" class="oh-page sk"><div class="wrap">
+<div class="sk-top''' + ('' if main else ' sk-noimg') + '''">
+<div class="sk-say">
 <p class="oh-back"><a href="/skills/">← 返回 AI技能</a></p>
 <h1>''' + art(name) + '''</h1>
 <p class="oh-lead">''' + art(short) + '''</p>
-<div class="oh-dl-bar oh-dl-bar-top">
-<button class="oh-dl oh-dl-primary" type="button" data-download="''' + sid + '''">下载技能</button>
-''' + ('<a class="oh-dl oh-dl-secondary" href="%s" target="_blank" rel="noopener">查看示例报告</a>' % sample[1] if sample else '') + '''
-''' + free_btn + '''
-<span class="oh-dl-note" id="dlNote" hidden></span>
+<div class="sk-btns">
+<button class="primary-action" type="button" data-download="''' + sid + '''">下载技能</button>
+''' + ('<a class="outline-action" href="%s" target="_blank" rel="noopener">查看示例报告</a>' % sample[1] if sample else '') + '''
 </div>
-
-<h2 class="oh-shots-h">解决什么问题</h2>
-<div class="oh-scene"><ul class="oh-ul">''' + ''.join('<li>%s</li>' % art(x) for x in d['problem']) + '''</ul></div>
-
-''' + shots_block(sh, figs) + '''<h2 class="oh-shots-h">你会拿到</h2>
-<div class="oh-scene"><ul class="oh-ul">''' + ''.join('<li>%s</li>' % art(x) for x in d['output']) + '''</ul></div>
-
-<h2 class="oh-shots-h">要准备什么</h2>
-<div class="oh-scene"><ul class="oh-ul">''' + ''.join('<li>%s</li>' % art(x) for x in d['input']) + '''</ul>
-<p class="oh-note">''' + art(d['note']) + ''' 安装方法看<a href="/training/lesson-02/">《AI 技能安装》</a>。</p>
+<p class="sk-note" id="dlNote" hidden></p>
 </div>
-
-''' + ('' if d.get('no_report') else '''<div class="oh-report-box">
-<h2 class="oh-shots-h">不想自己动手？</h2>
-<p>你提供资料，我们核对结果并交付报告。</p>
-<div class="oh-dl-bar">
-<button class="oh-dl oh-dl-primary" type="button" data-join>申请报告服务</button>
-''' + free_btn + '''
+''' + ''.join(shot(x) for x in main) + '''
 </div>
-<p class="oh-note">''' + ('免费调查的酒店数量和天数，沟通后确认。' if d.get('free_survey') else '只使用你授权的资料，请不要提交后台密码。') + '''</p>
+<div class="sk-cols">
+<section><h2>解决什么问题</h2>''' + ul(d['problem']) + '''</section>
+<section><h2>你会拿到</h2>''' + ul(d['output']) + '''</section>
+<section><h2>要准备什么</h2>''' + ul(d['input']) + '''</section>
+</div>
+<p class="sk-note">''' + art(d['note']) + '''安装方法看<a href="/training/lesson-02/">《AI 技能安装》</a>。''' + (art('示例里的' + sh['note']) if sh.get('note') else '') + '''</p>
+''' + ('<div class="sk-more">' + ''.join(shot(x) for x in rest) + '</div>\n' if rest else '') + ('' if d.get('no_report') else '''<div class="sk-serve">
+<div><h2>不想自己动手？</h2><p>你提供资料，我们核对结果并交付报告。''' + ('免费调查的酒店数量和天数，沟通后确认。' if d.get('free_survey') else '只使用你授权的资料，请不要提交后台密码。') + '''</p></div>
+<div class="sk-btns"><button class="primary-action" type="button" data-join>申请报告服务</button>''' + free_btn + '''</div>
 </div>
 ''') + '''</div></main>
 ''' + SKILL_JS % {'gw': repr(GW), 'id': repr(sid)}
