@@ -333,7 +333,7 @@ def _headline_list():
     if not head:
         return ''
     more = ('<details style="margin-top:14px"><summary style="cursor:pointer;color:#24509E;font-weight:600">Earlier headlines</summary>%s</details>' % tail) if tail else ''
-    return (head + more + '<p class="ohx-note" style="margin-top:14px">Most headlines are collected every three days from the public news feed of Hotel Technology News; any from other publishers are picked by hand. Each headline links to the publisher&#39;s own site. '
+    return (head + more + '<p class="ohx-note" style="margin-top:14px">Headlines are collected every three days from the public news feeds of Hotel Technology News and Hospitality Net; any from other publishers are picked by hand. Each headline links to the publisher&#39;s own site. '
             'We do not copy their text and have not checked their claims. Topic tags come from keywords in the headline. Updated %s.</p>'
             % _day(data.get('updated', '2026-01-01')))
 
