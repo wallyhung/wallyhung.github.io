@@ -43,7 +43,7 @@ SOURCES = {
         'page': 'https://www.meadin.com/jd/',
         'robots': 'https://www.meadin.com/robots.txt',
         'link': re.compile(r'https://www\.meadin\.com/jd/(\d{5,9})\.html'),
-        'editorial': ('迈点网', '迈点网·小点'),  # byline required: the newsdesk only
+        'editorial_prefix': '迈点网',  # byline required: the newsdesk only, its writers sign 迈点网·名字
     },
     'meadin-zl': {  # columns by named people: know-how, which stays useful for longer
         'name': '迈点网',
