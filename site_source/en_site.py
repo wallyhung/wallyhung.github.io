@@ -78,7 +78,7 @@ def _talk_strip(ctx):
     return _section('Talk to us', (
         '<p class="oh-lead">Tell us about your hotel.</p>'
         '<div class="oh-hero-cta" style="margin-top:0">'
-        '<a class="primary-action" style="background:#14304F;color:#fff;border-color:#14304F" href="mailto:%s">Email us</a>'
+        '<a class="primary-action" href="mailto:%s">Email us</a>'
         '<a class="outline-action" href="%s" target="_blank" rel="noopener">WhatsApp</a>'
         '<a class="outline-action" href="%s" target="_blank" rel="noopener">LinkedIn</a></div>'
         % (ctx['email'], ctx['whatsapp_link'], ctx['linkedin'])), alt=True, sid='contact')
@@ -124,7 +124,7 @@ def _skills(ctx):
         '<article class="ohx-card"><h3>%s</h3><p>%s</p><ul style="margin:10px 0 0;padding-left:18px;line-height:1.6;font-size:15px">%s</ul>'
         '%s</article>'
         % (title, desc, ''.join('<li>%s</li>' % x for x in notes),
-           ('<p style="margin-top:14px"><a class="primary-action" style="background:#14304F;color:#fff;border-color:#14304F" href="/en/skills/download/%s.zip" download>Download (.zip, %s)</a></p>' % (slug, _zip_size(slug)))
+           ('<p style="margin-top:14px"><a class="primary-action" href="/en/skills/download/%s.zip" download>Download (.zip, %s)</a></p>' % (slug, _zip_size(slug)))
            if slug in READY_SKILLS else '<p class="ohx-note" style="margin-top:14px">Coming soon. We are still reviewing this one.</p>')
         for title, slug, desc, notes in skills)
     how = _cards([
