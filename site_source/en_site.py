@@ -121,7 +121,7 @@ def _consulting(ctx):
             '<li>Online: OTA ranking went from behind its competitive set to among the top</li>'
             '<li>Offline: corporate and meeting clients, many unattended for years, were won back one by one with added sales staff</li>'
             '<li>Cost: fewer roles and merged departments (staff down by half), and even small purchases compared item by item</li></ul></article></div>'
-            '<p class="ohx-note">Our company took over this hotel, with our founder leading the team. The result came from work on online channels, clients and costs, '
+            '<p class="ohx-note">We have turned loss-making hotels profitable, and this is one of them. Our company took over the hotel, with our founder leading the team. The result came from work on online channels, clients and costs, '
             'not from our AI tools. The hotel is not named, to protect its confidentiality. '
             'Our point: a hotel losing money often does not lack guests; price, channels and costs were not being managed.</p>'),
             alt=True, sid='case') \
@@ -427,7 +427,7 @@ def _about(ctx):
                    '<img class="oh-person-img" src="/assets/img/team/zhang-ludan.webp" alt="Portrait of Ludan Zhang, founder of Oriental Horizon" width="360" height="450" loading="lazy">'
                    '<div class="oh-person-info"><div class="oh-person-hd"><span class="oh-person-role">Founder &middot; CEO</span><h3>Ludan Zhang</h3></div>'
                    '<div class="oh-timeline">'
-                   '<span>13 years in the hotel industry</span>'
+                   '<span>14 years in the hotel industry</span>'
                    '<span>Director of Revenue Management: The Standard, Singapore (2024&ndash;2026); Sofitel Singapore Sentosa (2023&ndash;2024); InterContinental Beijing Sanlitun (2021&ndash;2023)</span>'
                    '<span>Director of Revenue: Niccolo Suzhou (2020&ndash;2021)</span>'
                    '<span>Hilton: Cluster Revenue Manager (2017&ndash;2020), including Conrad Singapore and Conrad Maldives; Revenue Manager, Hilton Yantai Golden Coast (2016&ndash;2017); Assistant Revenue Manager and Revenue Analyst, Hilton Beijing Wangfujing (2013&ndash;2016)</span>'
@@ -437,8 +437,14 @@ def _about(ctx):
                    '</article></div>') \
         + _section('Our vision', '<p class="oh-lead"><b>Make running a hotel business easier, everywhere.</b> Professional tools that small and mid-size hotels and guesthouses can afford, '
                    'so a hotel without a revenue manager, a sales team or a marketing team can still do good business.</p>', alt=True) \
-        + _section('What we have done', '<p class="oh-lead">We took over a four-star hotel in a tier-3 city in China, with our founder leading the team, and turned an annual loss of about '
-                   'RMB 1.8 million into a profit of about RMB 2 million the following year. <a href="/en/consulting/#case">See the case</a></p>') \
+        + _section('What we have done', '<p class="oh-lead">We have turned loss-making hotels profitable. One of them is a four-star hotel in a tier-3 city in China: we took it over, with our founder leading the team, and turned an annual loss of about '
+                   'RMB 1.8 million into a profit of about RMB 2 million the following year. <a href="/en/consulting/#case">See the case</a></p>'
+                   '<h3 style="margin:28px 0 8px">Our founder&#39;s track record</h3>'
+                   '<p class="oh-case-note">Results from Ludan Zhang&#39;s time working at these hotels, or running a guesthouse. A revenue index (RGI) above 100 means a hotel earns more per available room than the average of its competitors.</p>'
+                   '<div class="oh-case-line" style="margin-top:12px"><b>InterContinental Beijing Sanlitun</b><span>2021: RGI above 100 for the first time since opening</span><span>2022: RGI above 103, the highest since opening</span></div>'
+                   '<div class="oh-case-line" style="margin-top:12px"><b>Sofitel Singapore Sentosa</b><span>RGI above 100 in both November and December 2023</span><span>Brand.com and OTA index up 20 points on January&ndash;October 2023</span></div>'
+                   '<div class="oh-case-line" style="margin-top:12px"><b>The Standard, Singapore</b><span>Led pre-opening revenue and systems set-up</span><span>Above-market share on major OTAs from the second month of operations</span></div>'
+                   '<div class="oh-case-line" style="margin-top:12px"><b>A seaside guesthouse she ran</b><span>Market leader in its local market for five years running</span></div>') \
         + '<section class="oh-section alt" id="contact"><div class="wrap"><div class="oh-sec-head"><h2>Contact</h2></div>' \
           '<p class="oh-lead">Tell us about your hotel. Use any of these.</p>' \
           '<div class="ohx-biz">' \
