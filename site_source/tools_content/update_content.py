@@ -70,7 +70,7 @@ def merge_owned(existing,xml,enabled=False,now=None):
 
 # The whole workflow job is stopped at its limit (timeout-minutes in daily-content.yml). The added source
 # only gets what is left after keeping time back for page generation, checks, commit and push.
-JOB_SECONDS=40*60
+JOB_SECONDS=60*60
 CLOSING_SECONDS=5*60
 SEC_SECONDS=180
 SEC_MINIMUM=30  # with less than this left it is not started
@@ -95,7 +95,7 @@ def sec_isolated(existing,seconds,command=None):
 
 # Longest each source may take; a source still running after that is abandoned and the run goes on.
 SOURCE_SECONDS=45
-CN_SECONDS=1500  # fetching, then a free model reads each new article
+CN_SECONDS=2700  # fetching, then a free model reads each new article
 ENGLISH_SECONDS=100
 PODCAST_SECONDS=60
 LINK_SECONDS=150

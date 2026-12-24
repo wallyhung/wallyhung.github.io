@@ -126,7 +126,7 @@ def judge(model, title, text, tries=2):
 # the run fails, which sends the owner GitHub's failure mail.
 MODELS = ('nvidia/nemotron-3.5-super-vl:free', 'z-ai/glm-5.3:free', 'google/gemma-4-31b-it:free',
           'recursive/flint-v1.1:free')
-REVIEW_SECONDS = 900  # all reading in one run; what is not reached is read in a later run
+REVIEW_SECONDS = 1800  # all reading in one run; what is not reached is read in a later run
 
 
 class Reviewer:
