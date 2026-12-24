@@ -29,11 +29,18 @@ def article_page(url, rules):
     """(text, why not) from the publisher's article page, for items its feeds no longer carry."""
     if not headlines.may_fetch(url, rules):
         raise ValueError('robots deny')
-    raw = headlines.get(url)
+    # Hospitality Net is read by the reader this site has always used for it, under the site's own name
+    raw = en.get(url) if en.SOURCES['hnet']['link'].fullmatch(url) else headlines.get(url)
     time.sleep(cn.PAUSE)
+    if en.DIGEST.search(raw):
+        return '', 'round-up of several stories'
     if en.SUPPLIER_CARD.search(raw):
         return '', 'supplier article or sales pitch'
     return en.article_text(raw), ''
+
+
+def code_of(item):
+    return next((code for code, spec in en.SOURCES.items() if spec['name'] == item['source']), None)
 
 
 def decide(item, feed, listed, reviewer, page):
@@ -44,7 +51,7 @@ def decide(item, feed, listed, reviewer, page):
         return 'no', listed.get('review', 'turned down for the Chinese list')
     if en.BRAND_TITLE.search(item['title']) and not HAPPENED.search(item['title']):
         return 'no', "rule: one hotel group's own news"
-    source = 'htn' if item['source'] == en.SOURCES['htn']['name'] else None
+    source = code_of(item)
     categories, text = feed or ((), '')
     if source and not text:
         why = en.refused(source, item['title'])  # the headline alone may settle it: no page to open then
@@ -59,7 +66,7 @@ def decide(item, feed, listed, reviewer, page):
     if len(text) < 400:
         return 'wait', 'article text not available'
     if source:
-        why = en.refused(source, item['title'], categories, text)
+        why = en.refused(source, item['title'], categories, text, full=source == 'htn')
     else:
         why = 'personnel, deal, award, launch or promotion' if en.REFUSED.search(item['title']) else ''
     if why:

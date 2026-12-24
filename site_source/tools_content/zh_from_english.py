@@ -54,15 +54,16 @@ def usable_title(title, source):
 def record(item, title):
     url, day = key(item['url']), item['date']
     slug = re.sub(r'[^a-z0-9-]', '', url.split('/')[-1].lower())
+    code = next((c for c, spec in en.SOURCES.items() if spec['name'] == item['source']), 'htn')
     theme = en.theme_of(item['title'])
     r = dict(
-        id=('htn-%s-%s' % (day, slug))[:80].rstrip('-'), kind='news', title=title,
+        id=('%s-%s-%s' % (code, day, slug))[:80].rstrip('-'), kind='news', title=title,
         summary='原题：%s。中文标题为本站翻译。' % item['title'].rstrip('.'),
         card_summary='英文报道，中文标题为本站翻译。', impact=cn.IMPACT, source_name=item['source'],
         source_url=item['url'], category=theme or '行业动态', published_at=day + 'T00:00:00+00:00',
         original_date_type='publisher_date', status='published', public_approved=True, source_verified=True,
-        source_id='htn_title_zh', rights_url='https://%s/' % item['url'].split('/')[2], approval_basis=APPROVAL,
-        language='en', facts={'headline': item['title'], 'publication': day, 'source': 'htn'})
+        source_id=code + '_title_zh', rights_url='https://%s/' % item['url'].split('/')[2], approval_basis=APPROVAL,
+        language='en', facts={'headline': item['title'], 'publication': day, 'source': code})
     if theme:
         r['theme'] = theme
     else:
@@ -80,7 +81,8 @@ def decide(rows, waiting, texts, reviewer):
         if text and item['source'] == en.SOURCES['htn']['name']:
             why = en.refused('htn', item['title'], categories, text)
         else:
-            why = 'personnel, deal, award, launch or promotion' if en.REFUSED.search(item['title']) else ''
+            why = ('personnel, deal, award, launch or promotion'
+                   if en.REFUSED.search(item['title']) and not en.HOWTO.match(item['title']) else '')
         entry = None
         if why:
             entry = news_judge.turned_down(record(item, item['title']), 'rule: ' + why)
@@ -147,7 +149,18 @@ def main():
     if not waiting:
         print('nothing is waiting for a Chinese headline')
         return 0
-    rows, added, down, left = decide(rows, waiting, feed_texts(), news_judge.Reviewer())
+    texts, rules = feed_texts(), {}
+    import en_review  # here, not at the top: en_review itself builds on this module
+    for item in waiting:
+        if key(item['url']) not in texts:  # a publisher whose feed carries no text
+            try:
+                text, _why = en_review.article_page(item['url'], rules)
+            except (OSError, ValueError) as error:
+                print('page not read: %s %s' % (item['url'], str(error)[:80]))
+                continue
+            if text:
+                texts[key(item['url'])] = ((), text)
+    rows, added, down, left = decide(rows, waiting, texts, news_judge.Reviewer())
     report = ['英文 → 中文：要看 %d 条；上页面 %d；不收 %d；没查成、下次再查 %d' % (len(waiting), len(added), len(down), len(left))]
     report += ['上页面：' + t for t in added] + ['不收：' + t for t in down] + ['下次再查：%s（%s）' % x for x in left]
     print('\n'.join(report))

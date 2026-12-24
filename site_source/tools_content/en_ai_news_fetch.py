@@ -34,6 +34,8 @@ def _pages(url, n):
 
 # publisher name -> (site host, feeds). A publisher with no feeds is no longer fetched: its archived items stay until they age out.
 SOURCES = {
+    # the owner's decision of 2026-12-23 (source_rights.OWNER_ACCEPTS): headline, source, date and link only
+    'Hospitality Net': ('hospitalitynet.org', ['https://www.hospitalitynet.org/rss/news.xml']),
     # terms of use say linking to its public articles is welcome and needs no permission
     'Hotel Technology News': ('hoteltechnologynews.com', _pages('https://hoteltechnologynews.com/feed/', 3)
                               + ['https://hoteltechnologynews.com/?s=%s&feed=rss2' % q
@@ -43,6 +45,8 @@ SOURCES = {
     'Skift': ('skift.com', []),
 }
 ALLOWED_HOSTS = {h for h, _ in SOURCES.values()}
+# only these parts of a publisher's feed are taken: its news and case-study sections carry company releases
+SECTIONS = {'Hospitality Net': re.compile(r'hospitalitynet\.org/(?:opinion|editorial)/\d')}
 
 AI = re.compile(r'\b(AI|A\.I\.|artificial intelligence|agentic|LLMs?|ChatGPT|Gemini|machine learning|generative)\b', re.I)
 SALES = re.compile(r'\b(revenue|RevPAR|pricing|prices?|rates?|distribution|booking|bookings|direct|OTAs?|channels?|marketing|sales|'
@@ -180,7 +184,7 @@ def main():
                 if not may_fetch(url, rules):
                     raise ValueError('robots deny')
                 for x in parse(get(url)):
-                    if not safe_url(x['url'], name):
+                    if not safe_url(x['url'], name) or name in SECTIONS and not SECTIONS[name].search(x['url']):
                         continue
                     got += 1
                     fresh.append({'title': x['title'], 'source': name, 'url': x['url'], 'date': x['date'].strftime('%Y-%m-%d'), 'ai_cat': x['ai_cat']})

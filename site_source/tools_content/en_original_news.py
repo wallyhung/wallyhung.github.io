@@ -83,8 +83,15 @@ GUEST_PIECE = 'Are you an industry thought leader'
 VENDOR_BIO = re.compile(r'\b(?:[Ff]ounder|CEO|Chief Executive)\b|\bPartner (?:and|&|at)\b')
 
 
+# Hospitality Net closes an article with its author's card under this label.
+AUTHOR_CARD = 'Hospitality Net Contributor'
+
+
 def vendor_written(text):
     if VENDOR_BYLINE.search(text[:600]):
+        return True
+    card = text.rfind(AUTHOR_CARD)
+    if card > 0 and VENDOR_BIO.search(text[card:card + 900]):
         return True
     end = text.find(GUEST_PIECE)
     return end > 0 and bool(VENDOR_BIO.search(text[max(0, end - 900):end]))

@@ -29,6 +29,10 @@ check('bad links refused', not any(f.safe_url(u) for u in bad))
 check('publisher links accepted', f.safe_url('https://www.hoteltechnologynews.com/2026/12/a/', HTN))
 check('link must belong to the credited publisher', not f.safe_url('https://skift.com/a', HTN))
 check('removed publisher refused', not f.safe_url('https://hotelspeak.com/a'))
+check('Hospitality Net: opinion and editorial only',
+      bool(f.SECTIONS['Hospitality Net'].search('https://www.hospitalitynet.org/opinion/4136229/a'))
+      and not f.SECTIONS['Hospitality Net'].search('https://www.hospitalitynet.org/news/4136229/a')
+      and f.safe_url('https://www.hospitalitynet.org/opinion/4136229/a', 'Hospitality Net'))
 check('non-English headline left out', not f.wanted('酒店人工智能新产品') and f.wanted('Accor’s café-style AI concierge'))
 hop = f._SameSite()
 req = f.urllib.request.Request('https://hoteltechnologynews.com/feed/')
@@ -108,6 +112,10 @@ check('read and passed: marked', data['items'][0].get('checked') == 'm')
 check('launch refused without asking the model', [t for t, _ in down] == ['Acme Launches Hotel Tool'] and model.asked == 1)
 check('cannot be read: kept off the page, tried again',
       [t for t, _ in left] == ['How to Choose a Hotel Partner'] and not data['items'][1].get('checked'))
+check("a founder's own column refused by the author card",
+      rv.en.refused('hnet', 'Hotel art that guests remember', (), TEXT + ' A B Hospitality Net Contributor A B is founder of Acme.', False))
+check('a hotelier author is not refused for the card',
+      not rv.en.refused('hnet', 'Hotel check-in advice', (), TEXT + ' A B Hospitality Net Contributor A B has led hotels for years.', False))
 check('bought-in guest post refused by the rules',
       rv.en.refused('htn', 'How Hotels Can Prevent Attacks', ('Viewpoints',), 'By A B, HTN guest contributor - 1.1.2026 ' + TEXT))
 data = {'items': [item('How Hyatt Unifies Its Teams', read['url'])]}
