@@ -1,0 +1,68 @@
+/* 全站配色和顶部菜单：白底、深蓝字、蓝色按钮。放在 site.css 之后，只改颜色和菜单，不改各页内容 */
+:root{--nav:#fff;--ink:#14253F;--gold:#24509E;--gold-dark:#24509E;--soft:#F3F5F8;--line:#DBE1EA;--muted:#4C5B70;--blue:#24509E;--navy:#14304F}
+body{background:#fff;color:var(--ink)}
+.public-header{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+.public-logo b{color:var(--ink)}.public-logo span{color:var(--muted)}
+.public-links a,.text-link,.lang-switch{color:#2E3F58}
+.public-links a:hover,.public-links a[aria-current=page],.text-link:hover,.lang-switch:hover{color:var(--blue)}
+.nav-burger{border-color:var(--line)}.nav-burger span{background:var(--ink)}
+.primary-action,.oh-hero-cta .primary-action{background:var(--blue);border-color:var(--blue);color:#fff;border-radius:6px}
+.primary-action:hover,.oh-hero-cta .primary-action:hover{background:#1B3F80;border-color:#1B3F80;color:#fff}
+.outline-action,.oh-hero-cta .outline-action{border-color:#9FB0C8;color:var(--ink);border-radius:6px}
+.outline-action:hover,.oh-hero-cta .outline-action:hover{background:#EDF2FA}
+/* 内页页头：浅底深字 */
+.oh-hero{background:var(--soft);color:var(--ink);border-bottom:1px solid var(--line)}
+.oh-hero h1{color:var(--ink)}.oh-hero-sub,.oh-hero p{color:var(--muted)}
+.oh-hero-kw li{color:#2E3F58}.oh-hero-kw li::before{background:var(--blue)}
+/* 页脚 */
+.public-footer{background:var(--navy)}
+.footer-contacts span{color:#A9BEDC}.footer-action{border-color:#8FA6C6;color:#fff}.footer-action:hover{background:rgba(255,255,255,.1)}
+.footer-legal{border-color:#34506F}
+@media(max-width:700px){
+  .nav-panel{background:#fff;border-bottom-color:var(--line)}
+  .public-links a{border-bottom-color:var(--line)}
+  .quick-nav a{color:#2E3F58;background:var(--soft);border-color:var(--line)}
+  .quick-nav a:hover{color:var(--blue);border-color:var(--blue)}
+}
+
+/* 咨询服务页：图片一律在右，文字一律贴同一条左边线 */
+.cs h1,.cs h2,.cs h3,.cs p,.cs ul,.cs ol,.cs dl,.cs dd{margin:0;padding:0}.cs ul,.cs ol{list-style:none}
+.cs section{padding:64px 0;border:0;background:#fff}.cs section.tint{background:var(--soft)}
+.cs h1{font-size:clamp(36px,4.4vw,54px);line-height:1.2;font-weight:800;letter-spacing:-.02em}
+.cs h2{font-size:clamp(25px,2.7vw,34px);line-height:1.3;font-weight:800;letter-spacing:-.01em}
+.cs-two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center}
+.cs-two img{display:block;width:100%;height:auto;border-radius:12px}
+.cs-lead{font-size:19px;line-height:1.75;color:var(--muted)}
+.cs .cs-top .cs-lead{margin:18px 0 28px}.cs .primary-action{min-height:48px;padding:10px 26px;font-size:16px;margin:0}
+.cs .cs-four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:32px}
+.cs-four h3,.cs-list h3{font-size:19px;line-height:1.45;font-weight:700}
+.cs li p{margin-top:8px;text-wrap:pretty;font-size:16px;line-height:1.7;color:var(--muted)}
+.cs .cs-list{margin-top:14px}.cs-list li{padding:18px 0;border-top:1px solid var(--line)}.cs-list li:first-child{border-top:0}
+.cs-shot{padding:22px;background:#D3E0F4;border-radius:14px}.cs-shot img{border-radius:8px}
+.cs-steps b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-size:16px;margin-bottom:14px}
+.cs-also{margin-top:6px;font-size:16px;color:var(--muted)}
+.cs section.cs-case{background:var(--navy);color:#fff}
+.cs-case .cs-two{align-items:stretch}
+.cs .cs-case .note{margin-top:14px;text-wrap:pretty;font-size:16px;color:#C5D3E6}
+.cs .cs-case dl{margin-top:26px;display:grid;gap:16px}.cs-case dl div{display:grid;grid-template-columns:minmax(64px,auto) 1fr;gap:18px}
+.cs-case dt{font-weight:700;color:#A9C6F2}.cs-case dd{line-height:1.7}
+.cs-fig{display:flex;flex-direction:column;justify-content:space-between;gap:20px;background:#1D3D61;border-radius:12px;padding:28px}
+.cs-fig small{font-size:15px;color:#C5D3E6}.cs-fig strong{display:block;font-size:42px;line-height:1.2;font-weight:800}
+.cs-bars{display:grid;grid-template-columns:1fr 1fr;gap:28px;text-align:center}
+.cs-bars .up,.cs-bars .dn{display:flex;flex-direction:column;align-items:center;height:112px;font-weight:700;font-size:20px;gap:6px}
+.cs-bars .up{justify-content:flex-end;border-bottom:1px solid #7F99BB}
+.cs-bars i{display:block;width:92px}.cs-bars .up i{height:78px;background:#8DB6F5}.cs-bars .dn i{height:70px;background:#6E829C}
+.cs-bars span{font-size:15px;line-height:1.5;color:#C5D3E6}
+.cs-contact{display:flex;justify-content:space-between;align-items:center;gap:40px}
+.cs-contact .btns{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 0}
+.cs-contact .btns .outline-action{margin:0;min-height:48px;padding:10px 26px;font-size:16px}
+.cs-contact img{width:150px;height:150px;flex:none;border:1px solid var(--line);border-radius:8px}
+@media(max-width:900px){.cs-two{grid-template-columns:minmax(0,1fr);gap:28px}.cs .cs-four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.cs section{padding:40px 0}.cs .cs-four{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:22px}.cs-shot{padding:12px}.cs-fig{padding:20px}.cs-contact{flex-direction:column;align-items:flex-start;gap:22px}.cs-steps li{display:grid;grid-template-columns:34px 1fr;column-gap:14px}.cs-steps li b{grid-row:1/3;margin:0}.cs .cs-steps li p{margin-top:2px}.cs .cs-top .cs-lead{font-size:17px;margin:12px 0 20px}}
+
+/* 其他内页的零散颜色 */
+.oh-about-vision .oh-sec-kicker{color:#A9C6F2}
+.footer-contacts span,.footer-contacts a:hover{color:#A9BEDC}
+.pain-card,.resource-module{border-top-color:var(--blue)}.article-wrap .article-summary{border-left-color:var(--blue)}
+.resource-entry:hover,.resource-module:hover,.resource-item:hover{border-color:var(--blue);background:#F7F9FC}
+a:focus-visible{outline-color:var(--blue)}.public-footer a:focus-visible{outline-color:#fff}

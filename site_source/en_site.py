@@ -78,7 +78,7 @@ def _talk_strip(ctx):
     return _section('Talk to us', (
         '<p class="oh-lead">Tell us about your hotel.</p>'
         '<div class="oh-hero-cta" style="margin-top:0">'
-        '<a class="primary-action" style="background:#0D1D21;color:#fff;border-color:#0D1D21" href="mailto:%s">Email us</a>'
+        '<a class="primary-action" style="background:#14304F;color:#fff;border-color:#14304F" href="mailto:%s">Email us</a>'
         '<a class="outline-action" href="%s" target="_blank" rel="noopener">WhatsApp</a>'
         '<a class="outline-action" href="%s" target="_blank" rel="noopener">LinkedIn</a></div>'
         % (ctx['email'], ctx['whatsapp_link'], ctx['linkedin'])), alt=True, sid='contact')
@@ -87,37 +87,10 @@ def _talk_strip(ctx):
 # ---------------------------------------------------------------- pages
 
 def _consulting(ctx):
-    body = '<main id="main">' + _hero(
-        'Hotel consulting',
-        'Pricing, channels, sales and profit, for owners and general managers.') \
-        + _section('Four ways to work with us', _cards([
-            ('01', 'AI training for your team', ['Hands-on, online or on site']),
-            ('02', 'Ongoing support', ['Alongside your team, with regular reviews']),
-            ('03', 'Business diagnostic', ['A clear report with an action list']),
-            ('04', 'AI reports and custom builds', ['You send the data, we deliver the report. Or we build a tool for your hotel']),
-        ])) \
-        + _section('AI tools we have built', _cards([
-            ('', 'Rate monitoring', ['Your rates against competitors, every day']),
-            ('', 'OTA diagnosis', ['Revenue, traffic and ad data from each platform in one table']),
-            ('', 'Review analysis', ['What guests praise and what they complain about']),
-        ])
-            + '<p class="ohx-note">We also do sales development, social media and video, marketing materials and hotel photography.</p>', alt=True) \
-        + _section('How we start', _cards([
-            ('1', 'Understand your hotel', ['Where it stands and what you want to solve']),
-            ('2', 'Agree the scope', ['Which channels and which data']),
-            ('3', 'Agree the plan', ['What we deliver, and the fee']),
-            ('4', 'Deliver', ['Report, diagnosis or ongoing support']),
-        ]), sid='how') \
-        + _section('What we have done', (
-            '<div class="ohx-biz" style="grid-template-columns:minmax(0,1fr)">'
-            '<article class="ohx-card"><span class="ohx-n">Case</span><h3>A four-star hotel in a tier-3 Chinese city</h3>'
-            '<ul class="ohx-kw"><li>From losing about RMB 1.8 million to earning about RMB 2 million, in one year</li>'
-            '<li>Online: OTA ranking rose from behind its competitors to among the top</li>'
-            '<li>Sales: corporate and meeting clients won back one by one</li>'
-            '<li>Cost: departments merged, staff cut by half, every purchase compared</li></ul></article></div>'
-            '<p class="ohx-note">We ran the hotel ourselves, led by our founder. The result did not come from our AI tools. The hotel is not named, for confidentiality.</p>'),
-            alt=True, sid='case') \
-        + _talk_strip(ctx) + '</main>'
+    # same layout as the Chinese page (frag/consult.html)
+    body = open(os.path.join(ctx['frag_dir'], 'en_consult.html'), encoding='utf-8').read()
+    for k in ('email', 'whatsapp_link', 'linkedin'):
+        body = body.replace('{{%s}}' % k, ctx[k])
     return ('Consulting for Hotels | Oriental Horizon',
             'Practical hotel consulting on pricing, channels, sales and profit: diagnostics, team training and ongoing support.', body, 'consult')
 
@@ -151,7 +124,7 @@ def _skills(ctx):
         '<article class="ohx-card"><h3>%s</h3><p>%s</p><ul style="margin:10px 0 0;padding-left:18px;line-height:1.6;font-size:15px">%s</ul>'
         '%s</article>'
         % (title, desc, ''.join('<li>%s</li>' % x for x in notes),
-           ('<p style="margin-top:14px"><a class="primary-action" style="background:#0D1D21;color:#fff;border-color:#0D1D21" href="/en/skills/download/%s.zip" download>Download (.zip, %s)</a></p>' % (slug, _zip_size(slug)))
+           ('<p style="margin-top:14px"><a class="primary-action" style="background:#14304F;color:#fff;border-color:#14304F" href="/en/skills/download/%s.zip" download>Download (.zip, %s)</a></p>' % (slug, _zip_size(slug)))
            if slug in READY_SKILLS else '<p class="ohx-note" style="margin-top:14px">Coming soon. We are still reviewing this one.</p>')
         for title, slug, desc, notes in skills)
     how = _cards([
@@ -345,10 +318,10 @@ def _headline_list():
 
     def day_block(d, rows):
         lis = ''.join(
-            '<li style="padding:7px 0;border-bottom:1px solid #E6E9E4"><span style="display:inline-block;font-size:12px;color:#7A5514;background:#F5EFE2;border-radius:10px;padding:1px 8px;margin-right:8px">%s</span>'
+            '<li style="padding:7px 0;border-bottom:1px solid #E6E9E4"><span style="display:inline-block;font-size:12px;color:#24509E;background:#EDF2FA;border-radius:10px;padding:1px 8px;margin-right:8px">%s</span>'
             '<a href="%s" target="_blank" rel="noopener nofollow">%s</a> <span style="color:#52625F">&middot; %s</span></li>'
             % (topic(r['title']), _h.escape(r['url'], quote=True), _h.escape(r['title']), _h.escape(r['source'])) for r in rows)
-        return '<h3 style="margin:20px 0 2px;font-size:1rem;color:#12262B">%s</h3><ul style="list-style:none;padding:0;margin:0;max-width:900px">%s</ul>' % (_day(d), lis)
+        return '<h3 style="margin:20px 0 2px;font-size:1rem;color:#14253F">%s</h3><ul style="list-style:none;padding:0;margin:0;max-width:900px">%s</ul>' % (_day(d), lis)
     head, tail, n = '', '', 0
     for d, rows in shown:
         blk = day_block(d, rows)
@@ -359,7 +332,7 @@ def _headline_list():
         n += len(rows)
     if not head:
         return ''
-    more = ('<details style="margin-top:14px"><summary style="cursor:pointer;color:#7A5514;font-weight:600">Earlier headlines</summary>%s</details>' % tail) if tail else ''
+    more = ('<details style="margin-top:14px"><summary style="cursor:pointer;color:#24509E;font-weight:600">Earlier headlines</summary>%s</details>' % tail) if tail else ''
     return (head + more + '<p class="ohx-note" style="margin-top:14px">Most headlines are collected every three days from the public news feed of Hotel Technology News; any from other publishers are picked by hand. Each headline links to the publisher&#39;s own site. '
             'We do not copy their text and have not checked their claims. Topic tags come from keywords in the headline. Updated %s.</p>'
             % _day(data.get('updated', '2026-01-01')))
@@ -380,7 +353,7 @@ def _news_cards(ctx):
 
 
 def _news(ctx):
-    eps = ''.join('<li style="padding:10px 0;border-bottom:1px solid #D9DDD8"><b style="color:#7A5514">%s</b> &middot; <b>%s</b><br><span style="font-size:15px;color:#3a4a4d">%s</span></li>' % (d, t, s) for d, t, s in PODCAST_EPISODES)
+    eps = ''.join('<li style="padding:10px 0;border-bottom:1px solid #D9DDD8"><b style="color:#24509E">%s</b> &middot; <b>%s</b><br><span style="font-size:15px;color:#3a4a4d">%s</span></li>' % (d, t, s) for d, t, s in PODCAST_EPISODES)
     body = '<main id="main">' + _hero(
         'News and insights for hotel business',
         'What is changing in hotel demand, distribution and technology, and what it means for the hotel business.', ctas=False) \
