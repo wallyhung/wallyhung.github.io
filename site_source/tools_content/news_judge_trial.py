@@ -25,7 +25,7 @@ def english_texts():
     return found
 
 
-def main(model):
+def main(models):
     robots_gate.install()
     cases = json.loads((HERE / 'news_judge_cases.json').read_text(encoding='utf-8'))
     feed = english_texts()
@@ -48,34 +48,44 @@ def main(model):
         else:
             ready.append((case, title, text))
     print('articles read: %d, not readable: %d' % (len(ready), len(missing)), flush=True)
-    lines, right, let_in, lost, broken = [], 0, 0, 0, 0
-    for case, title, text in ready:
-        start = time.time()
-        try:
-            a = news_judge.judge(model, title, text)
-        except (OSError, ValueError, KeyError) as error:
-            broken += 1
-            lines.append('| 出错 | %s | %s |  | %s |' % ('收' if case['keep'] else '撤', title[:40], str(error)[:60]))
-            print(lines[-1], flush=True)
-            continue
-        ok = a['keep'] == case['keep']
-        right += ok
-        let_in += a['keep'] and not case['keep']
-        lost += case['keep'] and not a['keep']
-        lines.append('| %s | %s | %s | %s | %s/%s%s%s %s |' % (
-            '对' if ok else '**错**', '收' if case['keep'] else '撤', title[:50].replace('|', '/'),
-            a['title_zh'][:60].replace('|', '/') if case['lang'] == 'en' else '',
-            a['category'], '供应商稿 ' if a['vendor_written'] else '', '夸一家 ' if a['promotes_one_company'] else '',
-            '%ds' % (time.time() - start), a['reason'][:40].replace('|', '/')))
-        print(lines[-1], flush=True)
-    head = '## %s\n读到 %d 篇：判对 %d；不该收的放进来 %d；该收的挡掉 %d；出错 %d；读不到 %d\n' % (
-        model, len(ready), right, let_in, lost, broken, len(missing))
-    table = head + '\n| 结果 | 应该 | 原标题 | 模型翻的标题 | 模型理由 |\n|---|---|---|---|---|\n' + '\n'.join(lines) + '\n'
-    print(head)
-    if os.environ.get('GITHUB_STEP_SUMMARY'):
-        with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
-            f.write(table)
+    request = urllib.request.Request('https://openrouter.ai/api/v1/key', headers={
+        'Authorization': 'Bearer ' + os.environ['OPENROUTER_API_KEY'].strip()})
+    with urllib.request.urlopen(request, timeout=30) as r:
+        info = json.load(r)['data']
+    print('key: spending limit %s, free tier %s' % (info.get('limit'), info.get('is_free_tier')), flush=True)
+    for model in models:
+        lines, right, let_in, lost, broken = [], 0, 0, 0, 0
+        for case, title, text in ready:
+            start = time.time()
+            try:
+                a = news_judge.judge(model, title, text)
+            except (OSError, ValueError, KeyError) as error:
+                broken += 1
+                lines.append('| 出错 | %s | %s |  | %s |' % ('收' if case['keep'] else '撤', title[:40], str(error)[:120].replace('|', '/').replace('\n', ' ')))
+                print(model, lines[-1], flush=True)
+                if broken >= 4 and not right:
+                    print(model, 'gives up: every call fails', flush=True)
+                    break
+                continue
+            ok = a['keep'] == case['keep']
+            right += ok
+            let_in += a['keep'] and not case['keep']
+            lost += case['keep'] and not a['keep']
+            lines.append('| %s | %s | %s | %s | %s/%s%s%s %s |' % (
+                '对' if ok else '**错**', '收' if case['keep'] else '撤', title[:50].replace('|', '/'),
+                a['title_zh'][:60].replace('|', '/') if case['lang'] == 'en' else '',
+                a['category'], '供应商稿 ' if a['vendor_written'] else '', '夸一家 ' if a['promotes_one_company'] else '',
+                '%ds' % (time.time() - start), a['reason'][:40].replace('|', '/').replace('\n', ' ')))
+            print(model, lines[-1], flush=True)
+            time.sleep(4)  # free models allow 20 calls a minute
+        head = '## %s\n读到 %d 篇：判对 %d；不该收的放进来 %d；该收的挡掉 %d；出错 %d；读不到 %d\n' % (
+            model, len(ready), right, let_in, lost, broken, len(missing))
+        table = head + '\n| 结果 | 应该 | 原标题 | 模型翻的标题 | 模型理由 |\n|---|---|---|---|---|\n' + '\n'.join(lines) + '\n'
+        print(head, flush=True)
+        if os.environ.get('GITHUB_STEP_SUMMARY'):
+            with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
+                f.write(table)
 
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    main(sys.argv[1:])
