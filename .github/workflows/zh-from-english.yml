@@ -1,0 +1,73 @@
+name: Chinese headlines from the English list
+
+# The second half of the English line: after /en/news/ has its headlines, each new article is read
+# (rules, then a free model), translated and listed on the Chinese news page. No paid service.
+
+on:
+  workflow_run:
+    workflows: ['English hotel-AI headlines']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: oh-daily-content
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  update:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event_name == 'workflow_run' && 'main' || github.ref_name }}
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+
+      - name: Scheduled runs work every third day, like the two news collections
+        id: turn
+        run: |
+          echo "turn=$(( $(TZ=Asia/Shanghai date +%-d) % 3 ))" >> "$GITHUB_OUTPUT"
+
+      - name: Read, translate, build
+        if: github.event.workflow_run.event != 'schedule' || steps.turn.outputs.turn == '1'
+        id: build
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}  # free models only, see news_judge.py
+        run: python3 site_source/tools_content/zh_from_english.py
+
+      # Runs after a failed read step too: what was decided before the failure is still tested and published.
+      - name: Test, commit and request Pages build
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          paths="site_source/content/articles.json news sitemap.xml en/news/index.html"
+          git add -- $paths
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          others="$(git status --porcelain | grep -v '^[AM] ' | grep -v '__pycache__' || true)"
+          test -z "$others" || { echo "unexpected files: $others"; exit 1; }
+          (cd site_source && for t in tests/test_*.py; do python3 "$t" >/dev/null; done)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Chinese news: English items read and translated"
+          branch="$(git rev-parse --abbrev-ref HEAD)"
+          git push origin "HEAD:refs/heads/${branch}"
+          if [ "$branch" = main ]; then
+            gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" --jq '{status,message}'
+          else
+            echo "test branch: no Pages build requested"
+          fi

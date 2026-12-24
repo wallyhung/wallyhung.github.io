@@ -45,7 +45,7 @@ def api_key():
     """The stored key without stray characters that a paste into a hidden prompt can leave around it."""
     found = re.search(r'sk-or-[A-Za-z0-9_-]{20,}', os.environ.get('OPENROUTER_API_KEY', ''))
     if not found:
-        raise SystemExit('STOP: the stored OPENROUTER_API_KEY does not contain an OpenRouter key')
+        raise ValueError('the stored OPENROUTER_API_KEY does not contain an OpenRouter key')
     return found[0]
 
 
@@ -65,10 +65,10 @@ def checked(answer):
     return a
 
 
-def send(request):
+def send(request, timeout=150):
     """The model service is our own account's interface, not a site being collected from: the site guard, which
     leaves a host alone for good after one 'slow down', does not apply. The wait it asks for is still kept."""
-    return robots_gate._plain_open(urllib.request.build_opener(), request, timeout=240)
+    return robots_gate._plain_open(urllib.request.build_opener(), request, timeout=timeout)
 
 
 def wait_asked(error):
@@ -78,7 +78,7 @@ def wait_asked(error):
         return 0
 
 
-def judge(model, title, text, tries=6):
+def judge(model, title, text, tries=2):
     if not model.endswith(':free'):
         raise ValueError('only free models may be called: ' + model)
     shape = ('\n\n只回答一个 JSON 对象，不要别的文字，字段是：category、vendor_written、promotes_one_company、reason、title_zh。')
@@ -109,3 +109,74 @@ def judge(model, title, text, tries=6):
             if attempt == tries:
                 raise
         time.sleep(min(max(pause, 15 * attempt), 120))
+
+
+# Asked in this order. The first is the one tried against 35 articles judged by hand (32 the same verdict);
+# the others stand in when it does not answer. A free model can disappear: then nothing new is listed and
+# the run fails, which sends the owner GitHub's failure mail.
+MODELS = ('nvidia/nemotron-3.5-super-vl:free', 'z-ai/glm-5.3:free', 'google/gemma-4-31b-it:free',
+          'recursive/flint-v1.1:free')
+REVIEW_SECONDS = 900  # all reading in one run; what is not reached is read in a later run
+
+
+class Reviewer:
+    def __init__(self, seconds=REVIEW_SECONDS, clock=time.monotonic, ask=None):
+        self.clock, self.ask = clock, ask or judge
+        self.end = clock() + seconds
+        self.failed = {}  # model -> how often it gave no answer in this run
+
+    def verdict(self, title, text, usable=None):
+        """The first model's answer that passes `usable`; ValueError when none answers. Never a guess."""
+        why = 'time for reading is used up'
+        for model in MODELS:
+            if self.failed.get(model, 0) >= 3 or self.clock() >= self.end:
+                continue
+            try:
+                answer = self.ask(model, title, text)
+            except (OSError, ValueError, KeyError) as error:
+                self.failed[model] = self.failed.get(model, 0) + 1
+                why = '%s: %s' % (model, str(error)[:80])
+                continue
+            if usable is None or not answer['keep'] or usable(answer):
+                return dict(answer, model=model)
+            why = model + ': title not usable'
+        raise ValueError('no free model gave a usable answer (%s)' % why)
+
+
+def turned_down(record, answer_or_reason):
+    """Kept in the content file so it is not read again; never built into a page."""
+    reason = answer_or_reason
+    if isinstance(answer_or_reason, dict):
+        reason = '%s：%s' % (answer_or_reason['model'], answer_or_reason['reason'])
+    return dict(record, status='rejected', public_approved=False, review=reason[:120])
+
+
+def reviewed_collect(known=(), collect=None, reviewer=None):
+    """The Chinese sources, each new article read before it may be listed. One that cannot be read now is
+    left out entirely, so a later run finds it again."""
+    if collect is None:
+        import cn_media_news
+        collect = cn_media_news.collect
+    found = collect(known)
+    reviewer = reviewer or Reviewer()  # its time starts after the fetching
+    for result in found.values():
+        texts = result.pop('texts', {})
+        if 'records' not in result:
+            continue
+        kept, down, waiting = [], [], 0
+        for record in result['records']:
+            try:
+                answer = reviewer.verdict(record['title'], texts[record['source_url']])
+            except (ValueError, KeyError) as error:
+                waiting += 1
+                why = str(error)[:120]
+                continue
+            if answer['keep']:
+                kept.append(record)
+            else:
+                down.append(turned_down(record, answer))
+                result.setdefault('rejected', []).append((record['title'], '模型不收：' + answer['reason'][:40]))
+        result['records'], result['turned_down'] = kept, down
+        if waiting:
+            result.setdefault('problems', []).append('%d 条没查成，没上页面，下次再查（%s）' % (waiting, why))
+    return found

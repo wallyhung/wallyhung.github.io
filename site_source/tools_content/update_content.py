@@ -13,7 +13,8 @@ from nbs_news import live as nbs_live, merge as nbs_merge
 from trip_news import live as trip_live, merge as trip_merge
 from eurostat_price_news import live as price_live, merge as price_merge
 from sec_news import merge as sec_merge
-from cn_media_news import SOURCES as CN_MEDIA, collect as cn_media_collect, merge as cn_media_merge
+from cn_media_news import SOURCES as CN_MEDIA, merge as cn_media_merge
+from news_judge import reviewed_collect as cn_media_collect  # nothing is listed unread
 import en_original_news
 import robots_gate
 robots_gate.install()  # covers every source module here; the isolated SEC process checks in sec_news.py
@@ -69,7 +70,7 @@ def merge_owned(existing,xml,enabled=False,now=None):
 
 # The whole workflow job is stopped at its limit (timeout-minutes in daily-content.yml). The added source
 # only gets what is left after keeping time back for page generation, checks, commit and push.
-JOB_SECONDS=15*60
+JOB_SECONDS=40*60
 CLOSING_SECONDS=5*60
 SEC_SECONDS=180
 SEC_MINIMUM=30  # with less than this left it is not started
@@ -94,7 +95,7 @@ def sec_isolated(existing,seconds,command=None):
 
 # Longest each source may take; a source still running after that is abandoned and the run goes on.
 SOURCE_SECONDS=45
-CN_SECONDS=320
+CN_SECONDS=1500  # fetching, then a free model reads each new article
 ENGLISH_SECONDS=100
 PODCAST_SECONDS=60
 LINK_SECONDS=150
@@ -151,6 +152,9 @@ def transaction(existing,enable_news,enable_podcast,news_provider=read_source,po
                     rows,mode=cn_media_merge(rows,result['records'])
                     entry={'status':mode,'source_sha256':result['sha'],'candidates':len(result['records'])}
                     if result.get('problems'): entry['degraded']='; '.join(dict.fromkeys(result['problems']))[:200]
+                    for r in result.get('turned_down',[]):
+                        if all(x['id']!=r['id'] and fingerprint(x)!=fingerprint(r) for x in rows): rows.append(r)
+                    if result.get('turned_down'): entry['turned_down']=len(result['turned_down'])
                 except Exception as e:
                     entry={'status':'skipped','reason':type(e).__name__+': '+str(e)[:150]}
             if result.get('rejected'): entry['refused']=[list(x) for x in result['rejected'][:15]]

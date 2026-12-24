@@ -33,7 +33,9 @@ def stage(source,current,out,enable_news=True,enable_podcast=True,providers=None
         old,new=files(a),files(b)
         if old.keys()-new.keys(): raise ValueError('Deletion forbidden')
         delta=sorted(k for k in old.keys()|new.keys() if old.get(k)!=new.get(k))
-        if not delta or any(not allowed(k) for k in delta): raise ValueError('Unexpected changed page')
+        # Articles that were read and turned down are recorded and change no page.
+        listed=lambda records: [r for r in records if r.get('status')!='rejected']
+        if not delta and listed(existing)!=listed(next_records) or any(not allowed(k) for k in delta): raise ValueError('Unexpected changed page')
         # Compare every affected current page to same-version generated baseline.
         # An operator's manual edit or new file makes the complete transaction fail closed.
         for rel in delta:

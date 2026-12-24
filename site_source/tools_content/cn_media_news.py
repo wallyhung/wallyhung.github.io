@@ -430,7 +430,7 @@ def trouble(error):
     return '%s：%s' % ('网站拒绝' if said_no else '读取故障', str(error)[:60])
 
 
-def vetted(source, records, web, rejected=None, problems=None, tally=None):
+def vetted(source, records, web, rejected=None, problems=None, tally=None, texts=None):
     """Open each article: publisher's own desk where that is required, and no advertising."""
     spec = SOURCES[source]
     wanted, prefix = spec.get('editorial'), spec.get('editorial_prefix')
@@ -455,6 +455,8 @@ def vetted(source, records, web, rejected=None, problems=None, tally=None):
         fetched += 1
         why = ''
         body = body_text(record['source_url'], raw)
+        if texts is not None:
+            texts[record['source_url']] = body  # for the reading step; never stored
         author = byline(raw) if wanted or prefix else ''
         if (wanted or prefix) and not author:
             why = '读不到署名'
@@ -484,7 +486,7 @@ def vetted(source, records, web, rejected=None, problems=None, tally=None):
     return kept
 
 
-def live(source, known=(), now=None, web=None, rejected=None, problems=None, tally=None):
+def live(source, known=(), now=None, web=None, rejected=None, problems=None, tally=None, texts=None):
     now = now or datetime.now(timezone.utc)
     spec, web = SOURCES[source], web or Polite()
     problems = [] if problems is None else problems
@@ -497,7 +499,7 @@ def live(source, known=(), now=None, web=None, rejected=None, problems=None, tal
             problems.append('分页' + trouble(error))
             break  # keep what the first page gave
     fresh = [r for r in found if r['source_url'] not in known]  # stored ones are not reopened
-    return vetted(source, fresh, web, rejected, problems, tally), hashlib.sha256(raw).hexdigest()
+    return vetted(source, fresh, web, rejected, problems, tally, texts), hashlib.sha256(raw).hexdigest()
 
 
 def collect(known=(), now=None, web=None):
@@ -508,11 +510,12 @@ def collect(known=(), now=None, web=None):
         if not source_rights.may_add(source):
             out[source] = source_rights.paused(source)
             continue
-        rejected, problems, tally = [], [], {}
+        rejected, problems, tally, texts = [], [], {}, {}
         web.deadline = min(end, web.clock() + SOURCE_SECONDS)
         try:
-            records, sha = live(source, known, now, web, rejected, problems, tally)
-            out[source] = {'records': records, 'sha': sha, 'rejected': rejected, 'problems': problems, 'tally': tally}
+            records, sha = live(source, known, now, web, rejected, problems, tally, texts)
+            out[source] = {'records': records, 'sha': sha, 'rejected': rejected, 'problems': problems, 'tally': tally,
+                           'texts': texts}
         except Exception as error:
             out[source] = {'error': type(error).__name__ + ': ' + str(error)[:150], 'rejected': rejected, 'tally': tally}
     return out
