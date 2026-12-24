@@ -157,6 +157,8 @@ BODY = [('www.meadin.com', r'class="article js-article[^"]*"[^>]*>', r'随时GET
 DISCLOSURE = re.compile(r'(本文|本稿|本内容)(为|系).{0,10}(广告|推广|供稿|投稿|企业)|【广告】|（广告）|商业推广|企业供稿|本文由[^。]{2,20}供稿|品牌供稿')
 SELLING = re.compile(r'(招商|加盟|订购|合作|服务|咨询)热线|扫码(咨询|下单|领取|报名|购买)|联系电话|欢迎(来电|垂询|洽谈)|立即(咨询|购买|预约|下单)|限时(优惠|特惠)')
 PUFFERY = re.compile(r'赋能|匠心|打造|携手|重磅|一站式|全链路|行业领先|领先的|引领|标杆|首创|开创|深度融合|生态圈|焕新|臻选|解决方案|服务商')
+# A maker presenting its new product, however the headline is worded.
+LAUNCHING = re.compile(r'发布\s*了?\s*(全新|新一代|首款|首个|首台)')
 SELF = re.compile(r'该公司|公司表示|本公司|创始人[^。]{0,6}表示|负责人表示|公司相关人士')
 # operating figures: what a real case study or market piece has and an advertisement lacks
 FIGURES = re.compile(r'(出租率|入住率|房价|RevPAR|GOP|营收|收入|坪效|人房比|间夜)[^。；]{0,12}?\d')
@@ -188,6 +190,8 @@ def soft(text):
         return '标明是供稿或推广'
     if SELLING.search(text):
         return '带招揽联系方式'
+    if LAUNCHING.search(text):
+        return '企业产品发布'
     per = 1000 / len(text)
     puff = len(PUFFERY.findall(text))
     if puff >= 6 and puff * per >= 2 and len(FIGURES.findall(text)) < 5:

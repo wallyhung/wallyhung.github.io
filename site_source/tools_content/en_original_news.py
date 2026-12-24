@@ -59,6 +59,8 @@ SELLS = re.compile(r'book a demo|request a demo|schedule a demo|contact us (?:at
                    r'|sign up for (?:a )?(?:demo|trial)|\bour (?:platform|solution|product|software|customers|clients)\b', re.I)
 # The publisher's own daily round-up: several stories in one, appointments and openings among them.
 DIGEST = re.compile(rb'<title>\s*HN Brief\b', re.I)
+# The publisher's card for an author's company, shown when that company is a supplier to hotels.
+SUPPLIER_CARD = re.compile(rb'section-name--article"><a href="/supplier/')
 SUPPLIER_AUTHOR = re.compile(r'\bSupplier\b.{0,900}?Visit Website', re.S)
 THEMES = (  # first match wins
     ('AI与酒店技术', r'\b(AI|A\.I\.|artificial intelligence|agentic|agents?|ChatGPT|robot\w*|automation)\b'),
@@ -68,6 +70,20 @@ THEMES = (  # first match wins
     ('市场需求与经营数据', r'\b(demand|occupancy|forecast\w*|travelers?|survey|report|research)\b'),
     ('成本与经营效率', r'\b(costs?|labou?r|staff\w*|operations?|operational|efficiency|housekeeping|maintenance|productivity|security|safety)\b'),
 )
+
+
+# A company writing about what it sells: the byline names its founder or chief, or (Hotel Technology News)
+# a contributed piece whose closing biography does.
+VENDOR_BYLINE = re.compile(r'\bBy [^.|]{3,60}?,\s*(?:(?i:co-)?Founder|CEO\b|Chief Executive)')
+GUEST_PIECE = 'Are you an industry thought leader'
+VENDOR_BIO = re.compile(r'\b(?:[Ff]ounder|CEO|Chief Executive)\b|\bPartner (?:and|&|at)\b')
+
+
+def vendor_written(text):
+    if VENDOR_BYLINE.search(text[:600]):
+        return True
+    end = text.find(GUEST_PIECE)
+    return end > 0 and bool(VENDOR_BIO.search(text[max(0, end - 900):end]))
 
 
 # A piece that praises rather than explains: by its headline, or by how thick the praise is in the text.
@@ -102,7 +118,7 @@ def refused(source, title, categories=(), text='', full=True):
         return 'personnel, deal, award, launch or promotion'
     if not HOTEL.search(title + ' ' + text[:600]):
         return 'not about hotels'
-    if SELLS.search(text) or SUPPLIER_AUTHOR.search(text):
+    if SELLS.search(text) or SUPPLIER_AUTHOR.search(text) or vendor_written(text):
         return 'supplier article or sales pitch'
     praise = len(PRAISE.findall(text))
     if PRAISE_TITLE.search(title) or praise >= PRAISE_MIN and praise * 1000 >= PRAISE_PER_THOUSAND * len(text):
@@ -236,6 +252,8 @@ def live_one(source, known, now, web, rejected, problems=None, tally=None):
                 body = article_text(page)
                 if DIGEST.search(page):
                     why = 'daily round-up of several stories'
+                elif SUPPLIER_CARD.search(page):
+                    why = 'supplier article or sales pitch'
                 elif len(body) < 400:
                     why = 'article text not found'
                     problems.append(why)

@@ -14,7 +14,8 @@
     "source_verified": false,
     "provenance": "legacy website; preserved, not re-endorsed",
     "card_summary": "AI 助手推荐酒店时看四件事：信息是否结构化、设施能否核实、评价是否一致、能不能直接预订。",
-    "theme": "AI与酒店技术"
+    "theme": "AI与酒店技术",
+    "withdrawn": "供应商署名稿"
   },
   {
     "id": "news-02",
@@ -117,7 +118,8 @@
     "source_verified": false,
     "provenance": "legacy website; preserved, not re-endorsed",
     "card_summary": "16 家独立酒店里有 7 家收了客人联系方式，却没做过任何单独跟进，最便宜的获客机会被放着。",
-    "theme": "销售与营销"
+    "theme": "销售与营销",
+    "withdrawn": "供应商署名稿"
   },
   {
     "id": "episode-6b200a2b8b841ef58e64e892",
@@ -2938,7 +2940,8 @@
       "headline": "Is Your Hotel’s Booking Stack Ready to Take a Reservation From an AI Agent?",
       "publication": "2026-12-13",
       "source": "htn"
-    }
+    },
+    "withdrawn": "供应商署名稿"
   },
   {
     "id": "htn-2026-12-13-what-hotel-technology-leaders-need-to-know",
@@ -3013,7 +3016,8 @@
       "headline": "How Hotels and Casinos Can Build the Technology Infrastructure to Scale Autonomous Robotics",
       "publication": "2026-12-13",
       "source": "htn"
-    }
+    },
+    "withdrawn": "供应商署名稿"
   },
   {
     "id": "htn-2026-12-12-research-only-43-of-hotel-operators",
@@ -3138,7 +3142,8 @@
       "headline": "What a Decade of Operational Records Says Hotels Actually Do All Day",
       "publication": "2026-12-03",
       "source": "htn"
-    }
+    },
+    "withdrawn": "供应商署名稿"
   },
   {
     "id": "meadin-zl-306020",
@@ -3188,7 +3193,8 @@
       "source": "meadin-zl"
     },
     "theme": "AI与酒店技术",
-    "approval_basis": "automatic_cn_trade_media_headline_v1"
+    "approval_basis": "automatic_cn_trade_media_headline_v1",
+    "withdrawn": "专栏文中为单一厂商背书"
   },
   {
     "id": "meadin-zl-305779",
@@ -3366,7 +3372,8 @@
       "source": "meadin-gyl"
     },
     "theme": "AI与酒店技术",
-    "approval_basis": "automatic_cn_trade_media_headline_v1"
+    "approval_basis": "automatic_cn_trade_media_headline_v1",
+    "withdrawn": "企业产品发布稿"
   },
   {
     "id": "meadin-report-305281",
@@ -3441,7 +3448,8 @@
       "headline": "Why Hotel Experiences Stall at the Booking Button",
       "publication": "2026-12-02",
       "source": "htn"
-    }
+    },
+    "withdrawn": "供应商署名稿"
   },
   {
     "id": "meadin-zl-305272",

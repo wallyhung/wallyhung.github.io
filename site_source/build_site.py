@@ -6,6 +6,7 @@ from pathlib import Path
 import json
 from content_support import load_records, news_tuples, render_insights, theme_nav, THEME_STYLE, filter_js, RESTORE_THEME_JS
 from themes import NEWS_THEMES
+import re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.environ.get('OH_BUILD_OUT', ROOT)  # 第六轮起：生成结果直接写回源目录，避免 gh-deploy 副本与源目录不一致
@@ -243,6 +244,9 @@ NEWS = news_tuples(RECORDS)
 # 撤下的快讯：记录和原网址保留（旧链接不失效），但不进列表、计数、推荐和 sitemap
 WITHDRAWN = {r['id'] for r in RECORDS if r['kind']=='news' and r.get('withdrawn')}
 LISTED = [r for r in RECORDS if not (r['kind']=='news' and r.get('withdrawn'))]
+# 中文页面只列有中文标题的；英文原题的稿子留在记录里，翻好标题才上（英文站照常列）。
+CN_LISTED = [r for r in LISTED if r['kind']!='news' or re.search('[\u4e00-\u9fff]', r['title'])]
+CN_NEWS_IDS = {r['id'] for r in CN_LISTED if r['kind']=='news'}
 
 # 技能目录：名称 + 一句简介（详情页另存）
 SKILLS = [
@@ -581,7 +585,7 @@ CAT_COLORS = {'酒店 AI': 'a', '营销获客': 'b', '酒店分销': 'c', '智�
 
 def news_page():
     items = ''
-    for i, d, t, desc, rel, u, s, cat, theme in sorted((n for n in NEWS if n[0] not in WITHDRAWN), key=lambda x: x[1], reverse=True):
+    for i, d, t, desc, rel, u, s, cat, theme in sorted((n for n in NEWS if n[0] in CN_NEWS_IDS), key=lambda x: x[1], reverse=True):
         # 摘要取人工提炼的完整短句，不再从原文截断
         intro = NEWS_SUMMARY.get(i, desc.split('。')[0] + '。')
         src = s.split('（')[0].strip()
@@ -605,7 +609,7 @@ def news_page():
 </div>
 <img class="oh-nrow-img" src="/assets/img/news/photos/%s.webp" alt="" loading="lazy">
 </a>''' % (art(theme), i, d[5:], d[:4], art(label), art(t), summary, art(src), note, NEWS_PHOTO[i])
-    cats, total = theme_nav(LISTED, 'news', NEWS_THEMES, art, 'newsCats')
+    cats, total = theme_nav(CN_LISTED, 'news', NEWS_THEMES, art, 'newsCats')
     body = '''
 <main id="main" class="oh-page"><div class="wrap">
 <h1>行业快讯</h1>
@@ -1367,7 +1371,7 @@ def not_found_page():
 
 SITEMAP_URLS = list(dict.fromkeys(
     SITEMAP_URLS
-    + ['/news/'+r['id']+'/' for r in LISTED if r['kind']=='news' and not r['id'].startswith('news-0')]
+    + ['/news/'+r['id']+'/' for r in CN_LISTED if r['kind']=='news' and not r['id'].startswith('news-0')]
     + ['/podcast/'+r['id']+'/' for r in RECORDS if r['kind']=='insight']
 ))
 
