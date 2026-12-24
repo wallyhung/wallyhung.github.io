@@ -440,10 +440,10 @@ v.addEventListener('ended',function(){if(document.fullscreenElement&&document.ex
 def home():
     # 四项服务与 LinkedIn 公司页一致；智能定价系统是 AI 工具之一，不单列
     services = [
-        ('AI 工具', '找客户、查竞对、看点评，诊断收入和渠道。', '/skills/'),
-        ('AI 培训', '用自己酒店的问题来练，线上线下都可以。', '/training/'),
-        ('陪跑', '和老板、团队一起做，按月推进，定期复盘。', '/consult/'),
-        ('经营咨询', '诊断定价、渠道和收入，给出具体的行动清单。', '/consult/'),
+        ('AI 工具', '找客户、查竞对、看点评', '/skills/'),
+        ('AI 培训', '用自己酒店的问题来练', '/training/'),
+        ('陪跑', '和你的团队一起做，按月推进', '/consult/'),
+        ('经营咨询', '诊断定价、渠道和收入', '/consult/'),
     ]
     serv = ''.join('<a href="%s"><h2>%s</h2><p>%s</p></a>' % (href, art(n), art(d)) for n, d, href in services)
 
@@ -456,16 +456,14 @@ def home():
             action = '<a class="hm-link" href="%s">查看详情</a>' % href if status == 'open' and href else ''
             if key == 'competitor':
                 action += '<button class="hm-link" type="button" data-join>申请免费价格调查</button>'
-            st = '<div class="hm-st"><b>%s</b><span>%s</span>%s</div>' % (art(name), art(PRODUCT_STATUS[status]), action)
             if key in shots:
-                shot_html += ('<article><img src="%s" width="1200" height="686" alt="%s" loading="lazy"><h3>%s</h3><p>%s</p>%s</article>'
-                              % (shots[key][0], shots[key][1], art(question), art(desc), st))
+                shot_html += ('<article><img src="%s" width="1200" height="686" alt="%s" loading="lazy"><h3>%s</h3><div class="hm-st"><b>%s</b><span>示例报告</span>%s</div></article>'
+                              % (shots[key][0], shots[key][1], art(question), art(name), action))
             else:
-                rest_html += '<article><h3>%s</h3>%s</article>' % (art(question), st)
+                rest_html += '<li><b>%s</b>%s</li>' % (art(name), action or '<span>%s</span>' % art(PRODUCT_STATUS[status]))
 
-    tracks = ''.join('<li><b>%s</b>%s</li>' % (art(t), art(d)) for t, d in CURRICULUM)
     lessons = ''.join(
-        '<a href="/training/%(slug)s/"><img src="%(cover)s" alt="" loading="lazy"><h3>%(title)s</h3><p>%(desc)s</p>'
+        '<a href="/training/%(slug)s/"><img src="%(cover)s" alt="" loading="lazy"><h3>%(title)s</h3>'
         '<p class="hm-dur">%(access)s，%(dur)s</p></a>' % c for c in COURSES)
 
     body = '''
@@ -473,11 +471,11 @@ def home():
 <section class="hm-hero"><div class="wrap">
 <div class="hm-top">
 <div><h1>用 AI 做好酒店生意</h1>
-<p class="hm-sub">很多酒店没有收益经理，没有销售团队，也没有营销团队。我们做的 AI 工具就是来补这些工作的，同时教酒店团队把 AI 用到手上的工作里。</p>
+<p class="hm-sub">没有收益经理，没有销售和营销团队？<br>我们的 AI 工具来补上。</p>
 <div class="hm-btns"><a class="primary-action" href="/claim/" data-join>免费加入</a><a class="outline-action" href="/consult/">咨询合作</a></div></div>
 <div class="hm-film" id="film">
 <video class="hm-video" playsinline preload="none" tabindex="-1" controlslist="nodownload" poster="/film/poster.jpg" src="/film/xinshiye.mp4" aria-label="新视野酒店服务宣传片，1 分 06 秒，有中文字幕"></video>
-<a class="hm-play" href="/film/xinshiye.mp4"><i aria-hidden="true"></i><span>看宣传片<small>1 分 06 秒</small></span></a>
+<a class="hm-play" href="/film/xinshiye.mp4" aria-label="播放视频，1 分 06 秒"><i aria-hidden="true"></i><small>1:06</small></a>
 </div>
 </div>
 <nav class="hm-serv" aria-label="四项服务">''' + serv + '''</nav>
@@ -485,48 +483,38 @@ def home():
 
 <section class="hm-sec"><div class="wrap">
 <h2>这些问题，交给 AI 工具来查</h2>
-<p class="hm-intro">已开放的可在会员专区下载，其余会陆续做到官网上，不懂 AI 也能直接用。下面两张是报告示例。</p>
 <div class="hm-shots">''' + shot_html + '''</div>
-<div class="hm-list">''' + rest_html + '''</div>
+<ul class="hm-list">''' + rest_html + '''</ul>
 </div></section>
 
-<section class="hm-sec tint" id="report-service"><div class="wrap">
-<h2>三种方式，拿到你的经营报告</h2>
-<div class="hm-ways">
-<div><h3>自己使用 AI 技能</h3><p>在会员专区下载已开放的技能包，按培训课程自行安装和运行，免费下载。</p></div>
-<div><h3>委托我们生成经营报告</h3><p>提供必要资料后，由我们运行相应 AI 工具、核对结果，并交付这份经营报告。</p></div>
-<div><h3>专业经营诊断及持续服务</h3><p>根据酒店需要，进一步提供深度经营分析、定期经营监测、改善建议和长期陪跑。</p></div>
-</div>
-<div class="hm-btns"><a class="primary-action" href="/claim/" data-join>申请经营报告服务</a></div>
-<p class="hm-small">具体安排按分析范围、服务深度、复杂程度与服务频率，以沟通确认为准。</p>
+<section class="hm-sec tint hm-report" id="report-service"><div class="wrap">
+<h2><span class="nb">不想自己动手？</span><wbr><span class="nb">经营报告我们帮你做。</span></h2>
+<a class="primary-action" href="/claim/" data-join>申请经营报告服务</a>
 </div></section>
 
 <section class="hm-sec hm-case"><div class="wrap">
 <img src="/film/founder.jpg" alt="" loading="lazy">
 <div>
 <h2><span class="nb">一年，从亏损约 180 万元</span><wbr><span class="nb">做到盈利约 200 万元</span></h2>
-<p>这是一家三线城市的四星酒店。我们把多家亏损的酒店做到了盈利，它是其中一家。</p>
-<p>创始人张露丹有 14 年酒店行业经验，服务过 30+ 家酒店。团队成员来自国际酒店集团，也自己经营过酒店和民宿，做过商业运营、定价及渠道管理、销售拓展、市场营销和 AI 应用研发。</p>
+<p>这是三线城市的一家四星酒店。创始人张露丹有 14 年酒店经验，服务过 30+ 家酒店，把多家亏损的酒店做到了盈利。</p>
 <div class="hm-acts"><a class="hm-link" href="/consult/#case">查看这家酒店的案例</a><a class="hm-link" href="/about/#team">了解团队</a></div>
 </div>
 </div></section>
 
 <section class="hm-sec"><div class="wrap hm-split">
 <div><h2>AI 培训课程</h2>
-<p class="hm-intro">围绕酒店定价、渠道、点评与获客等真实经营场景设计，学完能对应到具体工作。</p></div>
+<a class="hm-link" href="/training/">看全部课程</a></div>
 <div class="hm-lessons">''' + lessons + '''</div>
-</div>
-<div class="wrap"><ul class="hm-tracks">''' + tracks + '''</ul></div></section>
+</div></section>
 
 <section class="hm-sec tint"><div class="wrap hm-two">
-<div class="hm-pod"><img src="/assets/img/podcast-cover.jpg" alt="《张小姐看酒店生意》播客封面" loading="lazy"><div><h2>经营洞察</h2><p>酒店经营知识、专业观点与经营案例。《张小姐看酒店生意》精选节目，可在小宇宙与 Apple Podcasts 收听，无需登录会员。</p><a class="hm-link" href="/podcast/">进入经营洞察</a></div></div>
-<div><h2>行业快讯</h2><p>与酒店经营有关的 AI 动态：获客、分销、定价、点评与经营效率，每条核对原文并附来源。</p><a class="hm-link" href="/news/">进入行业快讯</a></div>
+<div class="hm-pod"><img src="/assets/img/podcast-cover.jpg" alt="《张小姐看酒店生意》播客封面" loading="lazy"><div><h2>经营洞察</h2><p>播客《张小姐看酒店生意》</p><a class="hm-link" href="/podcast/">进入经营洞察</a></div></div>
+<div><h2>行业快讯</h2><p>酒店 AI 动态，每条附来源</p><a class="hm-link" href="/news/">进入行业快讯</a></div>
 </div></section>
 
 <section class="hm-end"><div class="wrap">
-<div><h2>想聊聊你的酒店生意？</h2>
-<p>想用 AI 工具、给团队做培训，还是需要陪跑或咨询，都可以先聊聊你的酒店。</p></div>
-<div class="hm-btns"><a class="primary-action" href="/claim/" data-join>免费加入</a><a class="outline-action" href="/consult/">咨询合作</a><a class="outline-action" href="/about/#contact">联系我们</a></div>
+<div><h2>想聊聊你的酒店生意？</h2></div>
+<div class="hm-btns"><a class="primary-action" href="/claim/" data-join>免费加入</a><a class="outline-action" href="/about/#contact">联系我们</a></div>
 </div></section>
 </main>''' + HOME_JS
     page('index.html', '新视野酒店服务｜酒店 AI 工具、培训、陪跑与经营咨询',
