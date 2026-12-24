@@ -111,7 +111,7 @@ def bounded(call,seconds):
     if 'error' in box: raise box['error']
     return box['value']
 
-def transaction(existing,enable_news,enable_podcast,news_provider=read_source,podcast_provider=None,regional_provider=regional_live,nbs_provider=nbs_live,trip_provider=trip_live,price_provider=price_live,price_merge_fn=price_merge,sec_provider=sec_isolated,started=None,clock=time.time,cn_media_provider=cn_media_collect,english_provider=en_original_news.collect,timeout=None,link_provider=None):
+def transaction(existing,enable_news,enable_podcast,news_provider=read_source,podcast_provider=None,regional_provider=regional_live,nbs_provider=nbs_live,trip_provider=trip_live,price_provider=price_live,price_merge_fn=price_merge,sec_provider=sec_isolated,started=None,clock=time.time,cn_media_provider=cn_media_collect,english_provider=None,timeout=None,link_provider=None):
     rows=list(existing); log={}
     def within(cap,call):
         left=(job_started() if started is None else started)+JOB_SECONDS-CLOSING_SECONDS-clock()
@@ -156,8 +156,11 @@ def transaction(existing,enable_news,enable_podcast,news_provider=read_source,po
             if result.get('rejected'): entry['refused']=[list(x) for x in result['rejected'][:15]]
             if result.get('tally'): entry['tally']=result['tally']
             log['cn_media_'+source]=entry
-        # English trade news, original headline only, every third day.
-        if not en_original_news.due(datetime.fromtimestamp(clock(),timezone.utc)):
+        # Nothing English is fetched here: the Chinese list takes its English items from the English site's
+        # own list (content/en_ai_news.json), translated by the scheduled task. A provider is passed in tests only.
+        if english_provider is None:
+            pass
+        elif not en_original_news.due(datetime.fromtimestamp(clock(),timezone.utc)):
             for source in en_original_news.SOURCES: log[source+'_original']={'status':'not_due'}
         else:
             try:
