@@ -106,7 +106,8 @@ ok(e.vendor_written('x' * 700 + ' Jane Doe is Chief Executive Officer of Acme AI
 ok(not e.vendor_written('x' * 700 + ' Jane Doe is a Senior Manager at a hotel group. ' + e.GUEST_PIECE), 'guest piece by a hotel manager')
 ok(e.SUPPLIER_CARD.search(b'<div class="section-name section-name--article"><a href="/supplier/1/acme">Acme</a>'), 'supplier card')
 page = (ROOT.parent / 'news' / 'index.html').read_text(encoding='utf-8')
-ok(all(re.search('[\u4e00-\u9fff]', t) for t in re.findall(r'<h3[^>]*>(.*?)</h3>', page, re.S)), 'every listed headline is in Chinese')
+heads = re.findall(r'class="oh-nrow-t">(.*?)</h2>', page, re.S)
+ok(len(heads) == page.count('<a class="oh-nrow"') > 0 and all(re.search('[\u4e00-\u9fff]', t) for t in heads), 'every listed headline is in Chinese')
 
 # ---- R03: a list that answers while its articles do not is not "nothing new"
 listing = b'<?xml version="1.0"?><rss><channel>' + b''.join(
