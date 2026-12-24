@@ -106,7 +106,27 @@ ok(e.vendor_written('x' * 700 + ' Jane Doe is Chief Executive Officer of Acme AI
 ok(not e.vendor_written('x' * 700 + ' Jane Doe is a Senior Manager at a hotel group. ' + e.GUEST_PIECE), 'guest piece by a hotel manager')
 ok(e.SUPPLIER_CARD.search(b'<div class="section-name section-name--article"><a href="/supplier/1/acme">Acme</a>'), 'supplier card')
 page = (ROOT.parent / 'news' / 'index.html').read_text(encoding='utf-8')
-ok(all(re.search('[\u4e00-\u9fff]', t) for t in re.findall(r'<h3[^>]*>(.*?)</h3>', page, re.S)), 'every listed headline is in Chinese')
+heads = re.findall(r'class="oh-nrow-t">(.*?)</h2>', page, re.S)
+ok(len(heads) == page.count('<a class="oh-nrow"') > 0 and all(re.search('[\u4e00-\u9fff]', t) for t in heads), 'every listed headline is in Chinese')
+
+# an original that cannot be opened takes its item off the list, and only that
+import io, link_check
+def opening(error):
+    def go(*a, **k):
+        if error: raise error
+        return io.BytesIO(b'')
+    return go
+def http(code): return urllib.error.HTTPError('u', code, '', Message(), None)
+ok([link_check.closed('https://a/1', opening(x)) for x in (None, http(404), http(403), http(502))] == [None, 404, 403, ''], 'gone and refused are closed, a server error is not')
+ok(link_check.closed('https://a/1', opening(urllib.error.URLError('robots.txt refused: HTTP 403'))) == 'robots', 'a site that refuses robots is closed')
+ok(link_check.closed('https://a/1', opening(urllib.error.URLError('timed out'))) == '', 'a timeout says nothing')
+def item(i, host, **extra): return dict(kind='news', id=i, source_url='https://%s/%s' % (host, i), **extra)
+def run(rows, answers): return link_check.check(rows, 60, probe=lambda u: answers.get(u.rsplit('/', 1)[1]), sleep=lambda s: None)
+got, report = run([item('a', 'x'), item('b', 'x'), item('c', 'x', unreadable='404')], {'a': 'robots', 'b': '', 'c': None})
+ok(got[0]['unreadable'] == 'robots' and 'unreadable' not in got[1] and 'unreadable' not in got[2], 'hidden, left alone, and back again')
+ok(report['hidden'] == ['a'] and report['back'] == ['c'], 'the run says what it changed')
+got, report = run([item(str(n), 'y') for n in range(6)], {str(n): 403 for n in range(6)})
+ok(not any('unreadable' in r for r in got) and 'degraded' in report, 'a site refusing the checker empties nothing')
 
 # ---- R03: a list that answers while its articles do not is not "nothing new"
 listing = b'<?xml version="1.0"?><rss><channel>' + b''.join(

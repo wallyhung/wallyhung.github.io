@@ -51,5 +51,6 @@ def stage(source,current,out,enable_news=True,enable_podcast=True,providers=None
 if __name__=='__main__':
     import argparse
     p=argparse.ArgumentParser();p.add_argument('--source',required=True);p.add_argument('--current',required=True);p.add_argument('--output',required=True);p.add_argument('--enable-news',action='store_true');p.add_argument('--enable-podcast',action='store_true');a=p.parse_args()
-    print(json.dumps(stage(a.source,a.current,a.output,a.enable_news,a.enable_podcast),ensure_ascii=False))
+    import link_check
+    print(json.dumps(stage(a.source,a.current,a.output,a.enable_news,a.enable_podcast,providers={'link_provider':link_check.check}),ensure_ascii=False))
 

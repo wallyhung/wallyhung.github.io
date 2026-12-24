@@ -32,7 +32,8 @@
     "source_verified": false,
     "provenance": "legacy website; preserved, not re-endorsed",
     "card_summary": "约一半美国旅客用 AI 规划行程，但在 AI 平台里付款的意愿最低，下单仍回到 OTA 或酒店官网。",
-    "theme": "AI与酒店技术"
+    "theme": "AI与酒店技术",
+    "unreadable": "robots"
   },
   {
     "id": "news-03",
@@ -49,7 +50,8 @@
     "source_verified": false,
     "provenance": "legacy website; preserved, not re-endorsed",
     "card_summary": "TUI 集团 CEO 认为 AI 对分销的冲击最大，元搜索和 OTA 压力最明显，应对靠自有产品与差异化内容。",
-    "theme": "OTA与渠道分销"
+    "theme": "OTA与渠道分销",
+    "unreadable": "robots"
   },
   {
     "id": "news-04",
@@ -66,7 +68,8 @@
     "source_verified": false,
     "provenance": "legacy website; preserved, not re-endorsed",
     "card_summary": "Booking 约三分之二的流量已经直接进来，正用自有 AI 助手与会员体系把直订客人留住。",
-    "theme": "OTA与渠道分销"
+    "theme": "OTA与渠道分销",
+    "unreadable": "robots"
   },
   {
     "id": "news-05",
