@@ -126,3 +126,32 @@ a:focus-visible{outline-color:var(--blue)}.public-footer a:focus-visible{outline
 .ohx-biz:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
 .oh-team-grid:has(>:only-child){grid-template-columns:minmax(0,1fr)}
 @media(max-width:700px){.ohx-biz.ohx-biz,.ohx-biz:has(>:nth-child(4):last-child),.oh-team-grid,.oh-member,.oh-member .oh-camp{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== AI技能详情页：四页同一结构 ===== */
+.sk .oh-back{margin:0 0 14px}
+.sk-top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:48px;align-items:center}
+.sk-top.sk-noimg{grid-template-columns:minmax(0,1fr)}
+.sk-top h1{font-size:clamp(32px,3.6vw,44px);text-wrap:balance}
+.sk-top .oh-lead{margin:14px 0 26px}
+.sk-btns{display:flex;flex-wrap:wrap;gap:12px}
+.sk-btns>*{min-height:48px;padding:10px 24px;font:inherit;font-size:16px;font-weight:700;margin:0;align-self:auto;cursor:pointer}
+.sk-shot{margin:0}
+.sk-shot a{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;cursor:zoom-in}
+.sk-shot img{display:block;width:100%;aspect-ratio:16/8;object-fit:contain;object-position:50% 50%}
+.sk-shot figcaption{margin-top:10px;font-size:15px;line-height:1.6;color:var(--muted)}
+.sk-shot figcaption b{color:var(--ink);margin-right:10px}
+.sk-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:44px;padding-top:36px;border-top:1px solid var(--line)}
+.sk-cols h2{font-size:20px;line-height:1.4;margin:0 0 10px;font-weight:700}
+.sk-cols ul{margin:0;padding:0;list-style:none}
+.sk-cols li{position:relative;padding-left:16px;margin-top:8px;font-size:16px;line-height:1.7;color:#2E3F58}
+.sk-cols li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.sk-note{margin:22px 0 0;font-size:15px;line-height:1.7;color:var(--muted)}.sk-note a{color:var(--blue)}
+.sk-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
+.sk-serve{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;margin-top:44px;padding:26px 28px;border-radius:12px;background:var(--soft)}
+.sk-serve h2{font-size:21px;margin:0 0 4px}.sk-serve p{margin:0;font-size:16px;line-height:1.7;color:var(--muted)}
+.sk-serve .sk-btns{flex:none}
+@media(max-width:900px){.sk-top,.sk-cols{grid-template-columns:minmax(0,1fr)}.sk-top{gap:28px}.sk-cols{gap:26px;margin-top:30px;padding-top:26px}.sk-serve{flex-direction:column;align-items:flex-start}.sk-serve .sk-btns{flex:auto}}
+@media(max-width:600px){.sk-more{grid-template-columns:minmax(0,1fr)}.sk-serve{padding:22px}}
+.sk .sk-cols section{padding:0;margin:0}
+.sk-top .sk-shot img{aspect-ratio:auto;height:auto}
+@media(max-width:600px){.sk-shot img{aspect-ratio:auto;height:auto}}
