@@ -1,8 +1,8 @@
 {
  "licence": "Pixabay Content License",
  "licence_url": "https://pixabay.com/service/license-summary/",
- "checked": "2026-12-23",
- "how": "Page opened by the number in the original file name; its title matches the picture subject. Images were not compared pixel by pixel.",
+ "checked": "2026-12-24",
+ "how": "Each picture's Pixabay page was opened and its subject matched to the file. Images were not compared pixel by pixel. The set added on 2026-12-24 was downloaded that day with the owner's approval.",
  "photos": {
   "sign": {
    "page": "https://pixabay.com/photos/id-2572715/",
@@ -58,6 +58,166 @@
    "page": "https://pixabay.com/photos/id-2591874/",
    "title": "Woman on mountain cliff at sunrise",
    "contributor": "StockSnap"
+  },
+  "atrium": {
+   "page": "https://pixabay.com/photos/id-6646154/",
+   "title": "Illuminated modern hotel atrium with glass facade",
+   "contributor": "wal_172619"
+  },
+  "lounge": {
+   "page": "https://pixabay.com/photos/id-4199113/",
+   "title": "Modern hotel lobby interior with armchair, lamp and table",
+   "contributor": "tama66"
+  },
+  "tiers": {
+   "page": "https://pixabay.com/photos/id-7374082/",
+   "title": "Grand hotel atrium with repeating balconies",
+   "contributor": "roszie"
+  },
+  "hotelsign": {
+   "page": "https://pixabay.com/photos/id-7565884/",
+   "title": "Elegant hotel sign on a historic city facade",
+   "contributor": "as_photography"
+  },
+  "lobby": {
+   "page": "https://pixabay.com/photos/id-346426/",
+   "title": "Spacious hotel lobby with stone fireplace and seating area",
+   "contributor": "radesigns"
+  },
+  "dining": {
+   "page": "https://pixabay.com/photos/id-3715115/",
+   "title": "Elegant hotel lobby with grand piano, chandelier and dining area",
+   "contributor": "michelle-maria"
+  },
+  "suite": {
+   "page": "https://pixabay.com/photos/id-4416515/",
+   "title": "Elegant hotel room interior with made bed and warm lighting",
+   "contributor": "engin_akyurt"
+  },
+  "curved": {
+   "page": "https://pixabay.com/photos/id-6878054/",
+   "title": "Modern hotel room with twin beds, large window",
+   "contributor": "tianya1223"
+  },
+  "kingroom": {
+   "page": "https://pixabay.com/photos/id-1447201/",
+   "title": "Modern luxury hotel room with neatly made bed",
+   "contributor": "olichel"
+  },
+  "twin": {
+   "page": "https://pixabay.com/photos/id-4821441/",
+   "title": "Bright modern hotel room with two made beds",
+   "contributor": "engin_akyurt"
+  },
+  "palms": {
+   "page": "https://pixabay.com/photos/id-2975787/",
+   "title": "Tropical resort pool, palm silhouettes and sunset in Bali",
+   "contributor": "sushuti"
+  },
+  "dusk": {
+   "page": "https://pixabay.com/photos/id-1831072/",
+   "title": "Tropical resort with illuminated pool and palm trees at twilight",
+   "contributor": "teadrinker"
+  },
+  "island": {
+   "page": "https://pixabay.com/photos/id-7297883/",
+   "title": "Palm-lined tropical beach, turquoise sea and wooden pier at sunset",
+   "contributor": "walkerssk"
+  },
+  "villa": {
+   "page": "https://pixabay.com/photos/id-389267/",
+   "title": "Outdoor pool by a modern coastal house",
+   "contributor": "gregorybutler"
+  },
+  "settable": {
+   "page": "https://pixabay.com/photos/id-710040/",
+   "title": "Elegant dining table with glasses and plates in warm light",
+   "contributor": "realakp"
+  },
+  "terrace": {
+   "page": "https://pixabay.com/photos/id-5356682/",
+   "title": "Seaside table setting at sunset",
+   "contributor": "joelfazhari"
+  },
+  "kitchen": {
+   "page": "https://pixabay.com/photos/id-2623071/",
+   "title": "Busy restaurant kitchen with chefs preparing food",
+   "contributor": "stocksnap"
+  },
+  "plating": {
+   "page": "https://pixabay.com/photos/id-1284351/",
+   "title": "Chef plating grilled seafood in a restaurant",
+   "contributor": "pexels"
+  },
+  "cafe": {
+   "page": "https://pixabay.com/photos/id-1869656/",
+   "title": "Cozy cafe interior with chalkboard menu and coffee machine",
+   "contributor": "pexels"
+  },
+  "report": {
+   "page": "https://pixabay.com/photos/id-1841158/",
+   "title": "Tablet with analytics dashboard and printed business reports",
+   "contributor": "pexels"
+  },
+  "dashboard": {
+   "page": "https://pixabay.com/photos/id-1725340/",
+   "title": "Analytics dashboard on tablet with smartphone",
+   "contributor": "as_photography"
+  },
+  "laptop": {
+   "page": "https://pixabay.com/photos/id-1836990/",
+   "title": "Laptop with analytics dashboard and notebook",
+   "contributor": "pexels"
+  },
+  "desk": {
+   "page": "https://pixabay.com/photos/id-2838921/",
+   "title": "Workspace with laptop, graphic tablet, coffee and plant",
+   "contributor": "lukasbieri"
+  },
+  "boardroom": {
+   "page": "https://pixabay.com/photos/id-2181960/",
+   "title": "Bright modern meeting room with white table and chairs",
+   "contributor": "pexels"
+  },
+  "skyline": {
+   "page": "https://pixabay.com/photos/id-647400/",
+   "title": "Singapore skyline at night",
+   "contributor": "zephylwer0"
+  },
+  "tokyo": {
+   "page": "https://pixabay.com/photos/id-8650941/",
+   "title": "Tokyo skyline at dusk with Mount Fuji",
+   "contributor": "lobostudiohamburg"
+  },
+  "dubai": {
+   "page": "https://pixabay.com/photos/id-4044183/",
+   "title": "Aerial night view of Dubai skyline",
+   "contributor": "enjoytheworld"
+  },
+  "luggage": {
+   "page": "https://pixabay.com/photos/id-933487/",
+   "title": "Colorful luggage and backpacks lined up in an airport terminal",
+   "contributor": "tookapic"
+  },
+  "waiting": {
+   "page": "https://pixabay.com/photos/id-519020/",
+   "title": "Red suitcase and black bag by seats in an airport terminal",
+   "contributor": "steladi"
+  },
+  "platform": {
+   "page": "https://pixabay.com/photos/id-3169964/",
+   "title": "Couple with luggage waits by a train on a station platform",
+   "contributor": "iqbalstock"
+  },
+  "bell": {
+   "page": "https://pixabay.com/photos/id-3708209/",
+   "title": "Hand ringing a wooden service bell on a reception desk",
+   "contributor": "ulleo"
+  },
+  "towels": {
+   "page": "https://pixabay.com/photos/id-4537954/",
+   "title": "Neatly folded and rolled white towels on a shelf",
+   "contributor": "positive_images"
   }
  }
 }

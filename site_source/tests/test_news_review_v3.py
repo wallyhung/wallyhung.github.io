@@ -296,6 +296,8 @@ ok(set(tables['PHOTO_ALT']) == listed == shipped, 'pictures, their record and th
 ok({k for pool in tables['THEME_PHOTOS'].values() for k in pool} <= listed, 'no theme asks for an unrecorded picture')
 used = {m for page in (ROOT.parent / 'news').rglob('*.html') for m in re.findall(r'news/photos/([a-z]+)\.webp', page.read_text(encoding='utf-8'))}
 ok(used and used <= listed, 'no published page uses an unrecorded picture')
+shown = re.findall(r'class="oh-nrow-img" src="[^"]*/([a-z]+)\.webp', (ROOT.parent / 'news' / 'index.html').read_text(encoding='utf-8'))
+ok(shown and len(shown) == len(set(shown)), 'no picture appears twice in the Chinese list')
 
 for name in ('daily-content.yml', 'en-news-daily.yml'):
     flow = (ROOT.parent / '.github' / 'workflows' / name)
