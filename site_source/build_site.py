@@ -440,29 +440,28 @@ v.addEventListener('ended',function(){if(document.fullscreenElement&&document.ex
 def home():
     # 四项服务与 LinkedIn 公司页一致；智能定价系统是 AI 工具之一，不单列
     services = [
-        ('AI 工具', '让 AI 助手推荐你的酒店，找公司客户和定期会议，提前看到市场需求，诊断渠道、竞争酒店和收入，也能设计餐厅菜单、优化酒店文案。智能定价系统正在开发。',
-         '/skills/', '看可下载的 AI 技能'),
-        ('AI 培训', '实操课，用自己酒店的问题来练，教团队把 AI 用进定价、点评、销售和内容。线上线下都可以。',
-         '/training/', '看 AI 培训'),
-        ('陪跑', '和老板、团队一起做，按月推进。定价、渠道、销售、内容运营都可以陪，定期复盘，直到改动真正见效。',
-         '/consult/', '看怎么合作'),
-        ('经营咨询', '诊断定价、渠道、分销和收入，把结论变成具体的行动清单。也做销售拓展和 OTA 渠道运营。',
-         '/consult/', '看咨询服务'),
+        ('AI 工具', '找客户、查竞对、看点评，诊断收入和渠道。', '/skills/'),
+        ('AI 培训', '用自己酒店的问题来练，线上线下都可以。', '/training/'),
+        ('陪跑', '和老板、团队一起做，按月推进，定期复盘。', '/consult/'),
+        ('经营咨询', '诊断定价、渠道和收入，给出具体的行动清单。', '/consult/'),
     ]
-    rows = ''.join('<div><h3>%s</h3><div><p>%s</p><a class="hm-link" href="%s">%s</a></div></div>'
-                   % (art(n), art(d), href, art(go)) for n, d, href, go in services)
+    serv = ''.join('<a href="%s"><h2>%s</h2><p>%s</p></a>' % (href, art(n), art(d)) for n, d, href in services)
 
-    # 酒店 AI 经营工具，按三组、以酒店会问的问题排；开放状态以既有会员配置为准
-    cols = ''
+    # 两个有报告实样的工具配截图，其余工具列清单；开放状态以既有会员配置为准
+    shots = {'competitor': ('/assets/img/home/price-cn.jpg', '竞对价格调查的示例：整月逐日价格，以及和竞争酒店的差距'),
+             'review': ('/assets/img/home/review-cn.jpg', '酒店点评分析的示例：综合评分、抱怨最多的问题')}
+    shot_html = rest_html = ''
     for gname, items in PRODUCT_GROUPS:
-        tools = ''
         for key, name, question, desc, status, href in items:
             action = '<a class="hm-link" href="%s">查看详情</a>' % href if status == 'open' and href else ''
             if key == 'competitor':
                 action += '<button class="hm-link" type="button" data-join>申请免费价格调查</button>'
-            tools += ('<article class="hm-tool"><h4>%s</h4><p>%s</p><div class="hm-st"><b>%s</b><span>%s</span>%s</div></article>'
-                      % (art(question), art(desc), art(name), art(PRODUCT_STATUS[status]), action))
-        cols += '<div><h3>%s</h3>%s</div>' % (art(gname), tools)
+            st = '<div class="hm-st"><b>%s</b><span>%s</span>%s</div>' % (art(name), art(PRODUCT_STATUS[status]), action)
+            if key in shots:
+                shot_html += ('<article><img src="%s" width="1200" height="686" alt="%s" loading="lazy"><h3>%s</h3><p>%s</p>%s</article>'
+                              % (shots[key][0], shots[key][1], art(question), art(desc), st))
+            else:
+                rest_html += '<article><h3>%s</h3>%s</article>' % (art(question), st)
 
     tracks = ''.join('<li><b>%s</b>%s</li>' % (art(t), art(d)) for t, d in CURRICULUM)
     lessons = ''.join(
@@ -471,31 +470,27 @@ def home():
 
     body = '''
 <main id="main" class="hm">
-<section class="hm-hero" id="film">
+<section class="hm-hero"><div class="wrap">
+<div class="hm-top">
+<div><h1>用 AI 做好酒店生意</h1>
+<p class="hm-sub">很多酒店没有收益经理，没有销售团队，也没有营销团队。我们做的 AI 工具就是来补这些工作的，同时教酒店团队把 AI 用到手上的工作里。</p>
+<div class="hm-btns"><a class="primary-action" href="/claim/" data-join>免费加入</a><a class="outline-action" href="/consult/">咨询合作</a></div></div>
+<div class="hm-film" id="film">
 <video class="hm-video" playsinline preload="none" tabindex="-1" controlslist="nodownload" poster="/film/poster.jpg" src="/film/xinshiye.mp4" aria-label="新视野酒店服务宣传片，1 分 06 秒，有中文字幕"></video>
-<div class="hm-veil"><div class="wrap">
-<h1>用 AI 做好酒店生意</h1>
-<p class="hm-sub">我们用 AI 帮酒店拿到更多生意，提供 AI 工具、AI 培训、<span class="nb">陪跑和经营咨询。</span></p>
-<div class="hm-acts">
-<a class="primary-action" href="/claim/" data-join>免费加入</a>
 <a class="hm-play" href="/film/xinshiye.mp4"><i aria-hidden="true"></i><span>看宣传片<small>1 分 06 秒</small></span></a>
 </div>
-</div></div>
-</section>
-
-<section class="hm-sec"><div class="wrap hm-split">
-<div><h2>我们做什么</h2>
-<p class="hm-intro">很多酒店没有收益经理，没有销售团队，也没有营销团队。我们做的 AI 工具就是来补这些工作的，同时教酒店团队把 AI 用到手上的工作里。</p></div>
-<div class="hm-rows">''' + rows + '''</div>
+</div>
+<nav class="hm-serv" aria-label="四项服务">''' + serv + '''</nav>
 </div></section>
 
-<section class="hm-sec tint"><div class="wrap">
+<section class="hm-sec"><div class="wrap">
 <h2>这些问题，交给 AI 工具来查</h2>
-<p class="hm-intro">已开放的可在会员专区下载，其余会陆续做到官网上，不懂 AI 也能直接用。</p>
-<div class="hm-cols">''' + cols + '''</div>
+<p class="hm-intro">已开放的可在会员专区下载，其余会陆续做到官网上，不懂 AI 也能直接用。下面两张是报告示例。</p>
+<div class="hm-shots">''' + shot_html + '''</div>
+<div class="hm-list">''' + rest_html + '''</div>
 </div></section>
 
-<section class="hm-sec" id="report-service"><div class="wrap">
+<section class="hm-sec tint" id="report-service"><div class="wrap">
 <h2>三种方式，拿到你的经营报告</h2>
 <div class="hm-ways">
 <div><h3>自己使用 AI 技能</h3><p>在会员专区下载已开放的技能包，按培训课程自行安装和运行，免费下载。</p></div>
@@ -506,7 +501,7 @@ def home():
 <p class="hm-small">具体安排按分析范围、服务深度、复杂程度与服务频率，以沟通确认为准。</p>
 </div></section>
 
-<section class="hm-case">
+<section class="hm-sec hm-case"><div class="wrap">
 <img src="/film/founder.jpg" alt="" loading="lazy">
 <div>
 <h2><span class="nb">一年，从亏损约 180 万元</span><wbr><span class="nb">做到盈利约 200 万元</span></h2>
@@ -514,7 +509,7 @@ def home():
 <p>创始人张露丹有 14 年酒店行业经验，服务过 30+ 家酒店。团队成员来自国际酒店集团，也自己经营过酒店和民宿，做过商业运营、定价及渠道管理、销售拓展、市场营销和 AI 应用研发。</p>
 <div class="hm-acts"><a class="hm-link" href="/consult/#case">查看这家酒店的案例</a><a class="hm-link" href="/about/#team">了解团队</a></div>
 </div>
-</section>
+</div></section>
 
 <section class="hm-sec"><div class="wrap hm-split">
 <div><h2>AI 培训课程</h2>
@@ -524,7 +519,7 @@ def home():
 <div class="wrap"><ul class="hm-tracks">''' + tracks + '''</ul></div></section>
 
 <section class="hm-sec tint"><div class="wrap hm-two">
-<div><h2>经营洞察</h2><p>酒店经营知识、专业观点与经营案例。《张小姐看酒店生意》精选节目，可在小宇宙与 Apple Podcasts 收听，无需登录会员。</p><a class="hm-link" href="/podcast/">进入经营洞察</a></div>
+<div class="hm-pod"><img src="/assets/img/podcast-cover.jpg" alt="《张小姐看酒店生意》播客封面" loading="lazy"><div><h2>经营洞察</h2><p>酒店经营知识、专业观点与经营案例。《张小姐看酒店生意》精选节目，可在小宇宙与 Apple Podcasts 收听，无需登录会员。</p><a class="hm-link" href="/podcast/">进入经营洞察</a></div></div>
 <div><h2>行业快讯</h2><p>与酒店经营有关的 AI 动态：获客、分销、定价、点评与经营效率，每条核对原文并附来源。</p><a class="hm-link" href="/news/">进入行业快讯</a></div>
 </div></section>
 
