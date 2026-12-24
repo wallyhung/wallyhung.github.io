@@ -1,0 +1,27 @@
+name: News model trial
+
+# Trial only, on a test branch: does a free model running here judge articles well enough? Publishes nothing.
+
+on:
+  push:
+    branches: [feat/free-model-check]
+    paths:
+      - '.github/workflows/news-model-trial.yml'
+      - 'site_source/tools_content/news_judge*'
+
+permissions:
+  contents: read
+
+jobs:
+  trial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Judge the articles
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python3 -u site_source/tools_content/news_judge_trial.py nvidia/nemotron-3.5-super-vl:free
