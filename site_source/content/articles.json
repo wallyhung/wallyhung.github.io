@@ -3958,5 +3958,82 @@
     "theme_unclassified": true,
     "theme_unclassified_reason": "标题里没有可靠的主题关键词；保留在「全部」。",
     "approval_basis": "automatic_cn_trade_media_headline_v1"
+  },
+  {
+    "id": "meadin-306161",
+    "kind": "news",
+    "title": "西安锦江国际酒店歇业",
+    "summary": "迈点网 2026-12-25 发布的行业报道。本站只列标题与原文链接，内容请到原网站阅读。",
+    "card_summary": "来自迈点网，点开查看原文链接。",
+    "impact": "本条只收录标题与原文链接，未做解读；是否影响您的酒店，请结合原文和本店情况判断。",
+    "source_name": "迈点网",
+    "source_url": "https://www.meadin.com/jd/306161.html",
+    "category": "行业动态",
+    "published_at": "2026-12-25T08:40:27+08:00",
+    "original_date_type": "publisher_datetime",
+    "status": "published",
+    "public_approved": true,
+    "source_verified": true,
+    "source_id": "cn_media_meadin",
+    "rights_url": "https://www.meadin.com/jd/",
+    "facts": {
+      "headline": "西安锦江国际酒店歇业",
+      "publication": "2026-12-25T08:40:27+08:00",
+      "source": "meadin"
+    },
+    "theme_unclassified": true,
+    "theme_unclassified_reason": "标题里没有可靠的主题关键词；保留在「全部」。",
+    "approval_basis": "automatic_cn_trade_media_headline_v1"
+  },
+  {
+    "id": "meadin-306162",
+    "kind": "news",
+    "title": "5年5000家店，艺龙酒店科技靠什么把确定性做成复利？",
+    "summary": "迈点网 2026-12-25 发布的行业报道。本站只列标题与原文链接，内容请到原网站阅读。",
+    "card_summary": "来自迈点网，点开查看原文链接。",
+    "impact": "本条只收录标题与原文链接，未做解读；是否影响您的酒店，请结合原文和本店情况判断。",
+    "source_name": "迈点网",
+    "source_url": "https://www.meadin.com/jd/306162.html",
+    "category": "行业动态",
+    "published_at": "2026-12-25T08:41:49+08:00",
+    "original_date_type": "publisher_datetime",
+    "status": "rejected",
+    "public_approved": false,
+    "source_verified": true,
+    "source_id": "cn_media_meadin",
+    "rights_url": "https://www.meadin.com/jd/",
+    "facts": {
+      "headline": "5年5000家店，艺龙酒店科技靠什么把确定性做成复利？",
+      "publication": "2026-12-25T08:41:49+08:00",
+      "source": "meadin"
+    },
+    "theme_unclassified": true,
+    "theme_unclassified_reason": "标题里没有可靠的主题关键词；保留在「全部」。",
+    "review": "nvidia/nemotron-3.5-super-vl:free：企业宣传稿，通篇推介艺龙酒店科技五周年里程碑"
+  },
+  {
+    "id": "meadin-report-306043",
+    "kind": "news",
+    "title": "2026年区域酒店集团市场规模与品牌结构分析",
+    "summary": "迈点网 2026-12-25 发布的研究报告。本站只列标题与原文链接，内容请到原网站阅读。",
+    "card_summary": "来自迈点网，点开查看原文链接。",
+    "impact": "本条只收录标题与原文链接，未做解读；是否影响您的酒店，请结合原文和本店情况判断。",
+    "source_name": "迈点网",
+    "source_url": "https://www.meadin.com/report/306043.html",
+    "category": "酒店品牌与供给",
+    "published_at": "2026-12-25T09:00:00+08:00",
+    "original_date_type": "publisher_datetime",
+    "status": "published",
+    "public_approved": true,
+    "source_verified": true,
+    "source_id": "cn_media_meadin-report",
+    "rights_url": "https://www.meadin.com/report/",
+    "facts": {
+      "headline": "2026年区域酒店集团市场规模与品牌结构分析",
+      "publication": "2026-12-25T09:00:00+08:00",
+      "source": "meadin-report"
+    },
+    "theme": "酒店品牌与供给",
+    "approval_basis": "automatic_cn_trade_media_headline_v1"
   }
 ]
