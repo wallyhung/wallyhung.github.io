@@ -364,11 +364,11 @@ def home():
     body = '''
 <main id="main" class="hm">
 <section class="hm-hero"><div class="wrap hm-grid">
-<div class="hm-say"><h1><span class="nb">没有收益经理，</span><br><span class="nb">也能做好酒店生意</span></h1>
-<p class="hm-sub">AI 工具、培训、陪跑和经营咨询</p>
+<div class="hm-say"><h1><span class="nb">没有商业团队，</span><br><span class="nb">也能做好酒店生意</span></h1>
+<p class="hm-sub">收益、销售、营销，我们帮你补上<br>AI 工具、培训、陪跑和经营咨询</p>
 <div class="hm-btns"><a class="hm-b1" href="#talk">加微信聊聊你的酒店</a><a class="hm-b2" href="/skills/">看 AI 工具</a></div></div>
 <div class="hm-film" id="film">
-<video class="hm-loop" src="/film/loop.mp4" poster="/film/cover.jpg" autoplay muted loop playsinline tabindex="-1" aria-hidden="true"></video>
+<video class="hm-loop" src="/film/loop.mp4?v=2" poster="/film/cover.jpg" autoplay muted loop playsinline tabindex="-1" aria-hidden="true"></video>
 <video class="hm-video" playsinline preload="none" tabindex="-1" controlslist="nodownload" poster="/film/cover.jpg" src="/film/xinshiye.mp4" aria-label="新视野酒店服务宣传片，1 分 06 秒，有中文字幕"></video>
 <a class="hm-play" href="/film/xinshiye.mp4" aria-label="播放视频：我们能帮酒店做什么，1 分 06 秒"><i aria-hidden="true"></i><span class="hm-cap">1:06</span></a>
 </div>
@@ -376,12 +376,12 @@ def home():
 <section class="hm-facts"><div class="wrap"><dl><div><dt>14 年</dt><dd>酒店经验，来自希尔顿、洲际、雅高、凯悦</dd></div><div><dt>30+ 家</dt><dd>服务过的酒店，国内和东南亚都有</dd></div><div><dt>约 380 万元</dt><dd>一家四星酒店一年的利润改善<a href="#story">看怎么从亏到赚</a></dd></div></dl></div></section>
 <section class="hm-gap"><div class="wrap"><h2>缺的商业团队，我们来补</h2><div class="hm-gap-in"><div><ul><li><b>缺收益经理</b><div><p><a href="/consult/">收益管理陪跑</a>定价、渠道和活动，和你的团队一起做</p></div></li><li><b>缺营销团队</b><div><p><a href="/skills/skill-02/">酒店点评分析</a>客人反复抱怨什么，先改什么</p><p><a href="/skills/skill-07/">小红书图文生成</a>酒店资料变成能发的笔记</p></div></li><li><b>缺销售团队</b><div><p><a href="/consult/">销售陪跑</a>把没人维护的公司和会议客户逐个争取回来</p></div></li></ul><a class="hm-all" href="/skills/">看全部 AI 工具</a></div>
 <figure><img src="/assets/img/home/review-cn.jpg" loading="lazy" alt="酒店点评分析报告示例"><figcaption>酒店点评分析的示例</figcaption></figure></div></div></section>
-<section class="hm-duo"><div class="wrap"><a href="/training/"><img src="/assets/img/home/training.jpg" loading="lazy" alt="张露丹给酒店团队做培训（宣传片画面）"><h2>想让团队自己会用 AI</h2><p>AI 培训，用酒店的真实问题来练。</p></a><a href="/consult/"><img src="/assets/img/home/consult.jpg" loading="lazy" alt="张露丹与酒店管理者交流（宣传片画面）"><h2>想有人带着一起做</h2><p>经营咨询和陪跑，先找出问题再改。</p></a></div></section>
+<section class="hm-duo"><div class="wrap"><a href="/training/"><img src="/assets/img/home/training-open.jpg" loading="lazy" alt="张露丹给酒店团队做培训（宣传片画面）"><h2>想让团队自己会用 AI</h2><p>AI 培训，用酒店的真实问题来练。</p></a><a href="/consult/"><img src="/assets/img/home/consult-open.jpg" loading="lazy" alt="张露丹与酒店管理者交流（宣传片画面）"><h2>想有人带着一起做</h2><p>经营咨询和陪跑，先找出问题再改。</p></a></div></section>
 ''' + home_case() + '''
 <div class="cs"><section id="talk"><div class="wrap cs-contact"><div><h2>加微信聊聊你的酒店</h2><p class="cs-lead" style="margin-top:12px">现在最头疼哪件事，直接告诉我们。<span class="nb">微信号：<b>Oriental_Horizon</b></span></p><div class="btns"><button type="button" class="primary-action oh-wx-copy" data-copy-wx aria-label="复制微信号">复制微信号</button></div></div><img src="/assets/img/qr-wechat.png" loading="lazy" width="150" height="150" alt="新视野酒店服务 微信二维码"></div></section></div>
 </main>''' + HOME_JS
     page('index.html', '新视野酒店服务｜酒店收益管理、AI 工具、培训与陪跑',
-         '新视野酒店服务（Oriental Horizon Hospitality）帮没有收益经理的酒店做好生意：收益管理、酒店陪跑、AI 工具（点评分析、竞对价格调查）、AI 培训和经营咨询。面向单体酒店、民宿和酒店集团。',
+         '新视野酒店服务（Oriental Horizon Hospitality）帮没有收益、销售和营销团队的酒店做好生意：收益管理、酒店陪跑、AI 工具（点评分析、竞对价格调查）、AI 培训和经营咨询。面向单体酒店、民宿和酒店集团。',
          body, cur='home', extra_head=HOME_CSS + ORG_LD)
 
 
@@ -1217,7 +1217,7 @@ ORG_LD = (
     '"@context":"https://schema.org","@type":"Organization",'
     '"name":"北京新视野酒店服务有限责任公司","alternateName":"Oriental Horizon Hospitality",'
     '"url":"' + SITE_BASE + '/",'
-    '"description":"新视野酒店服务（Oriental Horizon Hospitality）帮没有收益经理的酒店做好生意：收益管理、酒店陪跑、AI 工具（点评分析、竞对价格调查）、AI 培训和经营咨询。面向单体酒店、民宿和酒店集团。",'
+    '"description":"新视野酒店服务（Oriental Horizon Hospitality）帮没有收益、销售和营销团队的酒店做好生意：收益管理、酒店陪跑、AI 工具（点评分析、竞对价格调查）、AI 培训和经营咨询。面向单体酒店、民宿和酒店集团。",'
     '"contactPoint":{"@type":"ContactPoint","contactType":"customer service","wechat":"' + WECHAT_ID + '"},'
     '"sameAs":["https://www.linkedin.com/company/oriental-horizon-hospitality/","' + LINKEDIN + '"]'
     '}</script>'
