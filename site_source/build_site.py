@@ -378,7 +378,7 @@ def home():
 <figure><img src="/assets/img/home/review-cn.jpg" loading="lazy" alt="酒店点评分析报告示例"><figcaption>酒店点评分析的示例</figcaption></figure></div></div></section>
 <section class="hm-duo"><div class="wrap"><a href="/training/"><img src="/assets/img/home/training-open.jpg" loading="lazy" alt="张露丹给酒店团队做培训（宣传片画面）"><h2>想让团队自己会用 AI</h2><p>AI 培训，用酒店的真实问题来练。</p></a><a href="/consult/"><img src="/assets/img/home/consult-open.jpg" loading="lazy" alt="张露丹与酒店管理者交流（宣传片画面）"><h2>想有人带着一起做</h2><p>经营咨询和陪跑，先找出问题再改。</p></a></div></section>
 ''' + home_case() + '''
-<div class="cs"><section id="talk"><div class="wrap cs-contact"><div><h2>加微信聊聊你的酒店</h2><p class="cs-lead" style="margin-top:12px">现在最头疼哪件事，直接告诉我们。<span class="nb">微信号：<b>Oriental_Horizon</b></span></p><div class="btns"><button type="button" class="primary-action oh-wx-copy" data-copy-wx aria-label="复制微信号">复制微信号</button></div></div><img src="/assets/img/qr-wechat.png" loading="lazy" width="150" height="150" alt="新视野酒店服务 微信二维码"></div></section></div>
+<div class="cs"><section id="talk"><div class="wrap cs-contact"><div><h2>加微信聊聊你的酒店</h2><p class="cs-lead" style="margin-top:12px">第一次免费聊 30 分钟。现在最头疼哪件事，直接告诉我们。<span class="nb">微信号：<b>Oriental_Horizon</b></span></p><div class="btns"><button type="button" class="primary-action oh-wx-copy" data-copy-wx aria-label="复制微信号">复制微信号</button></div></div><img src="/assets/img/qr-wechat.png" loading="lazy" width="150" height="150" alt="新视野酒店服务 微信二维码"></div></section></div>
 </main>''' + HOME_JS
     page('index.html', '新视野酒店服务｜酒店收益管理、AI 工具、培训与陪跑',
          '新视野酒店服务（Oriental Horizon Hospitality）帮没有收益、销售和营销团队的酒店做好生意：收益管理、酒店陪跑、AI 工具（点评分析、竞对价格调查）、AI 培训和经营咨询。面向单体酒店、民宿和酒店集团。',
