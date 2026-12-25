@@ -201,3 +201,31 @@ a:focus-visible{outline-color:var(--blue)}.public-footer a:focus-visible{outline
 .public-footer{background:#0E233D}
 @media(min-width:1001px){.public-nav{flex-wrap:nowrap;gap:24px}.nav-panel{gap:16px}.public-links{gap:clamp(12px,1.35vw,22px);flex-wrap:nowrap}.public-links a,.nav-actions a{white-space:nowrap}.nav-actions{gap:14px;flex-wrap:nowrap}.public-logo::before{width:76px;height:32px}}
 .cs-two .cs-face{border-radius:12px;aspect-ratio:3/2;object-fit:cover}
+
+/* ===== 标题字体：思源宋体（make_font.py 生成，只含固定页面标题用字）；每天更新的快讯、洞察标题仍用黑体 ===== */
+@font-face{font-family:"OH Song";src:url(/assets/fonts/oh-song.woff2) format("woff2");font-weight:400 900;font-display:swap}
+.hm h1,.hm h2,.hm dt,.hm-gap li>b,.cs h1,.cs h2,.hz b,.sk-top h1,.oh-hero h1,.oh-about-intro h1,.oh-about-vision h2,.oh-sec-head h2,.oh-page:not(.oh-article):not(.oh-insight-article)>.wrap>h1{font-family:"OH Song","PingFang SC","Microsoft YaHei",serif;font-weight:700;letter-spacing:0}
+.primary-action,.oh-hero-cta .primary-action{background:var(--navy);border-color:var(--navy);border-radius:4px}
+.primary-action:hover,.oh-hero-cta .primary-action:hover{background:#0B1C31;border-color:#0B1C31}
+.outline-action,.oh-hero-cta .outline-action{border-radius:4px}
+/* 案例图：零线就是地平线，太阳中心离线的距离＝利润（--k 像素＝1 万元） */
+.cs section.cs-case{overflow-x:clip;padding:76px 0}
+.cs section.cs-case h2{font-size:clamp(30px,3.6vw,46px);line-height:1.32;text-wrap:balance}
+.cs section.cs-case h2:lang(en){font-size:clamp(28px,3.1vw,38px)}.cs .cs-case .note{margin-top:18px}
+.hz{--k:.62px;--r:62px;--y:206px;position:relative;height:392px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-self:center}
+.hz::before{content:"";position:absolute;left:0;width:100vw;top:calc(var(--y) - 1px);height:2px;background:#D9B061;z-index:1}
+.hz>div{position:relative}
+.hz i{position:absolute;left:0;width:calc(var(--r)*2);height:calc(var(--r)*2);border-radius:50%}
+.hz-a i{top:calc(var(--y) + 180*var(--k) - var(--r));background:#3A5676}
+.hz-b i{top:calc(var(--y) - 200*var(--k) - var(--r));background:radial-gradient(circle at 50% 35%,#F8DC92,#DDA845);box-shadow:0 0 90px 22px rgba(233,184,92,.26);transition:transform 1.5s cubic-bezier(.2,.7,.2,1),box-shadow 1.5s}
+.hz.wait .hz-b i{transform:translateY(calc(380*var(--k)));box-shadow:0 0 0 0 rgba(233,184,92,0)}
+.hz-b p{transition:opacity .6s .9s}.hz.wait .hz-b p{opacity:0}
+.cs .hz p{position:absolute;left:0;font-size:16px;line-height:1.5;color:#C5D3E6}
+.cs .hz-a p{bottom:calc(100% - var(--y) + 16px)}.cs .hz-b p{top:calc(var(--y) + 16px)}
+.hz b{display:block;font-size:38px;line-height:1.3;color:#fff;white-space:nowrap}
+.cs-steps b{background:var(--navy)}
+@media(max-width:640px){.hz{--k:.5px;--r:44px;--y:160px;height:300px}.hz b{font-size:26px}.hz b:lang(en){font-size:23px}.cs section.cs-case{padding:44px 0}.cs .hz p{padding-right:10px;font-size:15px}}
+/* 快讯与洞察：一个菜单项，页内切换 */
+.oh-tabs{display:flex;gap:26px;margin:0 0 26px;border-bottom:1px solid var(--line)}
+.oh-tabs a{padding:0 0 12px;margin-bottom:-1px;font-size:17px;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent}
+.oh-tabs a[aria-current]{color:var(--ink);font-weight:700;border-color:var(--navy)}

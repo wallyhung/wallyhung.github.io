@@ -38,7 +38,7 @@ HEAD = '''<!DOCTYPE html>
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="{og_image}">
-<link rel="stylesheet" href="/assets/css/oh.css"><link rel="stylesheet" href="/assets/css/public.css"><link rel="stylesheet" href="/assets/css/site.css"><link rel="stylesheet" href="/assets/css/theme.css?v=5">
+<link rel="stylesheet" href="/assets/css/oh.css"><link rel="stylesheet" href="/assets/css/public.css"><link rel="stylesheet" href="/assets/css/site.css"><link rel="stylesheet" href="/assets/css/theme.css?v=6">
 {extra_head}</head><body>
 <header class="public-header"><div class="wrap public-nav"><a class="public-logo" href="{home_href}" aria-label="{logo_aria}"><b>新视野</b><span>ORIENTAL HORIZON</span></a><div class="nav-top"><a class="lang-switch lang-switch-mobile" href="{lang_href}" lang="{lang_switch}">{lang_text}</a><button class="nav-burger" id="navBurger" type="button" aria-expanded="false" aria-controls="navPanel" aria-label="{burger_aria}"><span></span><span></span><span></span></button></div><div class="nav-panel" id="navPanel">{nav}<div class="nav-actions"><a class="lang-switch lang-switch-desktop" href="{lang_href}" lang="{lang_switch}">{lang_text}</a><a id="authLogin" class="text-link auth-login" href="{login_href}">{login_btn}</a><a id="authAccount" class="text-link auth-account" href="{gw}/account" hidden>{account_btn}</a><a class="primary-action" href="/claim/" data-join>{join_btn}</a></div></div></div>{quick_nav}<div class="nav-actions-mobile"><a id="authLoginM" class="text-link auth-login" href="{login_href}">{login_btn}</a><a id="authAccountM" class="text-link auth-account" href="{gw}/account" hidden>{account_btn}</a><a class="primary-action" href="/claim/" data-join>{join_btn}</a></div></header>
 '''
@@ -98,8 +98,8 @@ FOOT = '''<footer class="public-footer"><div class="wrap footer-inner"><div clas
 
 NAV_ITEMS = [('home', '/', '首页'), ('skills', '/skills/', 'AI技能'),
              ('training', '/training/', 'AI培训'), ('consult', '/consult/', '咨询服务'),
-             ('insight', '/podcast/', '经营洞察'), ('member', '/member/', '会员专区'),
-             ('news', '/news/', '行业快讯'), ('about', '/about/', '关于我们')]
+             ('news', '/news/', '快讯与洞察'), ('member', '/member/', '会员专区'),
+             ('about', '/about/', '关于我们')]
 
 
 NAV_ITEMS_EN = [('home', '/en/', 'Home'), ('consult', '/en/consulting/', 'Consulting'),
@@ -114,6 +114,8 @@ NAV_EN = {'home': 'Home', 'skills': 'AI Skills', 'training': 'AI Training',
 
 
 def nav(cur='', lang='zh'):
+    if cur == 'insight':
+        cur = 'news'  # 菜单里合成一项，两个页面用页内标签切换
     items = []
     for key, href, label in (NAV_ITEMS_EN if lang == 'en' else NAV_ITEMS):
         attr = ' aria-current="page"' if key == cur else ''
@@ -336,12 +338,14 @@ PAIN = ['品牌有标准也有系统，为什么自己投资的酒店利润还�
         '课本里的酒店经营知识，到了真实酒店到底怎么用？']
 
 # ---------------- 首页（公司定位） ----------------
-HOME_CSS = '<link rel="stylesheet" href="/assets/css/home.css?v=20261225a">'
+HOME_CSS = '<link rel="stylesheet" href="/assets/css/home.css?v=20261225b">'
 HOME_JS = '''<script>
 (function(){var h=document.getElementById('film'),v=h.querySelector('video'),b=h.querySelector('.hm-play');
 b.addEventListener('click',function(e){e.preventDefault();h.classList.add('on');v.controls=true;v.removeAttribute('tabindex');v.play();v.focus();});
 v.addEventListener('ended',function(){if(document.fullscreenElement&&document.exitFullscreen){document.exitFullscreen();}h.classList.remove('on');v.controls=false;v.setAttribute('tabindex','-1');v.load();});
 })();
+(function(){var z=document.querySelector('.hz');if(!z||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+z.classList.add('wait');new IntersectionObserver(function(e,o){if(e[0].isIntersecting){z.classList.remove('wait');o.disconnect();}},{threshold:.6}).observe(z);})();
 </script>'''
 
 
@@ -354,31 +358,24 @@ def home_case():
 
 
 def home():
-    # 顺序照 Canary、Section 的首页：一句话＋宣传片 → 三个数字 → 做什么 → 一个案例。课程、播客、快讯不放这里
+    # 一句话＋宣传片 → 三个事实 → 缺哪个团队用什么补 → 培训和陪跑 → 地平线案例 → 联系。课程、播客、快讯不放这里
     body = '''
 <main id="main" class="hm">
-<section class="hm-hero"><div class="wrap">
-<div class="hm-grid">
-<div class="hm-say">
-<div><h1><span class="nb">没有收益经理，</span><br><span class="nb">也能做好酒店生意</span></h1>
-<p class="hm-sub">AI 工具、培训、陪跑和经营咨询</p></div>
-<div class="hm-btns"><a class="primary-action" href="/consult/#contact">咨询合作</a><a class="outline-action" href="/skills/">看 AI 技能</a></div>
-</div>
-<div class="hm-stage">
+<section class="hm-hero"><div class="wrap hm-grid">
+<div class="hm-say"><h1><span class="nb">没有收益经理，</span><br><span class="nb">也能做好酒店生意</span></h1>
+<p class="hm-sub">AI 工具、培训、陪跑和经营咨询</p>
+<div class="hm-btns"><a class="hm-b1" href="#talk">聊聊你的酒店</a><a class="hm-b2" href="/skills/">看 AI 技能</a></div></div>
 <div class="hm-film" id="film">
 <video class="hm-video" playsinline preload="none" tabindex="-1" controlslist="nodownload" poster="/film/cover.jpg" src="/film/xinshiye.mp4" aria-label="新视野酒店服务宣传片，1 分 06 秒，有中文字幕"></video>
 <a class="hm-play" href="/film/xinshiye.mp4" aria-label="播放视频：我们能帮酒店做什么，1 分 06 秒"><i aria-hidden="true"></i><span class="hm-cap">看我们能做什么<small>1:06</small></span></a>
 </div>
-</div>
-</div>
-<dl class="hm-num"><div><dt>14 年</dt><dd>酒店行业经验</dd></div><div><dt>30+ 家</dt><dd>服务过的酒店</dd></div><div><dt>约 380 万元</dt><dd>一家四星酒店一年的利润改善</dd></div></dl>
 </div></section>
-<section class="hm-svc"><div class="wrap"><h2>我们做什么</h2><div class="hm-three">
-<a href="/skills/"><span class="pic fit"><img src="/assets/img/home/price-cn.jpg" loading="lazy" alt="价格监测工具的价格日历示例"></span><h3>AI 工具和技能</h3><p>看清对手价格、客人点评和潜在客户。</p></a>
-<a href="/training/"><span class="pic"><img src="/assets/img/home/training.jpg" loading="lazy" alt="张露丹给酒店团队做培训（宣传片画面）"></span><h3>AI 培训</h3><p>用酒店的真实问题来练，学完就能用。</p></a>
-<a href="/consult/"><span class="pic"><img src="/assets/img/home/consult.jpg" loading="lazy" alt="张露丹与酒店管理者交流（宣传片画面）"></span><h3>经营咨询与陪跑</h3><p>先找出问题，再和你的团队一起改。</p></a>
-</div></div></section>
+<section class="hm-facts"><div class="wrap"><dl><div><dt>14 年</dt><dd>酒店经验，来自希尔顿、洲际、雅高、凯悦</dd></div><div><dt>30+ 家</dt><dd>服务过的酒店，国内和东南亚都有</dd></div><div><dt>约 380 万元</dt><dd>一家四星酒店一年的利润改善</dd></div></dl></div></section>
+<section class="hm-gap"><div class="wrap"><h2>缺的商业团队，我们来补</h2><div class="hm-gap-in"><div><ul><li><b>缺收益经理</b><div><p><a href="/skills/skill-01/">竞对价格调查</a>你的房价排第几，对手改了多少</p></div></li><li><b>缺营销团队</b><div><p><a href="/skills/skill-02/">酒店点评分析</a>客人反复抱怨什么，先改什么</p><p><a href="/skills/skill-07/">小红书图文生成</a>酒店资料变成能发的笔记</p></div></li><li><b>缺销售团队</b><div><p><a href="/skills/skill-06/">酒店销售获客</a>找出周边的公司客户，适合内地以外的酒店</p></div></li></ul><a class="hm-all" href="/skills/">看全部 AI 技能</a></div>
+<figure><img src="/assets/img/home/price-cn.jpg" loading="lazy" alt="竞对价格调查的价格日历示例"><figcaption>竞对价格调查的示例</figcaption></figure></div></div></section>
+<section class="hm-duo"><div class="wrap"><a href="/training/"><img src="/assets/img/home/training.jpg" loading="lazy" alt="张露丹给酒店团队做培训（宣传片画面）"><h2>想让团队自己会用 AI</h2><p>AI 培训，用酒店的真实问题来练。</p></a><a href="/consult/"><img src="/assets/img/home/consult.jpg" loading="lazy" alt="张露丹与酒店管理者交流（宣传片画面）"><h2>想有人带着一起做</h2><p>经营咨询和陪跑，先找出问题再改。</p></a></div></section>
 ''' + home_case() + '''
+<div class="cs"><section id="talk"><div class="wrap cs-contact"><div><h2>聊聊你的酒店</h2><p class="cs-lead" style="margin-top:12px">现在最头疼哪件事？加微信直接说：<b>Oriental_Horizon</b></p><div class="btns"><button type="button" class="primary-action oh-wx-copy" data-copy-wx aria-label="复制微信号">复制微信号</button></div></div><img src="/assets/img/qr-wechat.png" loading="lazy" width="150" height="150" alt="新视野酒店服务 微信二维码"></div></section></div>
 </main>''' + HOME_JS
     page('index.html', '新视野酒店服务｜酒店 AI 工具、培训、陪跑与经营咨询',
          '新视野酒店服务（Oriental Horizon Hospitality）用 AI 帮酒店做好生意，提供四项服务：AI 工具、AI 培训、陪跑、经营咨询。面向各种规模的单体酒店、民宿和酒店集团。',
@@ -420,6 +417,7 @@ def news_page():
     cats, total = theme_nav(CN_LISTED, 'news', NEWS_THEMES, art, 'newsCats')
     body = '''
 <main id="main" class="oh-page"><div class="wrap">
+<nav class="oh-tabs" aria-label="快讯与洞察"><a href="/news/" aria-current="page">行业快讯</a><a href="/podcast/">经营洞察</a></nav>
 <h1>行业快讯</h1>
 %s
 <p class="oh-lead">按主题查看酒店经营相关的市场数据、品牌供给、定价、渠道、营销、AI 技术与经营效率动态；每条附来源与原文链接。</p>

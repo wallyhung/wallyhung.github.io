@@ -265,6 +265,7 @@ def render_insights(records,page,art,show,apple):
     cards=''.join(_pod_card(r,art,feat_of=feat_of.get(r['id'],'')) for r in rows)
     body='''
 <main id="main" class="oh-page"><div class="wrap">
+<nav class="oh-tabs" aria-label="快讯与洞察"><a href="/news/">行业快讯</a><a href="/podcast/" aria-current="page">经营洞察</a></nav>
 <h1>经营洞察</h1>
 %s
 %s
