@@ -478,6 +478,7 @@ PHOTO_ALT = {
 # A word in the headline decides the picture; the theme is only used when no such picture is left.
 TITLE_PHOTOS = [
     ('早餐', ['breakfast']),
+    ('歇业|停业|关店|拍卖', ['hotelsign', 'door', 'lobby', 'curved']),
     ('前台|到店|办理入住', ['bell']),
     ('人才|招聘|员工|零工|培训', ['boardroom']),
     ('GCC|中东|迪拜|海湾', ['dubai']),
@@ -517,12 +518,12 @@ def news_order():
 
 def assign_photos():
     # Only the newest len(PHOTO_ALT) entries show a picture in the list, and no two of them share one.
-    # Oldest of those first, so a new article seldom changes the pictures of the ones before it.
+    # Newest first: the top of the page gets the best match, older entries take what is left.
     def by_title(row):
         return [k for words, keys in TITLE_PHOTOS if re.search(words, row[2]) for k in keys]
 
     ordered = news_order()
-    shown = ordered[:len(PHOTO_ALT)][::-1]
+    shown = ordered[:len(PHOTO_ALT)]
     out = {}
     for wanted in (by_title, lambda row: THEME_PHOTOS.get(row[8], []) + HOTEL_PHOTOS + list(PHOTO_ALT)):
         for row in shown:
