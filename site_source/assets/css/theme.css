@@ -1,27 +1,27 @@
 /* 全站配色和顶部菜单：白底、深蓝字、蓝色按钮。放在 site.css 之后，只改颜色和菜单，不改各页内容 */
-:root{--nav:#fff;--ink:#14253F;--gold:#24509E;--gold-dark:#24509E;--soft:#F3F5F8;--line:#DBE1EA;--muted:#4C5B70;--blue:#24509E;--navy:#14304F}
+:root{--nav:#fff;--ink:#0F2A2B;--gold:#0A6F6C;--gold-dark:#0A6F6C;--soft:#F0F8F7;--line:#D8E6E5;--muted:#4A6061;--blue:#0A6F6C;--navy:#0B3F40}
 body{background:#fff;color:var(--ink)}
 .public-header{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
 .public-logo b{color:var(--ink)}.public-logo span{color:var(--muted)}
-.public-links a,.text-link,.lang-switch{color:#2E3F58}
+.public-links a,.text-link,.lang-switch{color:#2C4546}
 .public-links a:hover,.public-links a[aria-current=page],.text-link:hover,.lang-switch:hover{color:var(--blue)}
 .nav-burger{border-color:var(--line)}.nav-burger span{background:var(--ink)}
 .primary-action,.oh-hero-cta .primary-action{background:var(--blue);border-color:var(--blue);color:#fff;border-radius:6px}
-.primary-action:hover,.oh-hero-cta .primary-action:hover{background:#1B3F80;border-color:#1B3F80;color:#fff}
-.outline-action,.oh-hero-cta .outline-action{border-color:#9FB0C8;color:var(--ink);border-radius:6px}
-.outline-action:hover,.oh-hero-cta .outline-action:hover{background:#EDF2FA}
+.primary-action:hover,.oh-hero-cta .primary-action:hover{background:#075351;border-color:#075351;color:#fff}
+.outline-action,.oh-hero-cta .outline-action{border-color:#9DC4C2;color:var(--ink);border-radius:6px}
+.outline-action:hover,.oh-hero-cta .outline-action:hover{background:#E6F6F4}
 /* 内页页头：白底深字，中英文一样 */
 .oh-hero{background:#fff;color:var(--ink)}
 .oh-hero h1{color:var(--ink)}.oh-hero-sub,.oh-hero p{color:var(--muted)}
-.oh-hero-kw li{color:#2E3F58}.oh-hero-kw li::before{background:var(--blue)}
+.oh-hero-kw li{color:#2C4546}.oh-hero-kw li::before{background:var(--blue)}
 /* 页脚 */
 .public-footer{background:var(--navy)}
-.footer-contacts span{color:#A9BEDC}.footer-action{border-color:#8FA6C6;color:#fff}.footer-action:hover{background:rgba(255,255,255,.1)}
-.footer-legal{border-color:#34506F}
+.footer-contacts span{color:#A5D5D1}.footer-action{border-color:#7FB8B5;color:#fff}.footer-action:hover{background:rgba(255,255,255,.1)}
+.footer-legal{border-color:#2A5F60}
 @media(max-width:700px){
   .nav-panel{background:#fff;border-bottom-color:var(--line)}
   .public-links a{border-bottom-color:var(--line)}
-  .quick-nav a{color:#2E3F58;background:var(--soft);border-color:var(--line)}
+  .quick-nav a{color:#2C4546;background:var(--soft);border-color:var(--line)}
   .quick-nav a:hover{color:var(--blue);border-color:var(--blue)}
 }
 
@@ -38,21 +38,21 @@ body{background:#fff;color:var(--ink)}
 .cs-four h3,.cs-list h3{font-size:19px;line-height:1.45;font-weight:700}
 .cs li p{margin-top:8px;text-wrap:pretty;font-size:16px;line-height:1.7;color:var(--muted)}
 .cs .cs-list{margin-top:14px}.cs-list li{padding:18px 0;border-top:1px solid var(--line)}.cs-list li:first-child{border-top:0}
-.cs-shot{padding:22px;background:#D3E0F4;border-radius:14px}.cs-shot img{border-radius:8px}
+.cs-shot{padding:22px;background:#CBEDE9;border-radius:14px}.cs-shot img{border-radius:8px}
 .cs-steps b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-size:16px;margin-bottom:14px}
 .cs-also{margin-top:6px;font-size:16px;color:var(--muted)}
 .cs section.cs-case{background:var(--navy);color:#fff}
 .cs-case .cs-two{align-items:stretch}
-.cs .cs-case .note{margin-top:14px;text-wrap:pretty;font-size:16px;color:#C5D3E6}
+.cs .cs-case .note{margin-top:14px;text-wrap:pretty;font-size:16px;color:#C4E4E1}
 .cs .cs-case dl{margin-top:26px;display:grid;gap:16px}.cs-case dl div{display:grid;grid-template-columns:minmax(64px,auto) 1fr;gap:18px}
-.cs-case dt{font-weight:700;color:#A9C6F2}.cs-case dd{line-height:1.7}
+.cs-case dt{font-weight:700;color:#8FE0D8}.cs-case dd{line-height:1.7}
 .cs-fig{display:flex;flex-direction:column;justify-content:space-between;gap:20px;background:#1D3D61;border-radius:12px;padding:28px}
-.cs-fig small{font-size:15px;color:#C5D3E6}.cs-fig strong{display:block;font-size:42px;line-height:1.2;font-weight:800}
+.cs-fig small{font-size:15px;color:#C4E4E1}.cs-fig strong{display:block;font-size:42px;line-height:1.2;font-weight:800}
 .cs-bars{display:grid;grid-template-columns:1fr 1fr;gap:28px;text-align:center}
 .cs-bars .up,.cs-bars .dn{display:flex;flex-direction:column;align-items:center;height:112px;font-weight:700;font-size:20px;gap:6px}
 .cs-bars .up{justify-content:flex-end;border-bottom:1px solid #7F99BB}
-.cs-bars i{display:block;width:92px}.cs-bars .up i{height:78px;background:#8DB6F5}.cs-bars .dn i{height:70px;background:#6E829C}
-.cs-bars span{font-size:15px;line-height:1.5;color:#C5D3E6}
+.cs-bars i{display:block;width:92px}.cs-bars .up i{height:78px;background:#5CCFC6}.cs-bars .dn i{height:70px;background:#6E829C}
+.cs-bars span{font-size:15px;line-height:1.5;color:#C4E4E1}
 .cs-contact{display:flex;justify-content:space-between;align-items:center;gap:40px}
 .cs-contact .btns{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 0}
 .cs-contact .btns .outline-action{margin:0;min-height:48px;padding:10px 26px;font-size:16px}
@@ -61,10 +61,10 @@ body{background:#fff;color:var(--ink)}
 @media(max-width:640px){.cs section{padding:40px 0}.cs .cs-four{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:22px}.cs-shot{padding:12px}.cs-fig{padding:20px}.cs-contact{flex-direction:column;align-items:flex-start;gap:22px}.cs-steps li{display:grid;grid-template-columns:34px 1fr;column-gap:14px}.cs-steps li b{grid-row:1/3;margin:0}.cs .cs-steps li p{margin-top:2px}.cs .cs-top .cs-lead{font-size:17px;margin:12px 0 20px}}
 
 /* 其他内页的零散颜色 */
-.oh-about-vision .oh-sec-kicker{color:#A9C6F2}
-.footer-contacts span,.footer-contacts a:hover{color:#A9BEDC}
+.oh-about-vision .oh-sec-kicker{color:#8FE0D8}
+.footer-contacts span,.footer-contacts a:hover{color:#A5D5D1}
 .pain-card,.resource-module{border-top-color:var(--blue)}.article-wrap .article-summary{border-left-color:var(--blue)}
-.resource-entry:hover,.resource-module:hover,.resource-item:hover{border-color:var(--blue);background:#F7F9FC}
+.resource-entry:hover,.resource-module:hover,.resource-item:hover{border-color:var(--blue);background:#F6FBFB}
 a:focus-visible{outline-color:var(--blue)}.public-footer a:focus-visible{outline-color:#fff}
 
 /* ===== 内页统一版式：同一条左边线、同样的标题字号和留白，卡片不再加彩色边 ===== */
@@ -100,9 +100,9 @@ a:focus-visible{outline-color:var(--blue)}.public-footer a:focus-visible{outline
 .oh-about-points>div{border:0;border-radius:0;padding:0;background:none}
 .oh-about-points b{font-size:19px}.oh-about-points span{font-size:16px}
 .oh-about-team{background:var(--soft);border:0;padding:56px 0}.oh-about-team .oh-person{border-color:transparent;padding:28px}
-.oh-timeline span{font-size:15px;color:#2E3F58}
+.oh-timeline span{font-size:15px;color:#2C4546}
 .oh-about-vision{text-align:left;padding:56px 0;background:var(--navy)}.oh-about-vision .oh-sec-kicker{font-size:15px;letter-spacing:0}
-.oh-about-vision h2{font-size:clamp(26px,3vw,38px);font-weight:800}.oh-about-vision p{font-size:18px;color:#C5D3E6}
+.oh-about-vision h2{font-size:clamp(26px,3vw,38px);font-weight:800}.oh-about-vision p{font-size:18px;color:#C4E4E1}
 .oh-about-case{padding:56px 0}.oh-about-contact{padding:0 0 64px;border:0}
 .oh-case-line{background:var(--soft);border-color:transparent;padding:20px 24px}.oh-case-line span{font-size:16px}
 /* 会员、加入 */
@@ -143,7 +143,7 @@ a:focus-visible{outline-color:var(--blue)}.public-footer a:focus-visible{outline
 .sk-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:44px;padding-top:36px;border-top:1px solid var(--line)}
 .sk-cols h2{font-size:20px;line-height:1.4;margin:0 0 10px;font-weight:700}
 .sk-cols ul{margin:0;padding:0;list-style:none}
-.sk-cols li{position:relative;padding-left:16px;margin-top:8px;font-size:16px;line-height:1.7;color:#2E3F58}
+.sk-cols li{position:relative;padding-left:16px;margin-top:8px;font-size:16px;line-height:1.7;color:#2C4546}
 .sk-cols li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--blue)}
 .sk-note{margin:22px 0 0;font-size:15px;line-height:1.7;color:var(--muted)}.sk-note a{color:var(--blue)}
 .sk-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
@@ -161,7 +161,7 @@ a:focus-visible{outline-color:var(--blue)}.public-footer a:focus-visible{outline
 .oh-page .article-wrap{max-width:1120px}
 .oh-article-sec{margin-top:32px}
 .oh-article-sec h2,.oh-insight-article h2{font-size:22px;line-height:1.45;margin:0 0 10px;padding:0;border:0;font-weight:700}
-.oh-article-sec p,.oh-insight-article p{max-width:760px;font-size:17px;line-height:1.85;color:#2E3F58}
+.oh-article-sec p,.oh-insight-article p{max-width:760px;font-size:17px;line-height:1.85;color:#2C4546}
 .oh-article-date{font-size:15px;margin:12px 0 0}
 .oh-article-head{margin-bottom:28px}
 .oh-page .oh-article-head h1{font-size:clamp(28px,3.2vw,40px);line-height:1.35;margin:14px 0 0;max-width:900px;text-wrap:balance}
@@ -173,7 +173,7 @@ a:focus-visible{outline-color:var(--blue)}.public-footer a:focus-visible{outline
 .oh-insight-article h2{margin-top:36px}
 .oh-insight-article p a{color:var(--blue);font-weight:700}
 .oh-times{list-style:none;margin:0;padding:0;max-width:760px}
-.oh-times li{display:flex;gap:18px;padding:10px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.65;color:#2E3F58}
+.oh-times li{display:flex;gap:18px;padding:10px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.65;color:#2C4546}
 .oh-times b{flex:0 0 52px;color:var(--blue);font-variant-numeric:tabular-nums}
 .oh-report-box{background:var(--soft)!important;border-color:transparent!important;border-radius:12px!important}
 .oh-contact-card .oh-wx-copy{margin-left:10px}
@@ -198,7 +198,7 @@ a:focus-visible{outline-color:var(--blue)}.public-footer a:focus-visible{outline
   .nav-panel .lang-switch-desktop{display:inline-flex}
   .public-links a{min-height:46px;font-size:16px}
 }
-.public-footer{background:#0E233D}
+.public-footer{background:#082E2F}
 @media(min-width:1001px){.public-nav{flex-wrap:nowrap;gap:24px}.nav-panel{gap:16px}.public-links{gap:clamp(12px,1.35vw,22px);flex-wrap:nowrap}.public-links a,.nav-actions a{white-space:nowrap}.nav-actions{gap:14px;flex-wrap:nowrap}.public-logo::before{width:76px;height:32px}}
 .cs-two .cs-face{border-radius:12px;aspect-ratio:3/2;object-fit:cover}
 
@@ -206,7 +206,7 @@ a:focus-visible{outline-color:var(--blue)}.public-footer a:focus-visible{outline
 @font-face{font-family:"OH Song";src:url(/assets/fonts/oh-song.woff2) format("woff2");font-weight:400 900;font-display:swap}
 .hm h1,.hm h2,.hm dt,.hm-gap li>b,.cs h1,.cs h2,.hz b,.sk-top h1,.oh-hero h1,.oh-about-intro h1,.oh-about-vision h2,.oh-sec-head h2,.oh-page:not(.oh-article):not(.oh-insight-article)>.wrap>h1{font-family:"OH Song","PingFang SC","Microsoft YaHei",serif;font-weight:700;letter-spacing:0}
 .primary-action,.oh-hero-cta .primary-action{background:var(--navy);border-color:var(--navy);border-radius:4px}
-.primary-action:hover,.oh-hero-cta .primary-action:hover{background:#0B1C31;border-color:#0B1C31}
+.primary-action:hover,.oh-hero-cta .primary-action:hover{background:#062526;border-color:#062526}
 .outline-action,.oh-hero-cta .outline-action{border-radius:4px}
 /* 案例图：零线就是地平线，太阳中心离线的距离＝利润（--k 像素＝1 万元） */
 .cs section.cs-case{overflow-x:clip;padding:76px 0}
@@ -216,11 +216,11 @@ a:focus-visible{outline-color:var(--blue)}.public-footer a:focus-visible{outline
 .hz::before{content:"";position:absolute;left:0;width:100vw;top:calc(var(--y) - 1px);height:2px;background:#D9B061;z-index:1}
 .hz>div{position:relative}
 .hz i{position:absolute;left:0;width:calc(var(--r)*2);height:calc(var(--r)*2);border-radius:50%}
-.hz-a i{top:calc(var(--y) + 180*var(--k) - var(--r));background:#3A5676}
+.hz-a i{top:calc(var(--y) + 180*var(--k) - var(--r));background:#2C6465}
 .hz-b i{top:calc(var(--y) - 200*var(--k) - var(--r));background:radial-gradient(circle at 50% 35%,#F8DC92,#DDA845);box-shadow:0 0 90px 22px rgba(233,184,92,.26);transition:transform 1.5s cubic-bezier(.2,.7,.2,1),box-shadow 1.5s}
 .hz.wait .hz-b i{transform:translateY(calc(380*var(--k)));box-shadow:0 0 0 0 rgba(233,184,92,0)}
 .hz-b p{transition:opacity .6s .9s}.hz.wait .hz-b p{opacity:0}
-.cs .hz p{position:absolute;left:0;font-size:16px;line-height:1.5;color:#C5D3E6}
+.cs .hz p{position:absolute;left:0;font-size:16px;line-height:1.5;color:#C4E4E1}
 .cs .hz-a p{bottom:calc(100% - var(--y) + 16px)}.cs .hz-b p{top:calc(var(--y) + 16px)}
 .hz b{display:block;font-size:38px;line-height:1.3;color:#fff;white-space:nowrap}
 .cs-steps b{background:var(--navy)}
