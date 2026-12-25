@@ -133,14 +133,14 @@ def _skills(ctx):
         ('3', 'Try the sample', ['Each one includes an example with invented data']),
     ])
     body = '<main id="main">' + _hero(
-        'AI skills for everyday hotel work',
+        'AI tools for everyday hotel work',
         'Free and open source.', ctas=False) \
         + _section('Free to download', '<div class="ohx-biz">%s</div>' % cards
                    + '<p class="ohx-note">MIT licence. You need an AI assistant that can run skills and Python. Use your own data and logins, and follow each platform&#39;s rules.</p>') \
         + _section('How to use them', how, alt=True) \
         + _talk_strip(ctx) + '</main>'
-    return ('Free AI Skills for Hotels | Oriental Horizon',
-            'Free, open-source AI skills for hotels: competitor rate board, guest review analysis, sales prospecting and Xiaohongshu post packs.', body, 'skills')
+    return ('Free AI Tools for Hotels | Oriental Horizon',
+            'Free, open-source AI tools for hotels: competitor rate board, guest review analysis, sales prospecting and Xiaohongshu post packs.', body, 'skills')
 
 
 def _tools(ctx):
@@ -161,7 +161,7 @@ def _lesson_01(ctx):
                    'poster="/en/training/lesson-01/poster.jpg" src="/en/training/lesson-01/lesson-01.mp4" '
                    'style="display:block;width:100%;max-width:960px;aspect-ratio:16/9;background:#000;border-radius:10px"></video>') \
         + _section('Try it after the lesson', '<p class="oh-lead">Pick one job you repeat often. Could an AI skill do it?</p>'
-                   '<p class="oh-lead"><a href="/en/training/lesson-02/">Next: lesson 2, how to install an AI skill</a> &middot; <a href="/en/skills/">See the free skills</a> &middot; <a href="/en/training/">Back to AI Training</a></p>', alt=True) \
+                   '<p class="oh-lead"><a href="/en/training/lesson-02/">Next: lesson 2, how to install an AI skill</a> &middot; <a href="/en/skills/">See the free tools</a> &middot; <a href="/en/training/">Back to AI Training</a></p>', alt=True) \
         + _talk_strip(ctx) + '</main>'
     return ('Lesson 1: What Is an AI Skill? | Oriental Horizon',
             'Free five-minute lesson for hotel teams: what an AI skill is and which repetitive work it can take over.', body, 'training')
@@ -175,7 +175,7 @@ def _lesson_02(ctx):
                    'poster="/en/training/lesson-02/poster.jpg" src="/en/training/lesson-02/lesson-02.mp4" '
                    'style="display:block;width:100%;max-width:960px;aspect-ratio:16/9;background:#000;border-radius:10px"></video>') \
         + _section('Try it after the lesson', '<p class="oh-lead">Install one skill and run it once.</p>'
-                   '<p class="oh-lead"><a href="/en/skills/">See the free skills</a> &middot; <a href="/en/training/lesson-01/">Lesson 1</a> &middot; <a href="/en/training/">Back to AI Training</a></p>', alt=True) \
+                   '<p class="oh-lead"><a href="/en/skills/">See the free tools</a> &middot; <a href="/en/training/lesson-01/">Lesson 1</a> &middot; <a href="/en/training/">Back to AI Training</a></p>', alt=True) \
         + _talk_strip(ctx) + '</main>'
     return ('Lesson 2: How to Install an AI Skill | Oriental Horizon',
             'Free six-minute lesson for hotel teams: install an AI skill, run a competitor price survey, change the skill and schedule it.', body, 'training')
@@ -440,7 +440,7 @@ _REG_BODY = '''
 <main id="main" class="oh-page"><div class="wrap"><div class="auth-wrap">
 <div class="auth-card" id="regCard">
 <h1>Get our newsletter</h1>
-<p class="lead">Hotel business news, insights and new AI skills, by email. Leave your first name and email. No password, no account to log in to.</p>
+<p class="lead">Hotel business news, insights and new AI tools, by email. Leave your first name and email. No password, no account to log in to.</p>
 <form id="regForm" novalidate>
   <div class="auth-row"><label for="fName">First name</label><input id="fName" name="name" maxlength="30" autocomplete="given-name" required></div>
   <div class="auth-row"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" maxlength="100" autocomplete="email" required></div>
@@ -468,7 +468,7 @@ _REG_FALLBACK = '''
 <main id="main" class="oh-page"><div class="wrap"><div class="auth-wrap">
 <div class="auth-card">
 <h1>Get our newsletter</h1>
-<p class="lead">Hotel business news, insights and new AI skills, by email. To subscribe, email us your first name and we will add you to the list.</p>
+<p class="lead">Hotel business news, insights and new AI tools, by email. To subscribe, email us your first name and we will add you to the list.</p>
 <a class="primary-action" href="mailto:%(email)s?subject=Subscribe%%20to%%20the%%20newsletter" style="display:inline-flex;width:100%%;margin-top:8px">Email us to subscribe</a>
 <p class="auth-tip">We use your name and email only to send the newsletter, and you can unsubscribe at any time. See our <a href="/en/privacy/">Privacy Policy</a>.</p>
 <p class="auth-alt"><a href="/en/">Back to the website</a></p>
@@ -517,7 +517,7 @@ _REG_BD = '''
 <main id="main" class="oh-page"><div class="wrap"><div class="auth-wrap">
 <div class="auth-card">
 <h1>Get our newsletter</h1>
-<p class="lead">Hotel business news, insights and new AI skills, by email. No password, no account to log in to.</p>
+<p class="lead">Hotel business news, insights and new AI tools, by email. No password, no account to log in to.</p>
 <form action="https://buttondown.com/api/emails/embed-subscribe/%(user)s" method="post">
   <div class="auth-row"><label for="bd-email">Email</label><input id="bd-email" name="email" type="email" maxlength="100" autocomplete="email" required></div>
   <div class="auth-tip" style="text-align:left;margin:0 0 12px">
