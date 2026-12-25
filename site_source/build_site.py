@@ -183,7 +183,11 @@ ZH_TO_EN = {'index.html': ('/', '/en/'), 'consult/index.html': ('/consult/', '/e
             'training/lesson-02/index.html': ('/training/lesson-02/', '/en/training/lesson-02/')}
 
 
+import seo
+
+
 def page(path, title, desc, body, cur='', extra_head='', lang='zh', alt_href=None, alt_text=None):
+    extra_head += seo.head(path, lang, LINKEDIN, extra_head)
     t = i18n(lang)
     if lang == 'zh' and path in ZH_TO_EN:
         zh_url, en_url = ZH_TO_EN[path]
@@ -382,7 +386,7 @@ def home():
 </main>''' + HOME_JS
     page('index.html', '新视野酒店服务｜酒店收益管理、AI 工具、培训与陪跑',
          '新视野酒店服务（Oriental Horizon Hospitality）帮没有收益、销售和营销团队的酒店做好生意：收益管理、酒店陪跑、AI 工具（点评分析、竞对价格调查）、AI 培训和经营咨询。面向单体酒店、民宿和酒店集团。',
-         body, cur='home', extra_head=HOME_CSS + ORG_LD)
+         body, cur='home', extra_head=HOME_CSS)
 
 
 # ---------------- 行业快讯 ----------------
@@ -628,7 +632,7 @@ def skills_page():
 <p class="oh-lead">免费会员可以下载。</p>
 <div class="oh-skills">''' + items + '''</div>
 </div></main>'''
-    page('skills/index.html', 'AI工具｜新视野酒店服务',
+    page('skills/index.html', '酒店 AI 工具：点评分析、竞对价格调查｜新视野酒店服务',
          '竞对价格调查、酒店点评分析、酒店销售获客、小红书图文生成：酒店经营用的 AI 工具，介绍公开浏览，会员可以下载。', body, cur='skills')
 
 
@@ -750,7 +754,7 @@ def training_page():
 <div class="oh-course-list">''' + rows + '''
 </div>
 </div></main>'''
-    page('training/index.html', 'AI培训｜新视野酒店服务',
+    page('training/index.html', '酒店 AI 培训课程与企业内训｜新视野酒店服务',
          '酒店 AI 培训课程：免费入门、经营场景实操、完整系列与企业定制；第一、二课免费公开观看，会员可观看后续会员内容。',
          body, cur='training')
 
@@ -1157,6 +1161,8 @@ def legal_pages():
 <p>仅用于识别你的会员身份、提供课程观看与技能包下载、在你忘记密码时由管理员协助重置。我们不会将会员个人信息对外分享或用于其他用途。</p></section>
 <section class="oh-article-sec"><h2>信息的存储与保护</h2>
 <p>密码使用 PBKDF2-HMAC-SHA256 加盐哈希存储，不落明文；登录状态使用 HttpOnly、Secure、SameSite=None 的签名 Cookie；私有课程与技能包每次访问都在服务端校验会员身份与等级。</p></section>
+<section class="oh-article-sec"><h2>访问统计</h2>
+<p>中文公开页面使用百度统计，了解有多少人访问、从哪里来、看了哪些页面、是否点了“复制微信号”。百度统计会使用 Cookie，并收集 IP 地址、浏览器和设备信息。我们只用这些数据改进网站。不想被统计，可以在浏览器里停用 Cookie，不影响浏览公开内容。登录页、注册页、会员页和英文页面不使用百度统计。</p></section>
 <section class="oh-article-sec"><h2>你的权利</h2>
 <p>你可以在「我的账户」修改密码；如需注销账号或删除个人信息，可通过微信 Oriental_Horizon 联系我们处理。</p></section>
 </div></main>'''
@@ -1213,18 +1219,6 @@ SITEMAP_URLS = [
     '/en/', '/en/consulting/', '/en/skills/', '/en/tools/', '/en/training/', '/en/training/lesson-01/', '/en/training/lesson-02/', '/en/news/', '/en/about/',
 ]
 
-ORG_LD = (
-    '<script type="application/ld+json">{'
-    '"@context":"https://schema.org","@type":"Organization",'
-    '"name":"北京新视野酒店服务有限责任公司","alternateName":"Oriental Horizon Hospitality",'
-    '"url":"' + SITE_BASE + '/",'
-    '"description":"新视野酒店服务（Oriental Horizon Hospitality）帮没有收益、销售和营销团队的酒店做好生意：收益管理、酒店陪跑、AI 工具（点评分析、竞对价格调查）、AI 培训和经营咨询。面向单体酒店、民宿和酒店集团。",'
-    '"contactPoint":{"@type":"ContactPoint","contactType":"customer service","wechat":"' + WECHAT_ID + '"},'
-    '"sameAs":["https://www.linkedin.com/company/oriental-horizon-hospitality/","' + LINKEDIN + '"]'
-    '}</script>'
-)
-
-
 def not_found_page():
     body = '''
 <main id="main" class="oh-page"><div class="wrap">
@@ -1253,14 +1247,16 @@ def static_files():
               'Sitemap: ' + SITE_BASE + '/sitemap.xml\n')
     with open(os.path.join(OUT, 'robots.txt'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(robots)
-    today = '2026-12-15'
-    urls = ''.join(
-        '<url><loc>%s%s</loc><lastmod>%s</lastmod></url>' % (SITE_BASE, u, today) for u in SITEMAP_URLS)
+    # a date only where the record has one: a made-up date teaches crawlers to ignore all of them
+    dates = {'/%s/%s/' % ('news' if r['kind'] == 'news' else 'podcast', r['id']): r['published_at'][:10] for r in RECORDS}
+    urls = ''.join('<url><loc>%s%s</loc>%s</url>' % (
+        SITE_BASE, u, '<lastmod>%s</lastmod>' % dates[u] if u in dates else '') for u in SITEMAP_URLS)
+    seo.write_llms(OUT, WECHAT_ID)
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '\n</urlset>\n')
     with open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(sitemap)
-    print('wrote robots.txt, sitemap.xml')
+    print('wrote robots.txt, sitemap.xml, llms.txt')
 
 
 # ---------------- 生成 ----------------
@@ -1269,7 +1265,7 @@ auth_pages(); legal_pages(); not_found_page(); static_files()
 
 frag_page('about', '关于我们｜新视野酒店服务',
           '新视野酒店服务（Oriental Horizon Hospitality）用 AI 帮酒店做好生意：AI 工具、AI 培训、陪跑、经营咨询。创始团队、案例与联系方式。', cur='about')
-frag_page('consult', '咨询服务｜新视野酒店服务',
+frag_page('consult', '酒店经营咨询、收益管理陪跑、生意诊断｜新视野酒店服务',
           '酒店经营诊断、AI 赋能培训、长期陪跑与 AI 经营报告服务；附我们接手的四星酒店一年扭亏为盈的案例。', cur='consult')
 contact_redirect()
 import en_site
