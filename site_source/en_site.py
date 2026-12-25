@@ -76,9 +76,10 @@ def _section(h2, inner, alt=False, sid=''):
 
 def _talk_strip(ctx):
     return _section('Talk to us', (
-        '<p class="oh-lead">Tell us about your hotel.</p>'
+        '<p class="oh-lead">Your first 30-minute call is free. Pick a time that suits you, or send us a message.</p>'
         '<div class="oh-hero-cta" style="margin-top:0">'
-        '<a class="primary-action" href="mailto:%s">Email us</a>'
+        '<a class="primary-action" href="https://cal.com/orientalhorizon/30min" target="_blank" rel="noopener">Book a free call</a>'
+        '<a class="outline-action" href="mailto:%s">Email us</a>'
         '<a class="outline-action" href="%s" target="_blank" rel="noopener">WhatsApp</a>'
         '<a class="outline-action" href="%s" target="_blank" rel="noopener">LinkedIn</a></div>'
         % (ctx['email'], ctx['whatsapp_link'], ctx['linkedin'])), alt=True, sid='contact')
@@ -626,7 +627,7 @@ _PRIVACY_LIVE = {'collect': '''<h2>What we collect</h2>
 
 
 _PRIVACY_BD = {'collect': '''<h2>What we collect</h2>
-<p>When you subscribe on this site you give us your email address. The form sends it to Buttondown, the service that runs our newsletter. Buttondown emails you a link, and you are on the list only after you confirm it. For each subscriber Buttondown records the email address, the time of signing up, whether it was confirmed, the IP address and the page the person came from. These are used to run the list and to stop abuse. Open and click tracking is a paid Buttondown add-on that we have not turned on. We rely on your consent, which you can withdraw at any time by unsubscribing. If you write to us, we keep that correspondence. The English pages of this site do not ask for passwords, phone numbers or payment details.</p>
+<p>When you subscribe on this site you give us your email address. The form sends it to Buttondown, the service that runs our newsletter. Buttondown emails you a link, and you are on the list only after you confirm it. For each subscriber Buttondown records the email address, the time of signing up, whether it was confirmed, the IP address and the page the person came from. These are used to run the list and to stop abuse. Open and click tracking is a paid Buttondown add-on that we have not turned on. We rely on your consent, which you can withdraw at any time by unsubscribing. When you book a call, the booking page is run by Cal.com, Inc., a US company. It receives your name, email address, hotel name, time zone and any note you add, and we use them only to arrange and hold the call. If you write to us, we keep that correspondence. The English pages of this site do not ask for passwords, phone numbers or payment details.</p>
 ''',
 'keep': '''<h2>Where it is kept</h2>
 <p>The newsletter list is kept by Buttondown, LLC, 1210 E. Cary St. #300-7, Richmond, VA 23219, United States. It stores subscriber data in the United States (Amazon Web Services, Oregon), so your details are processed outside China and may be processed outside your country. It uses other service providers of its own, listed on its <a href="https://buttondown.com/legal/subprocessors" target="_blank" rel="noopener">subprocessors page</a>. See also <a href="https://buttondown.com/legal/privacy" target="_blank" rel="noopener">Buttondown&rsquo;s privacy policy</a>. Emails to us arrive in our own mailbox, which is provided by Google (Gmail) and whose servers may be outside your country and outside China.</p>
