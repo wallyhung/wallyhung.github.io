@@ -149,7 +149,7 @@ def transaction(existing,enable_news,enable_podcast,news_provider=read_source,po
                 entry={'status':'paused','reason':result['paused']}
             elif 'error' not in result:
                 try:
-                    rows,mode=cn_media_merge(rows,result['records'])
+                    rows,mode=cn_media_merge(rows,result['records'],keys=result.get('keys'))
                     entry={'status':mode,'source_sha256':result['sha'],'candidates':len(result['records'])}
                     if result.get('problems'): entry['degraded']='; '.join(dict.fromkeys(result['problems']))[:200]
                     for r in result.get('turned_down',[]):

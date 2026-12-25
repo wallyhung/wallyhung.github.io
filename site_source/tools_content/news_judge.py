@@ -176,6 +176,7 @@ def reviewed_collect(known=(), collect=None, reviewer=None):
     if collect is None:
         import cn_media_news
         collect = cn_media_news.collect
+    from cn_media_news import text_key as cn_text_key
     found = collect(known)
     reviewer = reviewer or Reviewer()  # its time starts after the fetching
     for result in found.values():
@@ -198,6 +199,7 @@ def reviewed_collect(known=(), collect=None, reviewer=None):
                 down.append(turned_down(record, answer))
                 result.setdefault('rejected', []).append((record['title'], '模型不收：' + answer['reason'][:40]))
         result['records'], result['turned_down'] = kept, down
+        result['keys'] = {r['id']: cn_text_key(texts[r['source_url']]) for r in kept}
         if waiting:
             result.setdefault('problems', []).append('%d 条没查成，没上页面，下次再查（%s）' % (waiting, why))
     return found
