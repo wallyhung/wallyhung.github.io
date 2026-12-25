@@ -31,7 +31,7 @@
 </div></section></div>
 <div class="cs"><section id="talk"><div class="wrap cs-contact"><div><h2>聊聊你的酒店</h2><p class="cs-lead" style="margin-top:12px">现在最头疼哪件事？加微信直接说：<b>Oriental_Horizon</b></p><div class="btns"><button type="button" class="primary-action oh-wx-copy" data-copy-wx aria-label="复制微信号">复制微信号</button></div></div><img src="/assets/img/qr-wechat.png" loading="lazy" width="150" height="150" alt="新视野酒店服务 微信二维码"></div></section></div>
 </main><script>
-(function(){var h=document.getElementById('film'),v=h.querySelector('video'),b=h.querySelector('.hm-play'),l=h.querySelector('.hm-loop');
+(function(){var h=document.getElementById('film'),v=h.querySelector('.hm-video'),b=h.querySelector('.hm-play'),l=h.querySelector('.hm-loop');
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){l.removeAttribute('autoplay');l.pause();}
 b.addEventListener('click',function(e){e.preventDefault();h.classList.add('on');l.pause();v.controls=true;v.removeAttribute('tabindex');v.play();v.focus();});
 v.addEventListener('ended',function(){if(document.fullscreenElement&&document.exitFullscreen){document.exitFullscreen();}h.classList.remove('on');v.controls=false;v.setAttribute('tabindex','-1');v.load();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)l.play();});

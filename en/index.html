@@ -42,7 +42,7 @@
 <div class="cs"><section id="talk"><div class="wrap cs-contact"><div><h2>Tell us about your hotel</h2><p class="cs-lead" style="margin-top:12px">What is the one thing you want to fix first?</p><div class="btns"><a class="primary-action" href="mailto:ludanzhang54@gmail.com">Email us</a><a class="outline-action" href="https://wa.me/6586796635" target="_blank" rel="noopener">WhatsApp</a></div></div></div></section></div>
 </main>
 <script>
-(function(){var h=document.getElementById('film'),v=h.querySelector('video'),b=h.querySelector('.hm-play'),l=h.querySelector('.hm-loop');
+(function(){var h=document.getElementById('film'),v=h.querySelector('.hm-video'),b=h.querySelector('.hm-play'),l=h.querySelector('.hm-loop');
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){l.removeAttribute('autoplay');l.pause();}
 b.addEventListener('click',function(e){e.preventDefault();h.classList.add('on');l.pause();v.controls=true;v.removeAttribute('tabindex');v.play();v.focus();});
 v.addEventListener('ended',function(){if(document.fullscreenElement&&document.exitFullscreen){document.exitFullscreen();}h.classList.remove('on');v.controls=false;v.setAttribute('tabindex','-1');v.load();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)l.play();});
