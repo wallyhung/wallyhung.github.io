@@ -130,6 +130,7 @@ def article(body, author='迈点网'):
             '<div class="article js-article">%s</div>随时GET' % (author, body)).encode()
 
 asked = []
+older = meadin(('https://www.meadin.com/jd/290001.html', '很早以前的一条酒店房价数据观察', '2026-12-01 08:00:00'))
 def site(rules=b'User-agent: *\nAllow: /', body=plain, author='迈点网'):
     def fetch(url):
         asked.append(url)
@@ -139,6 +140,8 @@ def site(rules=b'User-agent: *\nAllow: /', body=plain, author='迈点网'):
             return feed(('酒店房价数据观察', 'https://www.pinchain.com/article/20100', 'Wed, 23 Dec 2026 02:00:00 GMT'))
         if url == m.SOURCES['meadin']['page']:
             return page
+        if url in m.SOURCES['meadin']['more']:
+            return older
         if url.startswith('https://www.pinchain.com/article/'):
             return ('<div class="article-content">%s</div>' % body).encode()
         return article(body, author)
@@ -177,7 +180,19 @@ opened = []
 def counting(url):
     opened.append(url)
     return site()(url)
-ok(m.live('meadin', {r['source_url'] for r in got}, now, m.Polite(counting, quiet))[0] == [] and len(opened) == 2, 'stored articles are not reopened')
+ok(m.live('meadin', {r['source_url'] for r in got}, now, m.Polite(counting, quiet))[0] == [] and len(opened) == 3, 'stored articles are not reopened')
+
+# ---- numbered pages are read back a few days, then no further
+turn = m.SOURCES['meadin']['more']
+def paged(url):
+    asked.append(url)
+    if url == turn[0]:
+        return meadin(('https://www.meadin.com/jd/300100.html', '两天前的一条酒店房价数据观察', '2026-12-22 09:00:00'))
+    return site()(url)
+del asked[:]
+ids = [r['id'] for r in m.live('meadin', (), now, m.Polite(paged, quiet))[0]]
+ok('meadin-300100' in ids, 'the second page is read')
+ok(turn[1] in asked and turn[2] not in asked, 'and reading stops at the first page that is all old')
 
 # ---- one slow or broken source never stops the others
 clock = [0.0]

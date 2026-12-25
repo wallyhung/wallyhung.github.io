@@ -25,15 +25,17 @@ from themes import classify_news_text
 AGENT = 'OrientalHorizonPublicData/1.0 (+https://orientalhorizon.com.cn/)'
 BEIJING = timezone(timedelta(hours=8))
 MAX_AGE = timedelta(days=7)
+# News is collected every third day and the job can start late: numbered pages are read back this far.
+LOOKBACK = timedelta(days=4)
 PER_DAY = 8  # per source and publication day
 # Taken down by an editorial decision: never listed again.
 BLOCKED = {'https://www.meadin.com/jd/305889.html',  # brand features praising one hotel company
            'https://www.btiii.com/article/13961'}
-READS = 24           # articles opened per source in one run, at most
+READS = 96           # articles opened per source in one run, at most: several days of a busy channel
 PAUSE = 2            # seconds between two requests: one site blocks rapid ones
 TIMEOUT = 20         # seconds for one request
-SOURCE_SECONDS = 90  # one source, per run
-TOTAL_SECONDS = 300  # all Chinese sources together, per run
+SOURCE_SECONDS = 420  # one source, per run
+TOTAL_SECONDS = 720   # all Chinese sources together, per run
 APPROVAL = 'automatic_cn_trade_media_headline_v1'
 IMPACT = '本条只收录标题与原文链接，未做解读；是否影响您的酒店，请结合原文和本店情况判断。'
 
@@ -44,6 +46,8 @@ SOURCES = {
         'robots': 'https://www.meadin.com/robots.txt',
         'link': re.compile(r'https://www\.meadin\.com/jd/(\d{5,9})\.html'),
         'editorial_prefix': '迈点网',  # byline required: the newsdesk only, its writers sign 迈点网·名字
+        # a page holds about one day
+        'more': tuple('https://www.meadin.com/jd/%d' % n for n in range(2, 10)),
     },
     'meadin-zl': {  # columns by named people: know-how, which stays useful for longer
         'name': '迈点网',
@@ -69,8 +73,8 @@ SOURCES = {
     'pinchain': {
         'name': '品橙旅游',
         'page': 'https://www.pinchain.com/feed',
-        # ten items a page and most are not about hotels, so read further back
-        'more': ('https://www.pinchain.com/feed?paged=2', 'https://www.pinchain.com/feed?paged=3'),
+        # ten items a page, about thirty a day
+        'more': tuple('https://www.pinchain.com/feed?paged=%d' % n for n in range(2, 16)),
         'robots': 'https://www.pinchain.com/robots.txt',
         'link': re.compile(r'https://www\.pinchain\.com/article/(\d{4,9})'),
     },
@@ -503,10 +507,14 @@ def live(source, known=(), now=None, web=None, rejected=None, problems=None, tal
     found = extract(source, raw, now, rejected)
     for url in spec.get('more', ()):
         try:
-            found += [r for r in extract(source, web(url), now, rejected) if r['id'] not in {f['id'] for f in found}]
+            page = web(url)
+            dates = [row[2] for row in PARSERS[source](page)]
+            found += [r for r in extract(source, page, now, rejected) if r['id'] not in {f['id'] for f in found}]
         except (OSError, ValueError, ET.ParseError) as error:
             problems.append('分页' + trouble(error))
-            break  # keep what the first page gave
+            break  # keep what the earlier pages gave
+        if not dates or max(dates) < now - LOOKBACK:
+            break  # everything from here on is older than what a missed run could have left behind
     fresh = [r for r in found if r['source_url'] not in known]  # stored ones are not reopened
     return vetted(source, fresh, web, rejected, problems, tally, texts), hashlib.sha256(raw).hexdigest()
 
