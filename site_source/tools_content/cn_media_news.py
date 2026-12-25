@@ -97,7 +97,7 @@ EXCLUDE = [
     ('院校教育', re.compile(r'学院|大学|高校|职业学校|学生|校企|实训|招生|毕业生')),
 ]
 # A company announcing its own product; reports, data, rules and policies are not that.
-LAUNCH = re.compile(r'发布|推出|上线|问世|面市|正式启用')
+LAUNCH = re.compile(r'发布|推出|上线|首发|问世|面市|正式启用')
 LAUNCH_OK = re.compile(r'报告|数据|指数|白皮书|调查|政策|办法|规定|标准|规则|通知|指南|公告|新规')
 SUBSIDIARY = re.compile(r'旗下.{2,30}(上半年|半年|前三季度|季度)')
 # A "how / why" headline asks something about the trade. Words that only suggest a promotion or a company's
@@ -242,6 +242,12 @@ def plain(title):
     for pattern, word in SYNONYMS:
         text = re.sub(pattern, word, text)
     return TOKEN.findall(FILLER.sub(' ', text))
+
+
+def text_key(body):
+    """The same article reprinted under another headline has the same opening text."""
+    words = re.sub(r'[\W_]', '', unicodedata.normalize('NFKC', body))[:300]
+    return hashlib.sha256(words.encode('utf-8')).hexdigest()[:20] if len(words) >= 100 else ''
 
 
 def same_story(one, two):
@@ -538,7 +544,7 @@ def collect(known=(), now=None, web=None):
     return out
 
 
-def merge(existing, incoming, now=None):
+def merge(existing, incoming, now=None, keys=None):
     now = now or datetime.now(timezone.utc)
     rows = list(existing)
     ids = {r['id'] for r in rows}
@@ -556,12 +562,16 @@ def merge(existing, incoming, now=None):
         validate(r, now)
         if now - datetime.fromisoformat(r['published_at']) > SOURCES[source].get('max_age', MAX_AGE):
             continue
+        opening = (keys or {}).get(r['id'])
         if r['id'] in ids or fingerprint(r) in urls or reported(r, rows):
             continue
+        if opening and any(x.get('text_key') == opening for x in rows):
+            continue  # this article is already listed, under this or another headline
         key = (r['source_id'], r['published_at'][:10])
         if taken.get(key, 0) >= PER_DAY:
             continue
-        rows.append({**r, 'status': 'published', 'public_approved': True, 'approval_basis': APPROVAL})
+        rows.append({**r, 'status': 'published', 'public_approved': True, 'approval_basis': APPROVAL,
+                     **({'text_key': opening} if opening else {})})
         ids.add(r['id'])
         urls.add(fingerprint(r))
         taken[key] = taken.get(key, 0) + 1

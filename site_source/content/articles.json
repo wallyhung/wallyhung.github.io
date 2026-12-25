@@ -2791,7 +2791,8 @@
       "source": "meadin"
     },
     "theme": "AI与酒店技术",
-    "approval_basis": "automatic_cn_trade_media_headline_v1"
+    "approval_basis": "automatic_cn_trade_media_headline_v1",
+    "text_key": "2c88bf4919e93960a71b"
   },
   {
     "id": "meadin-305980",
@@ -2816,7 +2817,8 @@
       "source": "meadin"
     },
     "theme": "定价与收益管理",
-    "approval_basis": "automatic_cn_trade_media_headline_v1"
+    "approval_basis": "automatic_cn_trade_media_headline_v1",
+    "text_key": "36a590e0acab405d63c9"
   },
   {
     "id": "pinchain-354355",
@@ -2841,7 +2843,8 @@
       "source": "pinchain"
     },
     "theme": "市场需求与经营数据",
-    "approval_basis": "automatic_cn_trade_media_headline_v1"
+    "approval_basis": "automatic_cn_trade_media_headline_v1",
+    "text_key": "d06cade29d4f9016fa73"
   },
   {
     "id": "jinlv-13980",
@@ -2867,7 +2870,8 @@
     },
     "theme": "市场需求与经营数据",
     "approval_basis": "automatic_cn_trade_media_headline_v1",
-    "withdrawn": "平台自家产品宣传"
+    "withdrawn": "平台自家产品宣传",
+    "text_key": "9679b47ecc45d1e68edc"
   },
   {
     "id": "jinlv-13973",
@@ -2893,7 +2897,8 @@
     },
     "theme": "OTA与渠道分销",
     "approval_basis": "automatic_cn_trade_media_headline_v1",
-    "withdrawn": "平台自家产品宣传"
+    "withdrawn": "平台自家产品宣传",
+    "text_key": "ee78b77fea12e48f2e31"
   },
   {
     "id": "jinlv-13952",
@@ -3172,7 +3177,8 @@
       "source": "meadin-zl"
     },
     "theme": "AI与酒店技术",
-    "approval_basis": "automatic_cn_trade_media_headline_v1"
+    "approval_basis": "automatic_cn_trade_media_headline_v1",
+    "text_key": "956e7b803ef2f60e5ec6"
   },
   {
     "id": "meadin-zl-305884",
@@ -3198,7 +3204,8 @@
     },
     "theme": "AI与酒店技术",
     "approval_basis": "automatic_cn_trade_media_headline_v1",
-    "withdrawn": "专栏文中为单一厂商背书"
+    "withdrawn": "专栏文中为单一厂商背书",
+    "text_key": "d5ceb8710af40a871c92"
   },
   {
     "id": "meadin-zl-305779",
@@ -3224,7 +3231,8 @@
     },
     "theme_unclassified": true,
     "theme_unclassified_reason": "标题里没有可靠的主题关键词；保留在「全部」。",
-    "approval_basis": "automatic_cn_trade_media_headline_v1"
+    "approval_basis": "automatic_cn_trade_media_headline_v1",
+    "text_key": "2b2ab1dc03dc5411cc62"
   },
   {
     "id": "meadin-zl-305714",
@@ -3275,7 +3283,8 @@
     },
     "theme_unclassified": true,
     "theme_unclassified_reason": "标题里没有可靠的主题关键词；保留在「全部」。",
-    "approval_basis": "automatic_cn_trade_media_headline_v1"
+    "approval_basis": "automatic_cn_trade_media_headline_v1",
+    "text_key": "74fe04dadce1cef3c92e"
   },
   {
     "id": "meadin-zl-306012",
@@ -3301,7 +3310,8 @@
     },
     "theme_unclassified": true,
     "theme_unclassified_reason": "标题里没有可靠的主题关键词；保留在「全部」。",
-    "approval_basis": "automatic_cn_trade_media_headline_v1"
+    "approval_basis": "automatic_cn_trade_media_headline_v1",
+    "text_key": "75bff70577d313859ea3"
   },
   {
     "id": "meadin-zl-304764",
@@ -3377,7 +3387,8 @@
     },
     "theme": "AI与酒店技术",
     "approval_basis": "automatic_cn_trade_media_headline_v1",
-    "withdrawn": "企业产品发布稿"
+    "withdrawn": "企业产品发布稿",
+    "text_key": "319732cb35015458f8a7"
   },
   {
     "id": "meadin-report-305281",
@@ -3614,7 +3625,8 @@
       "source": "meadin"
     },
     "theme": "OTA与渠道分销",
-    "approval_basis": "automatic_cn_trade_media_headline_v1"
+    "approval_basis": "automatic_cn_trade_media_headline_v1",
+    "text_key": "5bf40e2f98de78c39268"
   },
   {
     "id": "meadin-306053",
@@ -3639,7 +3651,8 @@
       "source": "meadin"
     },
     "theme": "OTA与渠道分销",
-    "approval_basis": "automatic_cn_trade_media_headline_v1"
+    "approval_basis": "automatic_cn_trade_media_headline_v1",
+    "text_key": "1a14fdf54e85c3422efd"
   },
   {
     "id": "htn-2026-12-23-yanolja-go-global-rolls-out-ai-pricing-to-help-hotels-and-travel",
@@ -3854,7 +3867,8 @@
       "source": "meadin"
     },
     "theme": "AI与酒店技术",
-    "approval_basis": "automatic_cn_trade_media_headline_v1"
+    "approval_basis": "automatic_cn_trade_media_headline_v1",
+    "text_key": "6122f4b5d295ad43d264"
   },
   {
     "id": "meadin-306064",
@@ -3880,7 +3894,8 @@
     },
     "theme_unclassified": true,
     "theme_unclassified_reason": "标题里没有可靠的主题关键词；保留在「全部」。",
-    "approval_basis": "automatic_cn_trade_media_headline_v1"
+    "approval_basis": "automatic_cn_trade_media_headline_v1",
+    "text_key": "d371b22c2e3055148113"
   },
   {
     "id": "meadin-zl-305335",
@@ -3931,7 +3946,8 @@
       "source": "pinchain"
     },
     "theme": "市场需求与经营数据",
-    "approval_basis": "automatic_cn_trade_media_headline_v1"
+    "approval_basis": "automatic_cn_trade_media_headline_v1",
+    "text_key": "4581c893b1d5ac99d632"
   },
   {
     "id": "pinchain-354447",
@@ -3957,7 +3973,8 @@
     },
     "theme_unclassified": true,
     "theme_unclassified_reason": "标题里没有可靠的主题关键词；保留在「全部」。",
-    "approval_basis": "automatic_cn_trade_media_headline_v1"
+    "approval_basis": "automatic_cn_trade_media_headline_v1",
+    "text_key": "54a615ccc4977b7857ba"
   },
   {
     "id": "meadin-306161",
@@ -3983,7 +4000,8 @@
     },
     "theme_unclassified": true,
     "theme_unclassified_reason": "标题里没有可靠的主题关键词；保留在「全部」。",
-    "approval_basis": "automatic_cn_trade_media_headline_v1"
+    "approval_basis": "automatic_cn_trade_media_headline_v1",
+    "text_key": "4bfb6e51de85dbf817f9"
   },
   {
     "id": "meadin-306162",
@@ -4034,7 +4052,8 @@
       "source": "meadin-report"
     },
     "theme": "酒店品牌与供给",
-    "approval_basis": "automatic_cn_trade_media_headline_v1"
+    "approval_basis": "automatic_cn_trade_media_headline_v1",
+    "text_key": "0bfc563cbb7a072f966a"
   },
   {
     "id": "meadin-305781",
@@ -4059,7 +4078,8 @@
       "source": "meadin"
     },
     "theme": "定价与收益管理",
-    "approval_basis": "automatic_cn_trade_media_headline_v1"
+    "approval_basis": "automatic_cn_trade_media_headline_v1",
+    "text_key": "5394f4f650c0daec84bb"
   },
   {
     "id": "meadin-306111",
@@ -4123,8 +4143,8 @@
     "category": "行业动态",
     "published_at": "2026-12-23T14:02:53+08:00",
     "original_date_type": "publisher_datetime",
-    "status": "published",
-    "public_approved": true,
+    "status": "rejected",
+    "public_approved": false,
     "source_verified": true,
     "source_id": "cn_media_pinchain",
     "rights_url": "https://www.pinchain.com/feed",
@@ -4135,7 +4155,8 @@
     },
     "theme_unclassified": true,
     "theme_unclassified_reason": "标题里没有可靠的主题关键词；保留在「全部」。",
-    "approval_basis": "automatic_cn_trade_media_headline_v1"
+    "approval_basis": "automatic_cn_trade_media_headline_v1",
+    "review": "editor: 旅游推广权益发布，跟酒店经营关系不大"
   },
   {
     "id": "pinchain-354332",
@@ -4149,8 +4170,8 @@
     "category": "市场需求与经营数据",
     "published_at": "2026-12-21T15:50:04+08:00",
     "original_date_type": "publisher_datetime",
-    "status": "published",
-    "public_approved": true,
+    "status": "rejected",
+    "public_approved": false,
     "source_verified": true,
     "source_id": "cn_media_pinchain",
     "rights_url": "https://www.pinchain.com/feed",
@@ -4160,7 +4181,8 @@
       "source": "pinchain"
     },
     "theme": "市场需求与经营数据",
-    "approval_basis": "automatic_cn_trade_media_headline_v1"
+    "approval_basis": "automatic_cn_trade_media_headline_v1",
+    "review": "editor: 同一篇稿换标题，已列出"
   },
   {
     "id": "pinchain-354298",
@@ -4174,8 +4196,8 @@
     "category": "行业动态",
     "published_at": "2026-12-21T15:14:13+08:00",
     "original_date_type": "publisher_datetime",
-    "status": "published",
-    "public_approved": true,
+    "status": "rejected",
+    "public_approved": false,
     "source_verified": true,
     "source_id": "cn_media_pinchain",
     "rights_url": "https://www.pinchain.com/feed",
@@ -4186,7 +4208,8 @@
     },
     "theme_unclassified": true,
     "theme_unclassified_reason": "标题里没有可靠的主题关键词；保留在「全部」。",
-    "approval_basis": "automatic_cn_trade_media_headline_v1"
+    "approval_basis": "automatic_cn_trade_media_headline_v1",
+    "review": "editor: 旅游推广权益发布，跟酒店经营关系不大"
   },
   {
     "id": "pinchain-354241",
@@ -4211,6 +4234,7 @@
       "source": "pinchain"
     },
     "theme": "市场需求与经营数据",
-    "approval_basis": "automatic_cn_trade_media_headline_v1"
+    "approval_basis": "automatic_cn_trade_media_headline_v1",
+    "text_key": "fe67786c9ad07e612a63"
   }
 ]
