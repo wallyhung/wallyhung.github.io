@@ -86,17 +86,17 @@ INSIGHT_STYLE='<style>.oh-insight-article h2{font-size:24px;line-height:1.45;mar
 THEME_STYLE='''<style>
 .oh-cats{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
 .oh-cat{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:14px;font-weight:700;line-height:1.4;color:#33413E;background:#fff;border:1px solid #DCE3DF;border-radius:18px;padding:6px 12px;cursor:pointer}
-.oh-cat:hover{border-color:#24509E;color:#24509E}
-.oh-cat.is-on{color:#fff;background:#14304F;border-color:#14304F}
-.oh-cat-n{font-size:12px;font-weight:700;color:#24509E;background:#EDF2FA;border-radius:9px;padding:1px 6px;min-width:18px;text-align:center}
-.oh-cat.is-on .oh-cat-n{color:#14304F;background:#D3E0F4}
+.oh-cat:hover{border-color:#0A6F6C;color:#0A6F6C}
+.oh-cat.is-on{color:#fff;background:#0B3F40;border-color:#0B3F40}
+.oh-cat-n{font-size:12px;font-weight:700;color:#0A6F6C;background:#E6F6F4;border-radius:9px;padding:1px 6px;min-width:18px;text-align:center}
+.oh-cat.is-on .oh-cat-n{color:#0B3F40;background:#CBEDE9}
 .oh-hide{display:none!important}
 .oh-more-wrap{display:flex;justify-content:center;margin:22px 0 6px}
-.oh-more{font:inherit;font-size:15px;font-weight:700;color:#24509E;background:#fff;border:1px solid #24509E;border-radius:22px;padding:9px 26px;cursor:pointer}
-.oh-more:hover{background:#F3F5F8}
+.oh-more{font:inherit;font-size:15px;font-weight:700;color:#0A6F6C;background:#fff;border:1px solid #0A6F6C;border-radius:22px;padding:9px 26px;cursor:pointer}
+.oh-more:hover{background:#F0F8F7}
 .oh-empty{text-align:center;color:#5B6B6A;font-size:15px;padding:28px 0;margin:0}
 .oh-feat{margin:4px 0 10px}
-.oh-feat-tag{display:inline-block;font-size:12px;font-weight:700;color:#24509E;background:#F3F5F8;border:1px solid #C9D6EA;border-radius:3px;padding:1px 7px;margin-right:6px}
+.oh-feat-tag{display:inline-block;font-size:12px;font-weight:700;color:#0A6F6C;background:#F0F8F7;border:1px solid #C9D6EA;border-radius:3px;padding:1px 7px;margin-right:6px}
 .oh-pod-meta{font-size:13px;color:#5B6B6A;margin:0 0 4px}
 @media(max-width:700px){.oh-cats{gap:6px;margin:12px 0 14px}.oh-cat{font-size:13px;padding:5px 10px}}
 </style>'''
