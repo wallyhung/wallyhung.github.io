@@ -3,12 +3,14 @@ name: English hotel-AI headlines
 # Refreshes the headline list on /en/news/ on the 1st, 4th, 7th … of the Beijing month, the same days
 # the Chinese news is collected. No paid service: a small script reads public news RSS feeds, each new
 # article is read by the site's rules and a free model, and only those that pass are shown.
+# Titles are collected twice every day and kept unread until then: Hospitality Net's feed holds about one day.
 # It changes site_source/content/en_ai_news.json and en/news/index.html, and, when something listed there
 # is now turned down, the Chinese list (articles.json, news/).
 
 on:
   schedule:
-    - cron: '0 18 * * *'  # 02:00 Beijing; GitHub usually starts it hours late
+    - cron: '0 18 * * *'  # 02:00 Beijing; GitHub usually starts it hours late. On its turn days it also publishes
+    - cron: '0 6 * * *'   # 14:00 Beijing; collects titles only
   workflow_dispatch:
 
 permissions:
@@ -36,23 +38,22 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Scheduled runs work every third day
+      - name: Scheduled runs publish every third day
         id: turn
         run: |
           echo "day=$(python3 -c 'from datetime import datetime, timedelta, timezone as z; print(datetime.now(z(timedelta(hours=8))).day % 3)')" >> "$GITHUB_OUTPUT"
 
       - name: Collect headlines
-        if: github.event_name != 'schedule' || steps.turn.outputs.day == '1'
         run: python3 site_source/tools_content/en_ai_news_fetch.py
 
       - name: Read each new article before it may be shown
-        if: github.event_name != 'schedule' || steps.turn.outputs.day == '1'
+        if: github.event_name != 'schedule' || (github.event.schedule == '0 18 * * *' && steps.turn.outputs.day == '1')
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: python3 site_source/tools_content/en_review.py
 
       - name: Rebuild the English news page only
-        if: github.event_name != 'schedule' || steps.turn.outputs.day == '1'
+        if: github.event_name != 'schedule' || (github.event.schedule == '0 18 * * *' && steps.turn.outputs.day == '1')
         run: |
           set -euo pipefail
           OH_BUILD_OUT="$RUNNER_TEMP/site-out" python3 site_source/build_site.py > "$RUNNER_TEMP/build.log"
@@ -61,7 +62,6 @@ jobs:
           cp "$RUNNER_TEMP/site-out/en/news/index.html" en/news/index.html
 
       - name: Commit and request Pages build
-        if: github.event_name != 'schedule' || steps.turn.outputs.day == '1'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
