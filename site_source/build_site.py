@@ -38,7 +38,7 @@ HEAD = '''<!DOCTYPE html>
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="{og_image}">
-<link rel="stylesheet" href="/assets/css/oh.css"><link rel="stylesheet" href="/assets/css/public.css"><link rel="stylesheet" href="/assets/css/site.css"><link rel="stylesheet" href="/assets/css/theme.css?v=7">
+<link rel="stylesheet" href="/assets/css/oh.css"><link rel="stylesheet" href="/assets/css/public.css"><link rel="stylesheet" href="/assets/css/site.css"><link rel="stylesheet" href="/assets/css/theme.css?v=8">
 {extra_head}</head><body>
 <header class="public-header"><div class="wrap public-nav"><a class="public-logo" href="{home_href}" aria-label="{logo_aria}"><b>新视野</b><span>ORIENTAL HORIZON</span></a><div class="nav-top"><a class="lang-switch lang-switch-mobile" href="{lang_href}" lang="{lang_switch}">{lang_text}</a><button class="nav-burger" id="navBurger" type="button" aria-expanded="false" aria-controls="navPanel" aria-label="{burger_aria}"><span></span><span></span><span></span></button></div><div class="nav-panel" id="navPanel">{nav}<div class="nav-actions"><a class="lang-switch lang-switch-desktop" href="{lang_href}" lang="{lang_switch}">{lang_text}</a><a id="authLogin" class="text-link auth-login" href="{login_href}">{login_btn}</a><a id="authAccount" class="text-link auth-account" href="{gw}/account" hidden>{account_btn}</a><a class="primary-action" href="/claim/" data-join>{join_btn}</a></div></div></div>{quick_nav}<div class="nav-actions-mobile"><a id="authLoginM" class="text-link auth-login" href="{login_href}">{login_btn}</a><a id="authAccountM" class="text-link auth-account" href="{gw}/account" hidden>{account_btn}</a><a class="primary-action" href="/claim/" data-join>{join_btn}</a></div></header>
 '''
@@ -91,19 +91,19 @@ def email_block(tip, note='', login_href='/en/login/', login_label='Already have
             '<p class="oh-wx-hint">%s</p>%s%s') % (art(tip), note_html, login)
 
 
-FOOT = '''<footer class="public-footer"><div class="wrap footer-inner"><div class="footer-main"><div class="footer-join"><img src="/assets/img/brand/mark-gold.svg" width="132" height="55" alt=""><b>{footer_company}</b></div><div class="footer-contacts">{wechat_div}<div><span>{whatsapp_label}</span><a href="{whatsapp_link}" target="_blank" rel="noopener">{whatsapp}</a></div><div><span>{email_label}</span><a href="mailto:{email}">{email}</a></div><div><span>{linkedin_label}</span><a href="{linkedin}" target="_blank" rel="noopener">linkedin.com/in/ludan-zhang54</a></div></div></div><div class="footer-legal"><span>© 2026 {footer_company} {copyright}</span><a href="/terms/">{terms}</a><a href="{privacy_href}">{privacy}</a><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">京ICP备2024055738号</a></div></div></footer>
+FOOT = '''<footer class="public-footer"><div class="wrap footer-inner"><div class="footer-main"><div class="footer-join"><img src="/assets/img/brand/lockup-gold.svg" width="240" height="138" alt="Oriental Horizon Hospitality">{footer_name}</div><div class="footer-contacts">{wechat_div}<div><span>{whatsapp_label}</span><a href="{whatsapp_link}" target="_blank" rel="noopener">{whatsapp}</a></div><div><span>{email_label}</span><a href="mailto:{email}">{email}</a></div><div><span>{linkedin_label}</span><a href="{linkedin}" target="_blank" rel="noopener">linkedin.com/in/ludan-zhang54</a></div></div></div><div class="footer-legal"><span>© 2026 {footer_company} {copyright}</span><a href="/terms/">{terms}</a><a href="{privacy_href}">{privacy}</a><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">京ICP备2024055738号</a></div></div></footer>
 <script src="/assets/js/oh-auth.js"></script>
 </body></html>
 '''
 
-NAV_ITEMS = [('home', '/', '首页'), ('skills', '/skills/', 'AI技能'),
+NAV_ITEMS = [('home', '/', '首页'), ('skills', '/skills/', 'AI工具'),
              ('training', '/training/', 'AI培训'), ('consult', '/consult/', '咨询服务'),
              ('news', '/news/', '快讯与洞察'), ('member', '/member/', '会员专区'),
              ('about', '/about/', '关于我们')]
 
 
 NAV_ITEMS_EN = [('home', '/en/', 'Home'), ('consult', '/en/consulting/', 'Consulting'),
-                ('skills', '/en/skills/', 'AI Skills'),  # AI Tools 页还没开放，开放时再放回菜单
+                ('skills', '/en/skills/', 'AI Tools'),
                
                 ('training', '/en/training/', 'AI Training'), ('news', '/en/news/', 'News & Insights'),
                 ('about', '/en/about/', 'About')]
@@ -166,7 +166,7 @@ def i18n(lang):
         email=EMAIL, linkedin=LINKEDIN, copyright='版权所有',
         close_aria='关闭',
         join_title='免费加入会员',
-        benefits='<li>已开放的酒店 AI 技能包下载</li><li>后续会员课程观看</li>',
+        benefits='<li>已开放的酒店 AI 工具下载</li><li>后续会员课程观看</li>',
         qr_alt='新视野酒店服务 微信二维码',
         join_tip='手机用户可长按保存二维码，或复制微信号到微信搜索添加；添加微信后，我们会发送专属注册链接。',
         join_note='行业快讯、经营洞察与第一课公开可看，无需会员。',
@@ -205,6 +205,7 @@ def page(path, title, desc, body, cur='', extra_head='', lang='zh', alt_href=Non
         wechat_div = '<div><span>%s</span><b>%s</b><button type="button" class="oh-wx-copy footer-wx-copy" data-copy-wx aria-label="%s">%s</button></div>' % (t['wechat'], WECHAT_ID, t['wx_copy'], t['wx_copy'])
     footer = FOOT.format(
         footer_company=t['footer_company'], footer_join=t['footer_join'],
+        footer_name='' if t['footer_company'].startswith('Oriental') else '<b>%s</b>' % t['footer_company'],
         wechat_div=wechat_div, whatsapp=t['whatsapp'], whatsapp_label=t['whatsapp_label'], whatsapp_link=WHATSAPP_LINK,
         email=t['email'], linkedin=t['linkedin'], copyright=t['copyright'],
         terms=t['terms'], privacy=t['privacy'], privacy_href=t['privacy_href'], wx_copy=t['wx_copy'],
@@ -338,7 +339,7 @@ PAIN = ['品牌有标准也有系统，为什么自己投资的酒店利润还�
         '课本里的酒店经营知识，到了真实酒店到底怎么用？']
 
 # ---------------- 首页（公司定位） ----------------
-HOME_CSS = '<link rel="stylesheet" href="/assets/css/home.css?v=20261225c">'
+HOME_CSS = '<link rel="stylesheet" href="/assets/css/home.css?v=20261225d">'
 HOME_JS = '''<script>
 (function(){var h=document.getElementById('film'),v=h.querySelector('.hm-video'),b=h.querySelector('.hm-play'),l=h.querySelector('.hm-loop');
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){l.removeAttribute('autoplay');l.pause();}
@@ -354,7 +355,7 @@ def home_case():
     """首页案例块直接取咨询页那一块，数字只维护一处。"""
     import re as _re
     src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'frag', 'consult.html'), encoding='utf-8').read().replace('\r\n', '\n')
-    block = _re.search(r'<section id="case".*?</section>', src, _re.S)[0].replace('id="case" ', '')
+    block = _re.search(r'<section id="case".*?</section>', src, _re.S)[0].replace('id="case"', 'id="story"')
     return '<div class="cs">' + _re.sub(r'<dl>.*?</dl>', '<a class="hm-more" href="/consult/#case">看怎么做到的</a>', block, flags=_re.S) + '</div>'
 
 
@@ -365,22 +366,22 @@ def home():
 <section class="hm-hero"><div class="wrap hm-grid">
 <div class="hm-say"><h1><span class="nb">没有收益经理，</span><br><span class="nb">也能做好酒店生意</span></h1>
 <p class="hm-sub">AI 工具、培训、陪跑和经营咨询</p>
-<div class="hm-btns"><a class="hm-b1" href="#talk">聊聊你的酒店</a><a class="hm-b2" href="/skills/">看 AI 技能</a></div></div>
+<div class="hm-btns"><a class="hm-b1" href="#talk">加微信聊聊你的酒店</a><a class="hm-b2" href="/skills/">看 AI 工具</a></div></div>
 <div class="hm-film" id="film">
 <video class="hm-loop" src="/film/loop.mp4" poster="/film/cover.jpg" autoplay muted loop playsinline tabindex="-1" aria-hidden="true"></video>
 <video class="hm-video" playsinline preload="none" tabindex="-1" controlslist="nodownload" poster="/film/cover.jpg" src="/film/xinshiye.mp4" aria-label="新视野酒店服务宣传片，1 分 06 秒，有中文字幕"></video>
 <a class="hm-play" href="/film/xinshiye.mp4" aria-label="播放视频：我们能帮酒店做什么，1 分 06 秒"><i aria-hidden="true"></i><span class="hm-cap">1:06</span></a>
 </div>
 </div></section>
-<section class="hm-facts"><div class="wrap"><dl><div><dt>14 年</dt><dd>酒店经验，来自希尔顿、洲际、雅高、凯悦</dd></div><div><dt>30+ 家</dt><dd>服务过的酒店，国内和东南亚都有</dd></div><div><dt>约 380 万元</dt><dd>一家四星酒店一年的利润改善</dd></div></dl></div></section>
-<section class="hm-gap"><div class="wrap"><h2>缺的商业团队，我们来补</h2><div class="hm-gap-in"><div><ul><li><b>缺收益经理</b><div><p><a href="/consult/">收益管理陪跑</a>定价、渠道和活动，和你的团队一起做</p></div></li><li><b>缺营销团队</b><div><p><a href="/skills/skill-02/">酒店点评分析</a>客人反复抱怨什么，先改什么</p><p><a href="/skills/skill-07/">小红书图文生成</a>酒店资料变成能发的笔记</p></div></li><li><b>缺销售团队</b><div><p><a href="/skills/skill-06/">酒店销售获客</a>找出周边的公司客户，适合内地以外的酒店</p></div></li></ul><a class="hm-all" href="/skills/">看全部 AI 技能</a></div>
+<section class="hm-facts"><div class="wrap"><dl><div><dt>14 年</dt><dd>酒店经验，来自希尔顿、洲际、雅高、凯悦</dd></div><div><dt>30+ 家</dt><dd>服务过的酒店，国内和东南亚都有</dd></div><div><dt>约 380 万元</dt><dd>一家四星酒店一年的利润改善<a href="#story">看怎么从亏到赚</a></dd></div></dl></div></section>
+<section class="hm-gap"><div class="wrap"><h2>缺的商业团队，我们来补</h2><div class="hm-gap-in"><div><ul><li><b>缺收益经理</b><div><p><a href="/consult/">收益管理陪跑</a>定价、渠道和活动，和你的团队一起做</p></div></li><li><b>缺营销团队</b><div><p><a href="/skills/skill-02/">酒店点评分析</a>客人反复抱怨什么，先改什么</p><p><a href="/skills/skill-07/">小红书图文生成</a>酒店资料变成能发的笔记</p></div></li><li><b>缺销售团队</b><div><p><a href="/consult/">销售陪跑</a>把没人维护的公司和会议客户逐个争取回来</p></div></li></ul><a class="hm-all" href="/skills/">看全部 AI 工具</a></div>
 <figure><img src="/assets/img/home/review-cn.jpg" loading="lazy" alt="酒店点评分析报告示例"><figcaption>酒店点评分析的示例</figcaption></figure></div></div></section>
 <section class="hm-duo"><div class="wrap"><a href="/training/"><img src="/assets/img/home/training.jpg" loading="lazy" alt="张露丹给酒店团队做培训（宣传片画面）"><h2>想让团队自己会用 AI</h2><p>AI 培训，用酒店的真实问题来练。</p></a><a href="/consult/"><img src="/assets/img/home/consult.jpg" loading="lazy" alt="张露丹与酒店管理者交流（宣传片画面）"><h2>想有人带着一起做</h2><p>经营咨询和陪跑，先找出问题再改。</p></a></div></section>
 ''' + home_case() + '''
-<div class="cs"><section id="talk"><div class="wrap cs-contact"><div><h2>聊聊你的酒店</h2><p class="cs-lead" style="margin-top:12px">现在最头疼哪件事？加微信直接说：<b>Oriental_Horizon</b></p><div class="btns"><button type="button" class="primary-action oh-wx-copy" data-copy-wx aria-label="复制微信号">复制微信号</button></div></div><img src="/assets/img/qr-wechat.png" loading="lazy" width="150" height="150" alt="新视野酒店服务 微信二维码"></div></section></div>
+<div class="cs"><section id="talk"><div class="wrap cs-contact"><div><h2>加微信聊聊你的酒店</h2><p class="cs-lead" style="margin-top:12px">现在最头疼哪件事，直接告诉我们。<span class="nb">微信号：<b>Oriental_Horizon</b></span></p><div class="btns"><button type="button" class="primary-action oh-wx-copy" data-copy-wx aria-label="复制微信号">复制微信号</button></div></div><img src="/assets/img/qr-wechat.png" loading="lazy" width="150" height="150" alt="新视野酒店服务 微信二维码"></div></section></div>
 </main>''' + HOME_JS
-    page('index.html', '新视野酒店服务｜酒店 AI 工具、培训、陪跑与经营咨询',
-         '新视野酒店服务（Oriental Horizon Hospitality）用 AI 帮酒店做好生意，提供四项服务：AI 工具、AI 培训、陪跑、经营咨询。面向各种规模的单体酒店、民宿和酒店集团。',
+    page('index.html', '新视野酒店服务｜酒店收益管理、AI 工具、培训与陪跑',
+         '新视野酒店服务（Oriental Horizon Hospitality）帮没有收益经理的酒店做好生意：收益管理、酒店陪跑、AI 工具（点评分析、竞对价格调查）、AI 培训和经营咨询。面向单体酒店、民宿和酒店集团。',
          body, cur='home', extra_head=HOME_CSS + ORG_LD)
 
 
@@ -619,16 +620,16 @@ def skills_page():
 <article class="oh-skill">%s
 <div class="oh-skill-head"><h2 class="oh-skill-t"><a href="/skills/%s/">%s</a></h2></div>
 <p class="oh-skill-desc">%s</p>
-<p class="oh-skill-more"><a href="/skills/%s/">看技能详情 →</a></p>
+<p class="oh-skill-more"><a href="/skills/%s/">看详情 →</a></p>
 </article>''' % (SKILL_ICON[i], i, art(t), art(d), i)
     body = '''
 <main id="main" class="oh-page"><div class="wrap">
-<h1>AI技能</h1>
+<h1>AI工具</h1>
 <p class="oh-lead">免费会员可以下载。</p>
 <div class="oh-skills">''' + items + '''</div>
 </div></main>'''
-    page('skills/index.html', 'AI技能｜新视野酒店服务',
-         '竞对价格调查、酒店点评分析、酒店销售获客、小红书图文生成：用于酒店经营的人工智能技能，详细介绍公开浏览，技能包对会员开放下载。', body, cur='skills')
+    page('skills/index.html', 'AI工具｜新视野酒店服务',
+         '竞对价格调查、酒店点评分析、酒店销售获客、小红书图文生成：酒店经营用的 AI 工具，介绍公开浏览，会员可以下载。', body, cur='skills')
 
 
 # 技能成果展示（基于技能包内附样例项目的真实输出，制作中文展示副本；数字与结论未改写）
@@ -672,9 +673,9 @@ SKILL_JS = '''<script>
     var old=b.textContent; b.disabled=true; b.textContent='正在确认…';
     fetch(GW+'/api/me',{credentials:'include',cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
       if(j&&j.ok){ window.location.href=GW+'/download?id='+ID; return; }
-      if(window.OHJoin) OHJoin.open(); tip('登录会员后即可下载这个技能包。');
+      if(window.OHJoin) OHJoin.open(); tip('登录会员后即可下载这个工具。');
       b.disabled=false; b.textContent=old;
-    }).catch(function(){ b.disabled=false; b.textContent=old; if(window.OHJoin) OHJoin.open(); tip('登录会员后即可下载这个技能包。'); });
+    }).catch(function(){ b.disabled=false; b.textContent=old; if(window.OHJoin) OHJoin.open(); tip('登录会员后即可下载这个工具。'); });
   });
 })();
 </script>'''
@@ -700,11 +701,11 @@ def skill_pages():
 <main id="main" class="oh-page sk"><div class="wrap">
 <div class="sk-top''' + ('' if main else ' sk-noimg') + '''">
 <div class="sk-say">
-<p class="oh-back"><a href="/skills/">← 返回 AI技能</a></p>
+<p class="oh-back"><a href="/skills/">← 返回 AI工具</a></p>
 <h1>''' + art(name) + '''</h1>
 <p class="oh-lead">''' + art(short) + '''</p>
 <div class="sk-btns">
-<button class="primary-action" type="button" data-download="''' + sid + '''">下载技能</button>
+<button class="primary-action" type="button" data-download="''' + sid + '''">下载工具</button>
 ''' + ('<a class="outline-action" href="%s" target="_blank" rel="noopener">查看示例报告</a>' % sample[1] if sample else '') + '''
 </div>
 <p class="sk-note" id="dlNote" hidden></p>
@@ -723,7 +724,7 @@ def skill_pages():
 </div>
 ''') + '''</div></main>
 ''' + SKILL_JS % {'gw': repr(GW), 'id': repr(sid)}
-        page('skills/%s/index.html' % sid, name + '｜AI技能｜新视野酒店服务',
+        page('skills/%s/index.html' % sid, name + '｜AI工具｜新视野酒店服务',
              short, body, cur='skills')
 
 
@@ -792,7 +793,7 @@ def lesson_page():
 </div>
 <p class="oh-memberbar">免费公开，无需登录。</p>
 <div class="oh-report-box">
-<p>想下载 AI 技能？</p>
+<p>想下载 AI 工具？</p>
 <div class="oh-dl-bar">
 <a class="oh-dl oh-dl-primary" href="/claim/" data-join>免费加入会员</a>
 <a class="oh-dl oh-dl-secondary" href="/login/">已有账号？直接登录</a>
@@ -800,7 +801,7 @@ def lesson_page():
 </div>
 </div></main>
 ''')
-            desc = '酒店 AI 实操课《%s》：免费公开，访客无需注册登录即可在线播放、暂停与拖动进度；下载 AI 技能需开通免费会员。' % c['title']
+            desc = '酒店 AI 实操课《%s》：免费公开，访客无需注册登录即可在线播放、暂停与拖动进度；下载 AI 工具需开通免费会员。' % c['title']
         else:
             body = ('''
 <main id="main" class="oh-page"><div class="wrap">
@@ -840,10 +841,10 @@ def member_page():
     body = '''
 <main id="main" class="oh-page"><div class="wrap">
 <h1>会员专区</h1>
-<p class="oh-lead">免费会员可下载已开放的酒店 AI 技能包、观看会员课程；行业快讯、经营洞察与第一课公开可看，无需会员。</p>
+<p class="oh-lead">免费会员可下载已开放的酒店 AI 工具、观看会员课程；行业快讯、经营洞察与第一课公开可看，无需会员。</p>
 <div class="oh-member">
 <div class="oh-camp">
-<article class="oh-camp-card"><h3>AI 技能下载</h3><p>已开放四款技能包：竞对价格调查、酒店点评分析、酒店销售获客（国际版）、小红书图文生成，登录后下载使用。</p><p class="oh-skill-more"><a href="/skills/">浏览 AI 技能 →</a></p></article>
+<article class="oh-camp-card"><h3>AI 工具下载</h3><p>已开放四款工具：竞对价格调查、酒店点评分析、酒店销售获客（国际版）、小红书图文生成，登录后下载使用。</p><p class="oh-skill-more"><a href="/skills/">浏览 AI 工具 →</a></p></article>
 <article class="oh-camp-card"><h3>会员课程</h3><p>后续会员内容登录后观看；第一、二课免费公开，无需会员。</p><p class="oh-skill-more"><a href="/training/">浏览课程 →</a></p></article>
 </div>
 <aside class="oh-join-card-aside">
@@ -854,7 +855,7 @@ __WX__
 </div></main>'''
     body = body.replace('__WX__', wx)
     page('member/index.html', '会员专区｜新视野酒店服务',
-         '免费会员专区：下载已开放 AI 技能包、观看会员课程；行业快讯、经营洞察与第一课公开可看。',
+         '免费会员专区：下载已开放 AI 工具、观看会员课程；行业快讯、经营洞察与第一课公开可看。',
          body, cur='member')
 
 
@@ -865,7 +866,7 @@ def claim_page():
     body = '''
 <main id="main" class="oh-page"><div class="wrap">
 <h1>免费加入会员</h1>
-<p class="oh-lead">开通免费会员后，可下载已开放的酒店 AI 技能包、观看会员课程；行业快讯、经营洞察与第一课公开可看。</p>
+<p class="oh-lead">开通免费会员后，可下载已开放的酒店 AI 工具、观看会员课程；行业快讯、经营洞察与第一课公开可看。</p>
 <div class="oh-open">
 <h2>加入方式</h2>
 __WX__
@@ -873,13 +874,13 @@ __WX__
 </div>
 <div class="oh-svc" style="margin-top:26px">
 <a href="/training/"><h3>AI培训课程</h3><p>第一、二课免费公开。</p></a>
-<a href="/skills/"><h3>AI技能</h3><p>看技能详情，会员可下载技能包。</p></a>
+<a href="/skills/"><h3>AI工具</h3><p>看详情，会员可以下载。</p></a>
 <a href="/news/"><h3>行业快讯</h3><p>与酒店经营有关的 AI 新动态。</p></a>
 </div>
 </div></main>'''
     body = body.replace('__WX__', wx)
     page('claim/index.html', '免费会员｜新视野酒店服务',
-         '免费加入会员：下载已开放 AI 技能包、观看会员课程；添加微信获取专属注册链接，已有账号直接登录。', body)
+         '免费加入会员：下载已开放 AI 工具、观看会员课程；添加微信获取专属注册链接，已有账号直接登录。', body)
 
 
 def frag_page(name, title, desc, cur='', lang='zh'):
@@ -1216,7 +1217,7 @@ ORG_LD = (
     '"@context":"https://schema.org","@type":"Organization",'
     '"name":"北京新视野酒店服务有限责任公司","alternateName":"Oriental Horizon Hospitality",'
     '"url":"' + SITE_BASE + '/",'
-    '"description":"新视野酒店服务（Oriental Horizon Hospitality）用 AI 帮酒店做好生意，提供四项服务：AI 工具、AI 培训、陪跑、经营咨询。面向各种规模的单体酒店、民宿和酒店集团。",'
+    '"description":"新视野酒店服务（Oriental Horizon Hospitality）帮没有收益经理的酒店做好生意：收益管理、酒店陪跑、AI 工具（点评分析、竞对价格调查）、AI 培训和经营咨询。面向单体酒店、民宿和酒店集团。",'
     '"contactPoint":{"@type":"ContactPoint","contactType":"customer service","wechat":"' + WECHAT_ID + '"},'
     '"sameAs":["https://www.linkedin.com/company/oriental-horizon-hospitality/","' + LINKEDIN + '"]'
     '}</script>'
@@ -1230,7 +1231,7 @@ def not_found_page():
 <p class="oh-lead">你访问的页面可能已被移动或删除。可以从下面入口继续浏览。</p>
 <div class="oh-dl-bar">
 <a class="oh-dl oh-dl-primary" href="/">返回首页</a>
-<a class="oh-dl oh-dl-secondary" href="/skills/">浏览 AI 技能</a>
+<a class="oh-dl oh-dl-secondary" href="/skills/">浏览 AI 工具</a>
 <a class="oh-dl oh-dl-secondary" href="/claim/">免费加入</a>
 </div>
 </div></main>'''
