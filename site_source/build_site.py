@@ -477,15 +477,40 @@ PHOTO_ALT = {
     'bell': '按响前台铃',
     'towels': '叠好的毛巾',
 }
+# A word in the headline decides the picture; the theme is only used when no such picture is left.
+TITLE_PHOTOS = [
+    ('早餐', ['breakfast']),
+    ('歇业|停业|关店|拍卖', ['hotelsign', 'door', 'lobby', 'curved']),
+    ('前台|到店|办理入住', ['bell']),
+    ('人才|招聘|员工|零工|培训', ['boardroom']),
+    ('GCC|中东|迪拜|海湾', ['dubai']),
+    ('新加坡', ['skyline']),
+    ('欧盟|欧洲', ['hamburg', 'platform']),
+    ('香港', ['waiting', 'luggage']),
+    ('携程|缤客|Booking|OTA|直订|渠道', ['map', 'trip', 'luggage', 'backpack', 'desk']),
+    ('PMS|系统|AI|人工智能|数字化|技术', ['laptop', 'desk', 'dashboard', 'atrium']),
+    ('收益|利润|涨价|房价|定价', ['report', 'dashboard', 'kingroom', 'twin']),
+    ('餐饮|餐厅', ['settable', 'kitchen', 'plating']),
+    ('服务', ['towels', 'plating', 'kitchen']),
+    ('民宿', ['villa', 'pool']),
+    ('全球|国际', ['map', 'platform']),
+    ('元旦|跨年|春节|假期', ['suite', 'twin', 'waiting', 'platform']),
+    ('外资|中高端|品牌', ['lobby', 'hotelsign', 'lounge', 'atrium']),
+    ('报告|数据|统计', ['report', 'skyline', 'dashboard']),
+]
 THEME_PHOTOS = {
-    'AI与酒店技术': ['door', 'laptop', 'desk', 'dashboard', 'sign', 'bell', 'atrium', 'lounge'],
-    '定价与收益管理': ['report', 'dashboard', 'laptop', 'skyline', 'kingroom', 'twin', 'hamburg', 'sign'],
+    'AI与酒店技术': ['door', 'laptop', 'desk', 'dashboard', 'sign', 'atrium', 'lounge'],
+    '定价与收益管理': ['report', 'dashboard', 'kingroom', 'twin', 'skyline', 'sign'],
     'OTA与渠道分销': ['map', 'trip', 'backpack', 'luggage', 'waiting', 'platform', 'desk'],
     '销售与营销': ['summit', 'sunrise', 'balcony', 'island', 'palms', 'terrace', 'cafe', 'dining'],
-    '市场需求与经营数据': ['skyline', 'tokyo', 'dubai', 'luggage', 'waiting', 'platform', 'report', 'hamburg'],
+    '市场需求与经营数据': ['sunrise', 'summit', 'tokyo', 'luggage', 'waiting', 'platform', 'hamburg'],
     '酒店品牌与供给': ['hotelsign', 'lobby', 'atrium', 'tiers', 'pool', 'dusk', 'villa', 'suite'],
-    '成本与经营效率': ['towels', 'kitchen', 'plating', 'settable', 'breakfast', 'curved', 'boardroom', 'door'],
+    '成本与经营效率': ['towels', 'kitchen', 'door', 'curved', 'boardroom', 'settable'],
 }
+
+
+# Plain hotel pictures, for an entry whose own theme has none left.
+HOTEL_PHOTOS = ['curved', 'dining', 'dusk']
 
 
 def news_order():
@@ -494,16 +519,22 @@ def news_order():
 
 
 def assign_photos():
-    # Oldest first, so a new article does not change the pictures of the ones before it. A picture is not
-    # taken again until all the others have been, so no two of the newest len(PHOTO_ALT) entries share one.
-    listed = list(reversed(news_order()))
-    rest = [n for n in NEWS if n[0] not in CN_NEWS_IDS]
-    used, out = {}, {}
-    for n, row in enumerate(listed + rest):
-        free = [k for k in PHOTO_ALT if n - used.get(k, -len(PHOTO_ALT)) >= len(PHOTO_ALT)]
-        themed = [k for k in THEME_PHOTOS.get(row[8], []) if k in free]
-        pick = min(themed or free or PHOTO_ALT, key=lambda k: used.get(k, -len(PHOTO_ALT)))
-        used[pick], out[row[0]] = n, pick
+    # Only the newest len(PHOTO_ALT) entries show a picture in the list, and no two of them share one.
+    # Newest first: the top of the page gets the best match, older entries take what is left.
+    def by_title(row):
+        return [k for words, keys in TITLE_PHOTOS if re.search(words, row[2]) for k in keys]
+
+    ordered = news_order()
+    shown = ordered[:len(PHOTO_ALT)]
+    out = {}
+    for wanted in (by_title, lambda row: THEME_PHOTOS.get(row[8], []) + HOTEL_PHOTOS + list(PHOTO_ALT)):
+        for row in shown:
+            free = [k for k in wanted(row) if k not in out.values()]
+            if row[0] not in out and free:
+                out[row[0]] = free[0]
+    # entries without a list picture still have one on their own page
+    for row in ordered[len(PHOTO_ALT):] + [n for n in NEWS if n[0] not in CN_NEWS_IDS]:
+        out[row[0]] = (by_title(row) + THEME_PHOTOS.get(row[8], []) + list(PHOTO_ALT))[0]
     return out
 
 
