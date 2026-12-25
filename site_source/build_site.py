@@ -340,7 +340,7 @@ PAIN = ['品牌有标准也有系统，为什么自己投资的酒店利润还�
 # ---------------- 首页（公司定位） ----------------
 HOME_CSS = '<link rel="stylesheet" href="/assets/css/home.css?v=20261225c">'
 HOME_JS = '''<script>
-(function(){var h=document.getElementById('film'),v=h.querySelector('video'),b=h.querySelector('.hm-play'),l=h.querySelector('.hm-loop');
+(function(){var h=document.getElementById('film'),v=h.querySelector('.hm-video'),b=h.querySelector('.hm-play'),l=h.querySelector('.hm-loop');
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){l.removeAttribute('autoplay');l.pause();}
 b.addEventListener('click',function(e){e.preventDefault();h.classList.add('on');l.pause();v.controls=true;v.removeAttribute('tabindex');v.play();v.focus();});
 v.addEventListener('ended',function(){if(document.fullscreenElement&&document.exitFullscreen){document.exitFullscreen();}h.classList.remove('on');v.controls=false;v.setAttribute('tabindex','-1');v.load();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)l.play();});
