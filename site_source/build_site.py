@@ -38,7 +38,7 @@ HEAD = '''<!DOCTYPE html>
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="{og_image}">
-<link rel="stylesheet" href="/assets/css/oh.css"><link rel="stylesheet" href="/assets/css/public.css"><link rel="stylesheet" href="/assets/css/site.css"><link rel="stylesheet" href="/assets/css/theme.css?v=6">
+<link rel="stylesheet" href="/assets/css/oh.css"><link rel="stylesheet" href="/assets/css/public.css"><link rel="stylesheet" href="/assets/css/site.css"><link rel="stylesheet" href="/assets/css/theme.css?v=7">
 {extra_head}</head><body>
 <header class="public-header"><div class="wrap public-nav"><a class="public-logo" href="{home_href}" aria-label="{logo_aria}"><b>新视野</b><span>ORIENTAL HORIZON</span></a><div class="nav-top"><a class="lang-switch lang-switch-mobile" href="{lang_href}" lang="{lang_switch}">{lang_text}</a><button class="nav-burger" id="navBurger" type="button" aria-expanded="false" aria-controls="navPanel" aria-label="{burger_aria}"><span></span><span></span><span></span></button></div><div class="nav-panel" id="navPanel">{nav}<div class="nav-actions"><a class="lang-switch lang-switch-desktop" href="{lang_href}" lang="{lang_switch}">{lang_text}</a><a id="authLogin" class="text-link auth-login" href="{login_href}">{login_btn}</a><a id="authAccount" class="text-link auth-account" href="{gw}/account" hidden>{account_btn}</a><a class="primary-action" href="/claim/" data-join>{join_btn}</a></div></div></div>{quick_nav}<div class="nav-actions-mobile"><a id="authLoginM" class="text-link auth-login" href="{login_href}">{login_btn}</a><a id="authAccountM" class="text-link auth-account" href="{gw}/account" hidden>{account_btn}</a><a class="primary-action" href="/claim/" data-join>{join_btn}</a></div></header>
 '''
@@ -338,11 +338,12 @@ PAIN = ['品牌有标准也有系统，为什么自己投资的酒店利润还�
         '课本里的酒店经营知识，到了真实酒店到底怎么用？']
 
 # ---------------- 首页（公司定位） ----------------
-HOME_CSS = '<link rel="stylesheet" href="/assets/css/home.css?v=20261225b">'
+HOME_CSS = '<link rel="stylesheet" href="/assets/css/home.css?v=20261225c">'
 HOME_JS = '''<script>
-(function(){var h=document.getElementById('film'),v=h.querySelector('video'),b=h.querySelector('.hm-play');
-b.addEventListener('click',function(e){e.preventDefault();h.classList.add('on');v.controls=true;v.removeAttribute('tabindex');v.play();v.focus();});
-v.addEventListener('ended',function(){if(document.fullscreenElement&&document.exitFullscreen){document.exitFullscreen();}h.classList.remove('on');v.controls=false;v.setAttribute('tabindex','-1');v.load();});
+(function(){var h=document.getElementById('film'),v=h.querySelector('video'),b=h.querySelector('.hm-play'),l=h.querySelector('.hm-loop');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){l.removeAttribute('autoplay');l.pause();}
+b.addEventListener('click',function(e){e.preventDefault();h.classList.add('on');l.pause();v.controls=true;v.removeAttribute('tabindex');v.play();v.focus();});
+v.addEventListener('ended',function(){if(document.fullscreenElement&&document.exitFullscreen){document.exitFullscreen();}h.classList.remove('on');v.controls=false;v.setAttribute('tabindex','-1');v.load();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)l.play();});
 })();
 (function(){var z=document.querySelector('.hz');if(!z||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 z.classList.add('wait');new IntersectionObserver(function(e,o){if(e[0].isIntersecting){z.classList.remove('wait');o.disconnect();}},{threshold:.6}).observe(z);})();
@@ -366,13 +367,14 @@ def home():
 <p class="hm-sub">AI 工具、培训、陪跑和经营咨询</p>
 <div class="hm-btns"><a class="hm-b1" href="#talk">聊聊你的酒店</a><a class="hm-b2" href="/skills/">看 AI 技能</a></div></div>
 <div class="hm-film" id="film">
+<video class="hm-loop" src="/film/loop.mp4" poster="/film/cover.jpg" autoplay muted loop playsinline tabindex="-1" aria-hidden="true"></video>
 <video class="hm-video" playsinline preload="none" tabindex="-1" controlslist="nodownload" poster="/film/cover.jpg" src="/film/xinshiye.mp4" aria-label="新视野酒店服务宣传片，1 分 06 秒，有中文字幕"></video>
-<a class="hm-play" href="/film/xinshiye.mp4" aria-label="播放视频：我们能帮酒店做什么，1 分 06 秒"><i aria-hidden="true"></i><span class="hm-cap">看我们能做什么<small>1:06</small></span></a>
+<a class="hm-play" href="/film/xinshiye.mp4" aria-label="播放视频：我们能帮酒店做什么，1 分 06 秒"><i aria-hidden="true"></i><span class="hm-cap">1:06</span></a>
 </div>
 </div></section>
 <section class="hm-facts"><div class="wrap"><dl><div><dt>14 年</dt><dd>酒店经验，来自希尔顿、洲际、雅高、凯悦</dd></div><div><dt>30+ 家</dt><dd>服务过的酒店，国内和东南亚都有</dd></div><div><dt>约 380 万元</dt><dd>一家四星酒店一年的利润改善</dd></div></dl></div></section>
-<section class="hm-gap"><div class="wrap"><h2>缺的商业团队，我们来补</h2><div class="hm-gap-in"><div><ul><li><b>缺收益经理</b><div><p><a href="/skills/skill-01/">竞对价格调查</a>你的房价排第几，对手改了多少</p></div></li><li><b>缺营销团队</b><div><p><a href="/skills/skill-02/">酒店点评分析</a>客人反复抱怨什么，先改什么</p><p><a href="/skills/skill-07/">小红书图文生成</a>酒店资料变成能发的笔记</p></div></li><li><b>缺销售团队</b><div><p><a href="/skills/skill-06/">酒店销售获客</a>找出周边的公司客户，适合内地以外的酒店</p></div></li></ul><a class="hm-all" href="/skills/">看全部 AI 技能</a></div>
-<figure><img src="/assets/img/home/price-cn.jpg" loading="lazy" alt="竞对价格调查的价格日历示例"><figcaption>竞对价格调查的示例</figcaption></figure></div></div></section>
+<section class="hm-gap"><div class="wrap"><h2>缺的商业团队，我们来补</h2><div class="hm-gap-in"><div><ul><li><b>缺收益经理</b><div><p><a href="/consult/">收益管理陪跑</a>定价、渠道和活动，和你的团队一起做</p></div></li><li><b>缺营销团队</b><div><p><a href="/skills/skill-02/">酒店点评分析</a>客人反复抱怨什么，先改什么</p><p><a href="/skills/skill-07/">小红书图文生成</a>酒店资料变成能发的笔记</p></div></li><li><b>缺销售团队</b><div><p><a href="/skills/skill-06/">酒店销售获客</a>找出周边的公司客户，适合内地以外的酒店</p></div></li></ul><a class="hm-all" href="/skills/">看全部 AI 技能</a></div>
+<figure><img src="/assets/img/home/review-cn.jpg" loading="lazy" alt="酒店点评分析报告示例"><figcaption>酒店点评分析的示例</figcaption></figure></div></div></section>
 <section class="hm-duo"><div class="wrap"><a href="/training/"><img src="/assets/img/home/training.jpg" loading="lazy" alt="张露丹给酒店团队做培训（宣传片画面）"><h2>想让团队自己会用 AI</h2><p>AI 培训，用酒店的真实问题来练。</p></a><a href="/consult/"><img src="/assets/img/home/consult.jpg" loading="lazy" alt="张露丹与酒店管理者交流（宣传片画面）"><h2>想有人带着一起做</h2><p>经营咨询和陪跑，先找出问题再改。</p></a></div></section>
 ''' + home_case() + '''
 <div class="cs"><section id="talk"><div class="wrap cs-contact"><div><h2>聊聊你的酒店</h2><p class="cs-lead" style="margin-top:12px">现在最头疼哪件事？加微信直接说：<b>Oriental_Horizon</b></p><div class="btns"><button type="button" class="primary-action oh-wx-copy" data-copy-wx aria-label="复制微信号">复制微信号</button></div></div><img src="/assets/img/qr-wechat.png" loading="lazy" width="150" height="150" alt="新视野酒店服务 微信二维码"></div></section></div>
@@ -517,8 +519,8 @@ def news_visual(item_id):
 NEWS_LIST_STYLE = '''<style>
 .oh-nlist{display:flex;flex-direction:column;border-top:1px solid var(--line)}
 .oh-nrow{display:flex;gap:22px;padding:18px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
-.oh-nrow:hover .oh-nrow-t{color:#24509E}
-.oh-nrow-date{flex:0 0 72px;font-size:19px;font-weight:700;color:#14304F;line-height:1.3}
+.oh-nrow:hover .oh-nrow-t{color:#0A6F6C}
+.oh-nrow-date{flex:0 0 72px;font-size:19px;font-weight:700;color:#0B3F40;line-height:1.3}
 .oh-nrow-date small{display:block;font-size:12px;font-weight:400;color:#5B6B7F}
 .oh-nrow-main{flex:1;min-width:0}
 .oh-nrow-img{flex:0 0 160px;width:160px;height:96px;object-fit:cover;border-radius:6px;align-self:center}

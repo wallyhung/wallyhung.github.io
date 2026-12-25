@@ -318,10 +318,10 @@ def _headline_list():
 
     def day_block(d, rows):
         lis = ''.join(
-            '<li style="padding:7px 0;border-bottom:1px solid #E6E9E4"><span style="display:inline-block;font-size:12px;color:#24509E;background:#EDF2FA;border-radius:10px;padding:1px 8px;margin-right:8px">%s</span>'
+            '<li style="padding:7px 0;border-bottom:1px solid #E6E9E4"><span style="display:inline-block;font-size:12px;color:#0A6F6C;background:#E6F6F4;border-radius:10px;padding:1px 8px;margin-right:8px">%s</span>'
             '<a href="%s" target="_blank" rel="noopener nofollow">%s</a> <span style="color:#52625F">&middot; %s</span></li>'
             % (topic(r['title']), _h.escape(r['url'], quote=True), _h.escape(r['title']), _h.escape(r['source'])) for r in rows)
-        return '<h3 style="margin:20px 0 2px;font-size:1rem;color:#14253F">%s</h3><ul style="list-style:none;padding:0;margin:0;max-width:900px">%s</ul>' % (_day(d), lis)
+        return '<h3 style="margin:20px 0 2px;font-size:1rem;color:#0F2A2B">%s</h3><ul style="list-style:none;padding:0;margin:0;max-width:900px">%s</ul>' % (_day(d), lis)
     head, tail, n = '', '', 0
     for d, rows in shown:
         blk = day_block(d, rows)
@@ -332,7 +332,7 @@ def _headline_list():
         n += len(rows)
     if not head:
         return ''
-    more = ('<details style="margin-top:14px"><summary style="cursor:pointer;color:#24509E;font-weight:600">Earlier headlines</summary>%s</details>' % tail) if tail else ''
+    more = ('<details style="margin-top:14px"><summary style="cursor:pointer;color:#0A6F6C;font-weight:600">Earlier headlines</summary>%s</details>' % tail) if tail else ''
     return (head + more + '<p class="ohx-note" style="margin-top:14px">Headlines are collected every three days from the public news feeds of Hotel Technology News and Hospitality Net; any from other publishers are picked by hand. Each headline links to the publisher&#39;s own site. '
             'We do not copy their text and have not checked their claims. Topic tags come from keywords in the headline. Updated %s.</p>'
             % _day(data.get('updated', '2026-01-01')))
@@ -353,7 +353,7 @@ def _news_cards(ctx):
 
 
 def _news(ctx):
-    eps = ''.join('<li style="padding:10px 0;border-bottom:1px solid #D9DDD8"><b style="color:#24509E">%s</b> &middot; <b>%s</b><br><span style="font-size:15px;color:#3a4a4d">%s</span></li>' % (d, t, s) for d, t, s in PODCAST_EPISODES)
+    eps = ''.join('<li style="padding:10px 0;border-bottom:1px solid #D9DDD8"><b style="color:#0A6F6C">%s</b> &middot; <b>%s</b><br><span style="font-size:15px;color:#3a4a4d">%s</span></li>' % (d, t, s) for d, t, s in PODCAST_EPISODES)
     body = '<main id="main">' + _hero(
         'News and insights for hotel business',
         'What is changing in hotel demand, distribution and technology, and what it means for the hotel business.', ctas=False) \
