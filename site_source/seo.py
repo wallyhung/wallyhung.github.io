@@ -161,8 +161,8 @@ def head(path, lang, linkedin, extra=''):
     url = BASE + '/' + (path[:-len('index.html')] if path.endswith('index.html') else path)
     out = BAIDU if lang == 'zh' else ''
     if path == 'index.html':
-        # Baidu Search Resource Platform ownership; it must stay or the verification lapses.
-        out = '<meta name="baidu-site-verification" content="codeva-AWBu2yTby2">' + out
+        # Baidu and Toutiao (ByteDance) search ownership; both must stay or the verification lapses.
+        out = '<meta name="baidu-site-verification" content="codeva-AWBu2yTby2"><meta name="bytedance-verification-code" content="eXqMEpwnot9rvQZiVMq3">' + out
     if 'rel="canonical"' not in extra:
         out += '<link rel="canonical" href="%s"><meta property="og:url" content="%s">' % (url, url)
     graph = []
