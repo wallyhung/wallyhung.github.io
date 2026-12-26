@@ -10,6 +10,7 @@ Rules for this file:
   * No prices, no invented cases, no invented client numbers.
 """
 import os
+import seo
 
 # English URL  ->  Chinese counterpart (None = no Chinese counterpart)
 EN_TO_ZH = {
@@ -92,6 +93,7 @@ def _consulting(ctx):
     body = open(os.path.join(ctx['frag_dir'], 'en_consult.html'), encoding='utf-8').read()
     for k in ('email', 'whatsapp_link', 'linkedin'):
         body = body.replace('{{%s}}' % k, ctx[k])
+    body = body.replace('{{faq}}', seo.faq_html('en'))
     return ('Consulting for Hotels | Oriental Horizon',
             'Practical hotel consulting on pricing, channels, sales and profit: diagnostics, team training and ongoing support.', body, 'consult')
 
@@ -155,6 +157,8 @@ def _tools(ctx):
 
 
 def _lesson_01(ctx):
+    seo.video('en/training/lesson-01/index.html', 'What is an AI skill?', 'What an AI skill is and which repetitive hotel work it can take over.',
+              '/en/training/lesson-01/poster.jpg', 315, 'en', '/en/training/lesson-01/lesson-01.mp4', '2026-12-23T15:18:46+08:00')
     body = '<main id="main">' + _hero(
         'Lesson 1: What is an AI skill?',
         '5 min 15 s, free, no login', ctas=False) \
@@ -169,6 +173,8 @@ def _lesson_01(ctx):
 
 
 def _lesson_02(ctx):
+    seo.video('en/training/lesson-02/index.html', 'How to install an AI skill', 'Install an AI skill, run a competitor price survey, change the skill and schedule it.',
+              '/en/training/lesson-02/poster.jpg', 371, 'en', '/en/training/lesson-02/lesson-02.mp4', '2026-12-23T20:16:44+08:00')
     body = '<main id="main">' + _hero(
         'Lesson 2: How to install an AI skill',
         '6 min 11 s, free, no login', ctas=False) \
