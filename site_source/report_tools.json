@@ -48,7 +48,7 @@
   "sample": null,
   "language": {
    "zh": "中文",
-   "en": "Chinese"
+   "en": "English"
   },
   "formats": [
    "pdf"
@@ -118,7 +118,7 @@
    "toolVersion": "2026-12-12"
   },
   "language": {
-   "en": "Chinese",
+   "en": "English",
    "zh": "中文"
   },
   "formats": [
@@ -187,7 +187,7 @@
    "toolVersion": "8.0"
   },
   "language": {
-   "en": "Chinese",
+   "en": "English",
    "zh": "中文"
   },
   "formats": [
