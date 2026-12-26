@@ -250,7 +250,8 @@ def render_insights(records,page,art,show,apple):
         cover_html=('<img class="oh-insight-cover" src="'+html.escape(cover,quote=True)+'" alt="'+art(r['title'])+'节目封面" loading="lazy">' if cover.startswith('https://') else '')
         meta=(art(r['theme'])+' · ' if r.get('theme') else '')+art(r['published_at'][:10])
         body='<main class="oh-page oh-insight-article"><div class="wrap"><p><a href="/podcast/" data-back>← 返回经营洞察</a></p><p>'+meta+'</p><h1>'+art(r['title'])+'</h1>'+cover_html+'<p class="oh-lead">'+art(r['summary'])+'</p>'+sections+'<h2>收听原节目</h2><p>本文依据已发布节目介绍整理，保留节目观点；完整讨论请收听原节目。</p><p><a href="'+html.escape(r['source_url'],quote=True)+'" target="_blank" rel="noopener noreferrer">收听或观看本期 →</a></p><p><a href="'+apple+'" target="_blank" rel="noopener noreferrer">Apple Podcasts 中国区 →</a></p></div></main>'+RESTORE_THEME_JS
-        page('podcast/'+r['id']+'/index.html',r['title']+'｜经营洞察｜新视野酒店服务',r['summary'],body,cur='insight',extra_head=INSIGHT_STYLE)
+        page('podcast/'+r['id']+'/index.html',r['title']+'｜经营洞察｜新视野酒店服务',
+             r['summary'] if _first_line(r['summary']) else art(r['title'])+'。播客《张小姐看酒店生意》，讲酒店经营。',body,cur='insight',extra_head=INSIGHT_STYLE)
     if not rows: return
     cats,total=theme_nav(records,'insight',INSIGHT_THEMES,art,'podCats')
     featured=load_featured()
