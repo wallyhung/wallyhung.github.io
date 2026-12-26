@@ -25,6 +25,24 @@ Ludan Zhang, 14 years in hotels with Hilton, IHG, Accor and Hyatt. MBA, NUS Busi
 一家三线城市的四星酒店，公司接手经营，从 2024 年亏损约 180 万元到 2025 年盈利约 200 万元，利润改善约 380 万元。这不是 AI 工具的效果；酒店名称保密。
 A four-star hotel in a tier-3 Chinese city, run by us, went from a loss of about RMB 1.8 million in 2024 to a profit of about RMB 2 million in 2025. The result did not come from our AI tools. The hotel is not named, for confidentiality.
 
+## 常见问题
+- 酒店没有收益经理，房价怎么管？ 我们可以陪跑：定价、渠道和活动，和你的团队一起做，定期复盘。想先自己看，可以用竞对价格调查工具，看清你的房价排第几、对手改了多少。
+- 你们适合什么样的酒店？ 单体酒店、民宿和酒店集团都可以，尤其是没有收益、销售和营销团队的酒店。我们服务过 30+ 家酒店，国内一线到三线城市和东南亚都有。
+- 生意诊断和长期陪跑有什么区别？ 生意诊断给你一份报告，附行动清单。长期陪跑是和你的团队一起做，定期复盘。可以单独选，也可以组合。
+- 酒店 AI 培训怎么上？ 用酒店的真实问题来练，线上线下都可以，学完当天能上手。前两课免费公开，可以先看；企业培训按你的团队和需求安排。
+- AI 工具要付费吗？ 免费会员就可以下载。不想自己动手，也可以由你提供资料，我们核对结果并交付报告。
+- 要把后台密码给你们吗？ 不用，请不要提交后台密码。我们只使用你授权的资料。
+- 怎么开始？ 先加微信，第一次免费聊 30 分钟。了解酒店的情况后，再确认范围和方案。
+
+## Common questions
+- We have no revenue manager. Who can look after our rates? We can work alongside your team on pricing, channels and promotions, with regular reviews. To take a first look yourself, use our free rate tool to see where you stand against your competitors.
+- What kind of hotels do you work with? Independent hotels, guesthouses and hotel groups, especially those without revenue, sales and marketing teams. We have worked with 30+ hotels in China and Southeast Asia.
+- What is the difference between a diagnostic and ongoing support? A diagnostic gives you a clear report with an action list. With ongoing support we work alongside your team and review progress regularly. Choose one or combine them.
+- How does the AI training work? Your team practises on real hotel problems, online or on site. The first two lessons are free to watch, so you can start there.
+- Do we have to pay for the AI tools? No. The tools on our AI tools page are free and open source. If you would rather not run them yourself, send us the data and we will deliver the report.
+- Do you need our OTA passwords? No, please do not send passwords. We only use the data you choose to share.
+- How do we start? Book a free 30-minute call. Once we understand your hotel, we agree the scope, the plan and the fee.
+
 ## 联系方式 Contact
 - 微信 WeChat: Oriental_Horizon
 - Email: ludanzhang54@gmail.com
