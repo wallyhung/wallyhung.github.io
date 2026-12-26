@@ -28,13 +28,16 @@ EN_TO_ZH = {
 EN_URLS = list(EN_TO_ZH.keys())
 
 
+NAV_STYLE = ('<style>@media(min-width:1001px){html[lang=en] .public-links,html[lang=en] .nav-actions{gap:10px}'
+             'html[lang=en] .public-links a{font-size:13.5px}}'
+             'html[lang=en] .auth-login,html[lang=en] .auth-account{display:none!important}'
+             '@media(max-width:1000px){html[lang=en] .quick-nav{display:none}}</style>')
+
+
 def _head(site_base, en_path, title, desc):
     """canonical + hreflang + twitter card for one English page (appended to the shared <head>)."""
     zh = EN_TO_ZH.get(en_path)
-    out = ['<style>@media(min-width:1001px){html[lang=en] .public-links,html[lang=en] .nav-actions{gap:10px}'
-           'html[lang=en] .public-links a{font-size:13.5px}}'
-           'html[lang=en] .auth-login,html[lang=en] .auth-account{display:none!important}'
-           '@media(max-width:1000px){html[lang=en] .quick-nav{display:none}}</style>',
+    out = [NAV_STYLE,
            '<link rel="canonical" href="%s%s">' % (site_base, en_path),
            '<meta property="og:url" content="%s%s">' % (site_base, en_path),
            '<meta property="og:locale" content="en">',
@@ -562,6 +565,8 @@ _PRIVACY_BODY = '''
 <p>We use %(what)s only to send you our newsletter (hotel business news, insights and new AI skills and lessons) and to answer you if you write to us. We do not sell your details and we do not share them with other companies for their own marketing.</p>
 %(keep)s<h2>Cookies and tracking</h2>
 <p>The English pages of this site do not set cookies of their own and do not use advertising or analytics trackers.</p>
+<h2>Report requests</h2>
+<p>Reports are for members and are requested on the member site. We receive what you enter, the files you upload and the contact you choose, and use them only to prepare that report and reach you about it. Our staff may process them with AI tools such as ChatGPT and Claude, whose servers may be outside your country. Please remove guest names, phone numbers and ID numbers before you upload. Files are deleted by our staff 90 days after the collection period ends or the request is canceled. Requests with no progress for 90 days are canceled and their files are deleted too. The request number, your answers, your contact details and the activity log are kept until you ask us to delete them.</p>
 <h2>Changes</h2>
 <p>If we change this policy we will update the date above. The Chinese-language policy at <a href="/privacy/">/privacy/</a> covers the Chinese member site.</p>
 </div></main>'''

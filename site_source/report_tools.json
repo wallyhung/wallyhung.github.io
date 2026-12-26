@@ -1,0 +1,142 @@
+[
+ {
+  "code": "H02",
+  "name": {
+   "en": "Hotel Business Review",
+   "zh": "酒店生意诊断"
+  },
+  "summary": {
+   "en": "Send the reports you already have. We find what moved revenue, what is at risk next, and what to do first.",
+   "zh": "把手上的经营报表发来，找出收入变化的原因、未来的风险，以及先做哪几件事。"
+  },
+  "problems": {
+   "en": [
+    "Revenue moved, but it is unclear which guests or dates caused it.",
+    "Busy nights sold out, but you do not know if they sold too cheaply.",
+    "There are many reports and no clear place to start."
+   ],
+   "zh": [
+    "收入变了，但说不清是哪类客人、哪些日子造成的。",
+    "旺日卖满了，不知道价格是不是卖低了。",
+    "报表很多，不知道先看哪个、先改什么。"
+   ]
+  },
+  "outputs": {
+   "en": [
+    "A PDF report with charts. Page one has the conclusions and priorities.",
+    "The causes, split by guest source, date and room type.",
+    "What to do first, who does it, and which number shows it worked."
+   ],
+   "zh": [
+    "一份 PDF 图表报告：第一页就是结论和最要紧的事。",
+    "按客人来源、日期和房型拆开的原因。",
+    "先做什么、谁来做、看哪个数判断有没有用。"
+   ]
+  },
+  "needs": {
+   "en": [
+    "The hotel name.",
+    "The reports you have: daily reports, booking pace, forecasts, competitor data or system exports.",
+    "No reformatting, and no need for a full set."
+   ],
+   "zh": [
+    "酒店名称。",
+    "现有的经营报表：日报、预订进度表、预测、竞争酒店数据或系统导出表都可以。",
+    "不用改格式，不用凑齐，有什么交什么。"
+   ]
+  },
+  "sample": {
+   "note": {
+    "en": "Fictional example. The hotel and all figures are invented to show what the report looks like. The sample is in Chinese.",
+    "zh": "虚构示例。酒店和数字都是编的，用来说明报告长什么样。"
+   },
+   "pages": [
+    "h02-1.webp",
+    "h02-2.webp",
+    "h02-3.webp",
+    "h02-4.webp"
+   ],
+   "toolVersion": "2026-12-12"
+  },
+  "language": {
+   "en": "Chinese",
+   "zh": "中文"
+  },
+  "formats": [
+   "pdf"
+  ],
+  "eta": null,
+  "price": "free",
+  "who": "member",
+  "mark": "2aa409bac9b1e3c7"
+ },
+ {
+  "code": "H05",
+  "name": {
+   "en": "Hotel Content Review",
+   "zh": "酒店内容诊断"
+  },
+  "summary": {
+   "en": "Give us the hotel name. We check how booking sites and your own website describe it, and write replacement text you can paste in.",
+   "zh": "只给酒店名，检查各订房平台和官网上怎么介绍你的酒店，改好的文字可以直接贴上。"
+  },
+  "problems": {
+   "en": [
+    "Different sites say different things about the same hotel, so guests do not know which to trust.",
+    "The description leaves out parking, breakfast or transport details guests look for.",
+    "Room names look alike, so guests cannot tell which one to book."
+   ],
+   "zh": [
+    "同一件事，不同平台写得不一样，客人不知道信哪个。",
+    "简介里没写停车、早餐、交通这些客人要查的事。",
+    "几个房型名字太像，客人分不清该订哪个。"
+   ]
+  },
+  "outputs": {
+   "en": [
+    "A Word report: the main findings first, then each change.",
+    "Ready-to-paste text for the description, room names and stay information.",
+    "Places where sites contradict each other, with the original wording and source."
+   ],
+   "zh": [
+    "一份 Word 报告：先看结论，再看逐条改法。",
+    "可以直接复制的简介、房型名称和入住说明。",
+    "各平台写法矛盾的地方，附原文和出处。"
+   ]
+  },
+  "needs": {
+   "en": [
+    "The hotel's full name as shown on booking sites.",
+    "No logins and no files."
+   ],
+   "zh": [
+    "酒店在订房平台上的全名。",
+    "不需要后台账号，也不需要上传资料。"
+   ]
+  },
+  "sample": {
+   "note": {
+    "en": "Fictional example. The hotel, address and page content are invented to show what the report looks like. The sample is in Chinese.",
+    "zh": "虚构示例。酒店、地址和页面内容都是编的，用来说明报告长什么样。"
+   },
+   "pages": [
+    "h05-1.webp",
+    "h05-2.webp",
+    "h05-3.webp",
+    "h05-4.webp"
+   ],
+   "toolVersion": "8.0"
+  },
+  "language": {
+   "en": "Chinese",
+   "zh": "中文"
+  },
+  "formats": [
+   "docx"
+  ],
+  "eta": null,
+  "price": "free",
+  "who": "member",
+  "mark": "97d85a1ecfb13bc1"
+ }
+]

@@ -104,9 +104,21 @@ NAV_ITEMS = [('home', '/', '首页'), ('skills', '/skills/', 'AI工具'),
 
 NAV_ITEMS_EN = [('home', '/en/', 'Home'), ('consult', '/en/consulting/', 'Consulting'),
                 ('skills', '/en/skills/', 'AI Tools'),
-               
                 ('training', '/en/training/', 'AI Training'), ('news', '/en/news/', 'News & Insights'),
                 ('about', '/en/about/', 'About')]
+
+# “AI工具”下面的子菜单；在线工具、报告定制各有开关，在 report_site.py
+import report_site
+
+TOOLS_CSS = '''<style>
+.nav-sub{position:relative;display:flex;align-items:center}.nav-drop a{white-space:nowrap}
+@media(min-width:1001px){.nav-sub>a::after{content:"";width:6px;height:6px;margin:-3px 0 0 6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.nav-drop{position:absolute;top:100%;left:-16px;min-width:150px;padding:8px 0;background:#fff;border:1px solid #D8E6E5;border-radius:8px;box-shadow:0 10px 26px rgba(11,63,64,.14);visibility:hidden;opacity:0}
+.nav-sub:hover .nav-drop,.nav-sub:focus-within .nav-drop{visibility:visible;opacity:1}
+.public-links .nav-drop a{display:block;padding:10px 16px;border:0}.public-links .nav-drop a:hover{background:#F0F8F7}}
+@media(min-width:1001px) and (max-width:1100px){html .public-header .public-links,html .public-header .nav-actions{gap:8px}html .public-header .public-links a,html .public-header .nav-actions a{font-size:13px}}
+@media(max-width:1000px){.nav-sub{display:block}.public-links .nav-sub>a{display:flex}.public-links .nav-drop a{display:flex;padding-left:20px;font-weight:400}.public-links .nav-drop a:last-child{border-bottom:1px solid #D8E6E5}}
+</style>'''
 
 NAV_EN = {'home': 'Home', 'skills': 'AI Skills', 'training': 'AI Training',
           'consult': 'Consulting', 'insight': 'Insights', 'member': 'Member Area',
@@ -116,11 +128,19 @@ NAV_EN = {'home': 'Home', 'skills': 'AI Skills', 'training': 'AI Training',
 def nav(cur='', lang='zh'):
     if cur == 'insight':
         cur = 'news'  # 菜单里合成一项，两个页面用页内标签切换
+    cur, _, sub = cur.partition(':')
+    sub = sub or 'download'
     items = []
     for key, href, label in (NAV_ITEMS_EN if lang == 'en' else NAV_ITEMS):
         attr = ' aria-current="page"' if key == cur else ''
         name = label
         items.append('<a href="%s"%s>%s</a>' % (href, attr, name))
+        subs = report_site.menu(lang) if key == 'skills' else []
+        if subs:
+            # 大屏触屏没有悬停：点第一下展开，再点一下才进去
+            items[-1] = items[-1].replace('<a ', '<a onclick="if(!this.dataset.o&&matchMedia(\'(min-width:1001px) and (hover:none)\').matches){this.dataset.o=1;this.focus();return false}" ', 1)
+            items[-1] = '<div class="nav-sub">%s<div class="nav-drop">%s</div></div>' % (items[-1], ''.join(
+                '<a href="%s"%s>%s</a>' % (u, ' aria-current="page"' if k == sub else '', n) for k, u, n in subs))
     aria = 'Main navigation' if lang == 'en' else '主导航'
     return '<nav class="public-links" aria-label="%s">' % aria + ''.join(items) + '</nav>'
 
@@ -194,6 +214,8 @@ def page(path, title, desc, body, cur='', extra_head='', lang='zh', alt_href=Non
         alt_href = alt_href or en_url
         extra_head += ('<link rel="alternate" hreflang="zh-Hans" href="%s%s"><link rel="alternate" hreflang="en" href="%s%s">'
                        % (SITE_BASE, zh_url, SITE_BASE, en_url))
+    if report_site.menu(lang):  # 菜单多了一项：子菜单样式；窄一点的电脑窗口里收紧间距，不压到公司名
+        extra_head += TOOLS_CSS
     if alt_href:
         t = dict(t, lang_href=alt_href)
     if alt_text:
@@ -631,7 +653,7 @@ def skills_page():
 <h1>AI工具</h1>
 <p class="oh-lead">免费会员可以下载。</p>
 <div class="oh-skills">''' + items + '''</div>
-</div></main>'''
+''' + ('<p class="oh-lead"><a href="/reports/">不想自己运行？看看我们能做的酒店报告 →</a></p>' if report_site.LIVE else '') + '''</div></main>'''
     page('skills/index.html', '酒店 AI 工具：点评分析、竞对价格调查｜新视野酒店服务',
          '竞对价格调查、酒店点评分析、酒店销售获客、小红书图文生成：酒店经营用的 AI 工具，介绍公开浏览，会员可以下载。', body, cur='skills')
 
@@ -1161,9 +1183,13 @@ def legal_pages():
 <h1>隐私政策</h1>
 <p class="oh-article-date">最后更新：2026 年 12 月</p>
 <section class="oh-article-sec"><h2>我们收集的信息</h2>
-<p>注册时由你填写酒店或公司名称、岗位，并自行设置用户名与密码（密码经不可逆哈希存储）；展示名称沿用用户名。本站不要求填写手机号、邮箱，也不发送短信或邮件验证码。</p></section>
+<p>注册时由你填写酒店或公司名称、岗位，并自行设置用户名与密码（密码经不可逆哈希存储）；展示名称沿用用户名。注册时不要求填写手机号、邮箱，也不发送短信或邮件验证码。</p></section>
 <section class="oh-article-sec"><h2>信息的使用</h2>
-<p>仅用于识别你的会员身份、提供课程观看与技能包下载、在你忘记密码时由管理员协助重置。我们不会将会员个人信息对外分享或用于其他用途。</p></section>
+<p>仅用于识别你的会员身份、提供课程观看与技能包下载、在你忘记密码时由管理员协助重置。除下面“申请报告”写明的情况外，我们不会将会员个人信息对外分享或用于其他用途。</p></section>
+<section class="oh-article-sec"><h2>申请报告</h2>
+<p>申请报告时，我们会收到你填写的内容和上传的文件（例如酒店名称、经营报表），以及你选择的联系方式（微信号、微信绑定的手机号，或邮箱）。这些只用来做你申请的这份报告、通知你进展、让你领取，不用来发广告。</p>
+<p>我们的工作人员会用 ChatGPT、Claude 等 AI 工具处理这些资料，这些工具的服务器可能在境外。上传前，请删除客人的姓名、电话和证件号。</p>
+<p>领取期限到了，或者申请取消后，上传的文件和报告再留 90 天，之后由工作人员删除。一直没做完、90 天没有进展的申请会取消，文件也会删除。申请编号、你填写的内容、联系方式和操作记录会一直留存，你可以要求查看、更正或删除。</p></section>
 <section class="oh-article-sec"><h2>信息的存储与保护</h2>
 <p>密码使用 PBKDF2-HMAC-SHA256 加盐哈希存储，不落明文；登录状态使用 HttpOnly、Secure、SameSite=None 的签名 Cookie；私有课程与技能包每次访问都在服务端校验会员身份与等级。</p></section>
 <section class="oh-article-sec"><h2>访问统计</h2>
@@ -1246,6 +1272,7 @@ SITEMAP_URLS = list(dict.fromkeys(
     SITEMAP_URLS
     + ['/news/'+r['id']+'/' for r in CN_LISTED if r['kind']=='news' and not r['id'].startswith('news-0')]
     + ['/podcast/'+r['id']+'/' for r in RECORDS if r['kind']=='insight']
+    + report_site.urls()  # 报告申请：开放前不进站点地图
 ))
 
 
@@ -1281,5 +1308,6 @@ import en_site
 en_site.build(page, dict(home_css=HOME_CSS, home_js=HOME_JS, auth_page=auth_page, auth_css=AUTH_CSS, login_js=LOGIN_JS, gw=GW, register_head=REGISTER_HEAD,
                          site_base=SITE_BASE, out_dir=OUT, frag_dir=FRAG, email=EMAIL, whatsapp=WHATSAPP,
                          whatsapp_link=WHATSAPP_LINK, linkedin=LINKEDIN, wechat_id=WECHAT_ID, records=LISTED))
+report_site.build(page, GW, SITE_BASE, OUT)  # 放在 en_site 后面：开放后的英文“工具”页要盖掉“开发中”那页
 
 print('done')
