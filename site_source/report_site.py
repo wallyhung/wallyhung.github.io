@@ -26,7 +26,7 @@ LIVE = True or 'reports' in PREVIEW
 ONLINE_LIVE = True or 'online' in PREVIEW
 # 在线工具：path 接在会员系统网址后面，没登录的人会先看到登录提示。langs 是工具本身有哪几种语言，没有英文的不放进英文页。
 ONLINE = [
-    {'path': '/tools/menu-design/', 'langs': ['zh'], 'name': {'zh': '菜单改版', 'en': 'Menu redesign'},
+    {'path': {'zh': '/tools/menu-design/', 'en': '/tools/menu-design-en/'}, 'langs': ['zh', 'en'], 'name': {'zh': '菜单改版', 'en': 'Menu redesign'},
      'summary': {'zh': '上传现有菜单，重新排版，能分细的分类会分细，客人更容易点单。菜名和价格不改。',
                  'en': 'Upload your current menu. We lay it out again and split mixed sections where the dish names make it clear, so guests can order more easily. Dish names and prices stay the same.'}},
 ]
@@ -141,7 +141,7 @@ def build(page, gw, site_base, out):
         put('', h['reports'][1], h['reports'][2], top('reports') + '<div class="rp-list">%s</div><p class="rp-small">%s <a href="%s/reports?lang=%s">%s</a></p>' % (cards, w['slow'] + (('' if lang == 'zh' else ' ') + w['member'] if all(t['who'] != 'anyone' for t in TOOLS) else ''), gw, lang, w['mine']))
         if online(lang):  # 没开放时，英文 /en/tools/ 仍是原来的“开发中”，中文没有这一页
             put('', h['online'][1], h['online'][2], top('online') + '<div class="rp-list">%s</div>' % ''.join(
-                card(t, gw + t['path'], '<a class="primary-action" href="%s%s">%s</a>' % (gw, t['path'], h['use'])) for t in online(lang)), 'online', True)
+                card(t, gw + t['path'][lang], '<a class="primary-action" href="%s%s">%s</a>' % (gw, t['path'][lang], h['use'])) for t in online(lang)), 'online', True)
 
         for t in TOOLS:
             tail, s = t['code'].lower() + '/', t['sample']

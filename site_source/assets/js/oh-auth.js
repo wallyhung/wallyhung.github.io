@@ -31,7 +31,7 @@
     .then(function (j) {
       if (j && j.ok) {
         logins.forEach(function (l) { l.hidden = true; });
-        var label = j.nickname || j.username || '我的账户';
+        var label = j.nickname || j.username || (document.documentElement.lang === 'en' ? 'My account' : '我的账户');
         accs.forEach(function (a) {
           a.hidden = false;
           a.textContent = label;

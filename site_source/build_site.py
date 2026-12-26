@@ -40,7 +40,7 @@ HEAD = '''<!DOCTYPE html>
 <meta property="og:image" content="{og_image}">
 <link rel="stylesheet" href="/assets/css/oh.css"><link rel="stylesheet" href="/assets/css/public.css"><link rel="stylesheet" href="/assets/css/site.css"><link rel="stylesheet" href="/assets/css/theme.css?v=8">
 {extra_head}</head><body>
-<header class="public-header"><div class="wrap public-nav"><a class="public-logo" href="{home_href}" aria-label="{logo_aria}"><b>新视野</b><span>ORIENTAL HORIZON</span></a><div class="nav-top"><a class="lang-switch lang-switch-mobile" href="{lang_href}" lang="{lang_switch}">{lang_text}</a><button class="nav-burger" id="navBurger" type="button" aria-expanded="false" aria-controls="navPanel" aria-label="{burger_aria}"><span></span><span></span><span></span></button></div><div class="nav-panel" id="navPanel">{nav}<div class="nav-actions"><a class="lang-switch lang-switch-desktop" href="{lang_href}" lang="{lang_switch}">{lang_text}</a><a id="authLogin" class="text-link auth-login" href="{login_href}">{login_btn}</a><a id="authAccount" class="text-link auth-account" href="{gw}/account" hidden>{account_btn}</a><a class="primary-action" href="/claim/" data-join>{join_btn}</a></div></div></div>{quick_nav}<div class="nav-actions-mobile"><a id="authLoginM" class="text-link auth-login" href="{login_href}">{login_btn}</a><a id="authAccountM" class="text-link auth-account" href="{gw}/account" hidden>{account_btn}</a><a class="primary-action" href="/claim/" data-join>{join_btn}</a></div></header>
+<header class="public-header"><div class="wrap public-nav"><a class="public-logo" href="{home_href}" aria-label="{logo_aria}"><b>新视野</b><span>ORIENTAL HORIZON</span></a><div class="nav-top"><a class="lang-switch lang-switch-mobile" href="{lang_href}" lang="{lang_switch}">{lang_text}</a><button class="nav-burger" id="navBurger" type="button" aria-expanded="false" aria-controls="navPanel" aria-label="{burger_aria}"><span></span><span></span><span></span></button></div><div class="nav-panel" id="navPanel">{nav}<div class="nav-actions"><a class="lang-switch lang-switch-desktop" href="{lang_href}" lang="{lang_switch}">{lang_text}</a><a id="authLogin" class="text-link auth-login" href="{login_href}">{login_btn}</a><a id="authAccount" class="text-link auth-account" href="{gw}/account?lang={lang}" hidden>{account_btn}</a><a class="primary-action" href="/claim/" data-join>{join_btn}</a></div></div></div>{quick_nav}<div class="nav-actions-mobile"><a id="authLoginM" class="text-link auth-login" href="{login_href}">{login_btn}</a><a id="authAccountM" class="text-link auth-account" href="{gw}/account?lang={lang}" hidden>{account_btn}</a><a class="primary-action" href="/claim/" data-join>{join_btn}</a></div></header>
 '''
 
 JOIN_MODAL = '''<div class="oh-modal" id="joinModal" hidden>
@@ -72,15 +72,19 @@ __WX__
 
 def wx_block(qr_alt, tip, login_link=False, note='', wx_label='微信号：', wx_copy='复制微信号',
              wx_login_label='已有账号？', wx_login_href='/login/', wx_login_text='直接登录'):
-    """统一微信联系区块：二维码 + 已核实微信号 + 一键复制 + 手机提示；可选已有账号登录入口。"""
+    """会员开通走邮箱；下面的微信二维码只用于咨询和商务联系。"""
     login = ('<p class="oh-wx-alt">%s<a href="%s">%s</a></p>' % (art(wx_login_label), wx_login_href, art(wx_login_text))) if login_link else ''
     note_html = '<p class="oh-wx-note">%s</p>' % art(note) if note else ''
     return (
+        '<a class="primary-action" style="display:flex;justify-content:center;margin:8px 0" href="/login/">%s</a>'
+        '<p class="oh-wx-hint">%s</p>%s%s'
+        '<p class="oh-wx-note">%s</p>'
         '<img class="oh-qr" src="/assets/img/qr-wechat.png" alt="%s">'
         '<div class="oh-wx-id"><span>%s<b>%s</b></span>'
         '<button type="button" class="oh-wx-copy" data-copy-wx aria-label="%s">%s</button></div>'
-        '<p class="oh-wx-hint">%s</p>%s%s'
-    ) % (art(qr_alt), art(wx_label), art(WECHAT_ID), art(wx_copy), art(wx_copy), art(tip), note_html, login)
+        '<p class="oh-wx-hint">%s</p>'
+    ) % (art('用邮箱免费开通会员'), art('填邮箱、输验证码就开通，不需要邀请链接，也不用设密码。'), login, note_html,
+         art('商务咨询和报告服务，请加微信：'), art(qr_alt), art(wx_label), art(WECHAT_ID), art(wx_copy), art(wx_copy), art(tip))
 
 
 def email_block(tip, note='', login_href='/en/login/', login_label='Already have an account? ', login_text='Log in'):
@@ -91,7 +95,7 @@ def email_block(tip, note='', login_href='/en/login/', login_label='Already have
             '<p class="oh-wx-hint">%s</p>%s%s') % (art(tip), note_html, login)
 
 
-FOOT = '''<footer class="public-footer"><div class="wrap footer-inner"><div class="footer-main"><div class="footer-join"><img src="/assets/img/brand/lockup-gold.svg" width="240" height="138" alt="Oriental Horizon Hospitality">{footer_name}</div><div class="footer-contacts">{wechat_div}<div><span>{whatsapp_label}</span><a href="{whatsapp_link}" target="_blank" rel="noopener">{whatsapp}</a></div><div><span>{email_label}</span><a href="mailto:{email}">{email}</a></div><div><span>{linkedin_label}</span><a href="{linkedin}" target="_blank" rel="noopener">linkedin.com/in/ludan-zhang54</a></div></div></div><div class="footer-legal"><span>© 2026 {footer_company} {copyright}</span><a href="/terms/">{terms}</a><a href="{privacy_href}">{privacy}</a><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">京ICP备2024055738号</a></div></div></footer>
+FOOT = '''<footer class="public-footer"><div class="wrap footer-inner"><div class="footer-main"><div class="footer-join"><img src="/assets/img/brand/lockup-gold.svg" width="240" height="138" alt="Oriental Horizon Hospitality">{footer_name}</div><div class="footer-contacts">{wechat_div}<div><span>{whatsapp_label}</span><a href="{whatsapp_link}" target="_blank" rel="noopener">{whatsapp}</a></div><div><span>{email_label}</span><a href="mailto:{email}">{email}</a></div><div><span>{linkedin_label}</span><a href="{linkedin}" target="_blank" rel="noopener">linkedin.com/in/ludan-zhang54</a></div></div></div><div class="footer-legal"><span>© 2026 {footer_company} {copyright}</span><a href="{terms_href}">{terms}</a><a href="{privacy_href}">{privacy}</a><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">京ICP备2024055738号</a></div></div></footer>
 <script src="/assets/js/oh-auth.js"></script>
 </body></html>
 '''
@@ -175,7 +179,7 @@ def i18n(lang):
             join_note='News, the podcast and lessons 1 and 2 are open to everyone, with or without subscribing. Unsubscribe any time.',
             wx_label='WeChat: ', wx_copy='Copy ID',
             wx_login_label='Already have an account? ', wx_login_href='/en/login/', wx_login_text='Log in',
-            terms='Terms (Chinese)', privacy='Privacy Policy', privacy_href='/en/privacy/',
+            terms='Terms of Use', terms_href='/en/terms/', privacy='Privacy Policy', privacy_href='/en/privacy/',
         )
     return dict(
         logo_aria='新视野首页', home_href='/', lang_href='/en/', lang_switch='en',
@@ -188,11 +192,11 @@ def i18n(lang):
         join_title='免费加入会员',
         benefits='<li>已开放的酒店 AI 工具下载</li><li>后续会员课程观看</li>',
         qr_alt='新视野酒店服务 微信二维码',
-        join_tip='手机用户可长按保存二维码，或复制微信号到微信搜索添加；添加微信后，我们会发送专属注册链接。',
+        join_tip='手机用户可长按保存二维码，或复制微信号到微信搜索添加。',
         join_note='行业快讯、经营洞察与第一课公开可看，无需会员。',
         wx_label='微信号：', wx_copy='复制微信号',
         wx_login_label='已有账号？', wx_login_href='/login/', wx_login_text='直接登录',
-        terms='用户协议', privacy='隐私政策', privacy_href='/privacy/',
+        terms='用户协议', terms_href='/terms/', privacy='隐私政策', privacy_href='/privacy/',
     )
 
 
@@ -234,7 +238,7 @@ def page(path, title, desc, body, cur='', extra_head='', lang='zh', alt_href=Non
         footer_name='' if t['footer_company'].startswith('Oriental') else '<b>%s</b>' % t['footer_company'],
         wechat_div=wechat_div, whatsapp=t['whatsapp'], whatsapp_label=t['whatsapp_label'], whatsapp_link=WHATSAPP_LINK,
         email=t['email'], linkedin=t['linkedin'], copyright=t['copyright'],
-        terms=t['terms'], privacy=t['privacy'], privacy_href=t['privacy_href'], wx_copy=t['wx_copy'],
+        terms=t['terms'], terms_href=t['terms_href'], privacy=t['privacy'], privacy_href=t['privacy_href'], wx_copy=t['wx_copy'],
         email_label='Email' if lang == 'en' else '邮箱', linkedin_label='LinkedIn' if lang == 'en' else 'LinkedIn（领英）') + JOIN_MODAL.replace('__CLOSE_ARIA__', t['close_aria']).replace('__TITLE__', t['join_title']).replace('__BENEFITS__', t['benefits']).replace('__WX__', wx)
     full = zh_logo(head) + body + footer
     p = os.path.join(OUT, path)
@@ -253,7 +257,7 @@ AUTH_HEAD = '''<!DOCTYPE html>
 <header class="auth-header"><div class="wrap auth-header-inner"><a class="public-logo" href="{home_href}" aria-label="{logo_aria}"><b>新视野</b><span>ORIENTAL HORIZON</span></a><a class="auth-lang" href="{lang_href}" lang="{lang_switch}">{lang_text}</a></div></header>
 '''
 
-AUTH_FOOT = '''<footer class="auth-footer"><div class="wrap"><a href="/terms/">{terms}</a><a href="{privacy_href}">{privacy}</a><span>© 2026 {footer_company} {copyright}</span></div></footer>
+AUTH_FOOT = '''<footer class="auth-footer"><div class="wrap"><a href="{terms_href}">{terms}</a><a href="{privacy_href}">{privacy}</a><span>© 2026 {footer_company} {copyright}</span></div></footer>
 <script src="/assets/js/oh-auth.js"></script>
 </body></html>'''
 
@@ -263,7 +267,7 @@ def auth_page(path, title, desc, body, lang='zh', extra_head=''):
     head = AUTH_HEAD.format(title=title, desc=desc, extra_head=extra_head, lang=lang,
                             home_href='/en/' if lang == 'en' else '/',
                             **{k: t[k] for k in ('logo_aria', 'lang_href', 'lang_switch', 'lang_text')})
-    foot = AUTH_FOOT.format(terms=t['terms'], privacy=t['privacy'], privacy_href=t['privacy_href'],
+    foot = AUTH_FOOT.format(terms=t['terms'], terms_href=t['terms_href'], privacy=t['privacy'], privacy_href=t['privacy_href'],
                              footer_company=t['footer_company'], copyright=t['copyright'])
     p = os.path.join(OUT, path)
     os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -691,17 +695,9 @@ SHOTS = {
 SKILL_JS = '''<script>
 (function(){
   var GW=%(gw)s, ID=%(id)s;
+  // 没登录的话，会员系统会先请他用邮箱登录，登录后回到这个下载。
   document.addEventListener('click',function(e){
-    var b=e.target.closest?e.target.closest('[data-download]'):null;
-    if(!b) return;
-    var note=document.getElementById('dlNote');
-    function tip(msg){ if(note){ note.hidden=false; note.textContent=msg; } }
-    var old=b.textContent; b.disabled=true; b.textContent='正在确认…';
-    fetch(GW+'/api/me',{credentials:'include',cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
-      if(j&&j.ok){ window.location.href=GW+'/download?id='+ID; return; }
-      if(window.OHJoin) OHJoin.open(); tip('登录会员后即可下载这个工具。');
-      b.disabled=false; b.textContent=old;
-    }).catch(function(){ b.disabled=false; b.textContent=old; if(window.OHJoin) OHJoin.open(); tip('登录会员后即可下载这个工具。'); });
+    if(e.target.closest&&e.target.closest('[data-download]')) window.location.href=GW+'/download?id='+ID+'&lang=zh';
   });
 })();
 </script>'''
@@ -854,9 +850,9 @@ def lesson_page():
 <div class="oh-modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
 <button class="oh-modal-x" id="modalClose" type="button" aria-label="关闭">×</button>
 <h3 id="modalTitle">免费加入会员，即可观看</h3>
-<img class="oh-qr" src="/assets/img/qr-wechat.png" alt="新视野酒店服务 微信二维码">
-<p class="oh-tip">扫码添加微信，开通会员</p>
-<p class="oh-wx-alt">已有账号？<a href="/login/">直接登录</a></p>
+<a class="primary-action" style="display:flex;justify-content:center;margin:12px 0" href="/login/?next=play-''' + c['id'] + '''">用邮箱开通或登录</a>
+<p class="oh-tip">填邮箱、输验证码就开通</p>
+<p class="oh-wx-alt">以前用用户名注册的会员，请用原账号登录。</p>
 </div>
 </div>
 ''' + PLAYER_JS % {'gw': repr(GW), 'id': c['id']})
@@ -902,7 +898,7 @@ def claim_page():
 <div class="oh-open">
 <h2>加入方式</h2>
 __WX__
-<p class="oh-note">添加微信后，我们会发送专属注册链接（一次性邀请），凭链接完成注册；已有账号可直接登录。</p>
+<p class="oh-note">以前用用户名注册的会员，请直接用原账号登录，再到“我的账户”绑定邮箱，不要重复开通。</p>
 </div>
 <div class="oh-svc" style="margin-top:26px">
 <a href="/training/"><h3>AI培训课程</h3><p>第一、二课免费公开。</p></a>
@@ -912,7 +908,7 @@ __WX__
 </div></main>'''
     body = body.replace('__WX__', wx)
     page('claim/index.html', '免费会员｜新视野酒店服务',
-         '免费加入会员：下载已开放 AI 工具、观看会员课程；添加微信获取专属注册链接，已有账号直接登录。', body)
+         '免费加入会员：下载已开放 AI 工具、观看会员课程；用邮箱验证码即可开通，已有账号直接登录。', body)
 
 
 def frag_page(name, title, desc, cur='', lang='zh'):
@@ -1031,7 +1027,8 @@ REGISTER_JS = '''<script>
   }[L];
   function showGate(state){ gate.hidden=false; card.hidden=true; gateMsg.textContent=msgs[state]||msgs.invalid; }
   function showCard(){ card.hidden=false; gate.hidden=true; document.getElementById('inviteField').value=invite; }
-  if(!invite){ showGate('invalid'); }
+  // 没带邀请链接的就是普通免费会员：直接去邮箱登录开通。
+  if(!invite){ location.replace(GW+'/login?lang='+L); }
   else{
     fetch(GW+'/register/validate?invite='+encodeURIComponent(invite),{credentials:'include',cache:'no-store'})
       .then(function(r){ if(r.status===429){ throw {retry:true}; } return r.json().then(function(j){return {s:r.status,j:j};}); })
@@ -1078,82 +1075,17 @@ REGISTER_JS = '''<script>
 })();
 </script>''' % {'gw': repr(GW), 'lang': repr('zh')}
 
-LOGIN_BODY = '''
-<main id="main" class="oh-page"><div class="wrap">
-<div class="auth-wrap"><div class="auth-card">
-<h1>会员登录</h1>
-<p class="lead">用注册时设置的用户名和密码登录。</p>
-<form id="loginForm">
-  <div class="auth-row"><label>用户名</label><input name="username" maxlength="24" autocomplete="username" required></div>
-  <div class="auth-row"><label>密码</label><input name="password" type="password" maxlength="32" autocomplete="current-password" required></div>
-  <p class="auth-err" id="loginErr" hidden></p>
-  <button class="primary-action" type="submit" style="width:100%">登录</button>
-  <p class="auth-tip">登录后即可观看课程、下载技能包。忘记密码请联系微信 Oriental_Horizon 重置。</p>
-</form>
-<p class="auth-alt">还没有账号？<a href="/claim/">免费加入会员</a></p>
-</div></div>
-</main>'''
-
-LOGIN_BODY_EN = '''
-<main id="main" class="oh-page"><div class="wrap">
-<div class="auth-wrap"><div class="auth-card">
-<h1>Member Login</h1>
-<p class="lead">Sign in with the username and password you set when registering.</p>
-<form id="loginForm">
-  <div class="auth-row"><label>Username</label><input name="username" maxlength="24" autocomplete="username" required></div>
-  <div class="auth-row"><label>Password</label><input name="password" type="password" maxlength="32" autocomplete="current-password" required></div>
-  <p class="auth-err" id="loginErr" hidden></p>
-  <button class="primary-action" type="submit" style="width:100%">Log in</button>
-  <p class="auth-tip">After signing in you can watch courses and download skill packages. To reset a password, email us.</p>
-</form>
-<p class="auth-alt">No account yet? <a href="/claim/">Join Free</a></p>
-</div></div>
-</main>'''
-
-LOGIN_JS = '''<script>
-(function(){
-  var GW=%(gw)s, L=%(lang)s;
-  var form=document.getElementById('loginForm'), err=document.getElementById('loginErr');
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    var body={username:form.username.value.trim(),password:form.password.value};
-    fetch(GW+'/login',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
-      .then(function(r){return r.json().then(function(j){return {status:r.status,j:j};});})
-      .then(function(res){
-        if(res.status===200){
-          // 标准 URL 解析：校验目标 origin 与本站完全一致；拒绝反斜杠、控制字符、外部跳转与协议相对地址，防止开放重定向。
-          function safeNext(n){
-            if(!n) return null;
-            for(var i=0;i<n.length;i++){
-              var c=n.charCodeAt(i);
-              if(c===92 || c<32 || c===127) return null;
-            }
-            try{
-              var u=new URL(n, location.origin);
-              if(u.origin!==location.origin || u.username || u.password) return null;
-              if(n.slice(0,2)==='//') return null;
-              var p=u.pathname;
-              for(var depth=0;depth<8;depth++){
-                if(/%%2f|%%5c|%%0[0-9a-f]|%%1[0-9a-f]|%%7f/i.test(p)) return null;
-                var decoded=decodeURIComponent(p);
-                if(decoded===p) break;
-                p=decoded;
-              }
-              if(/%%[0-9a-f]{2}/i.test(p)) return null;
-              return u.href;
-            }catch(e){ return null; }
-          }
-          var n=safeNext(new URLSearchParams(location.search).get('next')||'');
-          location.href=n||(L==='en'?'/en/':'/'); return;
-        }
-        err.hidden=false; err.textContent=(L==='en'?'Incorrect username or password.':'用户名或密码不正确');
-      }).catch(function(){ err.hidden=false; err.textContent=(L==='en'?'Network error, please try again.':'网络异常，请稍后再试'); });
-  });
-})();
-</script>''' % {'gw': repr(GW), 'lang': repr('zh')}
-
-
 REGISTER_HEAD = '<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">'
+
+
+def login_redirect(lang):
+    """登录页只负责带着语言和要回去的地方跳到会员系统；登录表单在会员系统里，中英文是同一套账户。"""
+    en = lang == 'en'
+    return ('<main id="main" class="oh-page"><div class="wrap"><p class="oh-lead"><a href="%s/login?lang=%s">%s</a></p></div></main>'
+            '<script>(function(){var n=new URLSearchParams(location.search).get("next");'
+            'location.replace("%s/login?lang=%s"+(n?"&next="+encodeURIComponent(n):""));})();</script>'
+            ) % (GW, lang, 'Continue to sign in' if en else '打开登录页', GW, lang)
+
 
 def auth_pages():
     tz = i18n('zh'); te = i18n('en')
@@ -1163,18 +1095,14 @@ def auth_pages():
     reg_en = REGISTER_BODY_EN.replace('__WX_GATE__', wxe)
     # 中文站（独立简洁页：不套完整官网导航与长页脚）
     auth_page('register/index.html', '会员注册｜新视野酒店服务',
-         '需凭管理员发放的专属邀请链接注册；凭邀请链接填写资料并设置用户名和密码即可开通免费会员并自动登录，不需要手机号、邮箱或验证码。',
+         '管理员邀请链接的注册页。普通免费会员不需要邀请链接，用邮箱验证码即可开通。',
          reg + AUTH_CSS + REGISTER_JS.replace("'zh'", "'zh'"), extra_head=REGISTER_HEAD)
     auth_page('login/index.html', '会员登录｜新视野酒店服务',
-         '用注册时设置的用户名和密码登录会员账户。',
-         LOGIN_BODY + AUTH_CSS + LOGIN_JS.replace("'zh'", "'zh'"))
+         '用邮箱验证码或密码登录会员账户。', login_redirect('zh'))
     # 英文站镜像
     auth_page('en/register/index.html', 'Member Registration | Oriental Horizon',
          'Requires a personal invitation link issued by the administrator. With the link, fill in your details and set a username and password to open a free membership and sign in automatically. No phone number or email code required.',
          reg_en + AUTH_CSS + REGISTER_JS.replace("'zh'", "'en'"), extra_head=REGISTER_HEAD, lang='en')
-    auth_page('en/login/index.html', 'Member Login | Oriental Horizon',
-         'Sign in with the username and password you set when registering.',
-         LOGIN_BODY_EN + AUTH_CSS + LOGIN_JS.replace("'zh'", "'en'"), lang='en')
 
 
 def legal_pages():
@@ -1183,9 +1111,10 @@ def legal_pages():
 <h1>隐私政策</h1>
 <p class="oh-article-date">最后更新：2026 年 12 月</p>
 <section class="oh-article-sec"><h2>我们收集的信息</h2>
-<p>注册时由你填写酒店或公司名称、岗位，并自行设置用户名与密码（密码经不可逆哈希存储）；展示名称沿用用户名。注册时不要求填写手机号、邮箱，也不发送短信或邮件验证码。</p></section>
+<p>开通免费会员时，我们收集你的邮箱地址。称呼、酒店或公司名称、岗位由你自愿填写；密码可以不设，设了只保存经不可逆哈希处理的结果。开通不要求手机号，也不要求添加微信。以前用邀请链接和用户名注册的会员，我们保留当时填写的用户名、酒店或公司名称和岗位。</p>
+<p>我们还记录开通和最近登录的时间、你同意条款的时间、工具与课程的使用记录和免费体验次数。开通会员不会自动订阅营销邮件。</p></section>
 <section class="oh-article-sec"><h2>信息的使用</h2>
-<p>仅用于识别你的会员身份、提供课程观看与技能包下载、在你忘记密码时由管理员协助重置。除下面“申请报告”写明的情况外，我们不会将会员个人信息对外分享或用于其他用途。</p></section>
+<p>仅用于识别你的会员身份、提供工具、课程与下载、给你发验证码和账户通知、帮你找回密码。验证码和通知邮件通过腾讯的邮件服务发送，账户数据存放在腾讯云（上海）。除下面“申请报告”写明的情况外，我们不会将会员个人信息对外分享或用于其他用途。</p></section>
 <section class="oh-article-sec"><h2>申请报告</h2>
 <p>申请报告时，我们会收到你填写的内容和上传的文件（例如酒店名称、经营报表），以及你选择的联系方式（微信号、微信绑定的手机号，或邮箱）。这些只用来做你申请的这份报告、通知你进展、让你领取，不用来发广告。</p>
 <p>我们的工作人员会用 ChatGPT、Claude 等 AI 工具处理这些资料，这些工具的服务器可能在境外。上传前，请删除客人的姓名、电话和证件号。</p>
@@ -1195,7 +1124,7 @@ def legal_pages():
 <section class="oh-article-sec"><h2>访问统计</h2>
 <p>中文公开页面使用百度统计，了解有多少人访问、从哪里来、看了哪些页面、是否点了“复制微信号”。百度统计会使用 Cookie，并收集 IP 地址、浏览器和设备信息。我们只用这些数据改进网站。不想被统计，可以在浏览器里停用 Cookie，不影响浏览公开内容。登录页、注册页、会员页和英文页面不使用百度统计。</p></section>
 <section class="oh-article-sec"><h2>你的权利</h2>
-<p>你可以在「我的账户」修改密码；如需注销账号或删除个人信息，可通过微信 Oriental_Horizon 联系我们处理。</p></section>
+<p>你可以在「我的账户」修改资料和密码；如需查看、更正、注销账号或删除个人信息，可通过微信 Oriental_Horizon 联系我们处理。</p></section>
 </div></main>'''
     terms = '''
 <main id="main" class="oh-page"><div class="wrap article-wrap">
@@ -1204,7 +1133,7 @@ def legal_pages():
 <section class="oh-article-sec"><h2>会员内容使用</h2>
 <p>本站课程、AI 技能包及资料仅供本人学习使用，播放地址与下载权限绑定当前会员账号，请勿转发、共享或二次分发。</p></section>
 <section class="oh-article-sec"><h2>账号安全</h2>
-<p>请自行保管用户名与密码；如发现账号异常，应及时通过微信 Oriental_Horizon 联系管理员处理。</p></section>
+<p>一个邮箱对应一个会员账户。请自行保管邮箱验证码与密码；如发现账号异常，应及时通过微信 Oriental_Horizon 联系管理员处理。</p></section>
 <section class="oh-article-sec"><h2>内容更新</h2>
 <p>我们可能根据业务需要更新课程、技能包与本协议；更新后将在本页公示。继续使用即视为接受更新后的条款。</p></section>
 </div></main>'''
@@ -1305,7 +1234,7 @@ frag_page('consult', '酒店经营咨询、收益管理陪跑、生意诊断｜�
           '酒店经营诊断、AI 赋能培训、长期陪跑与 AI 经营报告服务；附我们接手的四星酒店一年扭亏为盈的案例。', cur='consult')
 contact_redirect()
 import en_site
-en_site.build(page, dict(home_css=HOME_CSS, home_js=HOME_JS, auth_page=auth_page, auth_css=AUTH_CSS, login_js=LOGIN_JS, gw=GW, register_head=REGISTER_HEAD,
+en_site.build(page, dict(home_css=HOME_CSS, home_js=HOME_JS, auth_page=auth_page, auth_css=AUTH_CSS, login_redirect=login_redirect, gw=GW, register_head=REGISTER_HEAD,
                          site_base=SITE_BASE, out_dir=OUT, frag_dir=FRAG, email=EMAIL, whatsapp=WHATSAPP,
                          whatsapp_link=WHATSAPP_LINK, linkedin=LINKEDIN, wechat_id=WECHAT_ID, records=LISTED))
 report_site.build(page, GW, SITE_BASE, OUT)  # 放在 en_site 后面：开放后的英文“工具”页要盖掉“开发中”那页
