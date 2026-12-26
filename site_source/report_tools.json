@@ -1,5 +1,64 @@
 [
  {
+  "code": "H01",
+  "name": {
+   "zh": "竞争对手价格调查",
+   "en": "Competitor Price Check"
+  },
+  "summary": {
+   "zh": "给出你的酒店和对手酒店，我们查携程上每天各家最低卖多少钱，排成一张表。",
+   "en": "Name your hotel and your competitors. We check the lowest price each one sells on Ctrip every day and put them in one table."
+  },
+  "problems": {
+   "zh": [
+    "不知道对手每天卖多少钱。",
+    "自己一家一家查价格，太费时间。",
+    "说不清哪几天比对手贵，哪几天便宜。"
+   ],
+   "en": [
+    "You do not know what competitors charge each day.",
+    "Checking hotels one by one takes too long.",
+    "It is hard to say on which dates you are dearer or cheaper."
+   ]
+  },
+  "outputs": {
+   "zh": [
+    "一份 PDF：你和每家对手每天的最低价。",
+    "哪几天你比对手贵，哪几天便宜。",
+    "哪几天谁卖满了。只列数据，不替你下结论。"
+   ],
+   "en": [
+    "A PDF with the lowest daily price for you and each competitor.",
+    "The dates you are dearer and the dates you are cheaper.",
+    "Who was sold out and when. Data only, no conclusions."
+   ]
+  },
+  "needs": {
+   "zh": [
+    "你的酒店名称。",
+    "对手酒店名称，最多 8 家。",
+    "默认查携程未来 30 天，每天 1 间房、1 晚、1 位成人，当天能订到的最低价。同意就不用选，想查更多天再选，最多 180 天。"
+   ],
+   "en": [
+    "Your hotel name.",
+    "Your competitors, up to 8 hotels.",
+    "By default we check Ctrip for the next 30 days: one room, one night, one adult, the lowest price you can book each day. If that suits you, there is nothing to choose. You can pick more days, up to 180."
+   ]
+  },
+  "sample": null,
+  "language": {
+   "zh": "中文",
+   "en": "Chinese"
+  },
+  "formats": [
+   "pdf"
+  ],
+  "eta": null,
+  "price": "free",
+  "who": "member",
+  "mark": "dcd844b7aad3fbe3"
+ },
+ {
   "code": "H02",
   "name": {
    "en": "Hotel Business Review",

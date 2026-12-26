@@ -50,14 +50,29 @@ def menu(lang):
 
 TOOLS = json.loads((Path(__file__).parent / 'report_tools.json').read_text(encoding='utf-8'))
 IMG = '/assets/img/reports/'
+# 列表页按客人想办的事分组。新工具没写进来也会显示，排在最后的“其他报告”里。
+GROUPS = [
+    ({'zh': '看自己的生意', 'en': 'Understand your business'}, ['H02', 'H08']),
+    ({'zh': '看竞争对手', 'en': 'Watch your competitors'}, ['H10', 'H01']),
+    ({'zh': '找新客户', 'en': 'Find new clients'}, ['H06', 'H11', 'H12']),
+    ({'zh': '看客人怎么看到你', 'en': 'See what guests see'}, ['H04', 'H05', 'H09']),
+]
+UPLOAD = {'H02', 'H08', 'H10'}  # 要客人上传资料的，其他的只要填几项
+
+
+def groups():
+    by, used = {t['code']: t for t in TOOLS}, {c for _, codes in GROUPS for c in codes}
+    out = [(name, [by[c] for c in codes if c in by]) for name, codes in GROUPS]
+    out.append(({'zh': '其他报告', 'en': 'Other reports'}, [t for t in TOOLS if t['code'] not in used]))
+    return [(name, tools) for name, tools in out if tools]
 T = {
-    'zh': dict(root='/reports/', view='看介绍', apply='申请报告', sample='看报告样例',
+    'zh': dict(root='/reports/', view='看介绍', upload='要上传资料', fill='不用上传资料', apply='申请报告', sample='看报告样例',
                slow='人工处理，不是马上出结果。', mine='查看我的申请', back='← 返回报告定制', problems='解决什么问题', outputs='你会拿到', needs='要准备什么', how='怎么申请',
                steps=['填写资料，验证邮箱，提交。', '拿到申请编号，网页可以关掉。', '我们看过资料后受理，做好会发通知。', '打开领取页，验证是你本人，下载报告。'],
                member_steps=['登录会员，填写资料，提交。', '拿到申请编号，网页可以关掉。', '我们看过资料后受理，做好会通知你。', '登录后打开“我的报告”，下载报告。'],
                free='现在免费。', member='只对会员开放。', eta='预计交付时间：', noeta='没有固定的完成时间。', lang='报告语言：', format='文件格式：', back2='← 返回介绍', page='第 %d 页', of='第 %d 页，共 %d 页，点开放大',
                prev='上一页', next='下一页', big='放大', small='缩小', close='关闭', version='样例对应的工具版本：', sample_title='报告样例'),
-    'en': dict(root='/en/reports/', view='Learn more', apply='Request a report', sample='View a sample',
+    'en': dict(root='/en/reports/', view='Learn more', upload='Files needed', fill='No files needed', apply='Request a report', sample='View a sample',
                slow='A person handles this, so it is not instant.', mine='View my requests', back='← Back to reports', problems='What it helps with', outputs='What you get', needs='What we need', how='How it works',
                steps=['Fill in the form, verify your email and submit.', 'Keep the request number. You can close the page.', 'We check the material, accept the request, and write to you when the report is ready.', 'Open the collection page, verify it is you, and download.'],
                member_steps=['Log in as a member, fill in the form and submit.', 'Keep the request number. You can close the page.', 'We check the material, accept the request, and tell you when the report is ready.', 'Log in, open "My reports" and download.'],
@@ -66,6 +81,7 @@ T = {
 }
 CSS = '''<style>
 .rp h1{margin:0 0 10px}.rp-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(420px,100%),1fr));gap:20px;margin:28px 0}
+.rp-group{margin:40px 0 0}.rp .rp-group h2{font-size:24px;margin:0}.rp-group .rp-list{margin:16px 0 0}.rp-item h3{font-size:21px;margin:0 0 8px}.rp .rp-item h3 a{color:inherit;text-decoration:none}.rp .rp-item h3 a:hover{text-decoration:underline}.rp .rp-item p.rp-need{color:#0A6F6C;font-size:15px;margin:0 0 8px}
 .rp-item{border:1px solid #D8E6E5;border-radius:10px;padding:24px;display:flex;flex-direction:column}.rp .rp-item h2 a{color:inherit;text-decoration:none}.rp .rp-item h2 a:hover{text-decoration:underline}.rp-more{align-self:center;color:#0A6F6C;text-decoration:underline!important}.rp-item h2{font-size:21px;margin:0 0 8px}.rp-item p{margin:0 0 16px}
 .rp-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto}.rp-btns a{text-decoration:none}
 .rp-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:32px 0;border-top:1px solid #D8E6E5;padding-top:26px}.rp-cols h2,.rp-how h2{font-size:18px;margin:0 0 10px}.rp-cols ul,.rp-how ol{padding-left:20px;margin:0}.rp-cols li,.rp-how li{margin:0 0 8px;list-style:disc}.rp-how li{list-style:decimal}
@@ -97,7 +113,7 @@ def urls():
     out = [url for lang in T for _, url, _ in menu(lang)[1:]]
     for lang in T if LIVE else ():
         root = T[lang]['root']
-        out += [root + t['code'].lower() + '/' + x for t in TOOLS for x in ('', 'sample/')]
+        out += [root + t['code'].lower() + '/' + x for t in TOOLS for x in ('', 'sample/') if t['sample'] or not x]
     return out
 
 
@@ -136,9 +152,10 @@ def build(page, gw, site_base, out):
         card = lambda t, href, btns: '<article class="rp-item"><h2>%s</h2><p>%s</p><div class="rp-btns">%s</div></article>' % (
             '<a href="%s">%s</a>' % (href, e(t['name'][lang])), e(t['summary'][lang]), btns)
         # 卡片上直接就能申请，想细看的再点名字或样例。
-        cards = ''.join(card(t, root + t['code'].lower() + '/', apply(t) + '<a class="outline-action" href="%s%s/">%s</a>' % (root, t['code'].lower(), w['view'])
-                             + ('<a class="rp-more" href="%s%s/sample/">%s</a>' % (root, t['code'].lower(), w['sample']) if t['sample'] else '')) for t in TOOLS)
-        put('', h['reports'][1], h['reports'][2], top('reports') + '<div class="rp-list">%s</div><p class="rp-small">%s <a href="%s/reports?lang=%s">%s</a></p>' % (cards, w['slow'] + (('' if lang == 'zh' else ' ') + w['member'] if all(t['who'] != 'anyone' for t in TOOLS) else ''), gw, lang, w['mine']))
+        order = lambda t: card(t, root + t['code'].lower() + '/', apply(t) + '<a class="outline-action" href="%s%s/">%s</a>' % (root, t['code'].lower(), w['view'])
+                             + ('<a class="rp-more" href="%s%s/sample/">%s</a>' % (root, t['code'].lower(), w['sample']) if t['sample'] else '')).replace('h2>', 'h3>').replace('<div class="rp-btns">', '<p class="rp-need">%s</p><div class="rp-btns">' % w['upload' if t['code'] in UPLOAD else 'fill'], 1)
+        cards = ''.join('<section class="rp-group"><h2>%s</h2><div class="rp-list">%s</div></section>' % (name[lang], ''.join(map(order, tools))) for name, tools in groups())
+        put('', h['reports'][1], h['reports'][2], top('reports') + '%s<p class="rp-small" style="margin-top:28px">%s <a href="%s/reports?lang=%s">%s</a></p>' % (cards, w['slow'] + (('' if lang == 'zh' else ' ') + w['member'] if all(t['who'] != 'anyone' for t in TOOLS) else ''), gw, lang, w['mine']))
         if online(lang):  # 没开放时，英文 /en/tools/ 仍是原来的“开发中”，中文没有这一页
             put('', h['online'][1], h['online'][2], top('online') + '<div class="rp-list">%s</div>' % ''.join(
                 card(t, gw + t['path'], '<a class="primary-action" href="%s%s">%s</a>' % (gw, t['path'], h['use'])) for t in online(lang)), 'online', True)
