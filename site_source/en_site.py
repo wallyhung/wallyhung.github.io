@@ -30,7 +30,6 @@ EN_URLS = list(EN_TO_ZH.keys())
 
 NAV_STYLE = ('<style>@media(min-width:1001px){html[lang=en] .public-links,html[lang=en] .nav-actions{gap:10px}'
              'html[lang=en] .public-links a{font-size:13.5px}}'
-             'html[lang=en] .auth-login,html[lang=en] .auth-account{display:none!important}'
              '@media(max-width:1000px){html[lang=en] .quick-nav{display:none}}</style>')
 
 
@@ -562,13 +561,27 @@ _PRIVACY_BODY = '''
 <h2>Who we are</h2>
 <p>Oriental Horizon Hospitality (<span lang="zh-CN">北京新视野酒店服务有限责任公司</span>, &ldquo;Oriental Horizon&rdquo;). Contact: <a href="mailto:%(email)s">%(email)s</a>.</p>
 %(collect)s<h2>What we use it for</h2>
-<p>We use %(what)s only to send you our newsletter (hotel business news, insights and new AI skills and lessons) and to answer you if you write to us. We do not sell your details and we do not share them with other companies for their own marketing.</p>
+<p>If you subscribe to our newsletter, we use %(what)s only to send it to you (hotel business news, insights and new AI skills and lessons) and to answer you if you write to us. Member accounts are covered below. We do not sell your details and we do not share them with other companies for their own marketing.</p>
 %(keep)s<h2>Cookies and tracking</h2>
-<p>The English pages of this site do not set cookies of their own and do not use advertising or analytics trackers.</p>
+<p>The English pages of this site do not set cookies of their own and do not use advertising or analytics trackers. They ask the member site whether you are signed in.</p>
+<h2>Member accounts</h2>
+<p>You can open a free member account with your email address. We keep your email address, anything you choose to add (name, hotel or company, job title), a hashed form of your password if you set one, when you joined and last signed in, when you accepted our terms, and records of how you use the tools, lessons and downloads. We use this to run your account and to send you sign-in codes and account notices. Opening an account does not subscribe you to our newsletter. Account data is stored on Tencent Cloud in Shanghai, mainland China, which may be outside your country, and account emails are sent through a Tencent email service. The member site uses a cookie to keep you signed in and another to remember your language. To ask us to show, correct or delete your account data, email <a href="mailto:%(email)s">%(email)s</a>.</p>
 <h2>Report requests</h2>
 <p>Reports are for members and are requested on the member site. We receive what you enter, the files you upload and the contact you choose, and use them only to prepare that report and reach you about it. Our staff may process them with AI tools such as ChatGPT and Claude, whose servers may be outside your country. Please remove guest names, phone numbers and ID numbers before you upload. Files are deleted by our staff 90 days after the collection period ends or the request is canceled. Requests with no progress for 90 days are canceled and their files are deleted too. The request number, your answers, your contact details and the activity log are kept until you ask us to delete them.</p>
 <h2>Changes</h2>
-<p>If we change this policy we will update the date above. The Chinese-language policy at <a href="/privacy/">/privacy/</a> covers the Chinese member site.</p>
+<p>If we change this policy we will update the date above. There is also a Chinese-language policy at <a href="/privacy/">/privacy/</a>.</p>
+</div></main>'''
+
+_TERMS_BODY = '''
+<main id="main" class="oh-page"><div class="wrap article-wrap">
+<h1>Terms of Use</h1>
+<p><small>Last updated: December 2026</small></p>
+<h2>Member content</h2>
+<p>Lessons, AI skill packs and materials on this site are for your own study and use. Playback and download access belongs to your member account; please do not forward, share or redistribute it. Software we publish under an open-source licence keeps the terms of that licence.</p>
+<h2>Your account</h2>
+<p>One email address is one member account. Keep your sign-in codes and password to yourself. If something looks wrong with your account, email <a href="mailto:%(email)s">%(email)s</a>.</p>
+<h2>Changes</h2>
+<p>We may update lessons, skill packs and these terms as our work requires. Updates are published on this page, and continuing to use the site means you accept them.</p>
 </div></main>'''
 
 _UNSUB_BODY = '''
@@ -672,10 +685,10 @@ def _member_pages(ctx):
        (_UNSUB_BD % {'email': ctx['email']} + css) if BUTTONDOWN_USER else
        (_UNSUB_BODY + css + _UNSUB_JS % {'gw': repr(ctx['gw'])}) if SUBSCRIBE_LIVE else (_UNSUB_FALLBACK % {'email': ctx['email']} + css),
        extra_head=ctx['register_head'] + '<link rel="canonical" href="%s/en/unsubscribe/">' % ctx['site_base'], lang='en')
-    ap('en/login/index.html', 'Oriental Horizon', 'Oriental Horizon',
-       '<main id="main" class="oh-page"><div class="wrap"><p class="oh-lead">Free content on this site needs no login. <a href="/en/">Back to the website</a></p></div></main>'
-       '<script>location.replace("/en/")</script><noscript><main><h1>Oriental Horizon</h1><p><a href="/en/">Go to the English website</a></p></main></noscript>',
-       extra_head=ctx['register_head'], lang='en')
+    ap('en/login/index.html', 'Sign in | Oriental Horizon', 'Sign in or open a free member account with your email address.',
+       ctx['login_redirect']('en'), extra_head=ctx['register_head'], lang='en')
+    ap('en/terms/index.html', 'Terms of Use | Oriental Horizon', 'Terms for member accounts and member content on Oriental Horizon.',
+       _TERMS_BODY % {'email': ctx['email']}, extra_head=ctx['register_head'] + '<link rel="canonical" href="%s/en/terms/">' % ctx['site_base'], lang='en')
 
 
 def build(page, ctx):
@@ -688,7 +701,7 @@ def build(page, ctx):
              extra_head=(ctx['home_css'] if en_path == '/en/' else '') + _head(site_base, en_path, title, desc), lang='en', alt_href=zh or '/', alt_text=None if zh else '\u4e2d\u6587\u9996\u9875 (Chinese homepage)')
     _member_pages(ctx)
     base = ctx.get('out_dir')
-    for en_path in ['/en/'] + list(_PAGES) + ['/en/register/', '/en/privacy/', '/en/unsubscribe/']:
+    for en_path in ['/en/'] + list(_PAGES) + ['/en/register/', '/en/privacy/', '/en/terms/', '/en/unsubscribe/']:
         fp = os.path.join(base, en_path.strip('/'), 'index.html')
         s = open(fp, encoding='utf-8').read()
         if 'href="/claim/"' in s:

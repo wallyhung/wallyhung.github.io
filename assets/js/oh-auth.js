@@ -26,13 +26,12 @@
 
   var logins = document.querySelectorAll('.auth-login');
   var accs = document.querySelectorAll('.auth-account');
-  // English pages have no login state, so they make no request to the member service.
-  if (document.documentElement.lang !== 'en') fetch(GW + '/api/me', { credentials: 'include', cache: 'no-store' })
+  fetch(GW + '/api/me', { credentials: 'include', cache: 'no-store' })
     .then(function (r) { return r.json(); })
     .then(function (j) {
       if (j && j.ok) {
         logins.forEach(function (l) { l.hidden = true; });
-        var label = j.nickname || j.username || '我的账户';
+        var label = j.nickname || j.username || (document.documentElement.lang === 'en' ? 'My account' : '我的账户');
         accs.forEach(function (a) {
           a.hidden = false;
           a.textContent = label;
