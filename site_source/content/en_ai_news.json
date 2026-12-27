@@ -6,14 +6,16 @@
    "source": "Hospitality Net",
    "url": "https://www.hospitalitynet.org/opinion/4136028/lifestyle-hotels-are-so-back",
    "date": "2026-12-26",
-   "tier": 4
+   "tier": 4,
+   "checked": "nvidia/nemotron-3.5-super-vl:free"
   },
   {
    "title": "Your Best Employees Are Often Carrying Your Worst Processes",
    "source": "Hospitality Net",
    "url": "https://www.hospitalitynet.org/opinion/4136057/your-best-employees-are-often-carrying-your-worst-processes",
    "date": "2026-12-26",
-   "tier": 4
+   "tier": 4,
+   "checked": "nvidia/nemotron-3.5-super-vl:free"
   },
   {
    "title": "Guests Often Arrive Already Upset. Most Front Desks Misread Why.",
