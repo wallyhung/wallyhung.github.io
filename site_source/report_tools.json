@@ -130,6 +130,65 @@
   "mark": "c1fde4c83d795343"
  },
  {
+  "code": "H04",
+  "name": {
+   "zh": "OTA 点评分析",
+   "en": "Guest Review Analysis"
+  },
+  "summary": {
+   "zh": "看完你的酒店在各订房平台上的点评，告诉你客人夸什么、抱怨什么、先改哪几件事。",
+   "en": "We read your hotel’s reviews on booking sites and tell you what guests like, what they complain about and what to fix first."
+  },
+  "problems": {
+   "zh": [
+    "点评太多，看不过来。",
+    "知道有差评，说不清哪类问题最多。",
+    "想改，不知道先改什么。"
+   ],
+   "en": [
+    "There are too many reviews to read.",
+    "You see bad reviews but not which problem comes up most.",
+    "You want to improve but do not know where to start."
+   ]
+  },
+  "outputs": {
+   "zh": [
+    "一份中文 PDF 报告。",
+    "客人夸得最多和抱怨最多的事，附点评原话。",
+    "先改哪几件事，按要紧程度排好。"
+   ],
+   "en": [
+    "A PDF report in English.",
+    "What guests praise and complain about most, with their own words.",
+    "What to fix first, in order of importance."
+   ]
+  },
+  "needs": {
+   "zh": [
+    "酒店名称。",
+    "要查哪些订房平台。",
+    "只分析你自己的酒店。"
+   ],
+   "en": [
+    "The hotel name.",
+    "The booking sites to check.",
+    "Your own hotel only."
+   ]
+  },
+  "sample": null,
+  "language": {
+   "zh": "中文",
+   "en": "English"
+  },
+  "formats": [
+   "pdf"
+  ],
+  "eta": null,
+  "price": "free",
+  "who": "member",
+  "mark": "c5893c84ecfbf798"
+ },
+ {
   "code": "H05",
   "name": {
    "en": "Hotel Content Review",
