@@ -4296,5 +4296,59 @@
     "theme": "市场需求与经营数据",
     "approval_basis": "automatic_cn_trade_media_headline_v1",
     "text_key": "fe67786c9ad07e612a63"
+  },
+  {
+    "id": "hnet-2026-12-26-lifestyle-hotels-are-so-back",
+    "kind": "news",
+    "title": "生活方式酒店强势回归",
+    "summary": "原题：Lifestyle hotels are so back。中文标题为本站翻译。",
+    "card_summary": "英文报道，中文标题为本站翻译。",
+    "impact": "本条只收录标题与原文链接，未做解读；是否影响您的酒店，请结合原文和本店情况判断。",
+    "source_name": "Hospitality Net",
+    "source_url": "https://www.hospitalitynet.org/opinion/4136028/lifestyle-hotels-are-so-back",
+    "category": "行业动态",
+    "published_at": "2026-12-26T00:00:00+00:00",
+    "original_date_type": "publisher_date",
+    "status": "published",
+    "public_approved": true,
+    "source_verified": true,
+    "source_id": "hnet_title_zh",
+    "rights_url": "https://www.hospitalitynet.org/",
+    "approval_basis": "model_read_translated_headline_v1",
+    "language": "en",
+    "facts": {
+      "headline": "Lifestyle hotels are so back",
+      "publication": "2026-12-26",
+      "source": "hnet"
+    },
+    "theme_unclassified": true,
+    "theme_unclassified_reason": "英文标题里没有可靠的主题关键词；保留在「全部」。"
+  },
+  {
+    "id": "hnet-2026-12-26-your-best-employees-are-often-carrying-your-worst-processes",
+    "kind": "news",
+    "title": "你最好的员工往往在扛着最烂的流程",
+    "summary": "原题：Your Best Employees Are Often Carrying Your Worst Processes。中文标题为本站翻译。",
+    "card_summary": "英文报道，中文标题为本站翻译。",
+    "impact": "本条只收录标题与原文链接，未做解读；是否影响您的酒店，请结合原文和本店情况判断。",
+    "source_name": "Hospitality Net",
+    "source_url": "https://www.hospitalitynet.org/opinion/4136057/your-best-employees-are-often-carrying-your-worst-processes",
+    "category": "行业动态",
+    "published_at": "2026-12-26T00:00:00+00:00",
+    "original_date_type": "publisher_date",
+    "status": "published",
+    "public_approved": true,
+    "source_verified": true,
+    "source_id": "hnet_title_zh",
+    "rights_url": "https://www.hospitalitynet.org/",
+    "approval_basis": "model_read_translated_headline_v1",
+    "language": "en",
+    "facts": {
+      "headline": "Your Best Employees Are Often Carrying Your Worst Processes",
+      "publication": "2026-12-26",
+      "source": "hnet"
+    },
+    "theme_unclassified": true,
+    "theme_unclassified_reason": "英文标题里没有可靠的主题关键词；保留在「全部」。"
   }
 ]
