@@ -76,7 +76,7 @@ def wx_block(qr_alt, tip, login_link=False, note='', wx_label='微信号：', wx
     login = ('<p class="oh-wx-alt">%s<a href="%s">%s</a></p>' % (art(wx_login_label), wx_login_href, art(wx_login_text))) if login_link else ''
     note_html = '<p class="oh-wx-note">%s</p>' % art(note) if note else ''
     return (
-        '<a class="primary-action" style="display:flex;justify-content:center;margin:8px 0" href="/login/">%s</a>'
+        '<a class="primary-action" style="display:flex;justify-content:center;margin:8px 0" href="/login/?mode=code">%s</a>'
         '<p class="oh-wx-hint">%s</p>%s%s'
         '<p class="oh-wx-note">%s</p>'
         '<img class="oh-qr" src="/assets/img/qr-wechat.png" alt="%s">'
@@ -1028,7 +1028,7 @@ REGISTER_JS = '''<script>
   function showGate(state){ gate.hidden=false; card.hidden=true; gateMsg.textContent=msgs[state]||msgs.invalid; }
   function showCard(){ card.hidden=false; gate.hidden=true; document.getElementById('inviteField').value=invite; }
   // 没带邀请链接的就是普通免费会员：直接去邮箱登录开通。
-  if(!invite){ location.replace(GW+'/login?lang='+L); }
+  if(!invite){ location.replace(GW+'/login?lang='+L+'&mode=code'); }
   else{
     fetch(GW+'/register/validate?invite='+encodeURIComponent(invite),{credentials:'include',cache:'no-store'})
       .then(function(r){ if(r.status===429){ throw {retry:true}; } return r.json().then(function(j){return {s:r.status,j:j};}); })
@@ -1082,8 +1082,8 @@ def login_redirect(lang):
     """登录页只负责带着语言和要回去的地方跳到会员系统；登录表单在会员系统里，中英文是同一套账户。"""
     en = lang == 'en'
     return ('<main id="main" class="oh-page"><div class="wrap"><p class="oh-lead"><a href="%s/login?lang=%s">%s</a></p></div></main>'
-            '<script>(function(){var n=new URLSearchParams(location.search).get("next");'
-            'location.replace("%s/login?lang=%s"+(n?"&next="+encodeURIComponent(n):""));})();</script>'
+            '<script>(function(){var q=new URLSearchParams(location.search),n=q.get("next");'
+            'location.replace("%s/login?lang=%s"+(q.get("mode")==="code"?"&mode=code":"")+(n?"&next="+encodeURIComponent(n):""));})();</script>'
             ) % (GW, lang, 'Continue to sign in' if en else '打开登录页', GW, lang)
 
 
