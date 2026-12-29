@@ -11,6 +11,7 @@ Rules for this file:
 """
 import os
 import home_entry
+import newsletter
 import seo
 
 # English URL  ->  Chinese counterpart (None = no Chinese counterpart)
@@ -363,10 +364,14 @@ def _news_cards(ctx):
 
 
 def _news(ctx):
+    newsletter_section = (_section('Hotel business newsletter',
+        '<div class="ohx-links"><a href="/en/newsletter/">Read the newsletter</a></div>')
+        if ctx['newsletter_issues'] else '')
     eps = ''.join('<li style="padding:10px 0;border-bottom:1px solid #D9DDD8"><b style="color:#0A6F6C">%s</b> &middot; <b>%s</b><br><span style="font-size:15px;color:#3a4a4d">%s</span></li>' % (d, t, s) for d, t, s in PODCAST_EPISODES)
     body = '<main id="main">' + _hero(
         'News and insights for hotel business',
         'What is changing in hotel demand, distribution and technology, and what it means for the hotel business.', ctas=False) \
+        + newsletter_section \
         + (_section('Hotel AI, sales and distribution news, day by day', _headline_list()) if _headline_list() else '') \
         + _section('Market data', _news_cards(ctx), alt=True) \
         + _section('Podcast: The Hotel Business', '<p class="oh-lead">The Hotel Business breaks down why hotels make money and why they '
@@ -537,7 +542,7 @@ _REG_BD = '''
   </div>
   <label class="auth-tip" style="display:flex;gap:8px;align-items:flex-start;text-align:left;margin:0 0 12px"><input type="checkbox" required style="width:auto;margin-top:3px"><span>I agree that my email address is sent to and stored by Buttondown in the United States for this newsletter. <span lang="zh-CN">我单独同意将邮箱地址提供给境外的 Buttondown，用于发送邮件简报。</span></span></label>
   <button class="primary-action" type="submit" style="width:100%%">Subscribe</button>
-</form>
+</form>%(linkedin)s
 <p class="auth-tip">We will send you one email to confirm. You can unsubscribe at any time. See our <a href="/en/privacy/">Privacy Policy</a>.</p>
 <p class="auth-alt"><a href="https://buttondown.com/refer/%(user)s" target="_blank" rel="noopener">Powered by Buttondown</a> &middot; <a href="/en/">Back to the website</a></p>
 </div>
@@ -675,9 +680,11 @@ def _privacy(ctx):
 
 def _member_pages(ctx):
     ap, css = ctx['auth_page'], ctx['auth_css']
+    linkedin = newsletter.linkedin_link(ctx['newsletter_link'])
+    linkedin = '<p class="auth-alt">%s</p>' % linkedin if linkedin else ''
     ap('en/register/index.html', 'Subscribe | Oriental Horizon',
        'Subscribe to the Oriental Horizon newsletter by email.',
-       (_REG_BD % {'user': BUTTONDOWN_USER, 'email': ctx['email']} + css) if BUTTONDOWN_USER else
+       (_REG_BD % {'user': BUTTONDOWN_USER, 'email': ctx['email'], 'linkedin': linkedin} + css) if BUTTONDOWN_USER else
        (_REG_BODY + css + _REG_JS % {'gw': repr(ctx['gw'])}) if SUBSCRIBE_LIVE else (_REG_FALLBACK % {'email': ctx['email']} + css),
        extra_head=ctx['register_head'], lang='en')
     ap('en/privacy/index.html', 'Privacy Policy | Oriental Horizon',
@@ -702,8 +709,10 @@ def build(page, ctx):
         page(en_path.strip('/') + '/index.html', title, desc, body, cur=cur,
              extra_head=(ctx['home_css'] if en_path == '/en/' else '') + _head(site_base, en_path, title, desc), lang='en', alt_href=zh or '/', alt_text=None if zh else '\u4e2d\u6587\u9996\u9875 (Chinese homepage)')
     _member_pages(ctx)
+    newsletter.build(page, site_base, ctx['newsletter_link'], ctx['newsletter_issues'], 'en')
+    newsletter_paths = [path for path in newsletter.urls(ctx['newsletter_issues']) if path.startswith('/en/')]
     base = ctx.get('out_dir')
-    for en_path in ['/en/'] + list(_PAGES) + ['/en/register/', '/en/privacy/', '/en/terms/', '/en/unsubscribe/']:
+    for en_path in ['/en/'] + list(_PAGES) + ['/en/register/', '/en/privacy/', '/en/terms/', '/en/unsubscribe/'] + newsletter_paths:
         fp = os.path.join(base, en_path.strip('/'), 'index.html')
         s = open(fp, encoding='utf-8').read()
         if 'href="/claim/"' in s:

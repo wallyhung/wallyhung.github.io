@@ -7,11 +7,13 @@ import json
 from content_support import load_records, news_tuples, render_insights, theme_nav, THEME_STYLE, filter_js, RESTORE_THEME_JS
 from themes import NEWS_THEMES
 import home_entry
+import newsletter
 import re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.environ.get('OH_BUILD_OUT', ROOT)  # 第六轮起：生成结果直接写回源目录，避免 gh-deploy 副本与源目录不一致
 FRAG = os.path.join(ROOT, 'frag')
+NEWSLETTER_LINK, NEWSLETTER_ISSUES = newsletter.read()
 GW = 'https://alternative-reptile-d5bvc935ec21-1551440739.ap-shanghai.app.tcloudbase.com/wxauth'
 
 # 统一对外联系方式（已核实；不写入任何密钥）
@@ -450,9 +452,10 @@ def news_page():
        '<img class="oh-nrow-img" src="/assets/img/news/photos/%s.webp" alt="" loading="lazy">\n' % NEWS_PHOTO[i]
        if rank < len(PHOTO_ALT) else '')
     cats, total = theme_nav(CN_LISTED, 'news', NEWS_THEMES, art, 'newsCats')
+    newsletter_tab = '<a href="/newsletter/">酒店经营简报</a>' if any('zh' in issue for issue in NEWSLETTER_ISSUES) else ''
     body = '''
 <main id="main" class="oh-page"><div class="wrap">
-<nav class="oh-tabs" aria-label="快讯与洞察"><a href="/news/" aria-current="page">行业快讯</a><a href="/podcast/">经营洞察</a></nav>
+<nav class="oh-tabs" aria-label="快讯与洞察"><a href="/news/" aria-current="page">行业快讯</a><a href="/podcast/">经营洞察</a>%s</nav>
 <h1>行业快讯</h1>
 %s
 <p class="oh-lead">按主题查看酒店经营相关的市场数据、品牌供给、定价、渠道、营销、AI 技术与经营效率动态；每条附来源与原文链接。</p>
@@ -461,7 +464,7 @@ def news_page():
 <p class="oh-empty oh-hide" id="newsEmpty">该主题暂无快讯，先看看「全部」。</p>
 <div class="oh-more-wrap"><button type="button" class="oh-more oh-hide" id="newsMore">加载更多</button></div>
 </div></main>
-%s''' % (cats, total, items, filter_js('newsList', 'newsCats', 'newsMore', 'newsEmpty', 'newsListHead', '全部快讯', page_size=100000))
+%s''' % (newsletter_tab, cats, total, items, filter_js('newsList', 'newsCats', 'newsMore', 'newsEmpty', 'newsListHead', '全部快讯', page_size=100000))
     page('news/index.html', '行业快讯｜新视野酒店服务',
          '酒店经营相关行业快讯：市场数据、品牌供给、定价收益、渠道分销、营销、AI 技术与经营效率。',
          body, cur='news', extra_head=THEME_STYLE + NEWS_LIST_STYLE)
@@ -1204,6 +1207,7 @@ SITEMAP_URLS = list(dict.fromkeys(
     + ['/news/'+r['id']+'/' for r in CN_LISTED if r['kind']=='news' and not r['id'].startswith('news-0')]
     + ['/podcast/'+r['id']+'/' for r in RECORDS if r['kind']=='insight']
     + report_site.urls()  # 报告申请：开放前不进站点地图
+    + newsletter.urls(NEWSLETTER_ISSUES)
 ))
 
 
@@ -1229,6 +1233,7 @@ def static_files():
 # ---------------- 生成 ----------------
 home(); news_page(); news_detail_pages(); skills_page(); skill_pages(); training_page(); lesson_page(); podcast_page(); member_page(); claim_page()
 auth_pages(); legal_pages(); not_found_page(); static_files()
+newsletter.build(page, SITE_BASE, NEWSLETTER_LINK, NEWSLETTER_ISSUES, 'zh')
 
 frag_page('about', '关于我们｜新视野酒店服务',
           '新视野酒店服务（Oriental Horizon Hospitality）用 AI 帮酒店做好生意：AI 工具、AI 培训、陪跑、经营咨询。创始团队、案例与联系方式。', cur='about')
@@ -1238,7 +1243,8 @@ contact_redirect()
 import en_site
 en_site.build(page, dict(home_css=HOME_CSS, home_js=HOME_JS, auth_page=auth_page, auth_css=AUTH_CSS, login_redirect=login_redirect, gw=GW, register_head=REGISTER_HEAD,
                          site_base=SITE_BASE, out_dir=OUT, frag_dir=FRAG, email=EMAIL, whatsapp=WHATSAPP,
-                         whatsapp_link=WHATSAPP_LINK, linkedin=LINKEDIN, wechat_id=WECHAT_ID, records=LISTED))
+                         whatsapp_link=WHATSAPP_LINK, linkedin=LINKEDIN, wechat_id=WECHAT_ID, records=LISTED,
+                         newsletter_link=NEWSLETTER_LINK, newsletter_issues=NEWSLETTER_ISSUES))
 report_site.build(page, GW, SITE_BASE, OUT)  # 放在 en_site 后面：开放后的英文“工具”页要盖掉“开发中”那页
 
 print('done')
