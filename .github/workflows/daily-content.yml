@@ -2,8 +2,7 @@ name: Daily content check
 
 on:
   schedule:
-    # 02:15 Beijing. Podcast every day; news on the 1st, 4th, 7th … of the Beijing month (and on every
-    # manual run). GitHub has been starting scheduled runs about six hours late, so this lands in the morning.
+    # 02:15 Beijing. Refresh both podcasts every day.
     - cron: '15 18 * * *'
   workflow_dispatch:
 
@@ -44,19 +43,13 @@ jobs:
           key: oh-source-health-${{ github.ref_name }}-${{ github.run_id }}
           restore-keys: oh-source-health-${{ github.ref_name }}-
 
-      - name: Check qualified new content
+      - name: Check for new podcast episodes
         id: stage
-        env:
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}  # free models only, see news_judge.py
         run: |
           set -o pipefail
-          news=--enable-news
-          day="$(TZ=Asia/Shanghai date +%-d)"
-          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ $((day % 3)) -ne 1 ]; then news=; fi
           python3 site_source/tools_content/stage_release.py \
             --source site_source --current . \
-            --output "$RUNNER_TEMP/oh-stage" \
-            $news --enable-podcast | tee "$RUNNER_TEMP/stage-result.json"
+            --output "$RUNNER_TEMP/oh-stage" | tee "$RUNNER_TEMP/stage-result.json"
           python3 - <<'PY'
           import json, os
           from pathlib import Path
@@ -77,7 +70,7 @@ jobs:
           import os, json, subprocess
           from pathlib import Path
           m = json.loads((Path(os.environ['RUNNER_TEMP'])/'oh-stage'/'manifest.json').read_text(encoding='utf-8'))
-          paths = ['site_source/content/articles.json'] + [x['path'] for x in m['pages']]
+          paths = ['site_source/' + x['path'] for x in m['content']] + [x['path'] for x in m['pages']]
           subprocess.run(['git', 'add', '--', *paths], check=True)
           staged = subprocess.check_output(['git', 'diff', '--cached', '--name-only', '-z']).decode().strip('\0').split('\0')
           if set(staged) != set(paths):
@@ -93,7 +86,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update qualified public hotel content"
+          git commit -m "Update public podcast episodes"
           git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
           # GITHUB_TOKEN commits do not trigger a Pages build on branch publishing; request it explicitly.
           if [ "$GITHUB_REF_NAME" = main ]; then

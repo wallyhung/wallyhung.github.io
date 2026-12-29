@@ -1,5 +1,6 @@
 """One content store; no network/model calls and no production publishing."""
 import json, re, html, hashlib, unicodedata
+import content_columns
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
@@ -134,17 +135,18 @@ def filter_js(list_id, cats_id, more_id, empty_id, head_id, head_text, feats=Fal
   var active=restore(),shown=PAGE;
   function render(){
     var n=0,total=0,listed=0,skipFeat=EXCLUDE&&active!=='all';
+    var capacity=shown-(skipFeat?3:0);
     cards.forEach(function(c){
       var match=(active==='all'||c.getAttribute('data-theme')===active);
       var skip=skipFeat&&c.getAttribute('data-feat-of')===active;
       if(match)total++;
       if(match&&!skip)listed++;
       if(match&&!skip){
-        if(n<shown){c.classList.remove('oh-hide');n++;}else{c.classList.add('oh-hide');}
+        if(n<capacity){c.classList.remove('oh-hide');n++;}else{c.classList.add('oh-hide');}
       }else{c.classList.add('oh-hide');}
     });
     feats.forEach(function(f){f.classList.toggle('oh-hide',f.getAttribute('data-feat')!==active);});
-    if(listed>shown){more.classList.remove('oh-hide');more.textContent='加载更多（还有 '+(listed-shown)+' '+UNIT+'）';}
+    if(listed>capacity){more.classList.remove('oh-hide');more.textContent='加载更多（还有 '+(listed-capacity)+' '+UNIT+'）';}
     else{more.classList.add('oh-hide');}
     empty.classList.toggle('oh-hide',total>0);
     head.textContent=(active==='all'?HEAD:'「'+active+'」'+HEAD)+'（'+total+' '+UNIT+(skipFeat?'，含上方精选 3 期':'')+'）';
@@ -236,9 +238,9 @@ def section_body(head,text,art):
 
 
 def render_insights(records,page,art,show,apple):
-    """Generate a detail page per approved insight and the 经营洞察 index:
+    """Generate a detail page per approved insight and the 听播客 index:
     theme buttons with counts under the title, all episodes newest first,
-    curated picks only inside their own theme, 10 episodes per page.
+    curated picks only inside their own theme, six episodes per page.
     """
     from themes import INSIGHT_THEMES
     indexed=[(i,r) for i,r in enumerate(records) if r['kind']=='insight']
@@ -249,8 +251,8 @@ def render_insights(records,page,art,show,apple):
         cover=r.get('cover','')
         cover_html=('<img class="oh-insight-cover" src="'+html.escape(cover,quote=True)+'" alt="'+art(r['title'])+'节目封面" loading="lazy">' if cover.startswith('https://') else '')
         meta=(art(r['theme'])+' · ' if r.get('theme') else '')+art(r['published_at'][:10])
-        body='<main class="oh-page oh-insight-article"><div class="wrap"><p><a href="/podcast/" data-back>← 返回经营洞察</a></p><p>'+meta+'</p><h1>'+art(r['title'])+'</h1>'+cover_html+'<p class="oh-lead">'+art(r['summary'])+'</p>'+sections+'<h2>收听原节目</h2><p>本文依据已发布节目介绍整理，保留节目观点；完整讨论请收听原节目。</p><p><a href="'+html.escape(r['source_url'],quote=True)+'" target="_blank" rel="noopener noreferrer">收听或观看本期 →</a></p><p><a href="'+apple+'" target="_blank" rel="noopener noreferrer">Apple Podcasts 中国区 →</a></p></div></main>'+RESTORE_THEME_JS
-        page('podcast/'+r['id']+'/index.html',r['title']+'｜经营洞察｜新视野酒店服务',
+        body='<main class="oh-page oh-insight-article"><div class="wrap"><p><a href="/podcast/" data-back>← 返回听播客</a></p><p>'+meta+'</p><h1>'+art(r['title'])+'</h1>'+cover_html+'<p class="oh-lead">'+art(r['summary'])+'</p>'+sections+'<h2>收听原节目</h2><p>本文依据已发布节目介绍整理，保留节目观点；完整讨论请收听原节目。</p><p><a href="'+html.escape(r['source_url'],quote=True)+'" target="_blank" rel="noopener noreferrer">收听或观看本期 →</a></p><p><a href="'+apple+'" target="_blank" rel="noopener noreferrer">Apple Podcasts 中国区 →</a></p></div></main>'+RESTORE_THEME_JS
+        page('podcast/'+r['id']+'/index.html',r['title']+'｜听播客｜新视野酒店服务',
              r['summary'] if _first_line(r['summary']) else art(r['title'])+'。播客《张小姐看酒店生意》，讲酒店经营。',body,cur='insight',extra_head=INSIGHT_STYLE)
     if not rows: return
     cats,total=theme_nav(records,'insight',INSIGHT_THEMES,art,'podCats')
@@ -265,9 +267,9 @@ def render_insights(records,page,art,show,apple):
         feats+='<section class="oh-feat oh-hide" data-feat="%s"><h2 class="oh-shots-h">%s · 精选（3 期）</h2><div class="oh-pod-list">%s</div></section>' % (art(t),art(t),cards)
     cards=''.join(_pod_card(r,art,feat_of=feat_of.get(r['id'],'')) for r in rows)
     body='''
-<main id="main" class="oh-page"><div class="wrap">
-<nav class="oh-tabs" aria-label="快讯与洞察"><a href="/news/">行业快讯</a><a href="/podcast/" aria-current="page">经营洞察</a></nav>
-<h1>经营洞察</h1>
+<main id="main" class="oh-page oh-content-podcast"><div class="wrap">
+%s
+<h1 class="oh-content-title">听播客</h1>
 %s
 %s
 <h2 class="oh-shots-h" id="podListHead">全部节目（%d 期）</h2>
@@ -287,7 +289,7 @@ def render_insights(records,page,art,show,apple):
 </div>
 </div>
 </div></main>
-%s''' % (cats,feats,total,cards,show,apple,filter_js('podList','podCats','podMore','podEmpty','podListHead','全部节目',feats=True,exclude_featured=True))
-    page('podcast/index.html','经营洞察｜《张小姐看酒店生意》｜新视野酒店服务',
+%s''' % (content_columns.tabs('zh','podcast'),cats,feats,total,cards,show,apple,filter_js('podList','podCats','podMore','podEmpty','podListHead','全部节目',feats=True,page_size=6,exclude_featured=True))
+    page('podcast/index.html','听播客｜《张小姐看酒店生意》｜新视野酒店服务',
          '酒店经营知识、专业观点与经营案例分享：《张小姐看酒店生意》围绕定价、渠道、销售、成本与 AI 应用，结合真实场景讲清楚酒店生意怎么做。',
-         body,cur='insight',extra_head=INSIGHT_STYLE+THEME_STYLE)
+         body,cur='insight',extra_head=INSIGHT_STYLE+THEME_STYLE+content_columns.STYLE)

@@ -1,40 +1,57 @@
-"""Apply a verified content patch to an isolated Git checkout before committing.
-No deployment or Git command is executed here.
-"""
-import json,sys,hashlib
+"""Verify and apply a podcast-only release patch before a Git commit."""
+
+import json
 from pathlib import Path
-from stage_release import allowed,digest
+from stage_release import CONTENT_PATHS, allowed, digest
 
-def apply(source,current,patch):
-    source,current,patch=[Path(p).resolve() for p in (source,current,patch)]
-    if patch in (source,current) or source in patch.parents or current in patch.parents: raise ValueError('Patch must be separate')
-    if not (patch/'manifest.json').exists(): return []
-    m=json.loads((patch/'manifest.json').read_text(encoding='utf-8'))
-    if m.get('changed') is not True or m.get('actual_deploy') is not False: raise ValueError('Bad manifest')
-    target=source/'content/articles.json'
-    if digest(target.read_bytes())!=m['source_before_sha256']: raise ValueError('Canonical content changed')
-    output=[]
-    for row in m['pages']:
-        rel=row['path']
-        if not allowed(rel): raise ValueError('Unexpected page')
-        dst=current/rel
-        if current not in dst.resolve().parents: raise ValueError('Unsafe target')
-        src=patch/rel
-        if not src.is_file() or digest(src.read_bytes())!=row['after']: raise ValueError('Bad patch bytes')
-        if digest(dst.read_bytes() if dst.is_file() else None)!=row['before']: raise ValueError('Current page changed')
-        output.append((dst,src.read_bytes()))
-    if len({str(x[0]) for x in output})!=len(output): raise ValueError('Duplicate paths')
-    # All hashes have been checked before any write. Caller must use disposable checkout.
-    after=(patch/'content/articles.json').read_bytes()
-    if digest(after)!=m['source_after_sha256']: raise ValueError('Bad candidate source bytes')
-    if len(json.loads(after))!=m['records_after']: raise ValueError('Bad candidate record count')
-    output.append((target,after))
-    for dst,b in output:
-        dst.parent.mkdir(parents=True,exist_ok=True);dst.write_bytes(b)
-    return [str(x[0]) for x in output]
-if __name__=='__main__':
+
+def apply(source, current, patch):
+    source, current, patch = (Path(path).resolve() for path in (source, current, patch))
+    if patch in (source, current) or source in patch.parents or current in patch.parents:
+        raise ValueError('Patch must be separate')
+    index = patch / 'manifest.json'
+    if not index.is_file():
+        return []
+    manifest = json.loads(index.read_text(encoding='utf-8'))
+    if manifest.get('changed') is not True or manifest.get('actual_deploy') is not False:
+        raise ValueError('Bad manifest')
+    if not manifest['content'] or not manifest['pages']:
+        raise ValueError('Empty podcast patch')
+    output = {}
+    for root, rows, permits in (
+        (current, manifest['pages'], allowed),
+        (source, manifest['content'], CONTENT_PATHS.__contains__),
+    ):
+        for row in rows:
+            path = row['path']
+            if not permits(path):
+                raise ValueError('Unexpected patch file: ' + path)
+            target = root / path
+            incoming = patch / path
+            if root not in target.resolve().parents or patch not in incoming.resolve().parents:
+                raise ValueError('Unsafe target')
+            data = incoming.read_bytes()
+            if digest(data) != row['after']:
+                raise ValueError('Bad patch bytes')
+            if digest(target.read_bytes() if target.is_file() else None) != row['before']:
+                raise ValueError('Current file changed: ' + path)
+            if 'records' in row and len(json.loads(data)) != row['records']:
+                raise ValueError('Bad record count')
+            if target in output:
+                raise ValueError('Duplicate paths')
+            output[target] = data
+    # Perform all validation before writing to the checkout.
+    for target, data in output.items():
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+    return [str(path) for path in output]
+
+
+if __name__ == '__main__':
     import argparse
-    p=argparse.ArgumentParser();p.add_argument('--source',required=True);p.add_argument('--current',required=True);p.add_argument('--patch',required=True);a=p.parse_args()
-    print(json.dumps(apply(a.source,a.current,a.patch)))
-
-
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--source', required=True)
+    parser.add_argument('--current', required=True)
+    parser.add_argument('--patch', required=True)
+    args = parser.parse_args()
+    print(json.dumps(apply(args.source, args.current, args.patch)))
