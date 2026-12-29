@@ -230,3 +230,9 @@ a:focus-visible{outline-color:var(--blue)}.public-footer a:focus-visible{outline
 .oh-tabs a{padding:0 0 12px;margin-bottom:-1px;font-size:17px;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent}
 .oh-tabs a[aria-current]{color:var(--ink);font-weight:700;border-color:var(--navy)}
 .public-footer .footer-join img{width:240px;height:auto}.public-footer .footer-contacts{align-content:start}
+
+@media (min-width:1001px) and (max-width:1280px){
+  html[lang="en"] .public-nav{gap:16px}
+  html[lang="en"] .public-links{gap:12px}
+  html[lang="en"] .nav-panel,html[lang="en"] .nav-actions{gap:10px}
+}

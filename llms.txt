@@ -54,8 +54,8 @@ A four-star hotel in a tier-3 Chinese city, run by us, went from a loss of about
 - [咨询服务](https://orientalhorizon.com.cn/consult/)
 - [AI 工具](https://orientalhorizon.com.cn/skills/)
 - [AI 培训](https://orientalhorizon.com.cn/training/)
-- [经营洞察（播客）](https://orientalhorizon.com.cn/podcast/)
-- [行业快讯](https://orientalhorizon.com.cn/news/)
+- [听播客](https://orientalhorizon.com.cn/podcast/)
+- [看文章](https://orientalhorizon.com.cn/newsletter/)
 - [关于我们](https://orientalhorizon.com.cn/about/)
 
 ## English pages
@@ -63,5 +63,6 @@ A four-star hotel in a tier-3 Chinese city, run by us, went from a loss of about
 - [Consulting](https://orientalhorizon.com.cn/en/consulting/)
 - [AI tools](https://orientalhorizon.com.cn/en/skills/)
 - [Training](https://orientalhorizon.com.cn/en/training/)
-- [News](https://orientalhorizon.com.cn/en/news/)
+- [Podcast](https://orientalhorizon.com.cn/en/podcast/)
+- [Articles](https://orientalhorizon.com.cn/en/newsletter/)
 - [About](https://orientalhorizon.com.cn/en/about/)

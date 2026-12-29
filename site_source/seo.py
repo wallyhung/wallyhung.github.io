@@ -229,8 +229,8 @@ A four-star hotel in a tier-3 Chinese city, run by us, went from a loss of about
 - [咨询服务](%(b)s/consult/)
 - [AI 工具](%(b)s/skills/)
 - [AI 培训](%(b)s/training/)
-- [经营洞察（播客）](%(b)s/podcast/)
-- [行业快讯](%(b)s/news/)
+- [听播客](%(b)s/podcast/)
+- [看文章](%(b)s/newsletter/)
 - [关于我们](%(b)s/about/)
 
 ## English pages
@@ -238,7 +238,8 @@ A four-star hotel in a tier-3 Chinese city, run by us, went from a loss of about
 - [Consulting](%(b)s/en/consulting/)
 - [AI tools](%(b)s/en/skills/)
 - [Training](%(b)s/en/training/)
-- [News](%(b)s/en/news/)
+- [Podcast](%(b)s/en/podcast/)
+- [Articles](%(b)s/en/newsletter/)
 - [About](%(b)s/en/about/)
 '''
 

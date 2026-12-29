@@ -1,5 +1,6 @@
 """Generate the website archive from approved newsletter issues."""
 
+import content_columns
 from datetime import date
 from html import escape
 import json
@@ -12,9 +13,9 @@ ROOT = Path(__file__).resolve().parent
 SLUG = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*')
 LINK = re.compile(r'\[([^\]\n]+)\]\((https?://[^\s)]+)\)')
 TEXT = {
-    'en': ('The Hotel Business', 'Practical AI ideas, tools and lessons for hotel teams, from Ludan Zhang.',
-           'All issues', 'Read in English', 'Subscribe by email', 'Subscribe on LinkedIn'),
-    'zh': ('酒店经营简报', '聊酒店怎么做收入、管成本、改善利润。', '全部简报', '阅读中文版',
+    'en': ('Articles', 'The Hotel Business · Articles by Ludan Zhang on hotel operations and AI.',
+           'All articles', 'Read in English', 'Subscribe by email', 'Subscribe on LinkedIn'),
+    'zh': ('看文章', 'The Hotel Business · 张露丹的酒店经营与 AI 文章。', '全部文章', '阅读中文版',
            '订阅英文邮件', '在领英订阅英文简报'),
 }
 
@@ -91,6 +92,10 @@ def render_body(text):
         lines = block.splitlines()
         if len(lines) == 1 and lines[0].startswith('## '):
             blocks.append(f'<h2>{inline(lines[0][3:])}</h2>')
+        elif all(re.fullmatch(r'\d+\. .+', line) for line in lines):
+            start = int(lines[0].split('.', 1)[0])
+            items = ''.join(f'<li>{inline(line.split(". ", 1)[1])}</li>' for line in lines)
+            blocks.append(f'<ol start="{start}">{items}</ol>')
         elif all(line.startswith('- ') for line in lines):
             blocks.append('<ul>' + ''.join(f'<li>{inline(line[2:])}</li>' for line in lines) + '</ul>')
         else:
@@ -107,29 +112,42 @@ def alternates(site, en, zh):
 
 def subscribe(lang, linkedin):
     alternate = ' hreflang="en"' if lang == 'zh' else ''
-    return ('<div class="ohx-links">'
-            f'<a href="/en/register/"{alternate}>{TEXT[lang][4]}</a>'
-            f'{linkedin_link(linkedin, lang)}</div>')
+    social = (f'<a class="outline-action" href="{escape(linkedin)}" target="_blank" '
+              f'rel="noopener noreferrer">{TEXT[lang][5]}</a>') if linkedin else ''
+    return ('<div class="oh-newsletter-actions">'
+            f'<a class="primary-action" href="/en/register/"{alternate}>{TEXT[lang][4]}</a>'
+            f'{social}</div>')
 
 
-def build(page, site, linkedin, issues, lang):
+def build(page, site, linkedin, issues, lang, contact=''):
     translated = [issue for issue in issues if lang in issue]
     if not translated:
         return
     root, labels = archive(lang), TEXT[lang]
     localized = any('zh' in issue for issue in issues)
     other = archive('zh' if lang == 'en' else 'en')
-    rows = ''.join(
-        f'<article class="ohx-card"><time datetime="{issue["date"]}">{issue["date"]}</time>'
-        f'<h2><a href="{root}{issue["slug"]}/">{escape(issue[lang]["title"])}</a></h2>'
-        f'<p>{escape(issue[lang]["summary"])}</p></article>'
-        for issue in reversed(translated)
+    newest, *older = reversed(translated)
+    fields = newest[lang]
+    href = root + newest['slug'] + '/'
+    image = '/assets/img/newsletter/' + newest['cover']
+    rows = [
+        f'<article class="oh-issue-feature"><a href="{href}">'
+        f'<img src="{image}" alt="{escape(fields["cover_alt"])}"></a>'
+        f'<div><time datetime="{newest["date"]}">{newest["date"]}</time>'
+        f'<h2><a href="{href}">{escape(fields["title"])}</a></h2><p>{escape(fields["summary"])}</p></div></article>'
+    ]
+    rows.extend(
+        f'<article class="oh-content-row"><time datetime="{issue["date"]}">{issue["date"]}</time>'
+        f'<div><h2><a href="{root}{issue["slug"]}/">{escape(issue[lang]["title"])}</a></h2></div></article>'
+        for issue in older
     )
-    page(root.strip('/') + '/index.html', labels[0], labels[1],
-         f'<main id="main" class="oh-page"><div class="wrap"><h1>{labels[0]}</h1>'
-         f'<p class="oh-lead">{labels[1]}</p>{subscribe(lang, linkedin)}'
-         f'<div class="ohx-biz">{rows}</div></div></main>', cur='news', lang=lang,
-         extra_head=alternates(site, archive('en'), archive('zh') if localized else ''),
+    site_title = 'Oriental Horizon' if lang == 'en' else '新视野酒店服务'
+    page(root.strip('/') + '/index.html', labels[0] + ' | ' + site_title, labels[1],
+         f'<main id="main" class="oh-page"><div class="wrap">{content_columns.tabs(lang, "articles")}'
+         f'<h1 class="oh-content-title">{labels[0]}</h1><p class="oh-lead">{labels[1]}</p>'
+         f'{subscribe(lang, linkedin)}{content_columns.paged(rows, lang)}</div>{contact}</main>',
+         cur='insight', lang=lang,
+         extra_head=content_columns.STYLE + alternates(site, archive('en'), archive('zh') if localized else ''),
          alt_href=other if localized else None)
 
     for issue in translated:
@@ -151,6 +169,6 @@ def build(page, site, linkedin, issues, lang):
             f'<img src="{image}" alt="{caption}" style="display:block;width:100%;height:auto;border-radius:12px">'
             f'{render_body(fields["body"])}{subscribe(lang, linkedin)}</article></main>'
         )
-        page((root + tail).strip('/') + '/index.html', title, summary, content, cur='news', lang=lang,
-             extra_head=alternates(site, archive('en') + tail, archive('zh') + tail if alternate else ''),
+        page((root + tail).strip('/') + '/index.html', title, summary, content, cur='insight', lang=lang,
+             extra_head=content_columns.STYLE + alternates(site, archive('en') + tail, archive('zh') + tail if alternate else ''),
              alt_href=alternate or (other if localized else None))

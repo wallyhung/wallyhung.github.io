@@ -4,8 +4,8 @@
 import os, html
 from pathlib import Path
 import json
-from content_support import load_records, news_tuples, render_insights, theme_nav, THEME_STYLE, filter_js, RESTORE_THEME_JS
-from themes import NEWS_THEMES
+from content_support import load_records, render_insights
+import content_columns
 import home_entry
 import newsletter
 import re
@@ -105,13 +105,13 @@ FOOT = '''<footer class="public-footer"><div class="wrap footer-inner"><div clas
 
 NAV_ITEMS = [('home', '/', '首页'), ('skills', '/skills/', 'AI工具'),
              ('training', '/training/', 'AI培训'), ('consult', '/consult/', '咨询服务'),
-             ('news', '/news/', '快讯与洞察'), ('member', '/member/', '会员专区'),
+             ('insight', '/podcast/', '经营分享'), ('member', '/member/', '会员专区'),
              ('about', '/about/', '关于我们')]
 
 
 NAV_ITEMS_EN = [('home', '/en/', 'Home'), ('consult', '/en/consulting/', 'Consulting'),
                 ('skills', '/en/skills/', 'AI Tools'),
-                ('training', '/en/training/', 'AI Training'), ('news', '/en/news/', 'News & Insights'),
+                ('training', '/en/training/', 'AI Training'), ('insight', '/en/podcast/', 'Podcast & Articles'),
                 ('about', '/en/about/', 'About')]
 
 # “AI工具”下面的子菜单；在线工具、报告定制各有开关，在 report_site.py
@@ -128,13 +128,11 @@ TOOLS_CSS = '''<style>
 </style>'''
 
 NAV_EN = {'home': 'Home', 'skills': 'AI Skills', 'training': 'AI Training',
-          'consult': 'Consulting', 'insight': 'Insights', 'member': 'Member Area',
-          'news': 'Industry News', 'about': 'About Us'}
+          'consult': 'Consulting', 'member': 'Member Area',
+          'insight': 'Podcast & Articles', 'about': 'About Us'}
 
 
 def nav(cur='', lang='zh'):
-    if cur == 'insight':
-        cur = 'news'  # 菜单里合成一项，两个页面用页内标签切换
     cur, _, sub = cur.partition(':')
     sub = sub or 'download'
     items = []
@@ -176,10 +174,10 @@ def i18n(lang):
             email=EMAIL, linkedin=LINKEDIN, copyright='All rights reserved',
             close_aria='Close',
             join_title='Get our newsletter',
-            benefits='<li>Hotel business news and insights</li><li>New AI skills and lessons as they are released</li>',
+            benefits='<li>Hotel business articles</li><li>New AI skills and lessons as they are released</li>',
             qr_alt='Oriental Horizon WeChat QR code',
             join_tip='Enter your email on the next page, then confirm it from your inbox. No account, no password.',
-            join_note='News, the podcast and lessons 1 and 2 are open to everyone, with or without subscribing. Unsubscribe any time.',
+            join_note='The podcast, articles and lessons 1 and 2 are open to everyone, with or without subscribing. Unsubscribe any time.',
             wx_label='WeChat: ', wx_copy='Copy ID',
             wx_login_label='Already have an account? ', wx_login_href='/en/login/', wx_login_text='Log in',
             terms='Terms of Use', terms_href='/en/terms/', privacy='Privacy Policy', privacy_href='/en/privacy/',
@@ -196,7 +194,7 @@ def i18n(lang):
         benefits='<li>已开放的酒店 AI 工具下载</li><li>后续会员课程观看</li>',
         qr_alt='新视野酒店服务 微信二维码',
         join_tip='手机用户可长按保存二维码，或复制微信号到微信搜索添加。',
-        join_note='行业快讯、经营洞察与第一课公开可看，无需会员。',
+        join_note='播客、文章与第一课公开可看，无需会员。',
         wx_label='微信号：', wx_copy='复制微信号',
         wx_login_label='已有账号？', wx_login_href='/login/', wx_login_text='直接登录',
         terms='用户协议', terms_href='/terms/', privacy='隐私政策', privacy_href='/privacy/',
@@ -205,7 +203,7 @@ def i18n(lang):
 
 ZH_TO_EN = {'index.html': ('/', '/en/'), 'consult/index.html': ('/consult/', '/en/consulting/'),
             'skills/index.html': ('/skills/', '/en/skills/'), 'training/index.html': ('/training/', '/en/training/'),
-            'news/index.html': ('/news/', '/en/news/'), 'about/index.html': ('/about/', '/en/about/'),
+            'podcast/index.html': ('/podcast/', '/en/podcast/'), 'about/index.html': ('/about/', '/en/about/'),
             'training/lesson-01/index.html': ('/training/lesson-01/', '/en/training/lesson-01/'),
             'training/lesson-02/index.html': ('/training/lesson-02/', '/en/training/lesson-02/')}
 
@@ -286,13 +284,6 @@ def art(s):
 # ---------------- 内容数据（与云函数 CONTENT 一致） ----------------
 # 真实酒店 AI 资讯：标题、日期、摘要、与酒店经营的关系、原文链接
 RECORDS = load_records(Path(ROOT)/'content/articles.json', preview=os.environ.get('OH_PREVIEW')=='1')
-NEWS = news_tuples(RECORDS)
-# 撤下的快讯：记录和原网址保留（旧链接不失效），但不进列表、计数、推荐和 sitemap
-WITHDRAWN = {r['id'] for r in RECORDS if r['kind']=='news' and (r.get('withdrawn') or r.get('unreadable'))}
-LISTED = [r for r in RECORDS if not (r['kind']=='news' and (r.get('withdrawn') or r.get('unreadable')))]
-# 中文页面只列有中文标题的；英文原题的稿子留在记录里，翻好标题才上（英文站照常列）。
-CN_LISTED = [r for r in LISTED if r['kind']!='news' or re.search('[\u4e00-\u9fff]', r['title'])]
-CN_NEWS_IDS = {r['id'] for r in CN_LISTED if r['kind']=='news'}
 
 # 技能目录：名称 + 一句简介（详情页另存）
 SKILLS = [
@@ -417,226 +408,6 @@ def home():
     page('index.html', '新视野酒店服务｜酒店收益管理、AI 工具、培训与陪跑',
          '新视野酒店服务（Oriental Horizon Hospitality）帮没有收益、销售和营销团队的酒店做好生意：收益管理、酒店陪跑、AI 工具（点评分析、竞对价格调查）、AI 培训和经营咨询。面向单体酒店、民宿和酒店集团。',
          body, cur='home', extra_head=HOME_CSS)
-
-
-# ---------------- 行业快讯 ----------------
-CAT_COLORS = {'酒店 AI': 'a', '营销获客': 'b', '酒店分销': 'c', '智能定价': 'd', '经营效率': 'e'}
-
-
-def news_page():
-    items = ''
-    for rank, (i, d, t, desc, rel, u, s, cat, theme) in enumerate(news_order()):
-        # 摘要取人工提炼的完整短句，不再从原文截断
-        intro = NEWS_SUMMARY.get(i, desc.split('。')[0] + '。')
-        src = s.split('（')[0].strip()
-        import re as _re
-        src = _re.sub(r'\s*20\d\d-\d\d-\d\d', '', src)  # 日期已在卡片单独显示，来源里不再重复
-        label = theme or cat
-        # 「来自X，点开查看原文链接」这类套话不在列表里重复
-        note = ''
-        if intro in ('英文报道，中文标题为本站翻译。', '英文原文报道。'):
-            intro, note = '', ' · 英文原文'
-        elif _re.fullmatch(r'来自.{1,12}，点开查看原文链接。', intro):
-            intro = ''
-        summary = '<p class="oh-nrow-sum">%s</p>' % art(intro) if intro else ''
-        items += '''
-<a class="oh-nrow" data-theme="%s" href="/news/%s/">
-<span class="oh-nrow-date">%s<small>%s</small></span>
-<div class="oh-nrow-main">
-<span class="oh-ncard-cat">%s</span>
-<h2 class="oh-nrow-t">%s</h2>
-%s<p class="oh-nrow-meta">%s%s</p>
-</div>
-%s</a>''' % (art(theme), i, d[5:], d[:4], art(label), art(t), summary, art(src), note,
-       # older entries than there are pictures go without one rather than repeat one
-       '<img class="oh-nrow-img" src="/assets/img/news/photos/%s.webp" alt="" loading="lazy">\n' % NEWS_PHOTO[i]
-       if rank < len(PHOTO_ALT) else '')
-    cats, total = theme_nav(CN_LISTED, 'news', NEWS_THEMES, art, 'newsCats')
-    newsletter_tab = '<a href="/newsletter/">酒店经营简报</a>' if any('zh' in issue for issue in NEWSLETTER_ISSUES) else ''
-    body = '''
-<main id="main" class="oh-page"><div class="wrap">
-<nav class="oh-tabs" aria-label="快讯与洞察"><a href="/news/" aria-current="page">行业快讯</a><a href="/podcast/">经营洞察</a>%s</nav>
-<h1>行业快讯</h1>
-%s
-<p class="oh-lead">按主题查看酒店经营相关的市场数据、品牌供给、定价、渠道、营销、AI 技术与经营效率动态；每条附来源与原文链接。</p>
-<h2 class="oh-shots-h" id="newsListHead">全部快讯（%d 条）</h2>
-<div class="oh-nlist" id="newsList">%s</div>
-<p class="oh-empty oh-hide" id="newsEmpty">该主题暂无快讯，先看看「全部」。</p>
-<div class="oh-more-wrap"><button type="button" class="oh-more oh-hide" id="newsMore">加载更多</button></div>
-</div></main>
-%s''' % (newsletter_tab, cats, total, items, filter_js('newsList', 'newsCats', 'newsMore', 'newsEmpty', 'newsListHead', '全部快讯', page_size=100000))
-    page('news/index.html', '行业快讯｜新视野酒店服务',
-         '酒店经营相关行业快讯：市场数据、品牌供给、定价收益、渠道分销、营销、AI 技术与经营效率。',
-         body, cur='news', extra_head=THEME_STYLE + NEWS_LIST_STYLE)
-
-
-# 卡片摘要：每条重新提炼成一句完整短句（不截断原文，不堆砌）
-NEWS_SUMMARY = {r['id']: r.get('card_summary', r['summary']) for r in RECORDS if r['kind']=='news'}
-
-# 配图用本站已有的实拍照片；按主题挑，最近几条用过的不再用
-PHOTO_ALT = {
-    'door': '刷卡打开客房门', 'sign': '酒店招牌与休息区', 'pool': '度假酒店泳池', 'balcony': '海景露台',
-    'breakfast': '酒店早餐', 
-    'hamburg': '傍晚的运河街区', 'sunrise': '清晨湖面小船',
-    'map': '地图、护照与相机', 'trip': '带着行李看地图的旅客', 
-    'backpack': '背包徒步的旅客', 'summit': '坐在山顶远眺',
-    'atrium': '亮灯的酒店中庭',
-    'lounge': '酒店大堂休息区',
-    'tiers': '层层回廊的酒店中庭',
-    'hotelsign': '老建筑上的酒店招牌',
-    'lobby': '带壁炉的酒店大堂',
-    'dining': '挂吊灯的酒店餐厅',
-    'suite': '暖光客房',
-    'curved': '带大窗的客房',
-    'kingroom': '大床客房',
-    'twin': '明亮的双床房',
-    'palms': '黄昏的棕榈与泳池',
-    'dusk': '傍晚亮灯的度假酒店泳池',
-    'island': '海岛沙滩',
-    'villa': '海边房子的泳池',
-    'settable': '摆好餐具的长桌',
-    'terrace': '海边露台的餐桌',
-    'kitchen': '餐厅后厨',
-    'plating': '厨师摆盘',
-    'cafe': '咖啡馆吧台',
-    'report': '平板和打印出来的报表',
-    'dashboard': '平板上的数据看板',
-    'laptop': '电脑上的经营数据',
-    'desk': '办公桌上的电脑和咖啡',
-    'boardroom': '明亮的会议室',
-    'skyline': '新加坡夜景',
-    'tokyo': '黄昏的东京',
-    'dubai': '夜晚的迪拜',
-    'luggage': '一排行李箱',
-    'waiting': '机场座椅旁的行李',
-    'platform': '站台上的旅客',
-    'bell': '按响前台铃',
-    'towels': '叠好的毛巾',
-}
-# A word in the headline decides the picture; the theme is only used when no such picture is left.
-TITLE_PHOTOS = [
-    ('早餐', ['breakfast']),
-    ('歇业|停业|关店|拍卖', ['hotelsign', 'door', 'lobby', 'curved']),
-    ('前台|到店|办理入住', ['bell']),
-    ('人才|招聘|员工|零工|培训', ['boardroom']),
-    ('GCC|中东|迪拜|海湾', ['dubai']),
-    ('新加坡', ['skyline']),
-    ('欧盟|欧洲', ['hamburg', 'platform']),
-    ('香港', ['waiting', 'luggage']),
-    ('携程|缤客|Booking|OTA|直订|渠道', ['map', 'trip', 'luggage', 'backpack', 'desk']),
-    ('PMS|系统|AI|人工智能|数字化|技术', ['laptop', 'desk', 'dashboard', 'atrium']),
-    ('收益|利润|涨价|房价|定价', ['report', 'dashboard', 'kingroom', 'twin']),
-    ('餐饮|餐厅', ['settable', 'kitchen', 'plating']),
-    ('服务', ['towels', 'plating', 'kitchen']),
-    ('民宿', ['villa', 'pool']),
-    ('全球|国际', ['map', 'platform']),
-    ('元旦|跨年|春节|假期', ['suite', 'twin', 'waiting', 'platform']),
-    ('外资|中高端|品牌', ['lobby', 'hotelsign', 'lounge', 'atrium']),
-    ('报告|数据|统计', ['report', 'skyline', 'dashboard']),
-]
-THEME_PHOTOS = {
-    'AI与酒店技术': ['door', 'laptop', 'desk', 'dashboard', 'sign', 'atrium', 'lounge'],
-    '定价与收益管理': ['report', 'dashboard', 'kingroom', 'twin', 'skyline', 'sign'],
-    'OTA与渠道分销': ['map', 'trip', 'backpack', 'luggage', 'waiting', 'platform', 'desk'],
-    '销售与营销': ['summit', 'sunrise', 'balcony', 'island', 'palms', 'terrace', 'cafe', 'dining'],
-    '市场需求与经营数据': ['sunrise', 'summit', 'tokyo', 'luggage', 'waiting', 'platform', 'hamburg'],
-    '酒店品牌与供给': ['hotelsign', 'lobby', 'atrium', 'tiers', 'pool', 'dusk', 'villa', 'suite'],
-    '成本与经营效率': ['towels', 'kitchen', 'door', 'curved', 'boardroom', 'settable'],
-}
-
-
-# Plain hotel pictures, for an entry whose own theme has none left.
-HOTEL_PHOTOS = ['curved', 'dining', 'dusk']
-
-
-def news_order():
-    """The Chinese list, newest first: the order it is shown in."""
-    return sorted((n for n in NEWS if n[0] in CN_NEWS_IDS), key=lambda x: x[1], reverse=True)
-
-
-def assign_photos():
-    # Only the newest len(PHOTO_ALT) entries show a picture in the list, and no two of them share one.
-    # Newest first: the top of the page gets the best match, older entries take what is left.
-    def by_title(row):
-        return [k for words, keys in TITLE_PHOTOS if re.search(words, row[2]) for k in keys]
-
-    ordered = news_order()
-    shown = ordered[:len(PHOTO_ALT)]
-    out = {}
-    for wanted in (by_title, lambda row: THEME_PHOTOS.get(row[8], []) + HOTEL_PHOTOS + list(PHOTO_ALT)):
-        for row in shown:
-            free = [k for k in wanted(row) if k not in out.values()]
-            if row[0] not in out and free:
-                out[row[0]] = free[0]
-    # entries without a list picture still have one on their own page
-    for row in ordered[len(PHOTO_ALT):] + [n for n in NEWS if n[0] not in CN_NEWS_IDS]:
-        out[row[0]] = (by_title(row) + THEME_PHOTOS.get(row[8], []) + list(PHOTO_ALT))[0]
-    return out
-
-
-NEWS_PHOTO = assign_photos()
-
-
-def news_visual(item_id):
-    key = NEWS_PHOTO[item_id]
-    return '<img class="ncover-img" src="/assets/img/news/photos/%s.webp" alt="%s" loading="lazy">' % (key, art(PHOTO_ALT[key]))
-
-
-# 快讯列表：一行一条、按日期从新到旧，不会出现半行空格
-NEWS_LIST_STYLE = '''<style>
-.oh-nlist{display:flex;flex-direction:column;border-top:1px solid var(--line)}
-.oh-nrow{display:flex;gap:22px;padding:18px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
-.oh-nrow:hover .oh-nrow-t{color:#0A6F6C}
-.oh-nrow-date{flex:0 0 72px;font-size:19px;font-weight:700;color:#0B3F40;line-height:1.3}
-.oh-nrow-date small{display:block;font-size:12px;font-weight:400;color:#5B6B7F}
-.oh-nrow-main{flex:1;min-width:0}
-.oh-nrow-img{flex:0 0 160px;width:160px;height:96px;object-fit:cover;border-radius:6px;align-self:center}
-.oh-nrow-t{font-size:18px;line-height:1.5;margin:6px 0 0}
-.oh-nrow-sum{font-size:14px;line-height:1.7;color:var(--muted);margin:5px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.oh-nrow-meta{font-size:12px;color:#5B6B7F;margin:6px 0 0}
-@media(max-width:600px){.oh-nrow{gap:12px;padding:14px 0}.oh-nrow-date{flex-basis:46px;font-size:15px}.oh-nrow-t{font-size:16px}.oh-nrow-img{flex-basis:84px;width:84px;height:64px}}
-</style>'''
-
-
-def article_notes(desc, rel):
-    """只放有内容的段落；「本站只列标题、未做解读」这类套话不逐页重复。"""
-    import re as _re
-    out = ''
-    original = _re.search(r'原题：(.+?)。中文标题为本站翻译', desc)
-    if original:
-        out += '<section class="oh-article-sec"><p>英文原题：%s（中文标题为本站翻译）</p></section>\n' % art(original.group(1))
-    elif desc == '英文原文报道。':
-        out += '<section class="oh-article-sec"><p>本条为英文原文，标题照原样列出。</p></section>\n'
-    elif '本站只列标题与原文链接' not in desc:
-        out += '<section class="oh-article-sec"><h2>内容摘要</h2><p>%s</p></section>\n' % art(desc)
-    if '未做解读' not in rel:
-        out += '<section class="oh-article-sec oh-article-impact"><h2>对酒店经营的影响</h2><p>%s</p></section>\n' % art(rel)
-    return out
-
-
-def news_detail_pages():
-    import re as _re
-    for i, d, t, desc, rel, u, s, cat, theme in NEWS:
-        src = _re.sub(r'\s*20\d\d-\d\d-\d\d', '', s.split('（')[0].strip())
-        label = theme or cat
-        body = '''
-<main id="main" class="oh-page oh-article"><div class="wrap">
-<p class="oh-back"><a href="/news/" data-back>← 返回行业快讯</a></p>
-<div class="oh-article-head">
-<span class="oh-ncard-cat">%s</span>
-<h1>%s</h1>
-<p class="oh-article-date">%s · 来源：%s</p>
-</div>
-%s
-%s<section class="oh-article-sec"><h2>原文来源</h2><p>%s　<a href="%s" target="_blank" rel="noopener">阅读原文 →</a></p></section>
-</div></main>''' % (art(label), art(t), d, art(src), news_visual(i), article_notes(desc, rel), art(src), u)
-        body += RESTORE_THEME_JS
-        extra = {}
-        if i in WITHDRAWN:
-            body = body.replace('<div class="oh-article-head">', '<p class="oh-article-date">本条已从行业快讯列表撤下。</p>\n<div class="oh-article-head">')
-            extra['extra_head'] = '<meta name="robots" content="noindex">'
-        page('news/%s/index.html' % i, t + '｜行业快讯｜新视野酒店服务',
-             desc[:110], body, cur='news', **extra)
 
 
 # ---------------- AI技能：目录 ----------------
@@ -873,7 +644,7 @@ def member_page():
     body = '''
 <main id="main" class="oh-page"><div class="wrap">
 <h1>会员专区</h1>
-<p class="oh-lead">免费会员可下载已开放的酒店 AI 工具、观看会员课程；行业快讯、经营洞察与第一课公开可看，无需会员。</p>
+<p class="oh-lead">免费会员可下载已开放的酒店 AI 工具、观看会员课程；播客、文章与第一课公开可看，无需会员。</p>
 <div class="oh-member">
 <div class="oh-camp">
 <article class="oh-camp-card"><h3>AI 工具：菜单改版（测试版）</h3><p>上传现有菜单，在线重新整理，下载 PDF 和手机版，登录后使用。</p><p class="oh-skill-more"><a href="https://alternative-reptile-d5bvc935ec21-1551440739.ap-shanghai.app.tcloudbase.com/wxauth/tools/menu-design/">打开菜单改版 →</a></p></article>
@@ -888,7 +659,7 @@ __WX__
 </div></main>'''
     body = body.replace('__WX__', wx)
     page('member/index.html', '会员专区｜新视野酒店服务',
-         '免费会员专区：下载已开放 AI 工具、观看会员课程；行业快讯、经营洞察与第一课公开可看。',
+         '免费会员专区：下载已开放 AI 工具、观看会员课程；播客、文章与第一课公开可看。',
          body, cur='member')
 
 
@@ -899,7 +670,7 @@ def claim_page():
     body = '''
 <main id="main" class="oh-page"><div class="wrap">
 <h1>免费加入会员</h1>
-<p class="oh-lead">开通免费会员后，可下载已开放的酒店 AI 工具、观看会员课程；行业快讯、经营洞察与第一课公开可看。</p>
+<p class="oh-lead">开通免费会员后，可下载已开放的酒店 AI 工具、观看会员课程；播客、文章与第一课公开可看。</p>
 <div class="oh-open">
 <h2>加入方式</h2>
 __WX__
@@ -908,7 +679,7 @@ __WX__
 <div class="oh-svc" style="margin-top:26px">
 <a href="/training/"><h3>AI培训课程</h3><p>第一、二课免费公开。</p></a>
 <a href="/skills/"><h3>AI工具</h3><p>看详情，会员可以下载。</p></a>
-<a href="/news/"><h3>行业快讯</h3><p>与酒店经营有关的 AI 新动态。</p></a>
+<a href="/podcast/"><h3>经营分享</h3><p>收听播客，阅读张露丹的酒店经营文章。</p></a>
 </div>
 </div></main>'''
     body = body.replace('__WX__', wx)
@@ -1183,9 +954,9 @@ SITE_BASE = 'https://orientalhorizon.com.cn'
 SITEMAP_URLS = [
     '/', '/skills/', '/skills/skill-01/', '/skills/skill-02/', '/skills/skill-06/', '/skills/skill-07/',
     '/training/', '/training/lesson-01/', '/training/lesson-02/',
-    '/claim/', '/consult/', '/about/', '/news/', '/podcast/',
+    '/claim/', '/consult/', '/about/', '/podcast/',
     '/privacy/', '/terms/', '/en/privacy/',
-    '/en/', '/en/consulting/', '/en/skills/', '/en/tools/', '/en/training/', '/en/training/lesson-01/', '/en/training/lesson-02/', '/en/news/', '/en/about/',
+    '/en/', '/en/consulting/', '/en/skills/', '/en/tools/', '/en/training/', '/en/training/lesson-01/', '/en/training/lesson-02/', '/en/podcast/', '/en/about/',
 ]
 
 def not_found_page():
@@ -1204,7 +975,6 @@ def not_found_page():
 
 SITEMAP_URLS = list(dict.fromkeys(
     SITEMAP_URLS
-    + ['/news/'+r['id']+'/' for r in CN_LISTED if r['kind']=='news' and not r['id'].startswith('news-0')]
     + ['/podcast/'+r['id']+'/' for r in RECORDS if r['kind']=='insight']
     + report_site.urls()  # 报告申请：开放前不进站点地图
     + newsletter.urls(NEWSLETTER_ISSUES)
@@ -1219,7 +989,7 @@ def static_files():
     with open(os.path.join(OUT, 'robots.txt'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(robots)
     # a date only where the record has one: a made-up date teaches crawlers to ignore all of them
-    dates = {'/%s/%s/' % ('news' if r['kind'] == 'news' else 'podcast', r['id']): r['published_at'][:10] for r in RECORDS}
+    dates = {'/podcast/%s/' % r['id']: r['published_at'][:10] for r in RECORDS if r['kind'] == 'insight'}
     urls = ''.join('<url><loc>%s%s</loc>%s</url>' % (
         SITE_BASE, u, '<lastmod>%s</lastmod>' % dates[u] if u in dates else '') for u in SITEMAP_URLS)
     seo.write_llms(OUT, WECHAT_ID)
@@ -1231,7 +1001,8 @@ def static_files():
 
 
 # ---------------- 生成 ----------------
-home(); news_page(); news_detail_pages(); skills_page(); skill_pages(); training_page(); lesson_page(); podcast_page(); member_page(); claim_page()
+content_columns.redirects(OUT, SITE_BASE, 'zh')
+home(); skills_page(); skill_pages(); training_page(); lesson_page(); podcast_page(); member_page(); claim_page()
 auth_pages(); legal_pages(); not_found_page(); static_files()
 newsletter.build(page, SITE_BASE, NEWSLETTER_LINK, NEWSLETTER_ISSUES, 'zh')
 
@@ -1243,7 +1014,7 @@ contact_redirect()
 import en_site
 en_site.build(page, dict(home_css=HOME_CSS, home_js=HOME_JS, auth_page=auth_page, auth_css=AUTH_CSS, login_redirect=login_redirect, gw=GW, register_head=REGISTER_HEAD,
                          site_base=SITE_BASE, out_dir=OUT, frag_dir=FRAG, email=EMAIL, whatsapp=WHATSAPP,
-                         whatsapp_link=WHATSAPP_LINK, linkedin=LINKEDIN, wechat_id=WECHAT_ID, records=LISTED,
+                         whatsapp_link=WHATSAPP_LINK, linkedin=LINKEDIN, wechat_id=WECHAT_ID,
                          newsletter_link=NEWSLETTER_LINK, newsletter_issues=NEWSLETTER_ISSUES))
 report_site.build(page, GW, SITE_BASE, OUT)  # 放在 en_site 后面：开放后的英文“工具”页要盖掉“开发中”那页
 

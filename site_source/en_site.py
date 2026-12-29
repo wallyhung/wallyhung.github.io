@@ -13,6 +13,8 @@ from html import escape
 import os
 import home_entry
 import newsletter
+import content_columns
+import podcast_en
 import seo
 
 # English URL  ->  Chinese counterpart (None = no Chinese counterpart)
@@ -24,7 +26,7 @@ EN_TO_ZH = {
     '/en/training/': '/training/',
     '/en/training/lesson-01/': '/training/lesson-01/',
     '/en/training/lesson-02/': '/training/lesson-02/',
-    '/en/news/': '/news/',
+    '/en/podcast/': '/podcast/',
     '/en/about/': '/about/',
 }
 
@@ -210,174 +212,33 @@ def _training(ctx):
 
 
 
-# ---- English news, generated only from open-data records that already passed the source/rights gate ----
-_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
-_IMPACT = ('A reference point for demand. Compare it with your own source markets, supply and pricing. '
-           'It does not by itself say what rate any one hotel should charge, or what demand looks like elsewhere.')
-
-
-def _period(s):  # '2026-09' -> 'September 2026'
-    y, m = s.split('-')
-    return '%s %s' % (_MONTHS[int(m) - 1], y)
-
-
-def _day(iso):  # '2026-11-30T23:00:00+01:00' -> '30 Nov 2026'
-    y, m, d = iso[:10].split('-')
-    return '%d %s %s' % (int(d), _MONTHS[int(m) - 1][:3], y)
-
-
-def _chg(cur, prev, unit):
-    d = round(cur - prev, 1)
-    return ('up %g%s' % (abs(d), unit)) if d > 0 else (('down %g%s' % (abs(d), unit)) if d < 0 else 'unchanged')
-
-
-def english_news(records):
-    """Return [(date, title, summary, impact, source_name, source_url)] for the open-data sources that have an English source."""
-    out = []
-    for r in records:
-        if r.get('kind') != 'news' or not (r.get('public_approved') and r.get('source_verified') and r.get('status') == 'published'):
-            continue
-        f = r.get('facts') or {}
-        sid = r.get('source_id')
-        try:
-            if sid == 'eurostat_tour_occ_nim':
-                cur, prev = float(f['nights']), float(f['prior_nights'])
-                pct = round((cur / prev - 1) * 100, 1)
-                word = 'up' if pct > 0 else ('down' if pct < 0 else 'flat')
-                title = 'EU hotel nights %s %s%% year on year in %s' % (word, abs(pct), _period(f['period'])) if pct else 'EU hotel nights flat year on year in %s' % _period(f['period'])
-                summ = ('According to Eurostat, hotels and similar accommodation in the EU-27 recorded {c:,} nights spent in {p}, '
-                        'against {q:,} in {pp} ({s}{a}%). Data updated {u}. Calculated by Oriental Horizon from the source data; '
-                        'Eurostat is not responsible for this adaptation.').format(
-                    c=int(cur), q=int(prev), p=_period(f['period']), pp=_period(f['prior']), s='+' if pct > 0 else ('-' if pct < 0 else ''),
-                    a=abs(pct), u=_day(f['updated_original']))
-                src = 'Eurostat'
-            elif sid == 'hk_hotel':
-                cur, prev = float(f['current']), float(f['previous'])
-                title = 'Hong Kong hotel room occupancy %d%% in %s' % (round(cur), _period(f['period']))
-                summ = ('According to the Hong Kong Tourism Board and the Culture, Sports and Tourism Bureau, hotel room occupancy in {p} '
-                        'was {c:g}%, against {q:g}% in {pp}: {ch} points. Source: DATA.GOV.HK; data rights remain with the original owners. '
-                        'Change calculated by Oriental Horizon.').format(p=_period(f['period']), c=cur, q=prev, pp=_period(f['prior']),
-                                                                         ch=_chg(cur, prev, '').replace('up ', 'up ').replace('down ', 'down '))
-                src = 'Hong Kong Tourism Board / DATA.GOV.HK'
-            elif sid == 'sg_hotel':
-                cur, prev = float(f['current']), float(f['previous'])
-                adr, adrp = float(f['adr']), float(f['adr_prior'])
-                title = 'Singapore hotels: average rate S$%g, occupancy %g%% in %s' % (adr, cur, _period(f['period']))
-                summ = ('According to public data from the Singapore Tourism Board and SingStat, licensed hotels in the release averaged S${a:g} '
-                        'a night in {p} (S${ap:g} a year earlier) with average occupancy of {c:g}% ({q:g}% a year earlier, {ch} points). '
-                        'Historical data were revised in November 2026. Compiled by Oriental Horizon.').format(
-                    a=adr, ap=adrp, p=_period(f['period']), c=cur, q=prev, ch=_chg(cur, prev, ''))
-                src = 'Singapore Tourism Board / SingStat via data.gov.sg'
-            else:
-                continue
-        except (KeyError, ValueError, ZeroDivisionError):
-            continue
-        out.append((r['published_at'], title, summ, _IMPACT, src, r.get('rights_url') or r.get('source_url'), r.get('source_url') or ''))
-    return sorted(out, key=lambda x: x[0], reverse=True)
-
-
-# Latest episodes of the English podcast "The Hotel Business" (public feed https://media.rss.com/the-hotel-business/feed.xml,
-# read on 2026-12-21; 17 episodes, 17 Jun 2026 - 7 Sep 2026). Static for now; to be generated from the feed later.
 PODCAST_URL = 'https://rss.com/podcasts/the-hotel-business/'
 PODCAST_APPLE = 'https://podcasts.apple.com/us/podcast/the-hotel-business/id6781258824'
-PODCAST_EPISODES = [
-    ('7 Sep 2026', 'The Hidden Cost of Cutting Hotel Staff', 'Cutting hotel staff can make the payroll report look better while the business quietly gets weaker.'),
-    ('30 Aug 2026', 'Blackstone’s Hilton Deal', 'A hotel can be operating badly today and still become an extraordinary investment if the asset can survive, change, and be valued differently.'),
-    ('26 Aug 2026', 'Hotel Franchising: Is the Brand Worth It?', 'A hotel can pay for a brand every year and still struggle to prove what that brand adds to property level profit.'),
-    ('21 Aug 2026', 'Hotel Breakfast: Buffet, Semi Buffet, or Set Menu?', 'A hotel breakfast can look generous to guests while quietly draining profit from the room rate.'),
-    ('18 Aug 2026', 'The Cost of a Bad Hotel Opening', 'A new hotel opens at 20% occupancy while the competitor next door is already at 80%.'),
-    ('12 Aug 2026', 'Who Controls Demand?', 'A hotel can be full, rates can rise, and the business can still be more fragile than it looks.'),
-]
 
 
-_HEADLINE_GROUPS = [
-    ('Search and visibility', r'\b(search|searches|SEO|visibility|AI-native|discoverab\w*|chatgpt|gemini|perplexity|llms?\.txt)\b'),
-    ('Sales, marketing and loyalty', r'\b(sales|marketing|loyalty|upsell\w*|conversion|commercial|campaigns?|guest engagement)\b'),
-    ('Revenue and pricing', r'\b(revenue|revpar|pricing|prices?|rates?|forecast\w*|demand|yield|rms)\b'),
-    ('Distribution and booking', r'\b(distribution|bookings?|direct|otas?|channels?|metasearch|reservations?|expedia|booking\.com|agents?)\b'),
-]
-
-
-def _headline_list():
-    """Auto-collected headlines (content/en_ai_news.json: a 90-day archive refreshed every third day by a GitHub Action).
-    Newest day first; within a day, sales / distribution / revenue items come first. Only https links to the listed publishers are rendered.
-    Each item carries a topic tag taken from keywords in its headline. Headline, outlet and link only."""
-    import json, re, sys, html as _h
-    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tools_content')
-    if here not in sys.path:
-        sys.path.insert(0, here)
-    from en_ai_news_fetch import safe_url
-    fp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'content', 'en_ai_news.json')
-    try:
-        data = json.load(open(fp, encoding='utf-8'))
-    except Exception:
-        return ''
-    topics = [(name, re.compile(rx, re.I)) for name, rx in _HEADLINE_GROUPS]
-
-    def topic(title):
-        for name, rx in topics:
-            if rx.search(title):
-                return name
-        return 'Hotel technology'
-    days = {}
-    for r in data.get('items', []):
-        if not (r.get('checked') and safe_url(r.get('url'), r.get('source'))):  # only what has been read
-            continue
-        days.setdefault(r['date'], []).append(r)
-    shown = []
-    for d in sorted(days, reverse=True):
-        shown.append((d, sorted(days[d], key=lambda r: r.get('tier', 2))))
-
-    def day_block(d, rows):
-        lis = ''.join(
-            '<li style="padding:7px 0;border-bottom:1px solid #E6E9E4"><span style="display:inline-block;font-size:12px;color:#0A6F6C;background:#E6F6F4;border-radius:10px;padding:1px 8px;margin-right:8px">%s</span>'
-            '<a href="%s" target="_blank" rel="noopener nofollow">%s</a> <span style="color:#52625F">&middot; %s</span></li>'
-            % (topic(r['title']), _h.escape(r['url'], quote=True), _h.escape(r['title']), _h.escape(r['source'])) for r in rows)
-        return '<h3 style="margin:20px 0 2px;font-size:1rem;color:#0F2A2B">%s</h3><ul style="list-style:none;padding:0;margin:0;max-width:900px">%s</ul>' % (_day(d), lis)
-    head, tail, n = '', '', 0
-    for d, rows in shown:
-        blk = day_block(d, rows)
-        if n < 30:
-            head += blk
-        else:
-            tail += blk
-        n += len(rows)
-    if not head:
-        return ''
-    more = ('<details style="margin-top:14px"><summary style="cursor:pointer;color:#0A6F6C;font-weight:600">Earlier headlines</summary>%s</details>' % tail) if tail else ''
-    return (head + more + '<p class="ohx-note" style="margin-top:14px">Headlines are collected every three days from the public news feeds of Hotel Technology News and Hospitality Net; any from other publishers are picked by hand. Each headline links to the publisher&#39;s own site. '
-            'We do not copy their text and have not checked their claims. Topic tags come from keywords in the headline. Updated %s.</p>'
-            % _day(data.get('updated', '2026-01-01')))
-
-
-def _news_cards(ctx):
-    items = english_news(ctx.get('records') or [])
-    if not items:
-        return '<p class="oh-lead">Our English news section is being prepared. New items will appear here as soon as they pass our source checks.</p>'
-    cards = ''.join(
-        '<article class="ohx-card"><span class="ohx-n">%s</span><h3>%s</h3><p>%s</p><p>%s</p>'
-        '<p class="ohx-note" style="margin-top:8px">Source: %s. %s<a href="%s" target="_blank" rel="noopener">Licence and terms</a></p></article>'
-        % (_day(d), ti, su, im, src,
-           ('<a href="%s" target="_blank" rel="noopener">Source data</a> &middot; ' % surl) if surl and surl != url else '', url)
-        for d, ti, su, im, src, url, surl in items)
-    return ('<div class="ohx-biz">%s</div><p class="ohx-note">We say where every number comes from, '
-            'and we link to the original.</p>' % cards)
-
-
-def _news(ctx):
-    eps = ''.join('<li style="padding:10px 0;border-bottom:1px solid #D9DDD8"><b style="color:#0A6F6C">%s</b> &middot; <b>%s</b><br><span style="font-size:15px;color:#3a4a4d">%s</span></li>' % (d, t, s) for d, t, s in PODCAST_EPISODES)
-    body = '<main id="main">' + _hero(
-        'News and insights for hotel business',
-        'What is changing in hotel demand, distribution and technology, and what it means for the hotel business.', ctas=False) \
-        + (_section('Hotel AI, sales and distribution news, day by day', _headline_list()) if _headline_list() else '') \
-        + _section('Market data', _news_cards(ctx), alt=True) \
-        + _section('Podcast: The Hotel Business', '<p class="oh-lead">The Hotel Business breaks down why hotels make money and why they '
-                   'don&#39;t. Hosted by hotel revenue strategist Ludan Zhang. In English.</p>'
-                   '<ul style="list-style:none;padding:0;margin:0 0 18px;display:block;max-width:760px">%s</ul>'
-                   '<div class="ohx-links"><a href="%s" target="_blank" rel="noopener">Listen on RSS.com \u2192</a><a href="%s" target="_blank" rel="noopener">Apple Podcasts \u2192</a><a href="https://open.spotify.com/show/033zWKVZhVlcG2zmbOBrEU" target="_blank" rel="noopener">Spotify \u2192</a><a href="https://www.youtube.com/playlist?list=PLBYmQ1sd90hM" target="_blank" rel="noopener">YouTube \u2192</a></div>' % (eps, PODCAST_URL, PODCAST_APPLE), sid='podcast') \
-        + _talk_strip(ctx) + '</main>'
-    return ('Hotel News and Podcast | Oriental Horizon',
-            'Hotel business news and The Hotel Business, an English podcast on why hotels make money and why they do not.', body, 'news')
+def _podcast(ctx):
+    episodes = podcast_en.load(os.path.dirname(__file__))
+    rows = []
+    for episode in episodes:
+        day = episode['published_at'][:10]
+        title = escape(episode['title'])
+        desc = escape(episode['summary'])
+        href = escape(episode['url'])
+        rows.append(f'<article class="oh-content-row"><time datetime="{day}">{day}</time>'
+                    f'<div><h2><a href="{href}" target="_blank" rel="noopener">{title}</a></h2><p>{desc}</p></div></article>')
+    links = (
+        ('RSS.com', PODCAST_URL), ('Apple Podcasts', PODCAST_APPLE),
+        ('Spotify', 'https://open.spotify.com/show/033zWKVZhVlcG2zmbOBrEU'),
+        ('YouTube', 'https://www.youtube.com/playlist?list=PLBYmQ1sd90hM'),
+    )
+    platforms = ' · '.join(f'<a href="{href}" target="_blank" rel="noopener">{name}</a>' for name, href in links)
+    desc = 'The Hotel Business, an English podcast on how hotels make money. Hosted by Ludan Zhang.'
+    body = ('<main id="main" class="oh-page"><div class="wrap">'
+            + content_columns.tabs('en', 'podcast')
+            + '<h1 class="oh-content-title">Podcast</h1><p class="oh-lead">The Hotel Business · Ludan Zhang</p>'
+            + f'<div class="oh-content-platforms oh-pod-platforms">{platforms}</div>'
+            + content_columns.paged(rows, 'en') + '</div>' + _talk_strip(ctx) + '</main>')
+    return ('Podcast | The Hotel Business | Oriental Horizon', desc, body, 'insight')
 
 
 def _about(ctx):
@@ -428,7 +289,7 @@ _PAGES = {
     '/en/training/': _training,
     '/en/training/lesson-01/': _lesson_01,
     '/en/training/lesson-02/': _lesson_02,
-    '/en/news/': _news,
+    '/en/podcast/': _podcast,
     '/en/about/': _about,
 }
 
@@ -442,9 +303,9 @@ def _home(ctx):
         latest_href = '/en/newsletter/' + latest['slug'] + '/'
         latest_title = escape(latest['en']['title'])
         linkedin = newsletter.linkedin_link(ctx['newsletter_link'])
-        feature = _section('The Hotel Business newsletter',
+        feature = _section('The Hotel Business',
                            f'<div class="ohx-links"><a href="{latest_href}">{latest_title}</a>'
-                           f'<a href="/en/newsletter/">All issues</a>{linkedin}</div>')
+                           f'<a href="/en/newsletter/">All articles</a>{linkedin}</div>')
         body = body.replace('</main>', feature + '</main>', 1)
     return ('Oriental Horizon Hospitality | AI tools, training, coaching and consulting for hotels',
             'Oriental Horizon Hospitality helps hotels win more business with AI: AI tools, AI training, hands-on coaching and consulting for hotels of any size.', body + ctx['home_js'], 'home')
@@ -462,7 +323,7 @@ _REG_BODY = '''
 <main id="main" class="oh-page"><div class="wrap"><div class="auth-wrap">
 <div class="auth-card" id="regCard">
 <h1>Get our newsletter</h1>
-<p class="lead">Hotel business news, insights and new AI tools, by email. Leave your first name and email. No password, no account to log in to.</p>
+<p class="lead">Hotel business articles and new AI tools, by email. Leave your first name and email. No password, no account to log in to.</p>
 <form id="regForm" novalidate>
   <div class="auth-row"><label for="fName">First name</label><input id="fName" name="name" maxlength="30" autocomplete="given-name" required></div>
   <div class="auth-row"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" maxlength="100" autocomplete="email" required></div>
@@ -490,7 +351,7 @@ _REG_FALLBACK = '''
 <main id="main" class="oh-page"><div class="wrap"><div class="auth-wrap">
 <div class="auth-card">
 <h1>Get our newsletter</h1>
-<p class="lead">Hotel business news, insights and new AI tools, by email. To subscribe, email us your first name and we will add you to the list.</p>
+<p class="lead">Hotel business articles and new AI tools, by email. To subscribe, email us your first name and we will add you to the list.</p>
 <a class="primary-action" href="mailto:%(email)s?subject=Subscribe%%20to%%20the%%20newsletter" style="display:inline-flex;width:100%%;margin-top:8px">Email us to subscribe</a>
 <p class="auth-tip">We use your name and email only to send the newsletter, and you can unsubscribe at any time. See our <a href="/en/privacy/">Privacy Policy</a>.</p>
 <p class="auth-alt"><a href="/en/">Back to the website</a></p>
@@ -539,7 +400,7 @@ _REG_BD = '''
 <main id="main" class="oh-page"><div class="wrap"><div class="auth-wrap">
 <div class="auth-card">
 <h1>Get our newsletter</h1>
-<p class="lead">Hotel business news, insights and new AI tools, by email. No password, no account to log in to.</p>
+<p class="lead">Hotel business articles and new AI tools, by email. No password, no account to log in to.</p>
 <form action="https://buttondown.com/api/emails/embed-subscribe/%(user)s" method="post">
   <div class="auth-row"><label for="bd-email">Email</label><input id="bd-email" name="email" type="email" maxlength="100" autocomplete="email" required></div>
   <div class="auth-tip" style="text-align:left;margin:0 0 12px">
@@ -574,7 +435,7 @@ _PRIVACY_BODY = '''
 <h2>Who we are</h2>
 <p>Oriental Horizon Hospitality (<span lang="zh-CN">北京新视野酒店服务有限责任公司</span>, &ldquo;Oriental Horizon&rdquo;). Contact: <a href="mailto:%(email)s">%(email)s</a>.</p>
 %(collect)s<h2>What we use it for</h2>
-<p>If you subscribe to our newsletter, we use %(what)s only to send it to you (hotel business news, insights and new AI skills and lessons) and to answer you if you write to us. Member accounts are covered below. We do not sell your details and we do not share them with other companies for their own marketing.</p>
+<p>If you subscribe to our newsletter, we use %(what)s only to send it to you (hotel business articles and new AI skills and lessons) and to answer you if you write to us. Member accounts are covered below. We do not sell your details and we do not share them with other companies for their own marketing.</p>
 %(keep)s<h2>Cookies and tracking</h2>
 <p>The English pages of this site do not set cookies of their own and do not use advertising or analytics trackers. They ask the member site whether you are signed in.</p>
 <h2>Member accounts</h2>
@@ -713,9 +574,10 @@ def build(page, ctx):
         title, desc, body, cur = fn(ctx)
         zh = EN_TO_ZH.get(en_path)
         page(en_path.strip('/') + '/index.html', title, desc, body, cur=cur,
-             extra_head=(ctx['home_css'] if en_path == '/en/' else '') + _head(site_base, en_path, title, desc), lang='en', alt_href=zh or '/', alt_text=None if zh else '\u4e2d\u6587\u9996\u9875 (Chinese homepage)')
+             extra_head=(ctx['home_css'] if en_path == '/en/' else content_columns.STYLE if en_path == '/en/podcast/' else '') + _head(site_base, en_path, title, desc), lang='en', alt_href=zh or '/', alt_text=None if zh else '\u4e2d\u6587\u9996\u9875 (Chinese homepage)')
     _member_pages(ctx)
-    newsletter.build(page, site_base, ctx['newsletter_link'], ctx['newsletter_issues'], 'en')
+    content_columns.redirects(ctx['out_dir'], site_base, 'en')
+    newsletter.build(page, site_base, ctx['newsletter_link'], ctx['newsletter_issues'], 'en', contact=_talk_strip(ctx))
     newsletter_paths = [path for path in newsletter.urls(ctx['newsletter_issues']) if path.startswith('/en/')]
     base = ctx.get('out_dir')
     for en_path in ['/en/'] + list(_PAGES) + ['/en/register/', '/en/privacy/', '/en/terms/', '/en/unsubscribe/'] + newsletter_paths:

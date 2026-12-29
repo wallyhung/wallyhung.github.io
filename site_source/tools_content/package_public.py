@@ -2,13 +2,14 @@
 import argparse,json,os,re,shutil,subprocess
 from pathlib import Path,PurePosixPath
 from stage_release import allowed
+from content_columns import OLD_PATH
 def package(root,inventory,out):
     root,inventory,out=[Path(x).resolve() for x in (root,inventory,out)]
     if out.exists() or root in out.parents or root==out: raise ValueError('Use isolated output')
     public=json.loads(inventory.read_text(encoding='utf-8'))
     if not isinstance(public,list) or any(not isinstance(x,str) for x in public) or len(set(public))!=len(public): raise ValueError('Invalid inventory')
     tracked=set(subprocess.check_output(['git','-C',str(root),'ls-files','-z']).decode('utf-8').strip('\0').split('\0'))
-    explicit=set(public); dynamic={k for k in tracked if allowed(k)}
+    explicit=set(public); dynamic={k for k in tracked if allowed(k) or OLD_PATH.fullmatch(k)}
     selected=explicit|dynamic
     if not {'index.html','news/index.html','podcast/index.html','sitemap.xml'}<=selected: raise ValueError('Missing public entry')
     if (root/'CNAME').exists() and 'CNAME' not in selected: raise ValueError('Custom domain file not inventoried')
