@@ -15,7 +15,7 @@ def apply(source, current, patch):
     manifest = json.loads(index.read_text(encoding='utf-8'))
     if manifest.get('changed') is not True or manifest.get('actual_deploy') is not False:
         raise ValueError('Bad manifest')
-    if not manifest['content'] or not manifest['pages']:
+    if not manifest['content']:
         raise ValueError('Empty podcast patch')
     output = {}
     for root, rows, permits in (

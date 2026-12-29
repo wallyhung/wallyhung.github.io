@@ -43,7 +43,7 @@ jobs:
           key: oh-source-health-${{ github.ref_name }}-${{ github.run_id }}
           restore-keys: oh-source-health-${{ github.ref_name }}-
 
-      - name: Check for new podcast episodes
+      - name: Check for podcast feed updates
         id: stage
         run: |
           set -o pipefail
@@ -58,6 +58,7 @@ jobs:
               f.write('```json\n'+json.dumps(r, ensure_ascii=False, indent=2)+'\n```\n')
           with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as f:
               f.write('changed='+str(bool(r.get('changed'))).lower()+'\n')
+              f.write('pages_changed='+str(bool(r.get('pages'))).lower()+'\n')
           PY
 
       - name: Apply verified content patch
@@ -82,6 +83,7 @@ jobs:
         if: steps.stage.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+          OH_PAGES_CHANGED: ${{ steps.stage.outputs.pages_changed }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -89,10 +91,8 @@ jobs:
           git commit -m "Update public podcast episodes"
           git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
           # GITHUB_TOKEN commits do not trigger a Pages build on branch publishing; request it explicitly.
-          if [ "$GITHUB_REF_NAME" = main ]; then
+          if [ "$GITHUB_REF_NAME" = main ] && [ "$OH_PAGES_CHANGED" = true ]; then
             gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" --jq '{status,message}'
-          else
-            echo "test branch: no Pages build requested"
           fi
 
       # Last, so that an alert never holds back publishing. A failed run makes GitHub mail the owner.

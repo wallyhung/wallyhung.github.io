@@ -23,12 +23,12 @@ from build_preview import build
 from stage_release import allowed, stage
 
 
-def feed(title, link, guid, episode):
-    day = format_datetime(datetime.now(timezone.utc) - timedelta(days=1), usegmt=True)
+def feed(title, link, guid, episode, *, published=None, summary='测试播客说明，介绍酒店收益管理与如何查看收入变化。'):
+    day = format_datetime(published or datetime.now(timezone.utc) - timedelta(days=1), usegmt=True)
     return (
         f'<rss version="2.0"><channel><title>{escape(title)}</title><link>{link}</link>'
         f'<item><title>{escape(episode)}</title><link>{link}</link><guid>{guid}</guid>'
-        f'<pubDate>{day}</pubDate><description>测试播客说明，介绍酒店收益管理与如何查看收入变化。</description>'
+        f'<pubDate>{day}</pubDate><description>{escape(escape(summary))}</description>'
         '</item></channel></rss>'
     ).encode()
 
@@ -72,7 +72,7 @@ class ContentColumns(unittest.TestCase):
         self.assertIn('<li>Three</li></ol>', numbered)
         self.assertIn('<p>One</p>', newsletter.render_body('One'))
 
-    def release(self, lang):
+    def release(self, lang, *, english_time_edit=False):
         with tempfile.TemporaryDirectory() as directory:
             temp = Path(directory)
             source = temp / 'site_source'
@@ -84,17 +84,31 @@ class ContentColumns(unittest.TestCase):
             en = source / 'content/podcast_en.json'
             previous = {p: p.read_bytes() for p in (cn, en)}
             patch = temp / 'patch'
+            en_provider = english_feed if lang == 'en' else lambda: b'<rss><channel/></rss>'
+            if english_time_edit:
+                episode = json.loads(previous[en])[-1]
+                published = datetime.fromisoformat(episode['published_at'])
+                revision = published - timedelta(minutes=3)
+                self.assertEqual(revision.date(), published.date())
+                en_provider = lambda: feed('The Hotel Business', episode['url'], 'corrected-time',
+                                           episode['title'], published=revision, summary=episode['summary'])
             change = stage(source, current, patch,
                            cn_provider=(lambda: chinese_feed('999999991')) if lang == 'zh' else failed_feed,
-                           en_provider=english_feed if lang == 'en' else lambda: b'<rss><channel/></rss>')
+                           en_provider=en_provider)
             self.assertTrue(change['changed'])
             self.assertEqual(set(change['sources']) - {'theme_unclassified'}, {'podcast', 'podcast_en'})
-            updated = 'podcast/index.html' if lang == 'zh' else 'en/podcast/index.html'
-            other = 'en/podcast/index.html' if lang == 'zh' else 'podcast/index.html'
-            self.assertIn(updated, [row['path'] for row in change['pages']])
-            self.assertNotIn(other, [row['path'] for row in change['pages']])
-            path = 'content/articles.json' if lang == 'zh' else 'content/podcast_en.json'
-            self.assertEqual([row['path'] for row in change['content']], [path])
+            updated = {'zh': 'podcast/index.html', 'en': 'en/podcast/index.html'}.get(lang)
+            page_paths = {row['path'] for row in change['pages']}
+            self.assertEqual(page_paths & {'podcast/index.html', 'en/podcast/index.html'},
+                             {updated} if updated else set())
+            paths = set()
+            if lang == 'zh':
+                paths.add('content/articles.json')
+            if lang == 'en' or english_time_edit:
+                paths.add(podcast_en.ARCHIVE)
+            self.assertEqual({row['path'] for row in change['content']}, paths)
+            if not updated:
+                self.assertEqual(change['pages'], [])
 
             # Execute the same manifest-based stage allowlist as the daily workflow.
             def git(*args):
@@ -107,24 +121,31 @@ class ContentColumns(unittest.TestCase):
             git('add', '--', 'site_source/content', 'news/index.html', 'en/news/index.html',
                 'podcast', 'en/podcast', 'sitemap.xml')
             git('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', 'commit', '-m', 'Fixture base')
-            original_page = (current / updated).read_bytes()
-            (current / updated).write_bytes(original_page + b'changed outside the workflow')
+            public_english = (current / 'en/podcast/index.html').read_bytes()
+            first_target = current / (updated or ('site_source/' + podcast_en.ARCHIVE))
+            original_bytes = first_target.read_bytes()
+            first_target.write_bytes(original_bytes + b'changed outside the workflow')
             with self.assertRaises(ValueError):
                 apply(current / 'site_source', current, patch)
-            self.assertEqual((current / 'site_source' / path).read_bytes(), (source / path).read_bytes())
-            (current / updated).write_bytes(original_page)
+            first_target.write_bytes(original_bytes)
+            for path in paths:
+                self.assertEqual((current / 'site_source' / path).read_bytes(), (source / path).read_bytes())
             apply(current / 'site_source', current, patch)
             stage_paths = ['site_source/' + row['path'] for row in change['content']] + [row['path'] for row in change['pages']]
             git('add', '--', *stage_paths)
             names = subprocess.check_output(['git', '-C', str(current), 'diff', '--cached', '--name-only', '-z'])
             self.assertEqual(set(names.decode().strip('\0').split('\0')), set(stage_paths))
             self.assertEqual((current / 'news/index.html').read_bytes(), archived)
-            self.assertNotEqual((current / updated).read_bytes(), original_page)
+            self.assertNotEqual(first_target.read_bytes(), original_bytes)
             if lang == 'zh':
                 original_records = json.loads(previous[cn])
-                new_records = json.loads((current / 'site_source' / path).read_bytes())
+                new_records = json.loads((current / 'site_source' / 'content/articles.json').read_bytes())
                 self.assertEqual([r for r in original_records if r['kind'] == 'news'],
                                  [r for r in new_records if r['kind'] == 'news'])
+            if english_time_edit:
+                corrected = {**episode, 'published_at': revision.isoformat()}
+                self.assertEqual(podcast_en.load(current / 'site_source'), json.loads(previous[en])[:-1] + [corrected])
+                self.assertEqual((current / 'en/podcast/index.html').read_bytes(), public_english)
             fallback = stage(source, current, temp / 'offline', cn_provider=failed_feed,
                              en_provider=lambda: b'<rss><channel/></rss>')
             self.assertFalse(fallback['changed'])
@@ -135,6 +156,12 @@ class ContentColumns(unittest.TestCase):
 
     def test_english_only(self):
         self.release('en')
+
+    def test_english_metadata_only(self):
+        self.release(None, english_time_edit=True)
+
+    def test_chinese_episode_with_english_metadata_edit(self):
+        self.release('zh', english_time_edit=True)
 
     def test_rss_preserves_existing_archive_on_failure(self):
         existing = podcast_en.load(SOURCE)

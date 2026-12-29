@@ -68,8 +68,8 @@ def stage(source, current, out, *, cn_provider=None, en_provider=podcast_en.fetc
         if previous.keys() - current_build.keys():
             raise ValueError('Deletion forbidden')
         delta = sorted(path for path, data in current_build.items() if data != previous.get(path))
-        expected = {'podcast/index.html' if path == CN_ARCHIVE else 'en/podcast/index.html' for path in changes}
-        if not expected.issubset(delta) or any(not allowed(path) for path in delta):
+        # A feed can change metadata that the public pages do not display.
+        if any(not allowed(path) for path in delta):
             raise ValueError('Unexpected changed podcast pages: ' + ', '.join(delta))
         for path in delta:
             live = current / path
