@@ -10,6 +10,7 @@ Rules for this file:
   * No prices, no invented cases, no invented client numbers.
 """
 import os
+import home_entry
 import seo
 
 # English URL  ->  Chinese counterpart (None = no Chinese counterpart)
@@ -433,6 +434,7 @@ _PAGES = {
 def _home(ctx):
     """English home content (frag/en.html), section by section the same as the Chinese home page."""
     body = open(os.path.join(ctx['frag_dir'], 'en.html'), encoding='utf-8').read()
+    body = body.replace('{{HOME_ENTRY}}', home_entry.render('en'), 1)
     return ('Oriental Horizon Hospitality | AI tools, training, coaching and consulting for hotels',
             'Oriental Horizon Hospitality helps hotels win more business with AI: AI tools, AI training, hands-on coaching and consulting for hotels of any size.', body + ctx['home_js'], 'home')
 
