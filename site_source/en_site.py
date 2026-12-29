@@ -9,6 +9,7 @@ Rules for this file:
   * Nothing here may say a skill, course or tool is "available" unless it really is.
   * No prices, no invented cases, no invented client numbers.
 """
+from html import escape
 import os
 import home_entry
 import newsletter
@@ -364,14 +365,10 @@ def _news_cards(ctx):
 
 
 def _news(ctx):
-    newsletter_section = (_section('Hotel business newsletter',
-        '<div class="ohx-links"><a href="/en/newsletter/">Read the newsletter</a></div>')
-        if ctx['newsletter_issues'] else '')
     eps = ''.join('<li style="padding:10px 0;border-bottom:1px solid #D9DDD8"><b style="color:#0A6F6C">%s</b> &middot; <b>%s</b><br><span style="font-size:15px;color:#3a4a4d">%s</span></li>' % (d, t, s) for d, t, s in PODCAST_EPISODES)
     body = '<main id="main">' + _hero(
         'News and insights for hotel business',
         'What is changing in hotel demand, distribution and technology, and what it means for the hotel business.', ctas=False) \
-        + newsletter_section \
         + (_section('Hotel AI, sales and distribution news, day by day', _headline_list()) if _headline_list() else '') \
         + _section('Market data', _news_cards(ctx), alt=True) \
         + _section('Podcast: The Hotel Business', '<p class="oh-lead">The Hotel Business breaks down why hotels make money and why they '
@@ -440,6 +437,15 @@ def _home(ctx):
     """English home content (frag/en.html), section by section the same as the Chinese home page."""
     body = open(os.path.join(ctx['frag_dir'], 'en.html'), encoding='utf-8').read()
     body = body.replace('{{HOME_ENTRY}}', home_entry.render('en'), 1)
+    if ctx['newsletter_issues']:
+        latest = ctx['newsletter_issues'][-1]
+        latest_href = '/en/newsletter/' + latest['slug'] + '/'
+        latest_title = escape(latest['en']['title'])
+        linkedin = newsletter.linkedin_link(ctx['newsletter_link'])
+        feature = _section('The Hotel Business newsletter',
+                           f'<div class="ohx-links"><a href="{latest_href}">{latest_title}</a>'
+                           f'<a href="/en/newsletter/">All issues</a>{linkedin}</div>')
+        body = body.replace('</main>', feature + '</main>', 1)
     return ('Oriental Horizon Hospitality | AI tools, training, coaching and consulting for hotels',
             'Oriental Horizon Hospitality helps hotels win more business with AI: AI tools, AI training, hands-on coaching and consulting for hotels of any size.', body + ctx['home_js'], 'home')
 

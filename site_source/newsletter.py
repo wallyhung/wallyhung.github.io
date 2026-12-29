@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent
 SLUG = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*')
 LINK = re.compile(r'\[([^\]\n]+)\]\((https?://[^\s)]+)\)')
 TEXT = {
-    'en': ('Hotel business newsletter', 'Practical articles on how hotels earn and keep more of their revenue.',
+    'en': ('The Hotel Business', 'Practical AI ideas, tools and lessons for hotel teams, from Ludan Zhang.',
            'All issues', 'Read in English', 'Subscribe by email', 'Subscribe on LinkedIn'),
     'zh': ('酒店经营简报', '聊酒店怎么做收入、管成本、改善利润。', '全部简报', '阅读中文版',
            '订阅英文邮件', '在领英订阅英文简报'),
@@ -139,13 +139,14 @@ def build(page, site, linkedin, issues, lang):
         image = f'/assets/img/newsletter/{issue["cover"]}'
         caption = escape(fields['cover_alt'])
         title = escape(fields['title'])
+        author = 'Ludan Zhang' if lang == 'en' else '张露丹'
         summary = escape(fields['summary'])
         translated_link = (f'<a href="{alternate}" hreflang="{"zh-Hans" if lang == "en" else "en"}">'
                            f'{TEXT["zh" if lang == "en" else "en"][3]}</a>' if alternate else '')
         content = (
             f'<main id="main" class="oh-page oh-article"><article class="wrap">'
             f'<p class="oh-back"><a href="{root}">{labels[2]}</a> {translated_link}</p>'
-            f'<time datetime="{issue["date"]}">{issue["date"]}</time><h1>{title}</h1>'
+            f'<h1>{title}</h1><p>{author} · <time datetime="{issue["date"]}">{issue["date"]}</time></p>'
             f'<p class="oh-lead">{summary}</p>'
             f'<img src="{image}" alt="{caption}" style="display:block;width:100%;height:auto;border-radius:12px">'
             f'{render_body(fields["body"])}{subscribe(lang, linkedin)}</article></main>'
