@@ -20,6 +20,7 @@ import shutil
 from pathlib import Path
 
 import en_site
+from home_entry import SAMPLE_PATHS
 
 PREVIEW = os.environ.get('OH_PREVIEW', '').split(',')
 LIVE = True or 'reports' in PREVIEW
@@ -143,6 +144,16 @@ def build(page, gw, site_base, out):
         def apply(t):
             return '<a class="primary-action" href="%s/reports/apply?tool=%s&amp;lang=%s">%s</a>' % (gw, t['code'], lang, w['apply'])
 
+        def sample_link(t, css):
+            code = t['code']
+            if t['sample']:
+                return '<a class="%s" href="%s%s/sample/">%s</a>' % (css, root, code.lower(), w['sample'])
+            if code in SAMPLE_PATHS:
+                label = w['sample'] if lang == 'zh' else 'View sample (Chinese)'
+                return '<a class="%s" href="%s" hreflang="zh-Hans" target="_blank" rel="noopener">%s <span aria-hidden="true">↗</span></a>' % (
+                    css, SAMPLE_PATHS[code], label)
+            return ''
+
         def top(key):  # 两块都开放时，标题下面有标签，点一下就换
             _, name, lead = h[key]
             tabs = menu(lang)[1:] if len(menu(lang)) > 2 else []
@@ -153,7 +164,7 @@ def build(page, gw, site_base, out):
             '<a href="%s">%s</a>' % (href, e(t['name'][lang])), e(t['summary'][lang]), btns)
         # 卡片上直接就能申请，想细看的再点名字或样例。
         order = lambda t: card(t, root + t['code'].lower() + '/', apply(t) + '<a class="outline-action" href="%s%s/">%s</a>' % (root, t['code'].lower(), w['view'])
-                             + ('<a class="rp-more" href="%s%s/sample/">%s</a>' % (root, t['code'].lower(), w['sample']) if t['sample'] else '')).replace('h2>', 'h3>').replace('<div class="rp-btns">', '<p class="rp-need">%s</p><div class="rp-btns">' % w['upload' if t['code'] in UPLOAD else 'fill'], 1)
+                             + sample_link(t, 'rp-more')).replace('h2>', 'h3>').replace('<div class="rp-btns">', '<p class="rp-need">%s</p><div class="rp-btns">' % w['upload' if t['code'] in UPLOAD else 'fill'], 1)
         cards = ''.join('<section class="rp-group"><h2>%s</h2><div class="rp-list">%s</div></section>' % (name[lang], ''.join(map(order, tools))) for name, tools in groups())
         put('', h['reports'][1], h['reports'][2], top('reports') + '%s<p class="rp-small" style="margin-top:28px">%s <a href="%s/reports?lang=%s">%s</a></p>' % (cards, w['slow'] + (('' if lang == 'zh' else ' ') + w['member'] if all(t['who'] != 'anyone' for t in TOOLS) else ''), gw, lang, w['mine']))
         if online(lang):  # 没开放时，英文 /en/tools/ 仍是原来的“开发中”，中文没有这一页
@@ -173,7 +184,7 @@ def build(page, gw, site_base, out):
 <div class="rp-cols"><section><h2>%s</h2>%s</section><section><h2>%s</h2>%s<p class="rp-small">%s</p></section><section><h2>%s</h2>%s</section></div>
 <section class="rp-how"><h2>%s</h2><ol>%s</ol></section>''' % (
                 root, w['back'], e(t['name'][lang]), e(t['summary'][lang]), apply(t),
-                '<a class="outline-action" href="%s%ssample/">%s</a>' % (root, tail, w['sample']) if s else '', e((' ' if lang == 'en' else '').join(facts)),
+                sample_link(t, 'outline-action'), e((' ' if lang == 'en' else '').join(facts)),
                 w['problems'], ul(t['problems'][lang]), w['outputs'], ul(t['outputs'][lang]), e(more), w['needs'], ul(t['needs'][lang]),
                 w['how'], ''.join('<li>%s</li>' % e(x) for x in w['steps' if t['who'] == 'anyone' else 'member_steps'])))
             if not s:

@@ -6,11 +6,14 @@ from pathlib import Path
 import json
 from content_support import load_records, news_tuples, render_insights, theme_nav, THEME_STYLE, filter_js, RESTORE_THEME_JS
 from themes import NEWS_THEMES
+import home_entry
+import newsletter
 import re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.environ.get('OH_BUILD_OUT', ROOT)  # 第六轮起：生成结果直接写回源目录，避免 gh-deploy 副本与源目录不一致
 FRAG = os.path.join(ROOT, 'frag')
+NEWSLETTER_LINK, NEWSLETTER_ISSUES = newsletter.read()
 GW = 'https://alternative-reptile-d5bvc935ec21-1551440739.ap-shanghai.app.tcloudbase.com/wxauth'
 
 # 统一对外联系方式（已核实；不写入任何密钥）
@@ -369,7 +372,7 @@ PAIN = ['品牌有标准也有系统，为什么自己投资的酒店利润还�
         '课本里的酒店经营知识，到了真实酒店到底怎么用？']
 
 # ---------------- 首页（公司定位） ----------------
-HOME_CSS = '<link rel="stylesheet" href="/assets/css/home.css?v=20261225d">'
+HOME_CSS = '<link rel="stylesheet" href="/assets/css/home.css?v=20261229a">'
 HOME_JS = '''<script>
 (function(){var h=document.getElementById('film'),v=h.querySelector('.hm-video'),b=h.querySelector('.hm-play'),l=h.querySelector('.hm-loop');
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){l.removeAttribute('autoplay');l.pause();}
@@ -390,22 +393,23 @@ def home_case():
 
 
 def home():
-    # 一句话＋宣传片 → 三个事实 → 缺哪个团队用什么补 → 培训和陪跑 → 地平线案例 → 联系。课程、播客、快讯不放这里
+    # 双入口与样例 → 宣传片 → 经营经验、案例及联系方式。
     body = '''
 <main id="main" class="hm">
-<section class="hm-hero"><div class="wrap hm-grid">
-<div class="hm-say"><h1><span class="nb">没有商业团队，</span><br><span class="nb">也能做好酒店生意</span></h1>
-<p class="hm-sub">收益、销售、营销，我们帮你补上<br>AI 工具、培训、陪跑和经营咨询</p>
-<div class="hm-btns"><a class="hm-b1" href="#talk">加微信聊聊你的酒店</a><a class="hm-b2" href="/skills/">看 AI 工具</a></div></div>
+''' + home_entry.render('zh') + '''
+<section class="hm-intro" aria-labelledby="hm-intro-title"><div class="wrap hm-intro-grid">
+<div><h2 id="hm-intro-title">认识新视野酒店服务</h2>
+<p>看我们怎样帮酒店做收益、销售和营销。</p>
+<div class="hm-btns"><a class="hm-b1" href="#talk">加微信聊聊你的酒店</a><a class="hm-b2" href="/about/#team">了解团队</a></div></div>
 <div class="hm-film" id="film">
 <video class="hm-loop" src="/film/loop.mp4?v=2" poster="/film/cover.jpg" autoplay muted loop playsinline tabindex="-1" aria-hidden="true"></video>
 <video class="hm-video" playsinline preload="none" tabindex="-1" controlslist="nodownload" poster="/film/cover.jpg" src="/film/xinshiye.mp4" aria-label="新视野酒店服务宣传片，1 分 06 秒，有中文字幕"></video>
 <a class="hm-play" href="/film/xinshiye.mp4" aria-label="播放视频：我们能帮酒店做什么，1 分 06 秒"><i aria-hidden="true"></i><span class="hm-cap">1:06</span></a>
 </div>
 </div></section>
-<section class="hm-facts"><div class="wrap"><dl><div><dt>14 年</dt><dd>酒店经验，来自希尔顿、洲际、雅高、凯悦</dd></div><div><dt>30+ 家</dt><dd>服务过的酒店，国内和东南亚都有</dd></div><div><dt>约 380 万元</dt><dd>一家四星酒店一年的利润改善<a href="#story">看怎么从亏到赚</a></dd></div></dl></div></section>
+<section class="hm-facts"><div class="wrap"><dl><div><dt>14 年</dt><dd>酒店经验，来自希尔顿、洲际、雅高、凯悦</dd></div><div><dt>30+ 家</dt><dd>服务过的酒店，国内和东南亚都有</dd></div><div><dt>约 380 万元</dt><dd>经营团队为一家四星酒店带来的一年利润改善<a href="#story">看怎么从亏到赚</a></dd></div></dl></div></section>
 <section class="hm-gap"><div class="wrap"><h2>缺的商业团队，我们来补</h2><div class="hm-gap-in"><div><ul><li><b>缺收益经理</b><div><p><a href="/consult/">收益管理陪跑</a>定价、渠道和活动，和你的团队一起做</p></div></li><li><b>缺营销团队</b><div><p><a href="/skills/skill-02/">酒店点评分析</a>客人反复抱怨什么，先改什么</p><p><a href="/skills/skill-07/">小红书图文生成</a>酒店资料变成能发的笔记</p></div></li><li><b>缺销售团队</b><div><p><a href="/consult/">销售陪跑</a>把没人维护的公司和会议客户逐个争取回来</p></div></li></ul><a class="hm-all" href="/skills/">看全部 AI 工具</a></div>
-<figure><img src="/assets/img/home/review-cn.jpg" loading="lazy" alt="酒店点评分析报告示例"><figcaption>酒店点评分析的示例</figcaption></figure></div></div></section>
+<figure><img src="/assets/img/home/review-cn.jpg" loading="lazy" alt="酒店点评分析报告示例"><figcaption>酒店点评分析样例 · 虚构数据</figcaption></figure></div></div></section>
 <section class="hm-duo"><div class="wrap"><a href="/training/"><img src="/assets/img/home/training-open.jpg" loading="lazy" alt="张露丹给酒店团队做培训（宣传片画面）"><h2>想让团队自己会用 AI</h2><p>AI 培训，用酒店的真实问题来练。</p></a><a href="/consult/"><img src="/assets/img/home/consult-open.jpg" loading="lazy" alt="张露丹与酒店管理者交流（宣传片画面）"><h2>想有人带着一起做</h2><p>经营咨询和陪跑，先找出问题再改。</p></a></div></section>
 ''' + home_case() + '''
 <div class="cs"><section id="talk"><div class="wrap cs-contact"><div><h2>加微信聊聊你的酒店</h2><p class="cs-lead" style="margin-top:12px">第一次免费聊 30 分钟。现在最头疼哪件事，直接告诉我们。<span class="nb">微信号：<b>Oriental_Horizon</b></span></p><div class="btns"><button type="button" class="primary-action oh-wx-copy" data-copy-wx aria-label="复制微信号">复制微信号</button></div></div><img src="/assets/img/qr-wechat.png" loading="lazy" width="150" height="150" alt="新视野酒店服务 微信二维码"></div></section></div>
@@ -448,9 +452,10 @@ def news_page():
        '<img class="oh-nrow-img" src="/assets/img/news/photos/%s.webp" alt="" loading="lazy">\n' % NEWS_PHOTO[i]
        if rank < len(PHOTO_ALT) else '')
     cats, total = theme_nav(CN_LISTED, 'news', NEWS_THEMES, art, 'newsCats')
+    newsletter_tab = '<a href="/newsletter/">酒店经营简报</a>' if any('zh' in issue for issue in NEWSLETTER_ISSUES) else ''
     body = '''
 <main id="main" class="oh-page"><div class="wrap">
-<nav class="oh-tabs" aria-label="快讯与洞察"><a href="/news/" aria-current="page">行业快讯</a><a href="/podcast/">经营洞察</a></nav>
+<nav class="oh-tabs" aria-label="快讯与洞察"><a href="/news/" aria-current="page">行业快讯</a><a href="/podcast/">经营洞察</a>%s</nav>
 <h1>行业快讯</h1>
 %s
 <p class="oh-lead">按主题查看酒店经营相关的市场数据、品牌供给、定价、渠道、营销、AI 技术与经营效率动态；每条附来源与原文链接。</p>
@@ -459,7 +464,7 @@ def news_page():
 <p class="oh-empty oh-hide" id="newsEmpty">该主题暂无快讯，先看看「全部」。</p>
 <div class="oh-more-wrap"><button type="button" class="oh-more oh-hide" id="newsMore">加载更多</button></div>
 </div></main>
-%s''' % (cats, total, items, filter_js('newsList', 'newsCats', 'newsMore', 'newsEmpty', 'newsListHead', '全部快讯', page_size=100000))
+%s''' % (newsletter_tab, cats, total, items, filter_js('newsList', 'newsCats', 'newsMore', 'newsEmpty', 'newsListHead', '全部快讯', page_size=100000))
     page('news/index.html', '行业快讯｜新视野酒店服务',
          '酒店经营相关行业快讯：市场数据、品牌供给、定价收益、渠道分销、营销、AI 技术与经营效率。',
          body, cur='news', extra_head=THEME_STYLE + NEWS_LIST_STYLE)
@@ -1202,6 +1207,7 @@ SITEMAP_URLS = list(dict.fromkeys(
     + ['/news/'+r['id']+'/' for r in CN_LISTED if r['kind']=='news' and not r['id'].startswith('news-0')]
     + ['/podcast/'+r['id']+'/' for r in RECORDS if r['kind']=='insight']
     + report_site.urls()  # 报告申请：开放前不进站点地图
+    + newsletter.urls(NEWSLETTER_ISSUES)
 ))
 
 
@@ -1227,6 +1233,7 @@ def static_files():
 # ---------------- 生成 ----------------
 home(); news_page(); news_detail_pages(); skills_page(); skill_pages(); training_page(); lesson_page(); podcast_page(); member_page(); claim_page()
 auth_pages(); legal_pages(); not_found_page(); static_files()
+newsletter.build(page, SITE_BASE, NEWSLETTER_LINK, NEWSLETTER_ISSUES, 'zh')
 
 frag_page('about', '关于我们｜新视野酒店服务',
           '新视野酒店服务（Oriental Horizon Hospitality）用 AI 帮酒店做好生意：AI 工具、AI 培训、陪跑、经营咨询。创始团队、案例与联系方式。', cur='about')
@@ -1236,7 +1243,8 @@ contact_redirect()
 import en_site
 en_site.build(page, dict(home_css=HOME_CSS, home_js=HOME_JS, auth_page=auth_page, auth_css=AUTH_CSS, login_redirect=login_redirect, gw=GW, register_head=REGISTER_HEAD,
                          site_base=SITE_BASE, out_dir=OUT, frag_dir=FRAG, email=EMAIL, whatsapp=WHATSAPP,
-                         whatsapp_link=WHATSAPP_LINK, linkedin=LINKEDIN, wechat_id=WECHAT_ID, records=LISTED))
+                         whatsapp_link=WHATSAPP_LINK, linkedin=LINKEDIN, wechat_id=WECHAT_ID, records=LISTED,
+                         newsletter_link=NEWSLETTER_LINK, newsletter_issues=NEWSLETTER_ISSUES))
 report_site.build(page, GW, SITE_BASE, OUT)  # 放在 en_site 后面：开放后的英文“工具”页要盖掉“开发中”那页
 
 print('done')

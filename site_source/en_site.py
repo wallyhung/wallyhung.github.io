@@ -9,7 +9,10 @@ Rules for this file:
   * Nothing here may say a skill, course or tool is "available" unless it really is.
   * No prices, no invented cases, no invented client numbers.
 """
+from html import escape
 import os
+import home_entry
+import newsletter
 import seo
 
 # English URL  ->  Chinese counterpart (None = no Chinese counterpart)
@@ -433,6 +436,16 @@ _PAGES = {
 def _home(ctx):
     """English home content (frag/en.html), section by section the same as the Chinese home page."""
     body = open(os.path.join(ctx['frag_dir'], 'en.html'), encoding='utf-8').read()
+    body = body.replace('{{HOME_ENTRY}}', home_entry.render('en'), 1)
+    if ctx['newsletter_issues']:
+        latest = ctx['newsletter_issues'][-1]
+        latest_href = '/en/newsletter/' + latest['slug'] + '/'
+        latest_title = escape(latest['en']['title'])
+        linkedin = newsletter.linkedin_link(ctx['newsletter_link'])
+        feature = _section('The Hotel Business newsletter',
+                           f'<div class="ohx-links"><a href="{latest_href}">{latest_title}</a>'
+                           f'<a href="/en/newsletter/">All issues</a>{linkedin}</div>')
+        body = body.replace('</main>', feature + '</main>', 1)
     return ('Oriental Horizon Hospitality | AI tools, training, coaching and consulting for hotels',
             'Oriental Horizon Hospitality helps hotels win more business with AI: AI tools, AI training, hands-on coaching and consulting for hotels of any size.', body + ctx['home_js'], 'home')
 
@@ -535,7 +548,7 @@ _REG_BD = '''
   </div>
   <label class="auth-tip" style="display:flex;gap:8px;align-items:flex-start;text-align:left;margin:0 0 12px"><input type="checkbox" required style="width:auto;margin-top:3px"><span>I agree that my email address is sent to and stored by Buttondown in the United States for this newsletter. <span lang="zh-CN">我单独同意将邮箱地址提供给境外的 Buttondown，用于发送邮件简报。</span></span></label>
   <button class="primary-action" type="submit" style="width:100%%">Subscribe</button>
-</form>
+</form>%(linkedin)s
 <p class="auth-tip">We will send you one email to confirm. You can unsubscribe at any time. See our <a href="/en/privacy/">Privacy Policy</a>.</p>
 <p class="auth-alt"><a href="https://buttondown.com/refer/%(user)s" target="_blank" rel="noopener">Powered by Buttondown</a> &middot; <a href="/en/">Back to the website</a></p>
 </div>
@@ -673,9 +686,11 @@ def _privacy(ctx):
 
 def _member_pages(ctx):
     ap, css = ctx['auth_page'], ctx['auth_css']
+    linkedin = newsletter.linkedin_link(ctx['newsletter_link'])
+    linkedin = '<p class="auth-alt">%s</p>' % linkedin if linkedin else ''
     ap('en/register/index.html', 'Subscribe | Oriental Horizon',
        'Subscribe to the Oriental Horizon newsletter by email.',
-       (_REG_BD % {'user': BUTTONDOWN_USER, 'email': ctx['email']} + css) if BUTTONDOWN_USER else
+       (_REG_BD % {'user': BUTTONDOWN_USER, 'email': ctx['email'], 'linkedin': linkedin} + css) if BUTTONDOWN_USER else
        (_REG_BODY + css + _REG_JS % {'gw': repr(ctx['gw'])}) if SUBSCRIBE_LIVE else (_REG_FALLBACK % {'email': ctx['email']} + css),
        extra_head=ctx['register_head'], lang='en')
     ap('en/privacy/index.html', 'Privacy Policy | Oriental Horizon',
@@ -700,8 +715,10 @@ def build(page, ctx):
         page(en_path.strip('/') + '/index.html', title, desc, body, cur=cur,
              extra_head=(ctx['home_css'] if en_path == '/en/' else '') + _head(site_base, en_path, title, desc), lang='en', alt_href=zh or '/', alt_text=None if zh else '\u4e2d\u6587\u9996\u9875 (Chinese homepage)')
     _member_pages(ctx)
+    newsletter.build(page, site_base, ctx['newsletter_link'], ctx['newsletter_issues'], 'en')
+    newsletter_paths = [path for path in newsletter.urls(ctx['newsletter_issues']) if path.startswith('/en/')]
     base = ctx.get('out_dir')
-    for en_path in ['/en/'] + list(_PAGES) + ['/en/register/', '/en/privacy/', '/en/terms/', '/en/unsubscribe/']:
+    for en_path in ['/en/'] + list(_PAGES) + ['/en/register/', '/en/privacy/', '/en/terms/', '/en/unsubscribe/'] + newsletter_paths:
         fp = os.path.join(base, en_path.strip('/'), 'index.html')
         s = open(fp, encoding='utf-8').read()
         if 'href="/claim/"' in s:
