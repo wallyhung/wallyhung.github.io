@@ -1,9 +1,10 @@
-name: Daily content check
+name: Podcast feed check
 
 on:
   schedule:
-    # 02:15 Beijing. Refresh both podcasts every day.
-    - cron: '15 18 * * *'
+    # Cron checks the date at 02:15 Beijing time. The cadence job handles the three-day interval across months.
+    - cron: '15 2 * * *'
+      timezone: 'Asia/Shanghai'
   workflow_dispatch:
 
 # Runs on any branch except main commit back to that same branch and never ask for a Pages build.
@@ -17,7 +18,34 @@ concurrency:
   queue: max
 
 jobs:
+  cadence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    outputs:
+      due: ${{ steps.check.outputs.due }}
+    steps:
+      - name: Check the three-day schedule
+        id: check
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          due=true
+          if [ "$EVENT_NAME" = schedule ]; then
+            day=$(TZ=Asia/Shanghai date +%F)
+            anchor=$(date -u -d '2027-01-01' +%s)
+            elapsed=$(( ($(date -u -d "$day" +%s) - anchor) / 86400 ))
+            if (( elapsed < 0 || elapsed % 3 != 0 )); then
+              due=false
+            fi
+            printf 'Podcast check due on %s: %s\n' "$day" "$due"
+          fi
+          echo "due=$due" >> "$GITHUB_OUTPUT"
+
   update:
+    needs: cadence
+    if: needs.cadence.outputs.due == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:
@@ -103,6 +131,7 @@ jobs:
           python3 site_source/tools_content/source_health.py \
             --result "$RUNNER_TEMP/stage-result.json" \
             --state "$RUNNER_TEMP/oh-health/health.json" \
+            --run-id "$GITHUB_RUN_ID" \
             --summary "$GITHUB_STEP_SUMMARY"
 
       - name: Keep the health counts for the next run
