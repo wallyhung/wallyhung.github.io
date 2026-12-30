@@ -191,10 +191,10 @@ def i18n(lang):
         email=EMAIL, linkedin=LINKEDIN, copyright='版权所有',
         close_aria='关闭',
         join_title='免费加入会员',
-        benefits='<li>已开放的酒店 AI 工具下载</li><li>后续会员课程观看</li>',
+        benefits='<li>已开放的酒店 AI 工具下载</li><li>登录后免费看第三课</li>',
         qr_alt='新视野酒店服务 微信二维码',
         join_tip='手机用户可长按保存二维码，或复制微信号到微信搜索添加。',
-        join_note='播客、文章与第一课公开可看，无需会员。',
+        join_note='播客、文章和第一、二课免费公开，无需登录。',
         wx_label='微信号：', wx_copy='复制微信号',
         wx_login_label='已有账号？', wx_login_href='/login/', wx_login_text='直接登录',
         terms='用户协议', terms_href='/terms/', privacy='隐私政策', privacy_href='/privacy/',
@@ -351,9 +351,9 @@ COURSES = [LESSON_01, VIDEO]
 
 # 课程体系分层（展示结构；尚未全部完成，不写课程数量、上线时间、价格或永久更新承诺）
 CURRICULUM = [
-    ('免费入门课程', '认识 AI 技能'),
+    ('免费入门课程', '第一、二课免费公开。第三课登录后免费可看。'),
     ('酒店经营场景实操课程', '定价、渠道、点评、获客'),
-    ('完整系列课程', '从入门到实操，陆续完善'),
+    ('酒店 AI 实战录播课', '录播课系列单独购买，加微信 Oriental_Horizon。'),
     ('企业定制培训', '按你的团队和需求安排'),
 ]
 
@@ -552,7 +552,7 @@ def training_page():
 </div>
 </div></main>'''
     page('training/index.html', '酒店 AI 培训课程与企业内训｜新视野酒店服务',
-         '酒店 AI 培训课程：免费入门、经营场景实操、完整系列与企业定制；第一、二课免费公开观看，会员可观看后续会员内容。',
+         '酒店 AI 培训课程：免费入门、经营场景实操和企业定制。第一、二课免费公开，第三课登录后免费可看。录播课系列单独购买。',
          body, cur='training')
 
 
@@ -644,12 +644,12 @@ def member_page():
     body = '''
 <main id="main" class="oh-page"><div class="wrap">
 <h1>会员专区</h1>
-<p class="oh-lead">免费会员可下载已开放的酒店 AI 工具、观看会员课程；播客、文章与第一课公开可看，无需会员。</p>
+<p class="oh-lead">免费会员可下载已开放的酒店 AI 工具，也可看第三课。播客、文章和第一、二课免费公开，无需登录。</p>
 <div class="oh-member">
 <div class="oh-camp">
 <article class="oh-camp-card"><h3>AI 工具：菜单改版（测试版）</h3><p>上传现有菜单，在线重新整理，下载 PDF 和手机版，登录后使用。</p><p class="oh-skill-more"><a href="https://alternative-reptile-d5bvc935ec21-1551440739.ap-shanghai.app.tcloudbase.com/wxauth/tools/menu-design/">打开菜单改版 →</a></p></article>
 <article class="oh-camp-card"><h3>AI 工具下载</h3><p>已开放四款工具：竞对价格调查、酒店点评分析、酒店销售获客（国际版）、小红书图文生成，登录后下载使用。</p><p class="oh-skill-more"><a href="/skills/">浏览 AI 工具 →</a></p></article>
-<article class="oh-camp-card"><h3>会员课程</h3><p>后续会员内容登录后观看；第一、二课免费公开，无需会员。</p><p class="oh-skill-more"><a href="/training/">浏览课程 →</a></p></article>
+<article class="oh-camp-card"><h3>AI 培训课程</h3><p>第一、二课免费公开。第三课登录后免费可看。录播课系列单独购买，加微信 Oriental_Horizon。</p><p class="oh-skill-more"><a href="/training/">浏览课程 →</a></p></article>
 </div>
 <aside class="oh-join-card-aside">
 <h2>开通会员 / 登录</h2>
@@ -659,7 +659,7 @@ __WX__
 </div></main>'''
     body = body.replace('__WX__', wx)
     page('member/index.html', '会员专区｜新视野酒店服务',
-         '免费会员专区：下载已开放 AI 工具、观看会员课程；播客、文章与第一课公开可看。',
+         '免费会员专区：下载已开放的 AI 工具，登录后免费看第三课。播客、文章和第一、二课免费公开。',
          body, cur='member')
 
 
@@ -670,21 +670,21 @@ def claim_page():
     body = '''
 <main id="main" class="oh-page"><div class="wrap">
 <h1>免费加入会员</h1>
-<p class="oh-lead">开通免费会员后，可下载已开放的酒店 AI 工具、观看会员课程；播客、文章与第一课公开可看。</p>
+<p class="oh-lead">开通免费会员后，可下载已开放的酒店 AI 工具，也可看第三课。播客、文章和第一、二课免费公开。</p>
 <div class="oh-open">
 <h2>加入方式</h2>
 __WX__
 <p class="oh-note">以前用用户名注册的会员，请直接用原账号登录，再到“我的账户”绑定邮箱，不要重复开通。</p>
 </div>
 <div class="oh-svc" style="margin-top:26px">
-<a href="/training/"><h3>AI培训课程</h3><p>第一、二课免费公开。</p></a>
+<a href="/training/"><h3>AI培训课程</h3><p>第一、二课免费公开。第三课登录后免费可看。录播课系列单独购买。</p></a>
 <a href="/skills/"><h3>AI工具</h3><p>看详情，会员可以下载。</p></a>
 <a href="/podcast/"><h3>经营分享</h3><p>收听播客，阅读张露丹的酒店经营文章。</p></a>
 </div>
 </div></main>'''
     body = body.replace('__WX__', wx)
     page('claim/index.html', '免费会员｜新视野酒店服务',
-         '免费加入会员：下载已开放 AI 工具、观看会员课程；用邮箱验证码即可开通，已有账号直接登录。', body)
+         '免费加入会员：下载已开放的 AI 工具，登录后免费看第三课。用邮箱验证码即可开通，已有账号直接登录。', body)
 
 
 def frag_page(name, title, desc, cur='', lang='zh'):
@@ -748,7 +748,7 @@ __WX_GATE__
 <div class="auth-card auth-success" id="regOk" hidden>
 <h1>注册成功</h1>
 <p class="lead">恭喜您成为新视野免费会员！</p>
-<p class="lead">您现在可以观看已开放的会员课程及下载会员专属 AI 技能。</p>
+<p class="lead">您现在可以看第三课，也可以下载会员专属 AI 技能。</p>
 <a class="primary-action" id="okHome" href="/" style="display:inline-flex;width:100%;margin-top:8px">进入官方网站</a>
 </div>
 </div>
@@ -896,7 +896,7 @@ def legal_pages():
 <p>我们的工作人员会用 ChatGPT、Claude 等 AI 工具处理这些资料，这些工具的服务器可能在境外。上传前，请删除客人的姓名、电话和证件号。</p>
 <p>领取期限到了，或者申请取消后，上传的文件和报告再留 90 天，之后由工作人员删除。一直没做完、90 天没有进展的申请会取消，文件也会删除。申请编号、你填写的内容、联系方式和操作记录会一直留存，你可以要求查看、更正或删除。</p></section>
 <section class="oh-article-sec"><h2>信息的存储与保护</h2>
-<p>密码使用 PBKDF2-HMAC-SHA256 加盐哈希存储，不落明文；登录状态使用 HttpOnly、Secure、SameSite=None 的签名 Cookie；私有课程与技能包每次访问都在服务端校验会员身份与等级。</p></section>
+<p>密码使用 PBKDF2-HMAC-SHA256 加盐哈希存储，不落明文；登录状态使用 HttpOnly、Secure、SameSite=None 的签名 Cookie；私有课程与技能包每次访问都在服务端校验会员身份与访问权限。</p></section>
 <section class="oh-article-sec"><h2>访问统计</h2>
 <p>中文公开页面使用百度统计，了解有多少人访问、从哪里来、看了哪些页面、是否点了“复制微信号”。百度统计会使用 Cookie，并收集 IP 地址、浏览器和设备信息。我们只用这些数据改进网站。不想被统计，可以在浏览器里停用 Cookie，不影响浏览公开内容。登录页、注册页、会员页和英文页面不使用百度统计。</p></section>
 <section class="oh-article-sec"><h2>你的权利</h2>
@@ -907,7 +907,7 @@ def legal_pages():
 <h1>用户协议</h1>
 <p class="oh-article-date">最后更新：2026 年 12 月</p>
 <section class="oh-article-sec"><h2>会员内容使用</h2>
-<p>本站课程、AI 技能包及资料仅供本人学习使用，播放地址与下载权限绑定当前会员账号，请勿转发、共享或二次分发。</p></section>
+<p>本站课程、AI 技能包及资料仅供本人学习使用。需登录观看的课程及资料下载权限绑定当前会员账号，请勿转发、共享或二次分发。</p></section>
 <section class="oh-article-sec"><h2>账号安全</h2>
 <p>一个邮箱对应一个会员账户。请自行保管邮箱验证码与密码；如发现账号异常，应及时通过微信 Oriental_Horizon 联系管理员处理。</p></section>
 <section class="oh-article-sec"><h2>内容更新</h2>
