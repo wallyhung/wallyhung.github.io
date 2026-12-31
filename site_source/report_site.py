@@ -53,12 +53,19 @@ TOOLS = json.loads((Path(__file__).parent / 'report_tools.json').read_text(encod
 IMG = '/assets/img/reports/'
 # 列表页按客人想办的事分组。新工具没写进来也会显示，排在最后的“其他报告”里。
 GROUPS = [
-    ({'zh': '看自己的生意', 'en': 'Understand your business'}, ['H02', 'H08']),
+    ({'zh': '看自己的生意', 'en': 'Understand your business'}, ['H02', 'H08', 'H03']),
     ({'zh': '看竞争对手', 'en': 'Watch your competitors'}, ['H10', 'H01']),
     ({'zh': '找新客户', 'en': 'Find new clients'}, ['H06', 'H11', 'H12']),
     ({'zh': '看客人怎么看到你', 'en': 'See what guests see'}, ['H04', 'H05', 'H09']),
 ]
 UPLOAD = {'H02', 'H08', 'H10'}  # 要客人上传资料的，其他的只要填几项
+
+
+# 资料走微信收的工具（配置里 sendBy）：网页上只填几项，提交后把资料发给我们。
+SEND = {
+    'zh': dict(tag='提交后发资料给我们', steps=['登录会员，填酒店名称，提交。', '页面会显示我们的微信，加我们把报表或截图发来，备注申请编号。', '我们看过资料后受理，做好会通知你。', '登录后打开“我的报告”，下载报告。']),
+    'en': dict(tag='Send files after applying', steps=['Log in as a member, enter your hotel name and submit.', 'The page shows how to send us your files. Quote your request number.', 'We check the material, accept the request, and tell you when the report is ready.', 'Log in, open "My reports" and download.']),
+}
 
 
 def groups():
@@ -164,7 +171,7 @@ def build(page, gw, site_base, out):
             '<a href="%s">%s</a>' % (href, e(t['name'][lang])), e(t['summary'][lang]), btns)
         # 卡片上直接就能申请，想细看的再点名字或样例。
         order = lambda t: card(t, root + t['code'].lower() + '/', apply(t) + '<a class="outline-action" href="%s%s/">%s</a>' % (root, t['code'].lower(), w['view'])
-                             + sample_link(t, 'rp-more')).replace('h2>', 'h3>').replace('<div class="rp-btns">', '<p class="rp-need">%s</p><div class="rp-btns">' % w['upload' if t['code'] in UPLOAD else 'fill'], 1)
+                             + sample_link(t, 'rp-more')).replace('h2>', 'h3>').replace('<div class="rp-btns">', '<p class="rp-need">%s</p><div class="rp-btns">' % (SEND[lang]['tag'] if t.get('sendBy') else w['upload' if t['code'] in UPLOAD else 'fill']), 1)
         cards = ''.join('<section class="rp-group"><h2>%s</h2><div class="rp-list">%s</div></section>' % (name[lang], ''.join(map(order, tools))) for name, tools in groups())
         put('', h['reports'][1], h['reports'][2], top('reports') + '%s<p class="rp-small" style="margin-top:28px">%s <a href="%s/reports?lang=%s">%s</a></p>' % (cards, w['slow'] + (('' if lang == 'zh' else ' ') + w['member'] if all(t['who'] != 'anyone' for t in TOOLS) else ''), gw, lang, w['mine']))
         if online(lang):  # 没开放时，英文 /en/tools/ 仍是原来的“开发中”，中文没有这一页
@@ -186,7 +193,7 @@ def build(page, gw, site_base, out):
                 root, w['back'], e(t['name'][lang]), e(t['summary'][lang]), apply(t),
                 sample_link(t, 'outline-action'), e((' ' if lang == 'en' else '').join(facts)),
                 w['problems'], ul(t['problems'][lang]), w['outputs'], ul(t['outputs'][lang]), e(more), w['needs'], ul(t['needs'][lang]),
-                w['how'], ''.join('<li>%s</li>' % e(x) for x in w['steps' if t['who'] == 'anyone' else 'member_steps'])))
+                w['how'], ''.join('<li>%s</li>' % e(x) for x in (SEND[lang]['steps'] if t.get('sendBy') else w['steps' if t['who'] == 'anyone' else 'member_steps']))))
             if not s:
                 continue
             n = len(s['pages'])

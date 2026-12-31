@@ -95,13 +95,13 @@
   "needs": {
    "en": [
     "The hotel name.",
-    "The reports you have: daily reports, booking pace, forecasts, competitor data or system exports.",
-    "No reformatting, and no need for a full set."
+    "After you apply, the page shows how to send us your files. Quote your request number.",
+    "No reformatting and no need for a full set. Remove guest names, phone numbers and ID numbers first."
    ],
    "zh": [
     "酒店名称。",
-    "现有的经营报表：日报、预订进度表、预测、竞争酒店数据或系统导出表都可以。",
-    "不用改格式，不用凑齐，有什么交什么。"
+    "提交后页面会显示我们的微信，加我们把报表或截图发来，备注申请编号。",
+    "报表不用改格式，不用凑齐，有什么发什么。请先删掉客人的姓名、电话和证件号。"
    ]
   },
   "sample": {
@@ -127,7 +127,69 @@
   "eta": null,
   "price": "free",
   "who": "member",
-  "mark": "c1fde4c83d795343"
+  "sendBy": "wechat",
+  "mark": "f05b757cc0976ab7"
+ },
+ {
+  "code": "H03",
+  "name": {
+   "en": "OTA Channel Diagnosis",
+   "zh": "OTA 渠道诊断"
+  },
+  "summary": {
+   "en": "Send exports or screenshots from your booking-site back offices. We find which channel fell, why, and what to do first.",
+   "zh": "把订房平台后台的报表或截图发来，查出哪个平台的生意掉了、为什么掉、先做哪几件事。报告目前只有英文版。"
+  },
+  "problems": {
+   "en": [
+    "Booking-site business is down and it is unclear which site caused it.",
+    "Views and orders are moving, but you do not know which step is the problem.",
+    "There are many booking sites and no clear place to start."
+   ],
+   "zh": [
+    "平台上的生意少了，说不清是哪个平台。",
+    "曝光、浏览、订单都在变，不知道问题出在哪一步。",
+    "平台很多，不知道先改什么。"
+   ]
+  },
+  "outputs": {
+   "en": [
+    "A 1–2 page briefing: the verdict, the causes and what to do first.",
+    "A detailed evidence report.",
+    "An Excel file that puts your booking sites side by side."
+   ],
+   "zh": [
+    "一份 1 到 2 页的英文简报：结论、原因、先做哪几件事。",
+    "一份详细的依据报告。",
+    "一张 Excel，把各平台的数放在一起比。"
+   ]
+  },
+  "needs": {
+   "en": [
+    "The hotel name, and tick the booking sites you sell on.",
+    "After you apply, the page shows how to send us your files. Quote your request number.",
+    "No account, password or verification code. Remove guest names, phone numbers and order numbers first."
+   ],
+   "zh": [
+    "酒店名称，勾选在哪些平台卖房。",
+    "提交后页面会显示我们的微信，加我们把报表或截图发来，备注申请编号。",
+    "不用给账号、密码和验证码。请先删掉客人的姓名、电话和订单号。"
+   ]
+  },
+  "sample": null,
+  "language": {
+   "en": "English",
+   "zh": "英文"
+  },
+  "formats": [
+   "pdf",
+   "xlsx"
+  ],
+  "eta": null,
+  "price": "free",
+  "who": "member",
+  "sendBy": "wechat",
+  "mark": "362ec0f017978fc1"
  },
  {
   "code": "H04",
