@@ -318,5 +318,309 @@
   "price": "free",
   "who": "member",
   "mark": "248e2c2fe0ae5754"
+ },
+ {
+  "code": "H06",
+  "name": {
+   "zh": "周边找客户",
+   "en": "Sales Prospecting Near Your Hotel"
+  },
+  "summary": {
+   "zh": "找出酒店周边可能带来订房的公司和机构，按值得拜访的程度分成 A、B、C 三档。内地酒店出中文版，内地以外（含港澳台）的酒店出英文版。",
+   "en": "We find companies and organisations near your hotel that may bring bookings and grade them A, B or C. Hotels in mainland China get a Chinese report; all others get an English one."
+  },
+  "problems": {
+   "zh": [
+    "销售不知道周边有哪些公司值得跑。",
+    "拜访名单靠记忆和熟人，越跑越窄。",
+    "一家家上网查地址和联系方式，太费时间。"
+   ],
+   "en": [
+    "Your sales team does not know which nearby companies are worth visiting.",
+    "The visit list relies on memory and old contacts, and keeps getting shorter.",
+    "Looking up addresses and contacts one by one takes too long."
+   ]
+  },
+  "outputs": {
+   "zh": [
+    "一份 PDF 拜访建议书。",
+    "一张 Excel 客户名单，可以筛选。",
+    "每家的档次、地址，以及公开查得到的联系方式。"
+   ],
+   "en": [
+    "A PDF visit guide.",
+    "An Excel list of companies that you can filter.",
+    "Each company’s grade, address and any publicly listed contacts."
+   ]
+  },
+  "needs": {
+   "zh": [
+    "酒店名称、国家、城市。",
+    "默认查酒店直线 1 公里内。",
+    "不用上传资料，也不用给任何账号。"
+   ],
+   "en": [
+    "The hotel name, country and city.",
+    "We search within 1 km of the hotel in a straight line.",
+    "No files and no accounts are needed."
+   ]
+  },
+  "sample": null,
+  "language": {
+   "zh": "内地酒店中文，其他英文",
+   "en": "Chinese for mainland China hotels, English for others"
+  },
+  "formats": [
+   "pdf",
+   "xlsx"
+  ],
+  "eta": null,
+  "price": "free",
+  "who": "member",
+  "mark": "4bd2b40e25bdf1b7"
+ },
+ {
+  "code": "H08",
+  "name": {
+   "zh": "公司客户分析",
+   "en": "Corporate Account Analysis"
+  },
+  "summary": {
+   "zh": "把公司客户的业绩报表发来，看清生意靠哪几家、哪些在流失、销售下一步先做什么。",
+   "en": "Send your corporate account production reports. We show which companies you depend on, which are slipping away and what sales should do next."
+  },
+  "problems": {
+   "zh": [
+    "公司客户的生意变了，说不清是哪几家造成的。",
+    "生意是不是太靠少数几家，心里没数。",
+    "销售不知道先拜访谁、先续哪家。"
+   ],
+   "en": [
+    "Corporate business has changed and it is unclear which companies caused it.",
+    "You do not know if you depend too much on a few accounts.",
+    "Sales is not sure whom to visit or renew first."
+   ]
+  },
+  "outputs": {
+   "zh": [
+    "一份公司客户经营诊断，Word 和 PDF 各一份。",
+    "一张 Excel：客户分类和流失预警。",
+    "先拜访谁、先续哪家、下一步怎么做。"
+   ],
+   "en": [
+    "A corporate account report in Word and PDF.",
+    "An Excel file with account groups and warnings about accounts at risk.",
+    "Whom to visit first, what to renew and what to do next."
+   ]
+  },
+  "needs": {
+   "zh": [
+    "酒店名称。",
+    "提交后页面会显示我们的微信，加我们把公司客户业绩报表发来，备注申请编号。",
+    "系统导出的 Excel、CSV 都行，OPERA 的 Profile Production Statistics PDF 也可以，最好有今年和去年。不用给系统账号；请先删掉客人的姓名、电话和证件号。资料太少时，只能出 1 到 2 页的简版。"
+   ],
+   "en": [
+    "The hotel name.",
+    "After you apply, the page shows how to send us your corporate account production reports. Quote your request number.",
+    "Excel or CSV exports, or the OPERA Profile Production Statistics PDF, ideally this year and last year. No system login is needed; remove guest names, phone numbers and ID numbers first. With too little data, you get a short 1–2 page version."
+   ]
+  },
+  "sample": null,
+  "language": {
+   "zh": "中文",
+   "en": "English"
+  },
+  "formats": [
+   "docx",
+   "pdf",
+   "xlsx"
+  ],
+  "eta": null,
+  "price": "free",
+  "who": "member",
+  "sendBy": "wechat",
+  "mark": "37bc80de280195a9"
+ },
+ {
+  "code": "H09",
+  "name": {
+   "zh": "AI 推荐检测",
+   "en": "AI Recommendation Check (GEO)"
+  },
+  "summary": {
+   "zh": "拿客人常问的问题去问几个 AI，看它会不会推荐你、说得对不对、该改什么。结果反映的是测试时的情况。",
+   "en": "We ask AI assistants the questions guests ask, and check whether they recommend you, whether what they say is right and what to change. Results reflect the time of testing."
+  },
+  "problems": {
+   "zh": [
+    "客人问 AI 住哪家，不知道会不会推荐你。",
+    "AI 讲你酒店的话对不对，没人查过。",
+    "想让 AI 多推荐你，不知道从哪改起。"
+   ],
+   "en": [
+    "Guests ask AI where to stay, and you do not know if it suggests you.",
+    "Nobody has checked whether what AI says about your hotel is right.",
+    "You want to be recommended more, but do not know where to start."
+   ]
+  },
+  "outputs": {
+   "zh": [
+    "一份 PDF 报告：哪些问题推荐了你，还推荐了谁。",
+    "说错或要核实的地方，以及先改什么。",
+    "一张 Excel：每道题的结果和 AI 引用的网页链接。"
+   ],
+   "en": [
+    "A PDF report: which questions led to your hotel, and who else was named.",
+    "What AI got wrong or what needs checking, and what to change first.",
+    "An Excel file with the result of each question and the web pages AI cited."
+   ]
+  },
+  "needs": {
+   "zh": [
+    "酒店全名、国家、城市。",
+    "想查哪类客人：国内客人（豆包、千问、DeepSeek，中文报告）或国外客人（ChatGPT、Gemini、Claude，英文报告）。",
+    "不用给任何账号或后台，也不用装东西。"
+   ],
+   "en": [
+    "The full hotel name, country and city.",
+    "Which guests to test: mainland China (Doubao, Qwen, DeepSeek; report in Chinese) or international (ChatGPT, Gemini, Claude; report in English).",
+    "No account or back office access, and nothing to install."
+   ]
+  },
+  "sample": null,
+  "language": {
+   "zh": "国内客源中文，国际客源英文",
+   "en": "Chinese for mainland China guests, English for international guests"
+  },
+  "formats": [
+   "pdf",
+   "xlsx"
+  ],
+  "eta": null,
+  "price": "free",
+  "who": "member",
+  "mark": "ef09eaa7c462452e"
+ },
+ {
+  "code": "H10",
+  "name": {
+   "zh": "找出真正的竞争对手",
+   "en": "Find Your Real Competitors"
+  },
+  "summary": {
+   "zh": "用你订房平台后台的数据，看客人看过你之后订去了哪家，找出真正跟你抢客的酒店。",
+   "en": "We use your booking-site back-office data to see where guests booked after viewing you, and find the hotels that really take your business."
+  },
+  "problems": {
+   "zh": [
+    "平台上设的竞争圈，不一定是抢你客人的那几家。",
+    "客人看了你却订了别家，说不清是哪几家。",
+    "各平台的名单不一样，不知道该盯谁。"
+   ],
+   "en": [
+    "The competitor set on each booking site may not be who really takes your guests.",
+    "Guests view you but book elsewhere, and it is unclear where.",
+    "Each site shows different hotels and you do not know which to watch."
+   ]
+  },
+  "outputs": {
+   "zh": [
+    "一份 PDF 报告：直接对手和间接对手名单。",
+    "跟各平台现在的竞争圈对一对，建议加哪几家，下一步做什么。",
+    "一张 Excel，列出判断用的数据。"
+   ],
+   "en": [
+    "A PDF report listing your direct and indirect competitors.",
+    "A comparison with your current competitor set on each site, whom to add and what to do next.",
+    "An Excel file with the data behind the findings."
+   ]
+  },
+  "needs": {
+   "zh": [
+    "酒店名称，勾选在哪些平台卖房。",
+    "提交后页面会显示我们的微信，加我们把各平台后台的导出表或截图发来，备注申请编号。",
+    "要最近三个整月的房间量、流失订单去向、现在的竞争圈名单；缺流失订单数据的平台，判断会不完整。不用给账号、密码和验证码；请先删掉客人的姓名、电话和订单号。"
+   ],
+   "en": [
+    "The hotel name, and tick the booking sites you sell on.",
+    "After you apply, the page shows how to send us your back-office exports or screenshots. Quote your request number.",
+    "We need room nights for the last three full months, where lost orders went, and your current competitor set. Sites without lost-order data give a less complete picture. No account, password or verification code; remove guest names, phone numbers and order numbers first."
+   ]
+  },
+  "sample": null,
+  "language": {
+   "zh": "中文",
+   "en": "English"
+  },
+  "formats": [
+   "pdf",
+   "xlsx"
+  ],
+  "eta": null,
+  "price": "free",
+  "who": "member",
+  "sendBy": "wechat",
+  "mark": "1e6644999393aaf2"
+ },
+ {
+  "code": "H11",
+  "name": {
+   "zh": "未来 90 天需求雷达",
+   "en": "90-Day Demand Outlook (Mainland China)"
+  },
+  "summary": {
+   "zh": "只做中国内地酒店。查未来 90 天的展会、演出、赛事、会议、考试、假期和交通情况，看哪些日子可能多来客人。",
+   "en": "For hotels in mainland China only. We check exhibitions, shows, sports, conferences, exams, holidays and travel signals for the next 90 days to see when more guests may come. The report is in Chinese."
+  },
+  "problems": {
+   "zh": [
+    "大活动快开了才知道，来不及准备价格和房量。",
+    "消息太散，没时间一条条查。",
+    "不知道未来三个月哪些日子要盯紧。"
+   ],
+   "en": [
+    "You learn about big events too late to plan rates and rooms.",
+    "The information is scattered and there is no time to check it all.",
+    "You do not know which dates in the next three months to watch."
+   ]
+  },
+  "outputs": {
+   "zh": [
+    "一份 Word 和 PDF 报告：未来 90 天可能带来住宿需求的事和日期。",
+    "一张 Excel：排期和来源，方便核对。",
+    "没查到、没核实的地方单独写明。"
+   ],
+   "en": [
+    "A Word and PDF report in Chinese: events and dates in the next 90 days that may bring stays.",
+    "An Excel file with schedules and sources you can check.",
+    "A clear note of what could not be found or confirmed."
+   ]
+  },
+  "needs": {
+   "zh": [
+    "国家、城市、酒店全名。",
+    "只限中国内地的酒店，报告只有中文。",
+    "不用发订单和后台资料。我们只查公开信息，不预测能卖多少房间量，也不给定价建议。"
+   ],
+   "en": [
+    "The country, city and full hotel name.",
+    "Mainland China hotels only; the report is in Chinese.",
+    "No booking data or back office access. We use public information only and do not forecast room nights or suggest rates."
+   ]
+  },
+  "sample": null,
+  "language": {
+   "zh": "中文",
+   "en": "Chinese"
+  },
+  "formats": [
+   "docx",
+   "pdf",
+   "xlsx"
+  ],
+  "eta": null,
+  "price": "free",
+  "who": "member",
+  "mark": "cac7b629b546b47c"
  }
 ]
