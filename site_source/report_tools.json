@@ -55,7 +55,7 @@
   ],
   "eta": null,
   "price": "free",
-  "who": "member",
+  "who": "premium",
   "mark": "e64a658f189b6509"
  },
  {
@@ -126,7 +126,7 @@
   ],
   "eta": null,
   "price": "free",
-  "who": "member",
+  "who": "premium",
   "sendBy": "wechat",
   "mark": "f05b757cc0976ab7"
  },
@@ -187,7 +187,7 @@
   ],
   "eta": null,
   "price": "free",
-  "who": "member",
+  "who": "premium",
   "sendBy": "wechat",
   "mark": "362ec0f017978fc1"
  },
@@ -247,7 +247,7 @@
   ],
   "eta": null,
   "price": "free",
-  "who": "member",
+  "who": "premium",
   "mark": "c5893c84ecfbf798"
  },
  {
@@ -316,7 +316,7 @@
   ],
   "eta": null,
   "price": "free",
-  "who": "member",
+  "who": "premium",
   "mark": "248e2c2fe0ae5754"
  },
  {
@@ -376,7 +376,7 @@
   ],
   "eta": null,
   "price": "free",
-  "who": "member",
+  "who": "premium",
   "mark": "4bd2b40e25bdf1b7"
  },
  {
@@ -437,7 +437,7 @@
   ],
   "eta": null,
   "price": "free",
-  "who": "member",
+  "who": "premium",
   "sendBy": "wechat",
   "mark": "37bc80de280195a9"
  },
@@ -498,7 +498,7 @@
   ],
   "eta": null,
   "price": "free",
-  "who": "member",
+  "who": "premium",
   "mark": "ef09eaa7c462452e"
  },
  {
@@ -558,7 +558,7 @@
   ],
   "eta": null,
   "price": "free",
-  "who": "member",
+  "who": "premium",
   "sendBy": "wechat",
   "mark": "1e6644999393aaf2"
  },
@@ -620,7 +620,7 @@
   ],
   "eta": null,
   "price": "free",
-  "who": "member",
+  "who": "premium",
   "mark": "cac7b629b546b47c"
  }
 ]
