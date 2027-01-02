@@ -78,13 +78,13 @@ T = {
                slow='人工处理，不是马上出结果。', mine='查看我的申请', back='← 返回报告定制', problems='解决什么问题', outputs='你会拿到', needs='要准备什么', how='怎么申请',
                steps=['填写资料，验证邮箱，提交。', '拿到申请编号，网页可以关掉。', '我们看过资料后受理，做好会发通知。', '打开领取页，验证是你本人，下载报告。'],
                member_steps=['登录会员，填写资料，提交。', '拿到申请编号，网页可以关掉。', '我们看过资料后受理，做好会通知你。', '登录后打开“我的报告”，下载报告。'],
-               free='现在免费。', member='只对会员开放。', eta='预计交付时间：', noeta='没有固定的完成时间。', lang='报告语言：', format='文件格式：', back2='← 返回介绍', page='第 %d 页', of='第 %d 页，共 %d 页，点开放大',
+               free='现在免费。', member='只对付费会员开放。', eta='预计交付时间：', noeta='没有固定的完成时间。', lang='报告语言：', format='文件格式：', back2='← 返回介绍', page='第 %d 页', of='第 %d 页，共 %d 页，点开放大',
                prev='上一页', next='下一页', big='放大', small='缩小', close='关闭', version='样例对应的工具版本：', sample_title='报告样例'),
     'en': dict(root='/en/reports/', view='Learn more', upload='Files needed', fill='No files needed', apply='Request a report', sample='View a sample',
                slow='A person handles this, so it is not instant.', mine='View my requests', back='← Back to reports', problems='What it helps with', outputs='What you get', needs='What we need', how='How it works',
                steps=['Fill in the form, verify your email and submit.', 'Keep the request number. You can close the page.', 'We check the material, accept the request, and write to you when the report is ready.', 'Open the collection page, verify it is you, and download.'],
                member_steps=['Log in as a member, fill in the form and submit.', 'Keep the request number. You can close the page.', 'We check the material, accept the request, and tell you when the report is ready.', 'Log in, open "My reports" and download.'],
-               free='Free for now.', member='For members only.', eta='Estimated delivery: ', noeta='There is no fixed completion time.', lang='Report language: ', format='File format: ', back2='← Back to details', page='Page %d', of='Page %d of %d, open larger view',
+               free='Free for now.', member='For paid members only.', eta='Estimated delivery: ', noeta='There is no fixed completion time.', lang='Report language: ', format='File format: ', back2='← Back to details', page='Page %d', of='Page %d of %d, open larger view',
                prev='Previous', next='Next', big='Zoom in', small='Zoom out', close='Close', version='Sample made for tool version: ', sample_title='sample report'),
 }
 CSS = '''<style>
@@ -181,7 +181,7 @@ def build(page, gw, site_base, out):
         for t in TOOLS:
             tail, s = t['code'].lower() + '/', t['sample']
             facts = [w['slow'], w['eta'] + t['eta'][lang] + ('。' if lang == 'zh' else '.') if t['eta'] else w['noeta']]
-            facts += [w['free']] if t['price'] == 'free' else []
+            facts += [w['free']] if t['price'] == 'free' and t['who'] != 'premium' else []
             facts += [w['member']] if t['who'] != 'anyone' else []
             kind = {'docx': 'Word', 'pdf': 'PDF', 'xlsx': 'Excel'}
             more = w['format'] + ('、' if lang == 'zh' else ', ').join(kind.get(x, x.upper()) for x in t['formats']) + ('。' if lang == 'zh' else '. ') + w['lang'] + t['language'][lang] + ('。' if lang == 'zh' else '.')
